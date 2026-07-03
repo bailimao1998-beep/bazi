@@ -429,6 +429,13 @@ export function createAppController({ roots, initialInput }) {
       roots.status.textContent =
         `已切换至 ${nextInput.targetYear} 年第 ${nextInput.selectedMonth} 流月。`;
     }
+
+    // 切换年份/大运后自动串起大运→流年预解读，无需先手动生成大运AI报告。
+    if (resetScope !== "month") {
+      aiActions.maybeGenerateTransitPreInterpret({
+        luckChanged: resetScope === "all",
+      });
+    }
   }
 
   function renderTransitOnly() {

@@ -88,10 +88,10 @@ test("客观交运月份允许保留，预测月份仍被拦截", () => {
   assert.ok(result.violations.includes("specific_timing_without_evidence"));
 });
 
-test("正式格局缺少条件会被拦截", () => {
-  const bad = compliant.replace("丁壬只构成五合条件，尚不能确认化木。", "此年正式形成伤官配印格局。");
-  const result = validateChatResponse({ text: bad, prompt: basePrompt({ transition: true }) });
-  assert.ok(result.violations.some((x) => x.startsWith("formal_pattern_without_conditions:")));
+test("正式格局允许直断，不再因缺少条件措辞拦截", () => {
+  const direct = compliant.replace("丁壬只构成五合条件，尚不能确认化木。", "此年正式形成伤官配印格局。");
+  const result = validateChatResponse({ text: direct, prompt: basePrompt({ transition: true }) });
+  assert.equal(result.violations.some((x) => x.startsWith("formal_pattern_without_conditions:")), false);
 });
 
 test("问答守卫不额外强制主要显像栏目", () => {

@@ -1,3 +1,5 @@
+import { renderReviewNotes } from "../shared/reviewNotes.js";
+
 export function renderLuckImagePanel(root, report) {
   if (!root) return;
   if (!report) {
@@ -18,7 +20,7 @@ export function renderLuckImagePanel(root, report) {
     ${renderSummary(report.summary)}
     ${renderSignals("关键触发点", report.keySignals)}
     ${renderLuckItems(report.luckItems)}
-    ${renderSignals("复核提醒", report.needVerify)}
+    ${renderReviewNotes(report.needVerify)}
   `;
   bindLuckDetailToggles(root);
 }

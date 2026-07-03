@@ -863,7 +863,7 @@ function buildManifestation(rule, image) {
   }
 
   if (rule.key === "health") {
-    return `现实中只作体质和结构倾向观察：${brief}。`;
+    return `现实中落在体质底子和对应脏腑部位上：${brief}。`;
   }
 
   return `现实中主要落在${focus}上：${brief}。`;

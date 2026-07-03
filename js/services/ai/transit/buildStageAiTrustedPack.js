@@ -124,7 +124,7 @@ export function buildStageAiTrustedPack({
     outputRules: [
       "所有判断必须能回指 themeHierarchy、storyPack 或 evidenceFacts。",
       "主线、发展、转折、落点必须按 storyOrder 组织。",
-      "具体场景只能写成较可能、容易表现为、可观察，不得写成必然发生。",
+      "具体场景在多重证据同向时可下明确判断；仅单一或条件性证据时写成较可能、容易表现为。",
       "条件组合不得进入一句话总览和主要结论。",
       "没有直接触发时，应明确写成背景延续，不得硬造事件。",
     ],

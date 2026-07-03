@@ -18,11 +18,18 @@ const FORMAL_PATTERNS = [
   "专旺格", "建禄格", "羊刃格",
 ];
 
+// 健康部位词：出现时不再拦截或改写，只用于自动追加免责提示。
 const MEDICAL_TERMS = [
   "心血管", "神经系统", "生殖系统", "心脏", "血压", "肝胆", "肝脏",
   "胆囊", "脾胃", "肠胃", "肾脏", "肺部", "癌症", "肿瘤", "病变",
-  "炎症", "口腔溃疡", "心跳加速",
+  "炎症", "口腔溃疡", "心跳加速", "呼吸道", "泌尿", "筋骨", "肠道",
 ];
+// 极端健康断言：仍然硬性拦截。
+const EXTREME_HEALTH_CLAIMS = [
+  "寿命", "活不过", "死于", "死期", "夭折", "绝症", "必死", "命不久",
+];
+const HEALTH_DISCLAIMER =
+  "健康相关内容为传统命理取象，仅供参考，不构成医学诊断；如有持续不适，请以就医检查为准。";
 
 const STANDARD_REQUIRED_HEADINGS = [
   "## 直接回答",
@@ -176,12 +183,8 @@ export function validateChatResponse({ text = "", prompt = {} } = {}) {
     if (/合住/.test(sentence) && !hasConditionalMarker(sentence)) {
       violations.push(`overstated_combination:${sentence}`);
     }
-    if (/(旺至极|身极旺|身极强|极弱|从格|假从|专旺)/.test(sentence) && !hasConditionalMarker(sentence)) {
-      violations.push(`overstated_strength_or_following:${sentence}`);
-    }
-    if (FORMAL_PATTERNS.some((name) => sentence.includes(name)) && !hasConditionalMarker(sentence)) {
-      violations.push(`formal_pattern_without_conditions:${sentence}`);
-    }
+    // 旺衰等级与正式格局允许直接下结论；证据绑定由规则审计(formal_pattern_outside_matched_rules、rule_audit)负责，
+    // 不再强制要求条件措辞。
   });
 
   const gender = String(payload?.natalHardFacts?.gender ?? "");
@@ -343,13 +346,11 @@ export function validateChatResponse({ text = "", prompt = {} } = {}) {
     violations.push("specific_timing_without_evidence");
   }
 
-  const medicalHits = MEDICAL_TERMS.filter((term) => response.includes(term));
-  if (medicalHits.length > 0) {
-    violations.push(`specific_medical_claim:${medicalHits.join(",")}`);
-  }
-
-  if (/(一定|必然|注定|必定|肯定会)/.test(response)) {
-    violations.push("absolute_claim");
+  // 健康允许按传统取象指明具体部位与系统（免责提示由 sanitize 阶段自动追加）；
+  // 只拦截寿命、绝症类极端断言。
+  const extremeHealthHits = EXTREME_HEALTH_CLAIMS.filter((term) => response.includes(term));
+  if (extremeHealthHits.length > 0) {
+    violations.push(`extreme_health_claim:${extremeHealthHits.join(",")}`);
   }
 
   const imagerySection =
@@ -529,18 +530,14 @@ export function sanitizeChatResponse({ text = "", prompt = {} } = {}) {
     if (/合住/.test(next) && !hasConditionalMarker(next)) {
       next = next.replace(/合住/g, "构成五合条件并产生牵连");
     }
-    if (FORMAL_PATTERNS.some((name) => next.includes(name)) && !hasConditionalMarker(next)) {
-      next = `从现有基础事实看，${next.replace(/[。；\n]+$/g, "")}更适合暂作结构倾向观察，尚不能直接定为正式格局。`;
-    }
-    if (MEDICAL_TERMS.some((term) => next.includes(term))) {
-      return "健康方面不宜仅凭命盘指向具体器官、疾病或症状，宜关注压力、作息、安全并在不适时就医。";
-    }
     return next;
   }).join("");
 
   if (hasUnsupportedSpecificTiming(output, payload)) {
     output = removeUnsupportedTiming(output, payload);
   }
+
+  output = appendHealthDisclaimer(output);
 
   return stripInternalRuleIds(
     output,
@@ -1782,42 +1779,26 @@ function removeUnsupportedTiming(
       payload,
     );
 
-  return String(
-    response ??
-    "",
-  )
-    .split(
-      "\n",
-    )
-    .filter(
-      (line) => {
-        if (
-          /相关力量再次集中时|本年相应阶段/.test(
-            line,
-          )
-        ) {
-          return false;
-        }
+  const sentenceAllowed = (sentence) => {
+    if (/相关力量再次集中时|本年相应阶段/.test(sentence)) {
+      return false;
+    }
 
-        return !collectTimingTokensForLine(
-          line,
-        ).some(
-          (token) =>
-            !allowed.has(
-              normalizeTimingToken(
-                token,
-              ),
-            ),
-        );
-      },
-    )
-    .join(
-      "\n",
-    )
-    .replace(
-      /\n{3,}/g,
-      "\n\n",
+    return !collectTimingTokensForLine(sentence).some(
+      (token) => !allowed.has(normalizeTimingToken(token)),
     );
+  };
+
+  // 按句而不是按行删除，避免同一行内的合法结论被连带清掉。
+  return String(response ?? "")
+    .split("\n")
+    .map((line) =>
+      splitSentences(line)
+        .filter(sentenceAllowed)
+        .join(""),
+    )
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n");
 }
 
 function collectTimingTokensForLine(
@@ -2013,6 +1994,13 @@ function extractSection(text, heading) {
   return next < 0 ? rest : rest.slice(0, next);
 }
 
+function appendHealthDisclaimer(text) {
+  const value = String(text ?? "");
+  if (!MEDICAL_TERMS.some((term) => value.includes(term))) return value;
+  if (value.includes("不构成医学诊断")) return value;
+  return `${value.trim()}\n\n> ${HEALTH_DISCLAIMER}`;
+}
+
 function localizeViolation(value) {
   const text = String(value ?? "");
   const map = {
@@ -2022,7 +2010,6 @@ function localizeViolation(value) {
     life_stage_scene_mismatch: "现实场景与年龄阶段不匹配",
     transition_year_not_segmented: "交运年份没有按交运前后分段",
     specific_timing_without_evidence: "使用了数据中不存在的具体时间",
-    absolute_claim: "使用了绝对化结论",
     too_many_event_possibilities: "可能表现超过当前回答深度允许的数量",
     missing_primary_imagery: "缺少先取象步骤或没有明确主象",
     event_section_missing_evidence: "可能表现没有给出命理依据",
@@ -2040,12 +2027,10 @@ function localizeViolation(value) {
   if (text.startsWith("missing_heading:")) return `缺少结构：${text.slice(16)}`;
   if (text.startsWith("unconfirmed_transformation:")) return "把五合或化气条件写成已合化";
   if (text.startsWith("overstated_combination:")) return "把五合条件写成完全合住";
-  if (text.startsWith("overstated_strength_or_following:")) return "旺衰、从格或专旺结论过度";
-  if (text.startsWith("formal_pattern_without_conditions:")) return "正式格局名称缺少成立条件";
   if (text.startsWith("formal_pattern_outside_matched_rules:")) return "使用了本次匹配规则之外的正式结构";
   if (text.startsWith("rule_audit_claim_")) return "主象或重要判断没有正确绑定允许规则、硬事实或成立条件";
   if (text.startsWith("rule_audit_missing_time_layer:")) return "岁运判断没有绑定对应的大运、流年或流月时间层";
-  if (text.startsWith("specific_medical_claim:")) return "给出了具体器官、疾病或症状判断";
+  if (text.startsWith("extreme_health_claim:")) return "预测了寿命或绝症类极端结论，这类内容任何情况下都不允许输出";
   if (text.startsWith("event_missing_probability:")) return "主要显像缺少可能性等级";
   if (text.startsWith("event_missing_two_evidence:")) return "主要显像缺少两条独立依据";
   if (text.startsWith("event_missing_condition:")) return "主要显像缺少成立条件";

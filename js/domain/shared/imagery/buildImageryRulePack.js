@@ -13,7 +13,7 @@ const TEN_GODS = [
 
 const RELATIONS = [
   "天干五合", "六合", "冲", "刑", "自刑", "害", "穿", "破",
-  "半合", "拱合", "三合", "三会", "伏吟", "反吟",
+  "半合", "拱合", "暗合", "自合", "三合", "三会", "伏吟", "反吟",
 ];
 
 const STEMS = [..."甲乙丙丁戊己庚辛壬癸"];
@@ -122,6 +122,11 @@ export function buildImageryRulePack({
   const selected = selectWithCategoryDiversity(scored, ruleLimit)
     .map(compactMatchedRule);
 
+  // 审计钩子：返回全部过打分门槛的规则ID（不受选取上限与类目配额影响），仅在显式要求时携带。
+  const scoredRuleIds = plan?.includeScoredIds === true
+    ? scored.map((item) => item.rule.id)
+    : undefined;
+
   const ruleConstraint =
     buildRuleConstraint(
       selected,
@@ -134,6 +139,7 @@ export function buildImageryRulePack({
     methodologyRules,
     matchedRules: selected,
     matchedRuleIds: selected.map((item) => item.id),
+    ...(scoredRuleIds ? { scoredRuleIds } : {}),
     ruleConstraint,
     sourceSummary: summarizeSources(selected),
     moduleSummary: IMAGERY_RULE_MODULES,
@@ -425,6 +431,7 @@ function compactMatchedRule(item) {
     category: rule.category,
     ruleLevel: rule.ruleLevel,
     certainty: rule.certainty,
+    riskTier: rule.riskTier ?? "safe",
     priority: rule.priority,
     domains: array(rule.domains),
     scopes: array(rule.scopes),

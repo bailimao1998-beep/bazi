@@ -285,6 +285,37 @@ async function generateLuckAiNarrative() {
     maybeGeneratePreInterpretAi();
   }
 
+  /*
+   * 切换大运/流年后的预解读联动：
+   * 大运变化（或尚无大运解读）时先补大运AI，随后自动解读流年，
+   * 不需要用户手动先点大运AI报告。
+   */
+  function maybeGenerateTransitPreInterpret({ luckChanged = false } = {}) {
+    const scheduledState = store.state;
+    const shouldGenerateYear = Boolean(
+      store.currentInput.preInterpretYearAi ??
+      store.currentInput.preInterpretAi,
+    );
+    if (!shouldGenerateYear) return;
+
+    queueMicrotask(async () => {
+      if (store.state !== scheduledState) return;
+
+      const luckMissing =
+        !store.luckAiState?.text &&
+        !store.luckAiState?.loading;
+
+      if (luckChanged || luckMissing) {
+        await generateLuckAiNarrative();
+        if (store.state !== scheduledState) return;
+      }
+
+      if (store.state?.yearImageReport?.yearItem) {
+        await generateYearAiNarrative();
+      }
+    });
+  }
+
   async function generateMonthAiNarrative() {
     store.monthAiState = { loading: true, text: "", error: "", warnings: [] };
     renderBaseOnly();
@@ -323,6 +354,7 @@ async function generateLuckAiNarrative() {
     generateYearAiNarrative,
     maybeGeneratePreInterpretAi,
     maybeGeneratePreInterpretYearAi,
+    maybeGenerateTransitPreInterpret,
     generateMonthAiNarrative,
   };
 }

@@ -75,3 +75,82 @@ pre {
   padding: 14px;
   border-radius: 8px;
 }
+
+.review-notes {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border: 1px dashed var(--muted, #94a3b8);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.review-notes summary {
+  cursor: pointer;
+  color: var(--muted, #64748b);
+  font-weight: 600;
+}
+
+.review-notes ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--muted, #64748b);
+}
+
+.report-disclaimer {
+  margin: 24px 0 8px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted, #94a3b8);
+}
+
+.activation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.activation-card {
+  width: min(420px, 90vw);
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.activation-card h2 {
+  margin: 0 0 8px;
+}
+
+.activation-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 12px 0 4px;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.activation-card button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.activation-error {
+  min-height: 18px;
+  margin: 0;
+  color: #dc2626;
+  font-size: 12px;
+}

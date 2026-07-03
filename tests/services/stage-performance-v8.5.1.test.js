@@ -115,12 +115,25 @@ test(
     const item =
       sampleItem();
 
+    const cleanLuckReport = {
+      luckItems: [
+        {
+          isCurrent: true,
+          ganZhi: "癸亥",
+          tenGod: "食神",
+        },
+      ],
+    };
+
     const basePack =
       buildStageRulePack({
         stage:
           "year",
 
         item,
+
+        luckImageReport:
+          cleanLuckReport,
 
         domainKeys: [
           "career",

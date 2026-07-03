@@ -371,6 +371,7 @@ function renderCalendar(state = {}) {
       ${renderFact("公历时间", joinParts([calendar.solarDate ?? input.birthDate, calendar.time ?? input.birthTime]))}
       ${renderFact("农历时间", calendar.lunarDate ?? viewModel.birthInfo?.lunarDate)}
       ${renderFact("真太阳时", trueSolar.enabled ? joinParts([calendar.solarDate, calendar.time]) : "未启用")}
+      ${renderFact("夏令时校正", calendar.daylightSaving?.applied ? `已回拨1小时（钟表时间 ${calendar.originalSolarDate ?? ""} ${calendar.originalTime ?? ""}）` : "不适用")}
       ${renderFact("出生地经纬度", formatLocation(location))}
       ${renderFact("节气范围", calendar.solarTermRange)}
       ${renderFact("节气四柱", solarTermPillars)}

@@ -57,7 +57,7 @@ const topicConfigs = [
     topic: "health",
     title: "疾厄健康",
     domains: ["health"],
-    fallback: "健康只作体质倾向观察，重点看五行偏性和寒暖燥湿。",
+    fallback: "健康看五行受伤位置对应的脏腑部位（木肝胆、火心血、土脾胃、金肺呼吸道、水肾泌尿），结合寒暖燥湿定体质底子。",
   },
   {
     topic: "movement",

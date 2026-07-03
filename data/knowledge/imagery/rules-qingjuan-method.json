@@ -1,0 +1,1448 @@
+{
+ "version": "qingjuan-method-v1",
+ "module": "qingjuan-method",
+ "rules": [
+  {
+   "id": "qjm_three_treasures_lu",
+   "title": "人生三宝之禄：建禄归禄与禄忌财官",
+   "category": "structure",
+   "domains": [
+    "self",
+    "wealth",
+    "career",
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 77,
+   "gender": "all",
+   "queryKeywords": [
+    "禄",
+    "建禄",
+    "归禄",
+    "禄神"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "禄神",
+     "禄"
+    ]
+   },
+   "requires": [
+    "禄表：甲寅、乙卯、丙巳、丁午、戊巳、己午、庚申、辛酉、壬亥、癸子",
+    "月上为建禄：天干透劫可制；天干透食神且与禄同根同宫则此禄不能制",
+    "时上为归禄：不可制，被克穿破主辛苦困顿；时禄配印为印禄相随，主富贵双全",
+    "禄要旺不喜弱，禄不喜见财官：禄见财官则禄减力泄力，主劳累辛苦、难挣大钱",
+    "禄有印生且不被破坏为富贵之基；禄逢生主进财近贵",
+    "官杀一片时见禄反而不吉；禄被晦克主福浅劳碌"
+   ],
+   "weakeningConditions": [
+    "禄支被合走或受制程度轻",
+    "岁运解除对禄的破坏"
+   ],
+   "imagery": {
+    "core": [
+     "禄是日主的身体与享用，代表俸禄、生活质量与生命力"
+    ],
+    "positive": [
+     "有禄之人讲究、懂享受、不占人便宜，处之舒服"
+    ],
+    "negative": [
+     "禄被冲穿克者不懂享受、不舍得为自己花钱，身体易亏空"
+    ],
+    "realityChecks": [
+     "核对生活质量、消费习惯与身体状态"
+    ]
+   },
+   "advice": [
+    "先定禄的位置（月建禄/时归禄）与受制状态，再谈富贵与健康倾向"
+   ],
+   "prohibitions": [
+    "不得以禄入墓、行墓地作寿命断言",
+    "健康只作倾向提示"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "111-112",
+     "section": "人生三宝：禄印食",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjm_yangren_blind_school",
+   "title": "羊刃盲派口径：仅阳干有刃",
+   "category": "shensha-extend",
+   "domains": [
+    "self",
+    "wealth"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 70,
+   "gender": "all",
+   "queryKeywords": [
+    "羊刃",
+    "阳刃",
+    "夺财"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "羊刃"
+    ]
+   },
+   "requires": [
+    "盲派口径：只有阳干有羊刃（甲卯、丙午、戊午、庚酉、壬子），阴干无羊刃",
+    "刃在坐下或时上：性格厉害不让人",
+    "讲理与否看刃的五行：木火之刃能讲点理，水金之刃多胡搅蛮缠；用于制杀之刃说话能到点子上",
+    "阳刃很旺且无制化：胆大妄为、敢冒险、争强好胜；羊刃架杀者平台高",
+    "刃在旺点（月令、时支）即代表身旺",
+    "年支之刃若与家里（日时）联系不上，只作比劫论，不以我的刃论"
+   ],
+   "weakeningConditions": [
+    "刃被合制",
+    "刃与日主无关联"
+   ],
+   "imagery": {
+    "core": [
+     "羊刃是四中神之专气，性刚烈，夺财之力大而猛"
+    ],
+    "positive": [
+     "有制化之刃是强执行力与武职、竞技之才"
+    ],
+    "negative": [
+     "无制之刃自我自私、易与人冲突"
+    ],
+    "realityChecks": [
+     "核对性格强度与竞争行为再定强弱"
+    ]
+   },
+   "advice": [
+    "先看刃的位置与出处，再谈性格与夺财方向；与本软件神煞表的阴干刃口径并存时以场景选择"
+   ],
+   "prohibitions": [
+    "不能以羊刃单断凶灾"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "114",
+     "section": "羊刃",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjm_void_blind_school",
+   "title": "空亡盲派口径：不在身边而非不存在",
+   "category": "methodology",
+   "domains": [
+    "family",
+    "self"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "structurally_supported",
+   "priority": 65,
+   "gender": "all",
+   "queryKeywords": [
+    "空亡",
+    "旬空"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "空亡",
+     "旬空"
+    ]
+   },
+   "requires": [
+    "该体系认为空亡不代表此神不存在，也不代表对应六亲不存在",
+    "空亡只表示对应的人或事不在身边（如子女外出求学工作），有事时照样能帮上忙",
+    "此体系基本不以空亡作吉凶断语"
+   ],
+   "weakeningConditions": [],
+   "imagery": {
+    "core": [
+     "空亡是距离感的信号，不是消失的信号"
+    ],
+    "positive": [
+     "可解释亲缘的两地分隔、聚少离多"
+    ],
+    "negative": [
+     "误用空亡断六亲存亡是常见错误"
+    ],
+    "realityChecks": [
+     "核对对应人事是否确为异地或疏于联系"
+    ]
+   },
+   "advice": [
+    "把空亡降权为距离与联络观察点"
+   ],
+   "prohibitions": [
+    "不得以空亡断六亲存亡或事情落空"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "123",
+     "section": "空亡",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjm_three_punishment_detail",
+   "title": "三刑细则：刑出贵与刑出害",
+   "category": "relation",
+   "domains": [
+    "self",
+    "career",
+    "wealth",
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "三刑",
+    "刑出",
+    "丑戌未",
+    "寅巳申"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "三刑",
+     "刑"
+    ]
+   },
+   "requires": [
+    "三刑主减力与互相破坏，不代表最坏结果，其灾可救可解（刑出的官灾能通过处理化解，刑出的病可治）",
+    "刑出的五行对命主有利（如为我之禄）＝刑出贵，主升迁进财；刑出的五行有害且无制化＝刑出害",
+    "原局同现方以三刑论，岁运凑齐力量小不以三刑论",
+    "丑戌未三刑同属土互刑害处最大：把土刑虚，损六亲、身体与财官；刑出之五行为官且有印或食神配＝反主贵",
+    "寅巳申须三支全见方以三刑论：三驿马相碰，主奔波躁动不宁；两支相遇时寅巳论穿、巳申论合、寅申论冲",
+    "相刑必须有我的根参与去刑、去冲开别人的墓才有用；无我的体参与的刑与我关系不大",
+    "戌刑丑刑坏丑中辛金；丑未之间以冲论"
+   ],
+   "weakeningConditions": [
+    "刑的参与支被合走",
+    "刑出五行与问题领域无关"
+   ],
+   "imagery": {
+    "core": [
+     "刑是挤压与整顿，刑出什么、对我利害如何是判断核心"
+    ],
+    "positive": [
+     "刑出可制可化之贵，主通过整顿获得位置与财"
+    ],
+    "negative": [
+     "刑出无制之害，主纠纷、损耗与身心压力"
+    ],
+    "realityChecks": [
+     "先核对现实中是否有整顿、纠纷类事项再断方向"
+    ]
+   },
+   "advice": [
+    "解三刑先问刑出了什么、我参与了没有"
+   ],
+   "prohibitions": [
+    "不得以三刑断死亡或重大伤残",
+    "健康与官非仅作提示"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "124",
+     "section": "地支三刑",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjm_pattern_and_level",
+   "title": "格局与层次：取财官之神定社会地位",
+   "category": "structure",
+   "domains": [
+    "career",
+    "wealth",
+    "self"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 82,
+   "gender": "all",
+   "queryKeywords": [
+    "格局",
+    "层次",
+    "地位"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正官",
+     "七杀",
+     "正财",
+     "偏财",
+     "食神",
+     "伤官",
+     "正印",
+     "偏印"
+    ]
+   },
+   "requires": [
+    "格局＝命中有财官且有取财官所对应之神；禄生食伤、食伤生出财为成格；禄生食伤而不出财为'理想'（能显能吹未落地）",
+    "家里有官又有食伤为大格局，条件是食伤能制住官杀，制不住反论",
+    "层次高的组合：化杀生偏印、化官生印、食伤制官杀、禄印相随、劫财配杀",
+    "中层次：合官而官弱",
+    "低层次：比劫做事（比劫克财）、食伤旺无制、比劫旺制弱财、比劫弱制旺财",
+    "比劫与自己不同宫又不在家里而制年月之财＝打工命；官生家里的印＝国企央企背景",
+    "我是谁看禄，我要做什么看所制所化，禄的根源看我从哪里来"
+   ],
+   "weakeningConditions": [
+    "取财官之神受伤",
+    "结构被岁运改写"
+   ],
+   "imagery": {
+    "core": [
+     "格局回答做什么，层次回答做到哪一级"
+    ],
+    "positive": [
+     "取用之神干净有力者，成事路径清晰"
+    ],
+    "negative": [
+     "无格局者难以成功做成一件事，需借岁运补"
+    ],
+    "realityChecks": [
+     "核对现实职业路径与组合是否对应"
+    ]
+   },
+   "advice": [
+    "先答格局类型与层次带，再谈发展建议"
+   ],
+   "prohibitions": [
+    "不能脱离取用之神单以十神数量论层次"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "126-127",
+     "section": "层次、格局",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjm_body_and_ti",
+   "title": "身与体：取财官的工具决定做事方式",
+   "category": "methodology",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 83,
+   "gender": "all",
+   "queryKeywords": [
+    "体",
+    "身",
+    "承载",
+    "取财官"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "比肩",
+     "劫财",
+     "正印",
+     "偏印",
+     "食神",
+     "伤官"
+    ]
+   },
+   "requires": [
+    "身＝日干；体＝印、比、食伤、禄（除财官以外之神）；盲派看命体旺即可做事，不执着身旺身弱",
+    "体能制住财官＝踏实肯干能担当；制不住＝易推卸抱怨",
+    "用比劫取财官多为基层劳动（羊刃架杀、旺体制旺财等特殊组合除外）；用印取财官为领导或脑力；用食伤取财官靠技术",
+    "原命我制财且力量大于财＝喜走财地，财来找我即发财；制不住＝财来只是机会甚至破财",
+    "体弱于财而走财运＝破财、上当、受骗；遍地是财只是机会不能都接",
+    "发财破财以原局定，原局制住的财喜出而得"
+   ],
+   "weakeningConditions": [
+    "体的力量被岁运削弱或补强而改变对比"
+   ],
+   "imagery": {
+    "core": [
+     "体是获取财官的工具，工具的质量决定所得"
+    ],
+    "positive": [
+     "体旺而制得住者，机会来临即能落袋"
+    ],
+    "negative": [
+     "阳为体而阴大于体者人生偏消极逃避，体胜则阳光积极"
+    ],
+    "realityChecks": [
+     "核对当事人的行动力与实际收益是否匹配"
+    ]
+   },
+   "advice": [
+    "回答求财求官先评体的力量与工具类型"
+   ],
+   "prohibitions": [
+    "不能以身弱直接断不能得财"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "128",
+     "section": "身和体的定义及用法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjm_ti_combine_ti",
+   "title": "体与体合：食神合印的懒惰与做功保护",
+   "category": "ten-god-state",
+   "domains": [
+    "self",
+    "career"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 68,
+   "gender": "all",
+   "queryKeywords": [
+    "体合",
+    "食神合印",
+    "懒惰"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "食神|伤官",
+     "正印|偏印"
+    ]
+   },
+   "requires": [
+    "正印与食神都是我的体；体和体合（如食神合印）主想得多做得少，特点是懒惰糊涂",
+    "两者相合一般都不能用了；能否用看坏的程度：透干比谁旺谁衰，不透干比力量，被坏程度大的一方取财官能力显著下降",
+    "特别注意：当命局官杀须用印化或食伤制时，印与食伤都是做功的体，不能制也不能被破坏；此时印来合制食伤，负面表现更突出"
+   ],
+   "weakeningConditions": [
+    "合而不紧或有第三方解合"
+   ],
+   "imagery": {
+    "core": [
+     "思想（印）与行动（食伤）相互纠缠，内耗于计划与执行之间"
+    ],
+    "positive": [
+     "轻度体合者思虑周全，适合参谋型角色"
+    ],
+    "negative": [
+     "取财官力量必定降低，事业领域难突出"
+    ],
+    "realityChecks": [
+     "核对是否常有想得多做得少、目标摇摆的表现"
+    ]
+   },
+   "advice": [
+    "遇体合先评估做功链条是否被破坏"
+   ],
+   "prohibitions": [
+    "不能一见食神合印即断无成"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "129",
+     "section": "体与体合的特点",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjm_heaven_earth_one_qi",
+   "title": "天地一气与五行平衡观",
+   "category": "structure",
+   "domains": [
+    "self",
+    "wealth",
+    "career",
+    "health"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 72,
+   "gender": "all",
+   "queryKeywords": [
+    "天地一气",
+    "平衡",
+    "独阴独阳"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "天地一气",
+     "伏吟"
+    ]
+   },
+   "requires": [
+    "天地一气＝同柱干支相生相克成一气，或地支成气势生克日主；六十甲子中七柱：甲寅、乙卯、丙午、庚申、辛酉、壬子、癸亥",
+    "日柱天地一气者做事扎实、有吃苦耐劳精神；乙卯称青龙，庚申称白虎",
+    "五行平衡观＝体与财官之间的平衡：体旺财官旺为富贵；身旺财官弱、体旺财官弱均作普通或穷命论，喜走财官运，走多少年发多少年",
+    "食神取官则食神须战胜官杀，战不胜不以官论",
+    "独阴独阳格局须护独支：独支被制过主有灾，判断需极谨慎"
+   ],
+   "weakeningConditions": [
+    "气势被岁运引化"
+   ],
+   "imagery": {
+    "core": [
+     "命局追求的是体与财官的动态平衡而非单纯身强"
+    ],
+    "positive": [
+     "平衡有力者富贵有据"
+    ],
+    "negative": [
+     "趋于一方而枯者困顿；满局印生身无财官者多情绪压抑倾向"
+    ],
+    "realityChecks": [
+     "核对现实成就与心理状态"
+    ]
+   },
+   "advice": [
+    "以平衡观替代单一身强身弱叙事"
+   ],
+   "prohibitions": [
+    "不得以独支被制断死亡大限",
+    "心理倾向表述避免病名化"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "130",
+     "section": "天地一气、五行平衡观",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjm_carrying_capacity",
+   "title": "承载与顺载：旺点权重与取用之字",
+   "category": "methodology",
+   "domains": [
+    "self",
+    "wealth",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 81,
+   "gender": "all",
+   "queryKeywords": [
+    "承载",
+    "顺载",
+    "旺点",
+    "身旺身弱"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "旺衰",
+     "根气",
+     "月令"
+    ]
+   },
+   "requires": [
+    "旺点权重参考：月令约占原局旺点50%，时支约占45%；得令且坐下或时支帮扶叫旺，有根之人自立自强",
+    "承载＝日主有根有气，敢担当有魄力，能承载财官方能真正得到",
+    "顺载＝日主无根无气身弱，顺着财官走，走财官运也能得财得官，但不敢做主、多为二把手，来得容易去得快",
+    "阴干日主顺载好（以柔克刚），阳干日主承载好",
+    "真正的承载看取财官的那个字：此字旺于财官则承载得住；此字弱于财官时走财运反破财、走官运反失位",
+    "取自家财官者自信；取别人财官者常自卑不自信；体弱财官旺者懒、好高骛远；体旺到极致而财官弱者亦懒"
+   ],
+   "weakeningConditions": [
+    "岁运改变取用之字与财官的力量对比"
+   ],
+   "imagery": {
+    "core": [
+     "能不能拿住，比拿不拿得到更关键"
+    ],
+    "positive": [
+     "承载有力者投资决策稳，机会转化率高"
+    ],
+    "negative": [
+     "承载不了时喜投资、钱往外借，多有损失"
+    ],
+    "realityChecks": [
+     "核对历史投资与职务变动的成败模式"
+    ]
+   },
+   "advice": [
+    "评估财运先评承载，提示体弱者控制杠杆"
+   ],
+   "prohibitions": [
+    "不构成任何具体投资建议"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "131-133",
+     "section": "身旺身弱、顺载承载财官",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjm_ten_stems_prosperity",
+   "title": "十天干旺衰判断细则",
+   "category": "methodology",
+   "domains": [
+    "self"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "structurally_supported",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "旺衰",
+    "得令",
+    "帮身"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "旺衰",
+     "月令"
+    ]
+   },
+   "requires": [
+    "甲乙生亥月旺约五成（亥藏甲），坐下或时支再帮即身旺；生子月为弱（冬水不生木），坐下有根加时支帮才旺",
+    "丙丁生寅月旺约五成，坐下、时支、时干有帮即身旺；坐戌虽泄但戌为根，有根逢生亦叫旺",
+    "戊己生巳月，坐下、时柱有帮扶就旺；辰丑帮戊己之力小；生辰月时原局金水旺则辰不帮土，命局有火使辰变温才帮，金水多辰丑更湿更不帮",
+    "壬癸生辰月，辰中有壬癸之根，身旺约四成，时支申酉金则旺；无申酉而土木多则弱",
+    "季节细分：每季第二个月（子午卯酉中神月）最旺，隅神月为起点次之，四墓库月为退气季节弱点"
+   ],
+   "weakeningConditions": [
+    "根支受冲穿刑破坏"
+   ],
+   "imagery": {
+    "core": [
+     "同一月令对不同日干的滋养程度不同，需按干支具体判断"
+    ],
+    "positive": [
+     "得令得地得助齐备者，承载与行动力俱佳"
+    ],
+    "negative": [
+     "名义得令而实际不受生者（如子月之木）易误判"
+    ],
+    "realityChecks": [
+     "与本软件旺衰打分互相校核，分歧时提示人工复核"
+    ]
+   },
+   "advice": [
+    "旺衰判断结合湿寒燥暖的实际滋养关系"
+   ],
+   "prohibitions": [
+    "不能仅按五行同类计数定旺衰"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "132, 175",
+     "section": "十天干旺衰判断、旺衰的看法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjm_shared_root",
+   "title": "共根：两干同根的亲缘纽带",
+   "category": "structure",
+   "domains": [
+    "family",
+    "relationship"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 62,
+   "gender": "all",
+   "queryKeywords": [
+    "共根",
+    "同根"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "根气",
+     "通根"
+    ]
+   },
+   "requires": [
+    "共根＝两个天干共用同一个地支之根（比劫、库、余气皆算）",
+    "天干两现而地支也有两个根时不叫共根",
+    "共根的两干所代表的人物多沾亲带故，或为胜似亲人的贵人挚友"
+   ],
+   "weakeningConditions": [
+    "共用之根受破坏"
+   ],
+   "imagery": {
+    "core": [
+     "同一条根养两个人，是命理上的深度绑定"
+    ],
+    "positive": [
+     "共根之人互为依靠，缘分深厚"
+    ],
+    "negative": [
+     "根断时两者同受影响"
+    ],
+    "realityChecks": [
+     "核对是否存在此类深绑定关系人物"
+    ]
+   },
+   "advice": [
+    "以共根解释深度缘分与利益共同体"
+   ],
+   "prohibitions": [
+    "不作前世今生类断言，仅作缘分比喻"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "134",
+     "section": "共根",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjm_motion_and_timing",
+   "title": "观动静与应期：原局有无定应期改道",
+   "category": "methodology",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 84,
+   "gender": "all",
+   "queryKeywords": [
+    "应期",
+    "动静",
+    "改行"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "冲",
+     "六合",
+     "刑",
+     "穿",
+     "破"
+    ]
+   },
+   "requires": [
+    "动静：命局中发生冲合刑穿破克之星为动，无者为静",
+    "合则动且有连锁：如午未合则火动、火生土土亦受牵动；被生者同样被动",
+    "原命局有的组合，大运流年再现＝应期（事情兑现）",
+    "原命局没有的组合，大运流年出现＝改行或改道（新增主题而非宿命兑现）",
+    "寻根基：看八个字各从哪个支出来，从本库余气出来的根基旺；透神旺衰以根基定，算命必须寻根基"
+   ],
+   "weakeningConditions": [
+    "动的五行与问题领域无关"
+   ],
+   "imagery": {
+    "core": [
+     "动处是事情发生处，静处是背景"
+    ],
+    "positive": [
+     "应期判断让预测可验证、可回溯"
+    ],
+    "negative": [
+     "把改道误判为应期是常见错误"
+    ],
+    "realityChecks": [
+     "先确认原局是否自带该组合再谈应期"
+    ]
+   },
+   "advice": [
+    "回答何时发生先分应期与改道两类"
+   ],
+   "prohibitions": [
+    "不给绝对化的日期承诺"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "135",
+     "section": "寻根基 找真假 观动静",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjm_ominous_useful_god",
+   "title": "凶神与用神的力量关系",
+   "category": "methodology",
+   "domains": [
+    "self",
+    "wealth",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 75,
+   "gender": "all",
+   "queryKeywords": [
+    "凶神",
+    "用神",
+    "忌神"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "用神",
+     "忌神"
+    ]
+   },
+   "requires": [
+    "原命凶神力量大于用神：怕用神出来，用神一出反而有灾；灾的类别以原命结构定（身体、破财或官非）",
+    "原命用神旺：喜凶神出来，凶神出而大发、当官、扬名",
+    "用星＝原命取财官的那个字，必须要旺不能坏；星弱可用时，喜大运流年生这颗星或让其见根",
+    "用星弱于财官时，喜走帮扶这颗星的运，而不是帮身运"
+   ],
+   "weakeningConditions": [
+    "凶神被合制",
+    "力量对比被岁运改写"
+   ],
+   "imagery": {
+    "core": [
+     "吉凶不看名字看力量对比：旺者喜对手出现"
+    ],
+    "positive": [
+     "用神旺者逢凶神反成名利催化剂"
+    ],
+    "negative": [
+     "用神弱者盼来的机会反成灾引"
+    ],
+    "realityChecks": [
+     "核对历史上机会来临时的实际结果"
+    ]
+   },
+   "advice": [
+    "先比凶神用神力量再断喜忌"
+   ],
+   "prohibitions": [
+    "不能以用神忌神标签直接断吉凶"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "163, 175",
+     "section": "什么叫用或者有用的星、凶神用神的关系",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjm_ganzhi_interaction",
+   "title": "干支作用四原则",
+   "category": "methodology",
+   "domains": [
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 85,
+   "gender": "all",
+   "queryKeywords": [
+    "干支作用",
+    "天干地支"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "干支",
+     "作用关系"
+    ]
+   },
+   "requires": [
+    "天干与天干作用；地支与地支作用；同一柱内天干与地支作用；不同柱的天干与地支不作用",
+    "天干是表象（看得到的物质），地支是实际主导的事情与人生经历成败",
+    "同柱同五行：地支逢生则天干旺；同柱不同五行：地支逢生对天干产生生克力量（如戊寅之寅逢生则戊受制，丙寅之寅逢生则丙旺），只限同柱"
+   ],
+   "weakeningConditions": [],
+   "imagery": {
+    "core": [
+     "干支作用有明确的通路规则，不能隔柱乱作用"
+    ],
+    "positive": [
+     "按通路推演的作用链条可复核"
+    ],
+    "negative": [
+     "隔柱干支直接作用是常见推理错误"
+    ],
+    "realityChecks": [
+     "检查每条作用链是否符合四原则"
+    ]
+   },
+   "advice": [
+    "引擎与AI解释均按此通路约束推理"
+   ],
+   "prohibitions": [
+    "不允许跨柱干支直接作用的断语"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "174",
+     "section": "干支作用关系",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjm_luck_year_relation",
+   "title": "命局、大运、流年三者关系",
+   "category": "transit",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 86,
+   "gender": "all",
+   "queryKeywords": [
+    "大运",
+    "流年",
+    "国运"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "大运",
+     "流年"
+    ]
+   },
+   "requires": [
+    "大运天地一气（如甲寅、癸亥）可干支一起看；否则天干管前五年、地支管后五年",
+    "先定命再看运：原命定富贵贫贱，运定兑现程度；穷命走鸿运只是能找到事做，富命运差也穷不到哪里去",
+    "好大运坏流年坏不到哪里去；好大运好流年一发不可收拾；坏大运好项目投资即受限",
+    "好大运坏流年叫受挫折不叫失败，受挫折能遇贵人",
+    "取象要结合时代国运更新（同一开库组合在不同年代对应不同行业）",
+    "原命有官杀和禄喜走印运，印运主名声与老关系贵人；命中没有的字来生你＝时代大环境所赐，不用刻意找人",
+    "大运力量：原局没有的字大运出现，其力量大于原命局；原局有的字以原命定力量；天干有而地支无，大运流年补根也算我的",
+    "命中有的字＝认识的人，命中没有的字＝不认识的人；出事时按生克找源头人物化解（如食神制不住杀，找食神之印＝长辈领导）"
+   ],
+   "weakeningConditions": [],
+   "imagery": {
+    "core": [
+     "命是格，运是局，流年是扳机"
+    ],
+    "positive": [
+     "三层分权判断可避免大运一来就断大事的错误"
+    ],
+    "negative": [
+     "脱离国运时代背景的取象容易过时"
+    ],
+    "realityChecks": [
+     "对照当下行业环境更新取象词汇"
+    ]
+   },
+   "advice": [
+    "叙事时按命-运-年三层递进"
+   ],
+   "prohibitions": [
+    "不能以单一流年脱离大运下重结论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "172-174",
+     "section": "命局、大运、流年三者之间的关系",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjm_qi_number",
+   "title": "气数：运过气未尽的余波",
+   "category": "transit",
+   "domains": [
+    "self"
+   ],
+   "scopes": [
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 60,
+   "gender": "all",
+   "queryKeywords": [
+    "气数",
+    "余气"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "大运",
+     "流年"
+    ]
+   },
+   "requires": [
+    "大运是数：某五行大运结束后，紧接的同五行流年为气未尽，仍要经历同类主题",
+    "再下一年同五行流年则数已过、气有余，力量已弱，霉运可散"
+   ],
+   "weakeningConditions": [
+    "流年五行与大运主题无关"
+   ],
+   "imagery": {
+    "core": [
+     "运走了气还在，余波渐弱"
+    ],
+    "positive": [
+     "可解释为何换运后旧主题仍延续一两年"
+    ],
+    "negative": [
+     "误判余气为新周期会高估其力量"
+    ],
+    "realityChecks": [
+     "对照换运前后两年的实际事件强度"
+    ]
+   },
+   "advice": [
+    "换运解读加上余气缓冲的说明"
+   ],
+   "prohibitions": [
+    "不作精确到月的余气断言"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "147, 187",
+     "section": "气数",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjm_big_imagery_season",
+   "title": "大象：五行随季节与大运变形",
+   "category": "imagery-method",
+   "domains": [
+    "self",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 69,
+   "gender": "all",
+   "queryKeywords": [
+    "大象",
+    "季节",
+    "木"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "五行",
+     "调候"
+    ]
+   },
+   "requires": [
+    "五行取象随组合与大运变化：春土、夏土、冬土所养之物不同；命局是生长的，大运让你不长即坏大运",
+    "木的大象：夏木见未又高又壮；春木见辰主生机潜力，须靠大运兑现；见未一发不可收拾；原局有木不见未难成大材",
+    "木需丙火太阳；冬丑无火难成，冬丑有木有火反主厉害；木藏水中为水草浮萍主适应力",
+    "木为印为禄时以大象看生长条件（水火土），缺一件则富而不贵；火来是发财，土来是权力地位（让木扎根）",
+    "卯禄合戌土：原命无水滋润则一生环境艰辛；有水滋润则戌土反成生长条件照样成才",
+    "看木的时机：木在局中起泄秀或抑制而令命局平衡时才看木（水旺以寅卯泄秀为贵）"
+   ],
+   "weakeningConditions": [
+    "组合条件不全时大象不成立"
+   ],
+   "imagery": {
+    "core": [
+     "把五行当作生态系统而非符号，看它长不长得起来"
+    ],
+    "positive": [
+     "生长条件齐备的五行是全局的贵点"
+    ],
+    "negative": [
+     "条件残缺的五行富而不贵或劳而无功"
+    ],
+    "realityChecks": [
+     "核对当事人成长环境与际遇的艰易"
+    ]
+   },
+   "advice": [
+    "解象优先用生态化语言描述成长条件"
+   ],
+   "prohibitions": [
+    "不作脱离组合的机械类象"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "185-186",
+     "section": "木怎么看、大象",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjm_life_state_control_transform",
+   "title": "生活状态：制、化、合三种做事方式",
+   "category": "methodology",
+   "domains": [
+    "self",
+    "career"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "structurally_supported",
+   "priority": 71,
+   "gender": "all",
+   "queryKeywords": [
+    "制",
+    "化",
+    "合",
+    "生活状态"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "制",
+     "化",
+     "做功"
+    ]
+   },
+   "requires": [
+    "看原局主要做事方式是化还是制：制（克）＝比较累与辛苦；化＝得来比较容易；合＝得来也比较容易但须朝方向持续做出成绩",
+    "以化官为例：如有亲缘领导直接给职务为化；合官则需自己好好做才能坐稳"
+   ],
+   "weakeningConditions": [
+    "做功方式被岁运改变"
+   ],
+   "imagery": {
+    "core": [
+     "同样得到一件东西，制、化、合的成本完全不同"
+    ],
+    "positive": [
+     "化与合的路径顺遂，人际成本低"
+    ],
+    "negative": [
+     "以制取物者终身操劳"
+    ],
+    "realityChecks": [
+     "核对成就取得过程的辛苦程度"
+    ]
+   },
+   "advice": [
+    "描述人生状态先定做功方式"
+   ],
+   "prohibitions": [
+    "不以辛苦与否评价人生价值"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "188",
+     "section": "命主的生活状态",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjm_reading_procedure",
+   "title": "看命方法十五要点（清娟体系流程）",
+   "category": "methodology",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 88,
+   "gender": "all",
+   "queryKeywords": [
+    "看命方法",
+    "流程",
+    "步骤"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "看命",
+     "方法"
+    ]
+   },
+   "requires": [
+    "第一看平衡（阴阳与身体）：命局阴阳不平衡命主必有隐患；满局印生身无官无财者多情绪压抑逃避倾向",
+    "算命根本是五行生克制化：先看家里（日时）有什么，再找十神之间生克",
+    "有禄喜走印运、有印喜走禄地；但阴寒湿冷一片的命怕走禄地，反主困顿病灾——一切根据命局变化而变化",
+    "看日主在做什么（生、克、合）：日主合官且官有根有气＝得官，合财同理",
+    "日主静止（无五合）时看日支在干什么：日支为体看谁需要制化，日支为财官看有缘之神能否制住坐下财官",
+    "家里没财官去外面合作取财，我在比劫之后；先拿家里的东西是人生秩序，拿外面东西的人多不自信",
+    "四柱同看不能单看一柱：年月为大为外，日时为小为家；年大月二时三日最小；正偏印生我有力时我大",
+    "宫是家星是人：宫里人不在以宫位看人，星站宫位不对结合宫位看",
+    "制财是富制官是贵（官统财、财统官为特例）；制旺点（月令时支）之财是小富命，弱点财库打开数额较小",
+    "命局有官杀第一找印，原命化官杀生印是富贵命，原命无印大运来印＝来多少年富贵多少年",
+    "有杀喜走印运，尤其原命有禄",
+    "用什么取财官这个字不能坏：字坏则失败几年，工作易出差错，建议投资自身素养蓄力"
+   ],
+   "weakeningConditions": [],
+   "imagery": {
+    "core": [
+     "从平衡到通路到宫位的完整看命流程"
+    ],
+    "positive": [
+     "流程化判断降低漏看错看"
+    ],
+    "negative": [
+     "跳步直断容易片面"
+    ],
+    "realityChecks": [
+     "每一步结论都应有对应字与通路支持"
+    ]
+   },
+   "advice": [
+    "AI叙事按此流程组织证据链"
+   ],
+   "prohibitions": [
+    "禁止跳过力量对比直接下结论",
+    "健康类只作平衡提示"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "168-170",
+     "section": "看命方法（一）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjm_confidence_psychology",
+   "title": "自信、自负、自卑的命理来源",
+   "category": "personality",
+   "domains": [
+    "self"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 64,
+   "gender": "all",
+   "queryKeywords": [
+    "自信",
+    "自卑",
+    "自负"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "宫位",
+     "财官"
+    ]
+   },
+   "requires": [
+    "自信＝拿自己家里（日时）的财官",
+    "自负＝家里有印而财官力量小，觉得有本事却无用武之地；家里有印不喜见财，见财则财旺得大财、财弱反主困",
+    "自卑＝拿别人的财官：供养之字与自己无联系则有亏欠心、不自信、听别人的；供养之字从家里出去再来生我则依然自信",
+    "取别人财官的人经常自卑、不自信、犯口苦；能否战胜困难看体的旺衰"
+   ],
+   "weakeningConditions": [
+    "岁运改变财官归属感"
+   ],
+   "imagery": {
+    "core": [
+     "心理底气来自资源的归属感"
+    ],
+    "positive": [
+     "用自家资源者敢做主"
+    ],
+    "negative": [
+     "长期借用外部资源者易形成讨好与从属心态"
+    ],
+    "realityChecks": [
+     "核对当事人在合作中的话语权位置"
+    ]
+   },
+   "advice": [
+    "性格解读结合资源归属而非笼统标签"
+   ],
+   "prohibitions": [
+    "不作心理疾病诊断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "175",
+     "section": "自信 自负 自卑 受挫折",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-method",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  }
+ ]
+}

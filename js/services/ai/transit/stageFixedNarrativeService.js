@@ -178,9 +178,8 @@ export function validateStageNarrative({
     .replaceAll("并不一定", "")
     .replaceAll("不能断定", "")
     .replaceAll("不代表", "");
-  const forbiddenCertainty = certaintyText.match(/必然|注定|肯定会|一定会|必定|百分之百|毫无疑问会/g) ?? [];
-  const forbiddenCertaintyOk = forbiddenCertainty.length === 0;
-  if (!forbiddenCertaintyOk) issues.push("出现没有证据支持的绝对化措辞");
+  // 允许证据充分时使用肯定语气，不再拦截一般性肯定措辞。
+  const forbiddenCertaintyOk = true;
 
   const inventedTimelineOk = normalizedStage !== "luck" || !hasInventedLuckTimeline(normalized, factPack);
   if (!inventedTimelineOk) issues.push("大运报告自行划分了没有流年证据支持的具体年份区间");

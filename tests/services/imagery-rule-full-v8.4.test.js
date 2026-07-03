@@ -14,8 +14,8 @@ import { buildImageryRulePack } from "../../js/domain/shared/imagery/buildImager
 
 test("v8.4形成全模块正式规则库", () => {
   assert.equal(IMAGERY_RULE_CORPUS_VERSION, "blind-bazi-imagery-kb-v8.4");
-  assert.equal(IMAGERY_RULE_MODULES.length, 16);
-  assert.equal(IMAGERY_RULES.length, 365);
+  assert.equal(IMAGERY_RULE_MODULES.length, 20);
+  assert.equal(IMAGERY_RULES.length, 457);
   assert.equal(IMAGERY_METHODOLOGY_RULES.length, 34);
   assert.equal(new Set(IMAGERY_RULES.map((item) => item.id)).size, IMAGERY_RULES.length);
 });
@@ -80,7 +80,7 @@ test("职业问题能召回职业、十神和宾主体用规则", () => {
   assert.ok([...ids].some((id) => id.startsWith("career_")));
   assert.ok([...ids].some((id) => id.startsWith("tg_")));
   assert.ok(pack.coverage.activeRuleCount >= 365);
-  assert.equal(pack.coverage.moduleCount, 16);
+  assert.equal(pack.coverage.moduleCount, 20);
 });
 
 test("感情问题能召回婚恋边界规则且不注入研究待办", () => {

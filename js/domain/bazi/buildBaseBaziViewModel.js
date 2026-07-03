@@ -16,7 +16,9 @@ export function buildBaseBaziViewModel(chart = {}) {
       solarDate: calendar.solarDate ?? chart.input?.birthDate ?? "",
       lunarDate: calendar.lunarDate ?? "",
       trueSolarTime: Boolean(calendar.trueSolarTime ?? chart.input?.trueSolarTime),
+      daylightSaving: calendar.daylightSaving ?? { applied: false },
       calendarNotes: [
+        calendar.daylightSaving?.note,
         calendar.monthNote,
         calendar.solarTermRange,
         calendar.dayPillarRule,

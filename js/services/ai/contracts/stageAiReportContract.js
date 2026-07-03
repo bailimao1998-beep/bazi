@@ -293,8 +293,7 @@ export function validateStageAiReport({
   }
 
   const visibleText = collectVisibleText(normalized);
-  const absoluteCheckText = visibleText.replace(/不必然|并非必然|不是必然|不一定|未必|不能断定/g, "");
-  if (/必然|注定|百分之百|肯定会|一定会/.test(absoluteCheckText)) fatalIssues.push("出现无条件绝对化判断");
+  // 允许证据充分时使用肯定语气；只拦截无证据的彻底终止类断言。
   if (/学业彻底失败|事业彻底结束|关系必然破裂|一定无法结婚|肯定分手/.test(visibleText)) {
     fatalIssues.push("把阶段受阻写成了必然终止");
   }
@@ -644,30 +643,26 @@ function sanitizeLuckText(value, candidatePack) {
     .replace(/\d{1,2}\s*[—\-至到~]\s*\d{1,2}\s*岁/g, "阶段性")
     .replace(/20\d{2}年?/g, "某些流年")
     .replace(/前五年.{0,6}(只看天干|地支不起作用)/g, "前五年更偏天干外显")
-    .replace(/后五年.{0,6}(只看地支|天干不起作用)/g, "后五年更偏地支承接")
-    .replace(/一定会|肯定会/g, "更容易")
-    .replace(/必然/g, "倾向于");
+    .replace(/后五年.{0,6}(只看地支|天干不起作用)/g, "后五年更偏地支承接");
 
   return output.replace(/\s+/g, " ").trim();
 }
 
 function removeUnsupportedHealthTerms(value, candidatePack) {
   const candidateText = JSON.stringify(candidatePack?.candidateImages || []);
+  // 候选包中只要存在健康取象规则，就允许 AI 按脏腑取象点明具体部位与系统（免责另行追加）。
+  const hasHealthImagery =
+    HEALTH_TERMS.some((term) => candidateText.includes(term)) ||
+    /健康|脏腑|呼吸道|肝胆|脾胃|心血|泌尿|筋骨|肾|肺|肝/.test(candidateText);
+  if (hasHealthImagery) return text(value);
+  // 完全没有健康取象支持时，仍然不允许凭空写器官与疾病。
   let output = text(value);
-  let hasSpecificHealthRule = false;
   HEALTH_TERMS.forEach((term) => {
-    if (candidateText.includes(term)) {
-      hasSpecificHealthRule = true;
-    } else {
-      output = output.replaceAll(term, "身心状态");
-    }
+    output = output.replaceAll(term, "身心状态");
   });
-  if (!hasSpecificHealthRule) {
-    output = output
-      .replace(/身心状态疾病/g, "身心状态波动")
-      .replace(/疾病|病症|病变/g, "状态波动");
-  }
-  return output;
+  return output
+    .replace(/身心状态疾病/g, "身心状态波动")
+    .replace(/疾病|病症|病变/g, "状态波动");
 }
 
 function naturalizePublicDirectionText(value, key = "") {

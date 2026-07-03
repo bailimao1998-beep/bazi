@@ -1,3 +1,5 @@
+import { renderReviewNotes } from "../shared/reviewNotes.js";
+
 export function renderMonthImagePanel(root, report) {
   if (!root) return;
   if (!report?.monthItem) {
@@ -97,7 +99,7 @@ function renderDetailEvidence(item = {}, report = {}) {
       ${renderRelations("流月与大运触发", item.relationToLuck)}
       ${renderRelations("流月与流年触发", item.relationToYear)}
       <section><h4>成立边界</h4><p>${safe(item.boundary || "需结合原局、大运、流年与现实反馈复核。")}</p></section>
-      ${renderSignals("复核提醒", report.needVerify)}
+      ${renderReviewNotes(report.needVerify)}
     </details>
   `;
 }

@@ -127,6 +127,14 @@
         "system_synthesis",
         "needs_review"
       ]
+    },
+    "riskTier": {
+      "enum": [
+        "safe",
+        "caution",
+        "blocked"
+      ],
+      "description": "风险分级：safe正常输出；caution转译为提醒语气；blocked不允许自动输出"
     }
   }
 }

@@ -1,3 +1,5 @@
+import { renderReviewNotes } from "../shared/reviewNotes.js";
+
 export function renderYearImagePanel(root, report) {
   if (!root) return;
   if (!report?.yearItem) {
@@ -20,7 +22,7 @@ export function renderYearImagePanel(root, report) {
     ${renderSummary(report.summary)}
     ${renderYearItem(item)}
     ${renderSignals("关键触发点", report.keySignals)}
-    ${renderSignals("复核提醒", report.needVerify)}
+    ${renderReviewNotes(report.needVerify)}
   `;
 }
 

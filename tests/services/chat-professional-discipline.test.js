@@ -151,7 +151,7 @@ test("有流月数据时允许比较具体月份", () => {
   );
 });
 
-test("具体器官和疾病推断会被拦截", () => {
+test("具体器官取象允许输出，寿命断言仍被拦截", () => {
   const answer = validAnswer.replace(
     "不能仅凭流年确认具体事件。",
     "子午冲提示心血管和神经系统问题。",
@@ -160,9 +160,24 @@ test("具体器官和疾病推断会被拦截", () => {
     text: answer,
     prompt: prompt(),
   });
-  assert.ok(
+  assert.equal(
     result.violations.some((item) =>
-      item.startsWith("specific_medical_claim:"),
+      item.startsWith("specific_medical_claim:") ||
+      item.startsWith("extreme_health_claim:"),
+    ),
+    false,
+  );
+
+  const extreme = validateChatResponse({
+    text: validAnswer.replace(
+      "不能仅凭流年确认具体事件。",
+      "此盘寿命不长。",
+    ),
+    prompt: prompt(),
+  });
+  assert.ok(
+    extreme.violations.some((item) =>
+      item.startsWith("extreme_health_claim:"),
     ),
   );
 });
@@ -203,8 +218,16 @@ test("二次回答仍越界时可以做最低限度清理", () => {
     text: "丙辛合化水。夏季要注意心血管问题。",
     prompt: prompt(),
   });
+  // 合化仍需条件表述；无流月数据时季节判断被删；器官词保留时自动附免责。
   assert.match(cleaned, /尚不能确认化水/);
-  assert.doesNotMatch(cleaned, /夏季|心血管/);
+  assert.doesNotMatch(cleaned, /夏季/);
+
+  const withOrgan = sanitizeChatResponse({
+    text: "金弱逢火克，注意肺部与呼吸道。",
+    prompt: prompt(),
+  });
+  assert.match(withOrgan, /肺部与呼吸道/);
+  assert.match(withOrgan, /不构成医学诊断/);
 });
 
 
@@ -261,6 +284,6 @@ test("Prompt禁止无流月数据时指定具体月份和疾病", () => {
   );
   assert.match(
     result.system,
-    /严禁仅凭命盘预测具体器官、疾病、症状或寿命/,
+    /任何情况下不预测寿命和绝症/,
   );
 });

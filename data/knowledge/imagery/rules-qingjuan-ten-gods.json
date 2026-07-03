@@ -1,0 +1,754 @@
+{
+ "version": "qingjuan-ten-gods-v1",
+ "module": "qingjuan-ten-gods",
+ "rules": [
+  {
+   "id": "qjt_mixed_seals",
+   "title": "正偏印混局：不专一与清浊应期",
+   "category": "ten-god-detail",
+   "domains": [
+    "self",
+    "career",
+    "learning"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "印枭混杂",
+    "正偏印",
+    "考试"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "正印",
+     "偏印"
+    ]
+   },
+   "requires": [
+    "正偏印须透干或透支才有用，藏库不算混局",
+    "混局主做事不专一、好变、丢三落四、心性双重；合作前提是去掉其中一个印（合去任一）",
+    "考试应期：原命有正印而流年来偏印＝易走神失利，发挥须'清'（只剩一个或化成一种五行）",
+    "化清判定：如两印被引化成同一五行（含地支合局），即为清，主超常发挥；合局引入的阴阳转换须有联系条件才成立"
+   ],
+   "weakeningConditions": [
+    "一印被合去或受制后局面转清"
+   ],
+   "imagery": {
+    "core": [
+     "两套思维系统并行，导致注意力分散"
+    ],
+    "positive": [
+     "清局之年判断力集中，考运面试运佳"
+    ],
+    "negative": [
+     "混局之年上午定的事下午变，合作反复"
+    ],
+    "realityChecks": [
+     "核对重要考试年份与印星清浊的对应"
+    ]
+   },
+   "advice": [
+    "涉及考试合作先查印的清浊与流年引动"
+   ],
+   "prohibitions": [
+    "不作绝对的考试成败承诺"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "158",
+     "section": "细解正偏印混局",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-ten-gods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjt_owl_seizing_food",
+   "title": "枭神夺食：灾福两面与化解通路",
+   "category": "ten-god-detail",
+   "domains": [
+    "self",
+    "wealth",
+    "family",
+    "children"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "枭神夺食",
+    "偏印",
+    "食神"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "偏印",
+     "食神"
+    ]
+   },
+   "requires": [
+    "先看偏印是否生身有利：日主身弱而偏印为用生身＝先断贵，富贵不减（有条件的坏组合）",
+    "枭神夺食为坏组合但有使用条件：寻根基看食神与我家（日时）有无联系",
+    "食神与我家有联系时制它就有灾，灾看食神落宫与五行（木主肝胆、土主脾胃等仅作提示）；食神落时支女命多应子女与破财、精神压力",
+    "食神落月干而根与家无关但紧贴我、是我生的：可制但看五行落点；枭旺食弱落月干主克兄弟主题",
+    "食神与我全无关系在年上：可制且合制为佳，合制主发大财家和；冲制不行",
+    "连着体的食神不能坏，坏了身体有灾，灾之大小以原命力量定",
+    "枭神夺食组合枭一逢生就夺食，食神一弱就往外拿钱＝投资倾向、被欠账",
+    "枭神夺食喜走财地：财星解救（坏事可花钱解决）；原命无财则花钱都找不到门路",
+    "有印就有特殊技能是人才，不成功为怀才不遇；枭印领悟力极强能挖掘别人看不见的",
+    "枭起好作用有慈悲心母爱，起坏作用狠毒自私自立"
+   ],
+   "weakeningConditions": [
+    "食神有力有护",
+    "枭被合制或财星贴身解救"
+   ],
+   "imagery": {
+    "core": [
+     "枭夺食是福气通道被截断，关键看截的是不是我的通道"
+    ],
+    "positive": [
+     "枭印为用者技艺深湛，直觉敏锐"
+    ],
+    "negative": [
+     "通道被截时多麻烦事、投资外流与身心消耗"
+    ],
+    "realityChecks": [
+     "核对麻烦事的领域与食神落宫是否吻合"
+    ]
+   },
+   "advice": [
+    "遇枭神夺食先寻根基定关联，再谈灾福与化解方向"
+   ],
+   "prohibitions": [
+    "不得断死亡伤残",
+    "子女健康仅作提醒且需极谨慎"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "159-160",
+     "section": "细解枭神夺食",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-ten-gods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjt_mixed_output",
+   "title": "食伤混局：顺毛捋的双重性格",
+   "category": "ten-god-detail",
+   "domains": [
+    "self",
+    "relationship"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 66,
+   "gender": "all",
+   "queryKeywords": [
+    "食伤混局",
+    "性格"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "食神",
+     "伤官"
+    ]
+   },
+   "requires": [
+    "食神主快乐大度包容奉献；伤官更聪明但有点小心眼、有条件地付出",
+    "食伤混局＝双重性格，顺毛捋型：逆着来就对着干，顺着来能创造价值、错了自己会认",
+    "对照组：命局一摊土无泄者死犟、死气沉沉又负面，顺逆都不行难以培养；食伤混局者可栽培",
+    "全局土多又火土一片者更顽固"
+   ],
+   "weakeningConditions": [
+    "食伤一方被合去后性格转单纯"
+   ],
+   "imagery": {
+    "core": [
+     "两种输出模式并存，情绪杠杆明显"
+    ],
+    "positive": [
+     "善加引导则灵感与执行兼备"
+    ],
+    "negative": [
+     "硬压硬顶必反弹"
+    ],
+    "realityChecks": [
+     "核对其应对批评与顺境的行为差异"
+    ]
+   },
+   "advice": [
+    "管理与相处建议采用顺势引导策略"
+   ],
+   "prohibitions": [
+    "不作人格贬损性表述"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "161",
+     "section": "细解食伤混局",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-ten-gods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjt_wealth_ruins_seal",
+   "title": "财坏印：真坏与可坏的分界",
+   "category": "ten-god-detail",
+   "domains": [
+    "wealth",
+    "career",
+    "learning"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "财坏印",
+    "印合财"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "正财|偏财",
+     "正印|偏印"
+    ]
+   },
+   "requires": [
+    "财克印才叫财坏印，且有灾的条件是身弱用印之时",
+    "印可以合财：印合财不叫坏，是用头脑知识赚钱、学有所用、四两拨千斤",
+    "真财坏印：印在家里、我身弱要用之印被财坏＝多背道德层面之名声损伤",
+    "用印者命中财旺怕走印运（走印运穷困）也怕走财运（破财惹官司），有官杀化财生印则不作此论",
+    "原命有印印生身有利怕走财运，官来解救（官化财生印）",
+    "有些印可用财坏：印虚透但全局赖之者（如满局木赖一戊土），此印代表管理能力与承载平台，不以道德败坏论"
+   ],
+   "weakeningConditions": [
+    "官杀通关",
+    "印根深厚不惧财克"
+   ],
+   "imagery": {
+    "core": [
+     "财与印的关系是欲望与操守、资源与平台的关系"
+    ],
+    "positive": [
+     "印合财者以知识变现路径顺"
+    ],
+    "negative": [
+     "真财坏印之年多名誉与文书房产之扰"
+    ],
+    "realityChecks": [
+     "核对名誉、证书、房车类事项的波动"
+    ]
+   },
+   "advice": [
+    "先分辨克与合，再谈坏不坏"
+   ],
+   "prohibitions": [
+    "不以财坏印指控当事人道德"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "162",
+     "section": "财坏印是什么意思",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-ten-gods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjt_robbery_sees_wealth",
+   "title": "细解劫财见财：破财与扩张的分水岭",
+   "category": "ten-god-detail",
+   "domains": [
+    "wealth",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 77,
+   "gender": "all",
+   "queryKeywords": [
+    "劫财见财",
+    "破财",
+    "比劫"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "比肩|劫财",
+     "正财|偏财"
+    ]
+   },
+   "requires": [
+    "第一步找财从哪里出：财从我家出且比劫比我旺＝比劫是客户上我家取财、我有资源，走比劫运扩大经营；比劫受制反破财",
+    "财非家里而我合外面财＝比劫出来就破财",
+    "争财看力量不看宫位：有印力量大、有根力量大、根在中神大于根在隅神",
+    "家里有印时比劫见财不破财：比劫是帮我打工的贵人，财根在家、力量平衡时事业勉强扩大",
+    "真劫财见财必破财三条件：财从我家出＋比劫力量大于我＋家里无印",
+    "劫财见财引动比劫必破财：引动之星只有官杀；天干比劫见财又见官杀＝破财",
+    "破财性质判断：流年天干为官杀而地支是我家里的＝决策失误而非被骗",
+    "比劫代表普通人，透比劫者多低调；我力量大于比劫且流年印生我和比劫＝考学考编顺利"
+   ],
+   "weakeningConditions": [
+    "印星到位护财局",
+    "比劫被合制"
+   ],
+   "imagery": {
+    "core": [
+     "同样是比劫见财，资源归属决定是客户还是劫匪"
+    ],
+    "positive": [
+     "有印有资源者借众人之力扩张"
+    ],
+    "negative": [
+     "无印无根而财在外者，见财即散"
+    ],
+    "realityChecks": [
+     "核对合伙、借贷、竞争场景的实际得失"
+    ]
+   },
+   "advice": [
+    "答破财问题先跑三条件清单"
+   ],
+   "prohibitions": [
+    "不作具体投资指令"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "176-177",
+     "section": "细解劫财见财",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-ten-gods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjt_hidden_guidance",
+   "title": "十神暗引：旺神自动引来它生的星",
+   "category": "ten-god-detail",
+   "domains": [
+    "self",
+    "career",
+    "wealth",
+    "relationship"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "暗引",
+    "贵人",
+    "人际"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "食神",
+     "伤官",
+     "正印",
+     "偏印",
+     "比肩",
+     "劫财",
+     "正官",
+     "七杀",
+     "正财",
+     "偏财"
+    ]
+   },
+   "requires": [
+    "暗引表：食伤暗引比劫；印枭暗引官杀；比劫暗引印枭；官杀暗引财星；财星暗引食伤",
+    "暗引条件：该十神必须完整、有根有气或在旺点（月支、时支）、很旺且不受伤（刑穿破）、不逢生",
+    "食伤旺在旺点不受伤＝自动引来比劫：人际关系好、遇难有人帮、贵人命；食神透加比肩＝有福",
+    "印枭旺在旺点不受伤＝暗引官杀：制印得权之理；印枭旺无官杀生时可制的三种判定（不化官杀而与体打架者可制当财官看；不受刑穿且无官杀生印者可制；做功化官杀之印不可制）",
+    "比劫一片旺＝暗引印枭：不是学历就是技能；劫财旺主学历（引正印），比肩旺主技能（引枭）",
+    "命中无财只有旺官杀＝官杀当财看（过河财），命无禄时官杀即俸禄，其级别不及财库",
+    "命中无食神而财透有根有气＝也能说会道"
+   ],
+   "weakeningConditions": [
+    "旺神受伤或逢生后暗引失效"
+   ],
+   "imagery": {
+    "core": [
+     "旺到极处的十神会把它所生之物自动带到命里"
+    ],
+    "positive": [
+     "无星胜有星：不见比劫而有贵人，不见官杀而有权缘"
+    ],
+    "negative": [
+     "旺神受伤则暗引断线，原有依托突然消失"
+    ],
+    "realityChecks": [
+     "核对命中未见之物在现实中的实际存在"
+    ]
+   },
+   "advice": [
+    "看命先查旺点之星，再补暗引链条"
+   ],
+   "prohibitions": [
+    "暗引不作应期承诺"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "178-179",
+     "section": "十神暗引",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-ten-gods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjt_food_produces_wealth",
+   "title": "细解食神生财：三种格式与成色",
+   "category": "ten-god-detail",
+   "domains": [
+    "wealth",
+    "career"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "食神生财",
+    "老板",
+    "技术"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "食神|伤官",
+     "正财|偏财"
+    ]
+   },
+   "requires": [
+    "食神生财日干要有根有气；无根无气生不起财＝夸夸其谈无实绩",
+    "食神生财而坐下反制且月上不帮＝易钻法律边缘（投机类）；体弱于财官而流年财合身＝投机取巧",
+    "三种格式：①食神是我的、财生到家里＝财来找我、我是老板；②食神是我的、财生到年月＝给别人当助手秘书、为老板服务，分成看宫位旺弱；③食神在外生我家之财＝别人给我发财机会，与比劫合作而比劫是大股东",
+    "食神生财的命大部分自己做，上班干不长；食伤自由不受拘束",
+    "食伤生财与制杀者数学好，枭印者学习有深度",
+    "工作方式取象：技术、助理、销售、中介"
+   ],
+   "weakeningConditions": [
+    "食神受枭夺",
+    "财被劫分"
+   ],
+   "imagery": {
+    "core": [
+     "食神生财是产出变现的完整链条，落点决定谁受益"
+    ],
+    "positive": [
+     "财生家里者自主创业顺"
+    ],
+    "negative": [
+     "链条在外者为人作嫁、分成受制于人"
+    ],
+    "realityChecks": [
+     "核对收入模式是自营、雇佣还是合作分成"
+    ]
+   },
+   "advice": [
+    "答创业问题先定食神生财的落点格式"
+   ],
+   "prohibitions": [
+    "不鼓励投机与钻空行为"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "180-181",
+     "section": "细解食神生财",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-ten-gods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjt_food_controls_killing",
+   "title": "细解食神制杀：求官求财与灾运判别",
+   "category": "ten-god-detail",
+   "domains": [
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 79,
+   "gender": "all",
+   "queryKeywords": [
+    "食神制杀",
+    "当官",
+    "技术官"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "食神|伤官",
+     "七杀|正官"
+    ]
+   },
+   "requires": [
+    "食神制杀求官还是求财看食神与杀的力量对比，不看身旺身弱",
+    "力量相当＝求官（有大不做小）；食伤旺官杀弱而制得住＝当官，官之大小看官杀旺衰而非食伤旺衰；食伤力量小于官杀＝求财",
+    "大运流年出制食伤之星（走印地）＝有灾：当官者官灾，求财者破财；流年碰制食神一点即破财失败，当年宜止损",
+    "食神制杀主魄力、名声在外、说话到点子；杀象为兵、员工、机器、病人、顽童，故食神又主管理者医生",
+    "食神制杀、伤官制官不能颠倒，颠倒为多管闲事不自量力",
+    "身旺食神有力制住七杀且无穿杀破杀＝当官命；杀为财时制不住＝投资失败",
+    "命用食伤喜配比劫：有比劫人生有帮扶，无比劫而食伤又受制受破＝孤舟行船",
+    "制弱点之杀权力不大，制旺点（时柱）之杀为大官",
+    "职业链取象：印生比劫、比劫生食伤、食伤制杀＝教师教授；印生比劫为体制、比劫生食伤为企业；无比劫生食神而径制白虎类杀＝公检法、建设、巡警城管方向",
+    "食伤合制官杀能制住是富贵命制不住是穷命；合官成功三条件：官出外边须食神力量大于官；官在我家里弱制即得；官杀是我家财生出来的弱制也得（弱制）"
+   ],
+   "weakeningConditions": [
+    "制杀链条被印打断",
+    "杀星力量对比逆转"
+   ],
+   "imagery": {
+    "core": [
+     "食神制杀是以才华驾驭压力的格局，力量对比定官财"
+    ],
+    "positive": [
+     "制得干净者名声与职位俱来"
+    ],
+    "negative": [
+     "走印地之年制杀链断，官灾破财须防"
+    ],
+    "realityChecks": [
+     "核对职业属性与制杀链条的吻合度"
+    ]
+   },
+   "advice": [
+    "制杀格先比力量后谈官财，印运年份提示风险"
+   ],
+   "prohibitions": [
+    "官灾仅作风险提示不作定论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "182-183",
+     "section": "细解食神制杀、食伤合制官杀",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-ten-gods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjt_upright_seal_verse",
+   "title": "正印条子：守法护身与伤官见官的解法",
+   "category": "ten-god-detail",
+   "domains": [
+    "self",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 72,
+   "gender": "all",
+   "queryKeywords": [
+    "正印",
+    "伤官见官",
+    "贵人"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正印"
+    ]
+   },
+   "requires": [
+    "正印主慈母心肠、正义感、两袖清风、守法（因正印化官）；善印伟大者往权贵上断",
+    "正印是制伤官的：伤官见官而有正印不怕；命中有官有印走伤官运也能逢凶化吉，化解者为领导大人物，能否制住看力量",
+    "伤官见官出事的解法看印：印之五行为木＝靠收集证据自证即可少花费；印非木＝花钱找贵人；印无力＝所托之资须足量；命中无印＝花多少钱也难办成",
+    "有印之人绝对有正义感"
+   ],
+   "weakeningConditions": [
+    "印被财坏",
+    "印虚透无根"
+   ],
+   "imagery": {
+    "core": [
+     "正印是命里的护身符与规则感"
+    ],
+    "positive": [
+     "关键时刻有长辈权威出手相护"
+    ],
+    "negative": [
+     "无印者遇伤官见官之年孤立无援"
+    ],
+    "realityChecks": [
+     "核对遇纠纷时的贵人相助模式"
+    ]
+   },
+   "advice": [
+    "伤官见官风险年提示提前巩固印的资源"
+   ],
+   "prohibitions": [
+    "不诱导花钱消灾类操作"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "187",
+     "section": "正印条子",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-ten-gods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjt_huagai_tomb_culture",
+   "title": "四华盖与四墓库的文化取象",
+   "category": "branch-class",
+   "domains": [
+    "self",
+    "career",
+    "learning"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 63,
+   "gender": "all",
+   "queryKeywords": [
+    "华盖",
+    "墓库",
+    "辰戌丑未"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "辰",
+     "戌",
+     "丑",
+     "未"
+    ]
+   },
+   "requires": [
+    "华盖为艺术之星玄学之星，命带者聪明悟性高、多才多艺、知识面广",
+    "分库取象：戌主文学学校寺庙娱乐矿井佛缘皮肤、性开朗热情（戌带亥子水可象化妆品医药）；未主宗教文化道观佛教、性仁义守规矩；辰主道教文化学校医院仙缘、性稳重机智包容（辰吉时象中医中药）；丑主异域与民俗文化军事医院矿井、悟性高但多疑敏感气量稍欠",
+    "学玄学的华盖顺位：辰、丑优于戌、未；未戌主礼节佛缘，辰主道缘，丑主仙缘",
+    "库＝存放：有库能开者文化艺术技能多、钱财亲友多；墓＝库中物无冲刑且未出现",
+    "入墓有收藏与收走两义，涉及六亲的收走之义使用须极谨慎"
+   ],
+   "weakeningConditions": [
+    "库支受破坏",
+    "无开库之神"
+   ],
+   "imagery": {
+    "core": [
+     "四库是文化与储藏的星，开与闭决定表达"
+    ],
+    "positive": [
+     "库开者才艺资源俱丰"
+    ],
+    "negative": [
+     "库闭者才华郁而不发"
+    ],
+    "realityChecks": [
+     "核对兴趣领域与库支取象的对应"
+    ]
+   },
+   "advice": [
+    "文化宗教类取象结合华盖分库判断"
+   ],
+   "prohibitions": [
+    "不以入墓断六亲存亡",
+    "牢狱类断语禁止使用"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "115",
+     "section": "四华盖的意义及四墓库",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-ten-gods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  }
+ ]
+}

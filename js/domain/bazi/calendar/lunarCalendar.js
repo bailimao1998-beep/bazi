@@ -14,66 +14,73 @@ const lunarFormatter = new Intl.DateTimeFormat("zh-u-ca-chinese", {
   timeZone: "UTC",
 });
 
+// 缓存：公历日→农历结果，以及按农历年建立的正查索引，避免反复逐日扫描。
+const solarToLunarCache = new Map();
+const lunarYearIndexCache = new Map();
+
 export function solarToLunar(dateText) {
+  const key = String(dateText);
+  if (solarToLunarCache.has(key)) return solarToLunarCache.get(key);
   const date = parseSolarDate(dateText);
   const parts = Object.fromEntries(lunarFormatter.formatToParts(date).map((part) => [part.type, part.value]));
   const rawMonth = parts.month ?? "";
   const isLeapMonth = rawMonth.startsWith("闰");
   const monthLabel = isLeapMonth ? rawMonth.slice(1) : rawMonth;
-  return {
+  const result = {
     year: Number(parts.relatedYear),
     month: monthNumberFromLabel(monthLabel),
     day: Number(parts.day),
     isLeapMonth,
   };
+  solarToLunarCache.set(key, result);
+  return result;
 }
 
-export function lunarToSolar({ year, month, day, isLeapMonth = false }) {
-  assertSupportedYear(Number(year));
-  const target = { year: Number(year), month: Number(month), day: Number(day), isLeapMonth: Boolean(isLeapMonth) };
-  const start = Date.UTC(target.year, 0, 1);
-  const end = Date.UTC(target.year + 1, 2, 1);
+// 一次性扫描整个农历年，建立日期正查表和月份列表，后续同年查询走缓存。
+function getLunarYearIndex(year) {
+  const numericYear = Number(year);
+  assertSupportedYear(numericYear);
+  if (lunarYearIndexCache.has(numericYear)) return lunarYearIndexCache.get(numericYear);
+
+  const dayMap = new Map();
+  const months = [];
+  const monthByKey = new Map();
+  const start = Date.UTC(numericYear, 0, 1);
+  const end = Date.UTC(numericYear + 1, 2, 1);
   for (let value = start; value <= end; value += dayMs) {
     const solarDate = formatSolarDate(new Date(value));
     const lunar = solarToLunar(solarDate);
-    if (
-      lunar.year === target.year &&
-      lunar.month === target.month &&
-      lunar.day === target.day &&
-      lunar.isLeapMonth === target.isLeapMonth
-    ) {
-      return solarDate;
+    if (lunar.year !== numericYear) continue;
+    dayMap.set(`${lunar.month}-${lunar.day}-${lunar.isLeapMonth}`, solarDate);
+    const monthKey = `${lunar.month}-${lunar.isLeapMonth}`;
+    const existing = monthByKey.get(monthKey);
+    if (existing) {
+      existing.days = Math.max(existing.days, lunar.day);
+    } else {
+      const month = {
+        value: lunar.month,
+        label: `${lunar.isLeapMonth ? "闰" : ""}${monthLabels[lunar.month - 1]}`,
+        isLeapMonth: lunar.isLeapMonth,
+        days: lunar.day,
+      };
+      monthByKey.set(monthKey, month);
+      months.push(month);
     }
   }
-  throw new RangeError("农历日期不存在，请检查年份、月份、日期和闰月。");
+  const index = { dayMap, months };
+  lunarYearIndexCache.set(numericYear, index);
+  return index;
+}
+
+export function lunarToSolar({ year, month, day, isLeapMonth = false }) {
+  const index = getLunarYearIndex(year);
+  const solarDate = index.dayMap.get(`${Number(month)}-${Number(day)}-${Boolean(isLeapMonth)}`);
+  if (!solarDate) throw new RangeError("农历日期不存在，请检查年份、月份、日期和闰月。");
+  return solarDate;
 }
 
 export function getLunarMonthOptions(year) {
-  assertSupportedYear(Number(year));
-  const months = [];
-  const seen = new Set();
-  const start = Date.UTC(Number(year), 0, 1);
-  const end = Date.UTC(Number(year) + 1, 2, 1);
-  for (let value = start; value <= end; value += dayMs) {
-    const lunar = solarToLunar(formatSolarDate(new Date(value)));
-    if (lunar.year !== Number(year)) continue;
-    const key = `${lunar.month}-${lunar.isLeapMonth}`;
-    const existing = months.find((item) => item.key === key);
-    if (existing) {
-      existing.days = Math.max(existing.days, lunar.day);
-      continue;
-    }
-    if (seen.has(key)) continue;
-    seen.add(key);
-    months.push({
-      key,
-      value: lunar.month,
-      label: `${lunar.isLeapMonth ? "闰" : ""}${monthLabels[lunar.month - 1]}`,
-      isLeapMonth: lunar.isLeapMonth,
-      days: lunar.day,
-    });
-  }
-  return months.map(({ key, ...month }) => month);
+  return getLunarYearIndex(year).months.map((month) => ({ ...month }));
 }
 
 export function formatLunarDate(lunarDate) {

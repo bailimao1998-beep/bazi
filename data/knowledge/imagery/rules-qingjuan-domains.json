@@ -1,0 +1,952 @@
+{
+ "version": "qingjuan-domains-v1",
+ "module": "qingjuan-domains",
+ "rules": [
+  {
+   "id": "qjd_kinship_framework",
+   "title": "六亲总纲：宫位为主星为辅",
+   "category": "kinship",
+   "domains": [
+    "family",
+    "parents",
+    "children"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 84,
+   "gender": "all",
+   "queryKeywords": [
+    "六亲",
+    "宫位",
+    "父母",
+    "兄弟"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "宫位",
+     "六亲"
+    ]
+   },
+   "requires": [
+    "宫是家星是人：约55%看宫位加45%看星，以宫位定六亲为最根本",
+    "年柱力量小，代表父辈祖上与外部尊长；月柱占全局约五成、承上启下，代表人物最多（兄弟朋友同事父母）；日支为配偶宫；时柱为子女晚辈",
+    "六亲之星落到自己的宫＝有缘，善缘孽缘看星与宫的生克关系",
+    "星不在自己宫位时必须结合宫位看，脱离宫位看不了六亲",
+    "宫位里有克本宫六亲的字＝暗克此六亲，不见星也算克",
+    "看父母先在年上找，年无月上寻；印落家里时代表我的房子学历事业财富，不一定代表母亲",
+    "六亲不喜虚透：虚透主该亲人身体状态弱，程度重时提示健康风险（表述须谨慎，禁止存亡断言）"
+   ],
+   "weakeningConditions": [
+    "宫星受制程度轻",
+    "岁运解除克制"
+   ],
+   "imagery": {
+    "core": [
+     "宫位是六亲的家，星是六亲的人，人以家论"
+    ],
+    "positive": [
+     "星落本宫且相生者亲缘和睦互益"
+    ],
+    "negative": [
+     "宫中坐克星者该亲缘多磨损"
+    ],
+    "realityChecks": [
+     "核对家庭成员关系与健康的实际情况"
+    ]
+   },
+   "advice": [
+    "六亲问题一律先立宫位再看星"
+   ],
+   "prohibitions": [
+    "不得作六亲死亡、夭折断言",
+    "健康仅作关怀提示"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "195-196",
+     "section": "六亲的看法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-domains",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjd_kinship_clash_patterns",
+   "title": "六亲刑克的典型结构",
+   "category": "kinship",
+   "domains": [
+    "family",
+    "parents"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 71,
+   "gender": "all",
+   "queryKeywords": [
+    "克父",
+    "克兄弟",
+    "父亲"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "宫位",
+     "六亲"
+    ]
+   },
+   "requires": [
+    "月柱为兄弟姐妹宫：宫位通根全是官杀（克比劫之神）＝兄弟缘分受损之象，不见比劫也算暗克",
+    "比劫在父亲家里（年）＝与父缘薄之象；比劫克财，未见财也作此论；大运流年走到财时提示父亲健康关注期，可描述为父曾历大难",
+    "父亲是否安泰看大运；命中无财从宫位找：父母宫里是官杀（财所生）＝明财有力能生官杀，可断父辈康寿",
+    "月上比劫怕虚透无根：主兄弟缘薄或兄弟多磨（表述须谨慎）"
+   ],
+   "weakeningConditions": [
+    "有通关之神",
+    "宫星得生得护"
+   ],
+   "imagery": {
+    "core": [
+     "克是缘分的磨损度指标，不是判决书"
+    ],
+    "positive": [
+     "有通关有护时磨损可转为互相成就"
+    ],
+    "negative": [
+     "磨损结构叠加岁运引动时亲缘多波折"
+    ],
+    "realityChecks": [
+     "核对亲人重大经历的时间线"
+    ]
+   },
+   "advice": [
+    "刑克表述一律转为缘分深浅与健康关注"
+   ],
+   "prohibitions": [
+    "禁止九死一生、夭折、刑瘫类原文式断语",
+    "禁止死亡预测"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "195-196",
+     "section": "六亲的看法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-domains",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjd_education_rules",
+   "title": "学历断法十六式",
+   "category": "education",
+   "domains": [
+    "learning",
+    "self"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "学历",
+    "考学",
+    "读书"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正印",
+     "偏印",
+     "正官",
+     "七杀"
+    ]
+   },
+   "requires": [
+    "高学历组合：印星独立存在且破损轻（本科）；印星有官杀生（偏重点）；羊刃旺制旺杀且无搅局星（研究生级）；禄不被破坏又有印星（印禄相随）；官印同宫",
+    "中等组合：官生印印生身但原局有一个财坏印（普通本科）；比劫一片制旺财（普通本或三本）；用印合财（普通本科）",
+    "偏低组合：比劫弱财旺（中专技校）；官多印少化不了官（先天低后天能补）；财生官官生印印生禄而原命有财坏印（后天能补）",
+    "无学历组合：印星立不住；财多坏印；印旺克体（印与体相穿）；身过旺化不了印；身过旺印生身而财官俱弱",
+    "命中无印看财官：体能制旺财＝学历高；体制旺官杀比制旺财学历更高；所制所化的财官越大学历越高",
+    "专业方向按取用五行：金＝法律金融外语；水＝法律外语工商管理；木＝文化艺术；火＝网络；土＝中性随金水或木火倾向",
+    "比劫合出来的印＝技术类学历不高（合出的五行不真实），多为大专函授",
+    "劫财旺主学历、比肩旺主技能（暗引正印或枭）；命带木火两库可往佛学艺术方向，金水库可往术数传统文化方向"
+   ],
+   "weakeningConditions": [
+    "大运在关键考试期补印或坏印"
+   ],
+   "imagery": {
+    "core": [
+     "学历看印的成色与取财官之神的档次"
+    ],
+    "positive": [
+     "印净有生者学业路径顺"
+    ],
+    "negative": [
+     "财搅印乱者心思难定，成绩波动"
+    ],
+    "realityChecks": [
+     "核对实际学历与专业方向再校准"
+    ]
+   },
+   "advice": [
+    "学历判断给区间不给定数，指导则看运补印年份"
+   ],
+   "prohibitions": [
+    "不作考试结果承诺"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "198-199",
+     "section": "学历的看法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-domains",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjd_officer_eight_forms",
+   "title": "官命八式与吃皇粮缘分",
+   "category": "career",
+   "domains": [
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 80,
+   "gender": "all",
+   "queryKeywords": [
+    "官命",
+    "当官",
+    "公务员",
+    "吃皇粮"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正官",
+     "七杀"
+    ]
+   },
+   "requires": [
+    "应期：好大运好流年且命中所喜之字出来才当官；官是家里的跑到社会被化被合被制都有几率当官",
+    "式一化官生印：印在家里官生印印生身＝权大有名；印我同宫、坐下有印、时上印库、年上财生官＝一把手大官；坐下有印只有印生身时用食伤做事为政府、用比劫做事为企业；同性印生身有力且生比劫大于生我＝永远二把手或自营",
+    "式二以禄当官：化外边官生家里的禄＝当官且无官灾；家里有印生家里的禄＝发财有福之命",
+    "式三官完整合到身上：能独立存在的官（合而不变性质）为真官；合官不看身旺弱，合到真官即当官，级别看官旺弱；被穿破而力量小者级别小仍能立",
+    "式四财生官我合官＝当官级别大；合财则发财；官与家有联系＝吃皇粮，无联系＝企业；财官都入我家官库＝管官的官；官库不在坐下＝被人管的小官",
+    "式五比劫生食伤食伤制官杀＝吃皇粮",
+    "式六比劫生食伤不见财官＝管理者或当官（食伤旺暗制官）；比劫虚食伤虚＝教师或企业领导；比劫食伤都有根且食伤旺不见财官＝当官；比劫旺食伤旺官弱＝小官；食伤生财加家里比劫＝劳动者；主位食伤不破＝管理者白领",
+    "式七合官制官化官都要和家里有缘份（从家里出来或和家里有合有拱），无缘份不当官；枭印旺暗引官（官生出来的是官命）；伤官旺官弱官为真可制，制住就得到；有财护官不怕伤官",
+    "式八劫财制财当官：财在家里＋家里比劫制财＋原命印生身有力＝官命；官的大小看财的大小",
+    "补充：透比劫见财＝企业；透比劫合官无印化官＝企业；透比劫不见官而印生身有力＝国企；一片比劫制国家财官＝多吃多占之象（慎用）；女命官在家里我的身或体合住官＝妻以夫为贵"
+   ],
+   "weakeningConditions": [
+    "官星虚透无根",
+    "制化链条被破坏"
+   ],
+   "imagery": {
+    "core": [
+     "官命看官的来源、完整性与我取官的方式"
+    ],
+    "positive": [
+     "化官生印、合真官者仕途有据"
+    ],
+    "negative": [
+     "官破缘浅者宜转企业与专业路线"
+    ],
+    "realityChecks": [
+     "核对现实单位性质与八式对应"
+    ]
+   },
+   "advice": [
+    "官命判断按八式匹配，给出体制内外方向建议"
+   ],
+   "prohibitions": [
+    "贪腐类表述禁止指向具体个人"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "200-201",
+     "section": "官命的看法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-domains",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjd_career_framework",
+   "title": "职业框架：官为事业印为单位财为工作",
+   "category": "career",
+   "domains": [
+    "career"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 82,
+   "gender": "all",
+   "queryKeywords": [
+    "职业",
+    "工作",
+    "单位"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正官",
+     "七杀",
+     "正印",
+     "偏印",
+     "正财",
+     "偏财"
+    ]
+   },
+   "requires": [
+    "框架：官杀＝我的事业；印＝我的单位；财＝我做的具体工作",
+    "看用什么制财官（此五行要进来）：官五行、财五行、印五行、取财官神五行，结合十神类象、五行类象、暗生暗引与旺相休囚死",
+    "单位性质：透比劫＝企业；透食伤（制官杀）＝公务员或事业单位；透印＝体制（印是国家的、生我的禄）",
+    "有财官库看天干透什么：透比劫＝给老板打工；透食伤＝公务人员；透财且财从我家出＝我当老板（库跑年月有比劫份＝合作）",
+    "制住官杀类白虎之金＝制服性质单位（拿国家工资，含教师）；制不住＝做该五行本行工作（如酉金＝金融酒店教育精加工法律玄学）",
+    "工作性质看天干所透与自合取象（如壬午自合印合食伤属气化＝网络电力传媒类）",
+    "官杀在弱点制住也只是办事人员，官太弱难当官"
+   ],
+   "weakeningConditions": [
+    "关键取用之神受伤"
+   ],
+   "imagery": {
+    "core": [
+     "事业、单位、工作三层分离判断，避免混为一谈"
+    ],
+    "positive": [
+     "三层俱清者职业画像精准"
+    ],
+    "negative": [
+     "混看者常把工作内容误作单位性质"
+    ],
+    "realityChecks": [
+     "核对实际单位性质与岗位内容"
+    ]
+   },
+   "advice": [
+    "职业问题按三层框架回答并给五行行业清单"
+   ],
+   "prohibitions": [
+    "不作跳槽的绝对指令"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "203-204",
+     "section": "职业的看法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-domains",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjd_marriage_two_steps",
+   "title": "婚姻两步法：先宫后星",
+   "category": "relationship",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 83,
+   "gender": "all",
+   "queryKeywords": [
+    "婚姻",
+    "夫妻宫",
+    "配偶星"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "夫妻宫",
+     "配偶"
+    ]
+   },
+   "requires": [
+    "第一步先看宫位（日支夫妻宫）而不是星；第二步看星：女命先宫后官星、无官看财星；男命先宫后财星、无财看官，特殊情况看比劫（比劫与禄是另一半的化身，禄更直观代表身体关系）",
+    "找配偶星顺序：先夫妻宫里找；宫里没有在家里（日时）找；都没有找我的体与谁合，合的字即配偶星；体也无合则以与日主相反的另一种五行定",
+    "男命夫妻宫坐比劫羊刃＝克财，妻难进门，多晚婚或初恋难成；女命坐下食伤＝婚缘多磨",
+    "女命坐下是官而时支之禄与外面财合＝另一半是外面的财而非坐下的官，应期为财来之年"
+   ],
+   "weakeningConditions": [
+    "宫星有护有解"
+   ],
+   "imagery": {
+    "core": [
+     "宫是婚姻的房子，星是走进来的人"
+    ],
+    "positive": [
+     "宫静星正者婚姻根基稳"
+    ],
+    "negative": [
+     "宫破星虚者婚路多波折"
+    ],
+    "realityChecks": [
+     "核对婚恋史与宫星结构"
+    ]
+   },
+   "advice": [
+    "婚姻问题先立宫再定星，按顺序找配偶星"
+   ],
+   "prohibitions": [
+    "不作离婚指令性建议"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "206",
+     "section": "情感的看法：如何看婚姻",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-domains",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjd_marriage_timing",
+   "title": "结婚应期：星与体发生关系，印是家",
+   "category": "relationship",
+   "domains": [
+    "spouse"
+   ],
+   "scopes": [
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "结婚应期",
+    "婚期"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "夫妻宫",
+     "配偶"
+    ]
+   },
+   "requires": [
+    "应期核心：配偶星与我的体（印比食伤禄）发生关系＝结婚应期；体是食神而食神被合＝指定结婚",
+    "先看大运再定流年：大运是正偏印运（印是家，家到了），流年夫妻星到＝应期；流年既是印又是星也能成婚但要看大运是否撑得住",
+    "口诀：印来了人来了、家到人到＝结婚；流年是配偶五行即可不分阴阳",
+    "定完配偶星后：前一年来星或印、后一年来星或印，两年中其一结婚；流年印星同来＝当年结婚，不结婚则分手或有第三者",
+    "禄在家合外面的财官＝有过两地分居经历"
+   ],
+   "weakeningConditions": [
+    "帮扶运结束",
+    "配偶星失根"
+   ],
+   "imagery": {
+    "core": [
+     "婚期＝家（印）与人（星）同时到位"
+    ],
+    "positive": [
+     "应期年抓住窗口成婚顺利"
+    ],
+    "negative": [
+     "只有人没有家或只有家没有人之年多空欢喜"
+    ],
+    "realityChecks": [
+     "对照历史恋爱订婚年份验证应期模型"
+    ]
+   },
+   "advice": [
+    "给应期给出两三年窗口而非单点"
+   ],
+   "prohibitions": [
+    "不承诺必然结婚"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "206-209",
+     "section": "结婚应期、找配偶星",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-domains",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjd_marriage_quality",
+   "title": "婚姻好坏十条",
+   "category": "relationship",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 77,
+   "gender": "all",
+   "queryKeywords": [
+    "婚姻好坏",
+    "离婚",
+    "桃花"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "夫妻宫",
+     "配偶"
+    ]
+   },
+   "requires": [
+    "婚姻宫喜静不喜刑冲克破：被刑冲克破者即使不离也波折不断；冲＝宫不稳互不相容易分；穿＝互相破坏轻则常吵重则不谐（丧偶类表述禁止）",
+    "配偶星不喜太弱虚透：虚透＝情感不稳、难遇如意、易变心；虚透之星一见根人来了、根一走感情走（星虚透理论单用只覆盖部分命例，还须解决比劫等并发问题）",
+    "星虚透成因：体趋于一方，或对方的根在原局被穿死或本就无根；走好几步见根之运＝婚姻段落多",
+    "自己很弱财官很旺＝婚姻也易不好；身弱用印又有财坏印者，须解决财坏印方能成婚",
+    "不喜宫位被合，暗合也算：宫位被合＝暗中桃花，表面看不出",
+    "正星得正位和日主相合＝好婚姻；家里无正星以与日主相反五行之星为配偶星",
+    "官星在家里克禄（时上归禄格）＝婚姻不好",
+    "星外往外跑、星太多、星混杂、比劫大均为减分项",
+    "女命官杀混杂且都透＝感情多角与波折之象（官杀互争日主），透两官或两杀性情一致略好；能制住或解决混杂则不作此论；男命财星混杂同理难专一",
+    "身太弱承载不了财官＝婚姻难立或极不稳：帮身运结婚、运走易散，运有几年婚姻撑几年"
+   ],
+   "weakeningConditions": [
+    "刑冲克破被解",
+    "配偶星得根得护"
+   ],
+   "imagery": {
+    "core": [
+     "宫的稳定度与星的成色共同决定婚姻质量"
+    ],
+    "positive": [
+     "宫静星实者婚姻耐用"
+    ],
+    "negative": [
+     "宫动星虚者感情反复"
+    ],
+    "realityChecks": [
+     "以真实婚恋史校验后再给建议"
+    ]
+   },
+   "advice": [
+    "婚姻质量按宫、星、体三查给出改善方向"
+   ],
+   "prohibitions": [
+    "禁止丧偶、克死类断语",
+    "不作离婚教唆"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "207-209",
+     "section": "婚姻的好坏",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-domains",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qjd_boss_judgement",
+   "title": "看谁是老板：财是谁生的",
+   "category": "career",
+   "domains": [
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 72,
+   "gender": "all",
+   "queryKeywords": [
+    "老板",
+    "合伙",
+    "打工"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "比肩|劫财",
+     "正财|偏财"
+    ]
+   },
+   "requires": [
+    "天干比劫一片时看谁是老板：财是谁生的谁就是老板，其余比劫为其打工（谁拥有资源谁做主）",
+    "比劫在家里而家外无根＝我的手脚（体）只代表我自己",
+    "家外有比劫而财库在家里＝比劫是帮我赚钱的",
+    "比劫财库都在家外而印在家里：我与比劫合作我权利最大；印生年月比劫有利时比劫职务比我大；印只生我不生比劫＝比劫职务大但实权在我"
+   ],
+   "weakeningConditions": [
+    "财的来源被岁运改写"
+   ],
+   "imagery": {
+    "core": [
+     "合伙格局里资源归属定主从"
+    ],
+    "positive": [
+     "财根在我家者创业合伙有主动权"
+    ],
+    "negative": [
+     "为他人之财出力者宜谈好分成"
+    ],
+    "realityChecks": [
+     "核对股权与实际控制权"
+    ]
+   },
+   "advice": [
+    "合伙咨询先答主从关系与权责建议"
+   ],
+   "prohibitions": [
+    "不作股权法律意见"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "166",
+     "section": "如何看谁是老板",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-domains",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjd_ability_purity_cultivation",
+   "title": "有能力、八字清浊与可培养性",
+   "category": "career",
+   "domains": [
+    "career",
+    "self"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 70,
+   "gender": "all",
+   "queryKeywords": [
+    "有能力",
+    "八字清",
+    "培养"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "官杀库",
+     "财库",
+     "墓库"
+    ]
+   },
+   "requires": [
+    "有能力＝命局能开财库和官杀库；食神制杀是技术官；食伤库开官杀库＝技术单位或最高事业单位之官（官杀库大官大库小官小）；化官生印＝行政公务员；食神制杀而杀弱＝白领",
+    "八字清浊：官杀混杂能开官杀库＝清，开不了＝浊；去官留杀清、去杀留官清、都去不掉＝浊",
+    "德才兼备＝原命能开官杀库；有才无德＝家里有官杀库或财库却没有开库之字，不可培养",
+    "五行多寡性格参考：无土者说话办事飘不接地气；土多不圆通固执；金水多严肃严厉；木火多热情开朗"
+   ],
+   "weakeningConditions": [
+    "库被合闭",
+    "开库之神受伤"
+   ],
+   "imagery": {
+    "core": [
+     "能开库是能力与操守兼备的标志"
+    ],
+    "positive": [
+     "清局开库者可托付大事"
+    ],
+    "negative": [
+     "有库无钥者才具难施"
+    ],
+    "realityChecks": [
+     "核对实际管理与执行成绩"
+    ]
+   },
+   "advice": [
+    "用人评估参考开库与清浊，但需结合现实履历"
+   ],
+   "prohibitions": [
+    "不以命理否定他人品德"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "164, 167",
+     "section": "什么叫有能力、八字不清、不可培养",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-domains",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjd_seek_wealth_summary",
+   "title": "求财命总诀：库、根、透物",
+   "category": "wealth",
+   "domains": [
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 79,
+   "gender": "all",
+   "queryKeywords": [
+    "求财",
+    "发财命",
+    "财库"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "财库",
+     "墓库"
+    ]
+   },
+   "requires": [
+    "财库喜坐下：家里有带我根的开库之神＝发财之命；墓中物喜透出，透出财大",
+    "财库在家外：天干不透比劫且家里有我的根参与开外库＝发财，财富大小看墓中物透与不透",
+    "身旺家里有比劫库或食伤库：喜外来的财库官杀库，来了一样发财；财库官杀库在家里最好，在家里是我自己的",
+    "原命有印生身：比劫库开官杀库，开了即发财又当官；无印生身时参与的字能制住官杀库也发大财",
+    "化官生印印生身的女命温柔妩媚异性缘好（化金水官表面冷说话柔；化木火官表面羞涩言语妩媚）"
+   ],
+   "weakeningConditions": [
+    "库闭无钥",
+    "根不参与"
+   ],
+   "imagery": {
+    "core": [
+     "财富规模＝库的等级×开库的参与度"
+    ],
+    "positive": [
+     "库在家、根参与、物透出三全者财源厚"
+    ],
+    "negative": [
+     "库在外又透比劫者利归他人"
+    ],
+    "realityChecks": [
+     "核对资产结构与掌控度"
+    ]
+   },
+   "advice": [
+    "求财问题按库、根、透三要素排查"
+   ],
+   "prohibitions": [
+    "不承诺具体收益"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "167",
+     "section": "求财命的看法、化官生印",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-domains",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjd_home_fengshui_imagery",
+   "title": "家居风水物品取象",
+   "category": "imagery-method",
+   "domains": [
+    "property",
+    "self"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 58,
+   "gender": "all",
+   "queryKeywords": [
+    "家居",
+    "风水",
+    "摆件",
+    "字画"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "取象",
+     "物品"
+    ]
+   },
+   "requires": [
+    "印代表领袖：官生印者家中多有领袖像摆件，看五行（土火木＝现代领袖，金水多＝佛道领袖像）",
+    "比劫生食神加食神制杀＝成双成对的人像（一男一女）",
+    "比劫见财＝有争斗奋斗竞争含义的字画摆件",
+    "地支十二属相在原局起好作用、大运再好又有此属相＝家中多有该属相像；破坏我的属相看破合成什么形再取象",
+    "年柱为客厅（门边），日、时柱为卧室",
+    "自合取象可具体到物品（组合意象叠加），合出的五行意象结合家庭实物验证"
+   ],
+   "weakeningConditions": [
+    "无对应组合时不取"
+   ],
+   "imagery": {
+    "core": [
+     "命局组合会投影到家居物品与陈设"
+    ],
+    "positive": [
+     "取象验证准确可快速建立信任"
+    ],
+    "negative": [
+     "脱离组合硬取象会失准"
+    ],
+    "realityChecks": [
+     "以客户家中实物反馈校验"
+    ]
+   },
+   "advice": [
+    "取象采用假设句式邀请客户验证"
+   ],
+   "prohibitions": [
+    "不作风水改运收费诱导"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "215-216",
+     "section": "家居风水物品取象",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-domains",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qjd_middle_god_harmony_condition",
+   "title": "三合三会成局条件：中神必在旺点",
+   "category": "relation",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 75,
+   "gender": "all",
+   "queryKeywords": [
+    "三合",
+    "三会",
+    "中神",
+    "成局"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "三合",
+     "三会"
+    ]
+   },
+   "requires": [
+    "三合局三会局原命必须中神（子午卯酉）在旺点（月令或时支）才能合成会成；中神不在旺点，三个字到齐也不成局",
+    "成局后不分阴阳；合局内部矛盾消解：如寅午戌成火局则寅巳穿不存在、亥卯未成木局则卯不破午，但现象仍会出来，有惊无险",
+    "会局能解灾，现象仍在（弱化不消灭）"
+   ],
+   "weakeningConditions": [
+    "中神受伤退出旺点"
+   ],
+   "imagery": {
+    "core": [
+     "局的成立以中神得位为前提，成局改写局内关系"
+    ],
+    "positive": [
+     "成局者内耗消解、气象宏大"
+    ],
+    "negative": [
+     "伪局（中神失位）者散沙一盘"
+    ],
+    "realityChecks": [
+     "先验中神位置再谈局的作用"
+    ]
+   },
+   "advice": [
+    "与引擎三合识别互补：提示中神旺点校验"
+   ],
+   "prohibitions": [
+    "不以凑字成局下结论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "163",
+     "section": "三合局、三会局的特殊性",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-domains",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  }
+ ]
+}

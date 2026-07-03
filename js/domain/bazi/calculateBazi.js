@@ -46,6 +46,7 @@ export function calculateBazi(input = {}, datasets = {}) {
     inputCalendarType: birth.calendar?.inputCalendarType ?? "solar",
     lunarDate: birth.calendar?.lunarDate ?? "",
     trueSolarTime: birth.trueSolarTime,
+    daylightSaving: birth.daylightSaving ?? { applied: false, offsetMinutes: 0, note: "" },
     monthNote: pillars.month.meta?.method ?? "",
     solarTermRange: `${pillars.month.meta?.solarTerm ?? "节气"}之后、${pillars.month.meta?.nextSolarTerm ?? "下一节气"}之前`,
     dayPillarDate: pillars.day.meta?.pillarDate ?? "",

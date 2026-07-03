@@ -580,7 +580,7 @@ export const baziShenshaRuleSet = {
         "dayStem"
       ],
       "targetType": "branch",
-      "sourceBasis": "按日干取刃地",
+      "sourceBasis": "按日干取刃地；阳干取帝旺（甲卯丙戊午庚酉壬子），阴干本表取禄后一位（乙寅丁己巳辛申癸亥），另有流派取辰未戌丑，阴干羊刃请注意口径差异",
       "targets": {
         "甲": [
           "卯"

@@ -54,7 +54,7 @@ function renderMonthCommand(monthCommand = {}) {
         <article><span>季节</span><strong>${safe(monthCommand.seasonLabel || monthCommand.season || "待查")}</strong></article>
         <article><span>当令五行</span><strong>${safe(monthCommand.elementLabel || monthCommand.element || "待查")}</strong></article>
         <article><span>日主五行</span><strong>${safe(monthCommand.dayMasterElementLabel || monthCommand.dayMasterElement || "待查")}</strong></article>
-        <article><span>是否得令</span><strong>${monthCommand.isDayMasterInSeason ? "得令" : "未直接得令"}</strong></article>
+        <article><span>是否得令</span><strong>${monthCommand.isDayMasterInSeason ? "得令" : monthCommand.isDayMasterGeneratedBySeason ? "得生（相）" : "未直接得令"}</strong></article>
       </div>
       <p class="fine-print">${safe(monthCommand.description || "月令信息待复核。")}</p>
     </section>
@@ -176,6 +176,7 @@ function renderBirthInfo(info = {}) {
         <article><span>阳历</span><strong>${safe(info.solarDate || "待排")}</strong></article>
         <article><span>农历</span><strong>${safe(info.lunarDate || "待查")}</strong></article>
         <article><span>真太阳时</span><strong>${info.trueSolarTime ? "已启用" : "未启用"}</strong></article>
+        ${info.daylightSaving?.applied ? `<article><span>夏令时</span><strong>已回拨1小时</strong></article>` : ""}
       </div>
       ${renderList("历法依据", info.calendarNotes)}
     </section>

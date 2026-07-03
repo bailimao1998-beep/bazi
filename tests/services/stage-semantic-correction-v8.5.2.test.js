@@ -199,7 +199,7 @@ test("固定报告补齐中文领域且保留主象与替代分支", () => {
   );
 });
 
-test("语义校验拒绝时间越级、夫妻宫误判、未支持格局和内部key", () => {
+test("语义校验保留结构性拦截，允许证据支持下的肯定语气", () => {
   const model = buildStageFixedReportModel({
     stage: "year",
     item: yearItem(),
@@ -224,7 +224,7 @@ test("语义校验拒绝时间越级、夫妻宫误判、未支持格局和内�
 
   assert.equal(result.usable, false);
   assert.equal(result.issues.some((issue) => /英文枚举|内部字段/.test(issue)), false);
-  assert.ok(result.issues.some((issue) => /绝对化措辞/.test(issue)));
+  assert.ok(result.issues.some((issue) => /缺少核心章节/.test(issue)));
 });
 
 test("没有逐年证据时拒绝大运前中后期具体年份", () => {

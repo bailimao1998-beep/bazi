@@ -1,0 +1,1595 @@
+{
+ "version": "qingjuan-basic-v1",
+ "module": "qingjuan-basic",
+ "rules": [
+  {
+   "id": "qj_stem_combine_mixing_star",
+   "title": "五合搅局星：合局被杀星干扰",
+   "category": "relation",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 72,
+   "gender": "all",
+   "queryKeywords": [
+    "搅局",
+    "干扰",
+    "五合",
+    "七杀"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "天干五合"
+    ],
+    "tenGodsAny": [
+     "七杀"
+    ]
+   },
+   "requires": [
+    "先确认原局或岁运存在五合组合",
+    "搅局星口径：甲己合见庚、乙庚合见辛、丙辛合见壬、丁壬合见癸、戊癸合见甲，即合局阳干的七杀",
+    "评估搅局星有无生扶（破坏力增）与有无制泄（转为双刃）"
+   ],
+   "weakeningConditions": [
+    "搅局星虚透无根或被合制",
+    "合局本身与当前问题领域无关"
+   ],
+   "imagery": {
+    "core": [
+     "稳定的合作、事务或状态被外来的挑剔与攻身力量搅动"
+    ],
+    "positive": [
+     "搅局星有制泄时，压力可转化为鞭策，坏事之外也有推动"
+    ],
+    "negative": [
+     "常遇挑剔批评、被人利用感、身心疲惫焦虑，想放弃手上的事业或工作"
+    ],
+    "realityChecks": [
+     "核对现实中是否出现挑剔型人物（如领导）、反复受阻或想辞职的心态再定强度"
+    ]
+   },
+   "advice": [
+    "把搅局星解释为干扰源和压力方向，先看它的生扶与制化再谈吉凶"
+   ],
+   "prohibitions": [
+    "不能把搅局星出现直接断为合局解散或事业失败"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "13-16",
+     "section": "十天干搅局星",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qj_triple_harmony_semantics",
+   "title": "三合局成局：气度、合成何神与原局优先",
+   "category": "relation",
+   "domains": [
+    "self",
+    "career",
+    "wealth",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "三合",
+    "合局",
+    "成局"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "三合"
+    ]
+   },
+   "requires": [
+    "先看合成的是什么十神：官杀、比劫、印枭还是财食",
+    "合官杀有印配可议贵，合杀无制反主受制于人",
+    "合比劫主朋友多、交际承载强；合印枭要分帮身还是夺食",
+    "三合局以原局自带为准：岁运凑齐的局力量远小，不作原局论"
+   ],
+   "weakeningConditions": [
+    "干扰星贴局且有生扶",
+    "局的五行与当前问题领域无关"
+   ],
+   "imagery": {
+    "core": [
+     "三支聚成一气，主随和、不挑剔、有大气度，且合局不因逢冲而散"
+    ],
+    "positive": [
+     "合成对自己有用之神时，是长期稳定的助力结构"
+    ],
+    "negative": [
+     "合成无制之杀或夺食之枭时，是长期性的受制或消耗结构"
+    ],
+    "realityChecks": [
+     "先确认三支是否原局齐全，再看局对日主是帮是害"
+    ]
+   },
+   "advice": [
+    "解释三合局时先答帮我还是害我，再谈具体领域"
+   ],
+   "prohibitions": [
+    "不能把岁运凑成的局当作原局固有格局下结论",
+    "冲不解局，不能以逢冲断局散"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "56",
+     "section": "三合局及合成的含意",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qj_triple_harmony_disturbance_star",
+   "title": "三合局干扰星：局不散但事多阻",
+   "category": "relation",
+   "domains": [
+    "self",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 70,
+   "gender": "all",
+   "queryKeywords": [
+    "干扰星",
+    "三合",
+    "犯小人"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "三合"
+    ]
+   },
+   "requires": [
+    "干扰星口径：申子辰局见亥、亥卯未局见申、寅午戌局见丑、巳酉丑局见寅",
+    "确认干扰星在原局还是岁运出现"
+   ],
+   "weakeningConditions": [
+    "干扰星被合走或受制",
+    "干扰星与问题领域无关"
+   ],
+   "imagery": {
+    "core": [
+     "合局仍在，但被干扰星牵动，主做事不顺、心情不畅"
+    ],
+    "positive": [
+     "识别出干扰来源后，可以解释为什么顺境中仍有无奈"
+    ],
+    "negative": [
+     "原局自带干扰星者，易长期犯小人、出力不讨好或被人借力"
+    ],
+    "realityChecks": [
+     "核对现实是否存在表面友好实则牵制的人事再定论"
+    ]
+   },
+   "advice": [
+    "把干扰星解释为局内的慢性阻力，而不是局的破坏者"
+   ],
+   "prohibitions": [
+    "不能把干扰星出现断为合局解散"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "56",
+     "section": "三合局的干扰星",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qj_half_harmony_birth_tomb",
+   "title": "生地半合与墓地半合的力量层级",
+   "category": "relation",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 68,
+   "gender": "all",
+   "queryKeywords": [
+    "半合",
+    "生地",
+    "墓地"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "半合"
+    ]
+   },
+   "requires": [
+    "生地半合＝长生加中神（申子、亥卯、寅午、巳酉），长生生中神，增力明显",
+    "墓地半合＝中神加墓库（子辰、卯未、午戌、酉丑），墓库以相助为主，力量次之",
+    "巳酉半合特殊：巳火无木火之助时随金而帮酉，得木火生助时反克酉金",
+    "午戌看所用：用午火则戌帮火，用戌土则午生土"
+   ],
+   "weakeningConditions": [
+    "参与半合的支被冲穿制住",
+    "月令不助合局五行"
+   ],
+   "imagery": {
+    "core": [
+     "两支相聚增中神之力，谁泄力谁受益体现帮扶方向"
+    ],
+    "positive": [
+     "半合到有用之神时，如有人主动来帮，付出得到回应"
+    ],
+    "negative": [
+     "被半合泄力的一方所代表的人事会减力、退位"
+    ],
+    "realityChecks": [
+     "先分清谁增力谁减力，再对应到具体人事"
+    ]
+   },
+   "advice": [
+    "半合按帮扶方向解释，区分生地与墓地的力量层级"
+   ],
+   "prohibitions": [
+    "不能把半合等同于三合成局"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "57-58",
+     "section": "生地半合与墓地半合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qj_hidden_combine_covert_gain",
+   "title": "暗合取财官：得之容易但行在台下",
+   "category": "relation",
+   "domains": [
+    "wealth",
+    "career",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 71,
+   "gender": "all",
+   "queryKeywords": [
+    "暗合",
+    "取财",
+    "取官"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "暗合"
+    ]
+   },
+   "requires": [
+    "暗合口径：寅丑（丙辛）、午亥（丁壬）、卯申（乙庚），子巳戊癸属遥合力更弱",
+    "紧密性强于三合、略逊于六合",
+    "以日干定所合十神是财是官，要用之神须旺而不坏"
+   ],
+   "weakeningConditions": [
+    "参与暗合的支受冲穿破坏",
+    "暗合十神与所问领域无关"
+   ],
+   "imagery": {
+    "core": [
+     "藏干私下相合，事情多在台面之下推进"
+    ],
+    "positive": [
+     "以暗合取财官，得来相对容易、阻力小"
+    ],
+    "negative": [
+     "表里不一之象：表面是一种关系，底下是另一种交换；原局有暗合，岁运出现对应自合年份时同类事重演"
+    ],
+    "realityChecks": [
+     "核对是否存在私下渠道、暗中协议类事实"
+    ]
+   },
+   "advice": [
+    "解释暗合时强调渠道非正式，提示当事人注意台下约定的稳定性"
+   ],
+   "prohibitions": [
+    "不能把暗合直接断为私情或违规，只作渠道形态描述"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "59",
+     "section": "十二地支四个暗合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qj_stem_self_combine_nine",
+   "title": "天干自合九柱：贴身绑定与体用力量",
+   "category": "relation",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 71,
+   "gender": "all",
+   "queryKeywords": [
+    "自合",
+    "戊子",
+    "辛巳",
+    "壬午"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "自合",
+     "天干自合"
+    ]
+   },
+   "requires": [
+    "自合柱口径：甲午、丙戌、丁亥、戊子、己亥、辛巳、壬午、壬戌、癸巳，均为干与坐下藏干成五合",
+    "日主自合财主有一份稳定的事业或工作可做，人也相对勤快",
+    "体用对比：体强于财官则合来能得；体弱于财官则机会虽多、得而难留，宜先扶体填根"
+   ],
+   "weakeningConditions": [
+    "坐支被冲穿刑破坏",
+    "自合十神虚透无根"
+   ],
+   "imagery": {
+    "core": [
+     "干支同柱自相牵连，所合之神与命主贴身绑定"
+    ],
+    "positive": [
+     "合财者有稳定营生，合官者有稳定职分"
+    ],
+    "negative": [
+     "体弱时表现为机会多但抓不住，容易抱怨"
+    ],
+    "realityChecks": [
+     "核对是否有长期稳定的一份事在做"
+    ]
+   },
+   "advice": [
+    "先判断体用力量再回答得失，体弱者建议先补根基"
+   ],
+   "prohibitions": [
+    "不能只见自合就断得财得官"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "142",
+     "section": "十天干自合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qj_stem_head_lu_ren",
+   "title": "干头禄、干头刃与禄头财",
+   "category": "structure",
+   "domains": [
+    "self",
+    "wealth"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 66,
+   "gender": "all",
+   "queryKeywords": [
+    "干头禄",
+    "干头刃",
+    "禄头财"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "禄神",
+     "羊刃",
+     "比肩",
+     "劫财"
+    ]
+   },
+   "requires": [
+    "干头禄：地支见比者的元神禄地，其比肩透出天干（典型为日坐禄而坐支之比透到时干）",
+    "干头刃：家里（日时）出现的劫财透上天干",
+    "禄头财：家里有禄承载的财，属于自己的财"
+   ],
+   "weakeningConditions": [
+    "禄刃之支被冲穿",
+    "透干之比劫被合走"
+   ],
+   "imagery": {
+    "core": [
+     "禄刃从地支透到干头，力量由暗转明"
+    ],
+    "positive": [
+     "家里有禄头财者，财来直接归我，没有竞争分夺"
+    ],
+    "negative": [
+     "干头刃透出者，钱财易被同辈明面分走，需防合伙破耗"
+    ],
+    "realityChecks": [
+     "核对收入来源是否独占、有无兄弟朋友分利"
+    ]
+   },
+   "advice": [
+    "区分禄头与刃头，再判断财的归属和竞争格局"
+   ],
+   "prohibitions": [
+    "不能把干头刃直接断为破财事件"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "113",
+     "section": "干头禄、干头刃的定义",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qj_open_wealth_storage",
+   "title": "开财库：根参与才是我的财",
+   "category": "wealth",
+   "domains": [
+    "wealth",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "财库",
+    "开库",
+    "发财"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "财库",
+     "墓库"
+    ],
+    "branchesAny": [
+     "辰",
+     "戌",
+     "丑",
+     "未"
+    ]
+   },
+   "requires": [
+    "财库喜落在坐下（家里），且家里要有我的根参与开库，开出的财才归我",
+    "库在家外（年月）而天干透比劫者，开库之财为比劫所得，我近于为人打工",
+    "开库必须用我的根去开；我的根不参与，是看着别人发财",
+    "身旺者家里的比劫库、食伤库喜外财来，来了能发",
+    "有印生身者喜开官杀库，官杀出库生印，既发财又利职务",
+    "职业取象参考：食伤库开财库偏企业与技术，印库开官杀库偏体制"
+   ],
+   "weakeningConditions": [
+    "库支被合闭（如辰酉合锁库）",
+    "开库之神虚透无根"
+   ],
+   "imagery": {
+    "core": [
+     "库中之物能否为我所用，关键看我的根有没有参与"
+    ],
+    "positive": [
+     "根参与开库，财路持续、库源不断"
+    ],
+    "negative": [
+     "透比劫开外库，钱过手不留，为他人作嫁"
+    ],
+    "realityChecks": [
+     "核对资产是否在自己名下、收益是否经自己支配"
+    ]
+   },
+   "advice": [
+    "回答财库问题先查库的位置与根的参与，再谈应期"
+   ],
+   "prohibitions": [
+    "不能见财库就断有大财",
+    "刑冲开库的应吉需结合喜忌，不是绝对"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "149",
+     "section": "开财库",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qj_officer_wealth_hierarchy",
+   "title": "官统财、财统官与身杀两停",
+   "category": "structure",
+   "domains": [
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 75,
+   "gender": "all",
+   "queryKeywords": [
+    "官统财",
+    "财统官",
+    "身杀两停"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "正财|偏财",
+     "正官|七杀"
+    ]
+   },
+   "requires": [
+    "官统财：多个财星共生一个官，制财则发财，合化其官则既贵又富",
+    "财统官：一个财星生多个官杀，制官发财，化官近贵",
+    "身杀两停：日主与杀均旺者以大富论",
+    "看命先定是官统财还是财统官，命中几层财对应几份事业"
+   ],
+   "weakeningConditions": [
+    "财官虚透无根",
+    "结构被冲合改写"
+   ],
+   "imagery": {
+    "core": [
+     "财与官的统属关系决定这个人以何种方式立身"
+    ],
+    "positive": [
+     "统属清晰且有制化者，富贵路径明确"
+    ],
+    "negative": [
+     "财官交杂无统属者，事多头绪乱"
+    ],
+    "realityChecks": [
+     "核对事业条数与收入结构是否与财的层数对应"
+    ]
+   },
+   "advice": [
+    "先答格局类型，再谈富贵取向"
+   ],
+   "prohibitions": [
+    "不能脱离制化谈统属结构的吉凶"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "148",
+     "section": "官统财、财统官、身杀两停",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qj_wealth_level_ranking",
+   "title": "财富级别排序：库高于星",
+   "category": "wealth",
+   "domains": [
+    "wealth"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 64,
+   "gender": "all",
+   "queryKeywords": [
+    "财富级别",
+    "富命",
+    "大财"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正财",
+     "偏财",
+     "七杀",
+     "正官",
+     "食神",
+     "伤官"
+    ]
+   },
+   "requires": [
+    "级别口径由高到低：官杀库、食伤库、旺杀、财库、旺官、食伤当财、单见财星",
+    "同级八字财富数额随所在地域经济体量浮动"
+   ],
+   "weakeningConditions": [
+    "库星被破坏或无法开用",
+    "旺神无制化通道"
+   ],
+   "imagery": {
+    "core": [
+     "财富量级看的是库与旺神，单纯财星层级最低"
+    ],
+    "positive": [
+     "得官杀库、食伤库可用者，量级远超常财"
+    ],
+    "negative": [
+     "仅靠财星者，多为过手或工资层级"
+    ],
+    "realityChecks": [
+     "结合当地经济水平校准数额预期"
+    ]
+   },
+   "advice": [
+    "谈财富规模先定级别再谈数字，且声明地域校准"
+   ],
+   "prohibitions": [
+    "不能给出具体金额承诺"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "165",
+     "section": "财富级别",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qj_wealth_no_control_condition",
+   "title": "什么时候财官不用制",
+   "category": "wealth",
+   "domains": [
+    "wealth",
+    "career"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 70,
+   "gender": "all",
+   "queryKeywords": [
+    "食伤生财",
+    "制财",
+    "穷命"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "正财|偏财"
+    ]
+   },
+   "requires": [
+    "命局财官原则上要制或要化，唯食伤生财之财不用制",
+    "无食伤生财、家里一片财又顺不动者，反主困顿",
+    "自己的官杀无制无化亦作穷象论",
+    "非食伤生财而财反制日主者，主有灾"
+   ],
+   "weakeningConditions": [
+    "岁运补上食伤通道或制化之神"
+   ],
+   "imagery": {
+    "core": [
+     "财的可用性取决于通道：有食伤引流则顺，无通道则堵"
+    ],
+    "positive": [
+     "食伤生财结构是富命的基本通路"
+    ],
+    "negative": [
+     "满盘财而无通道，看得见拿不住，反受其累"
+    ],
+    "realityChecks": [
+     "核对收入是否来自自己产出的技能与劳动转化"
+    ]
+   },
+   "advice": [
+    "回答求财问题先查食伤通道，再谈制化"
+   ],
+   "prohibitions": [
+    "不能把财多直接断为富"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "165",
+     "section": "什么时候财官不用制",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qj_home_inside_outside",
+   "title": "家里家外总纲：日时为家，年月为外",
+   "category": "palace",
+   "domains": [
+    "self",
+    "wealth",
+    "career",
+    "family"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "家里",
+    "家外",
+    "宫位"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "宫位",
+     "日支",
+     "时柱"
+    ]
+   },
+   "requires": [
+    "日、时为家里，年、月为家外",
+    "家里的财官再小也直接归我；家外的须经竞争才能取用",
+    "日主合年上之物，属合家外，得之较合家里辛苦",
+    "家里食神见杀：制得住近贵，制不住主富；家外食神可克制，制之发财而不近贵",
+    "食神当财时宜合制不宜克制，克制虽得财但常伴损耗"
+   ],
+   "weakeningConditions": [
+    "宫位之物被冲合改写归属"
+   ],
+   "imagery": {
+    "core": [
+     "同一颗星在家里家外，取用成本完全不同"
+    ],
+    "positive": [
+     "家里有用神者，资源随取随用"
+    ],
+    "negative": [
+     "用神在外者，凡事须争，得之费力"
+    ],
+    "realityChecks": [
+     "核对资源是自有还是需要外部争取"
+    ]
+   },
+   "advice": [
+    "定位用神的家里家外，是解读得失难易的第一步"
+   ],
+   "prohibitions": [
+    "不能忽略宫位归属直接比较十神力量"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "82",
+     "section": "家里、家外",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qj_four_middle_stars",
+   "title": "四中神（子午卯酉）：专气与承上启下",
+   "category": "branch-class",
+   "domains": [
+    "self",
+    "career"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 67,
+   "gender": "all",
+   "queryKeywords": [
+    "中神",
+    "子午卯酉",
+    "专一"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "子",
+     "午",
+     "卯",
+     "酉"
+    ]
+   },
+   "requires": [
+    "子午卯酉为四中神，藏干专一（唯午带己土），主性格专注执着",
+    "中神居三合局中位，起承上启下之用，旺时能感召局中隅神与墓库",
+    "中神在坐下或时支者办事能力强，能号召资源",
+    "旺点口径：月令与时支为两个旺点",
+    "时上见比劫羊刃者，六亲之财反来就我，为有福之象"
+   ],
+   "weakeningConditions": [
+    "中神被冲穿受制"
+   ],
+   "imagery": {
+    "core": [
+     "中神是专气之地，象征中枢与执行核心"
+    ],
+    "positive": [
+     "中神得位者专注力强、能上传下达"
+    ],
+    "negative": [
+     "命带羊刃中神者个性极强，执着难劝"
+    ],
+    "realityChecks": [
+     "核对当事人是否处于承上启下的角色位置"
+    ]
+   },
+   "advice": [
+    "以中神论个性与组织位置"
+   ],
+   "prohibitions": [
+    "不能以四中神断桃花，此用法在该体系中被明确否定"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "121",
+     "section": "地支四中神",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qj_four_corner_stars",
+   "title": "四隅神（寅申巳亥）：驿马与潜力之地",
+   "category": "branch-class",
+   "domains": [
+    "self",
+    "movement"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 62,
+   "gender": "all",
+   "queryKeywords": [
+    "隅神",
+    "寅申巳亥",
+    "驿马"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "寅",
+     "申",
+     "巳",
+     "亥"
+    ]
+   },
+   "requires": [
+    "寅申巳亥为四隅神，即驿马之地，主走动、道路与变换",
+    "隅神为四季起点，象征潜在的力量与新的开始；与中神相比，一潜一专",
+    "隅神旺衰同样以月令、时支两个旺点衡量",
+    "取象参考：申金驿马在年月不受破坏时可象道路交通"
+   ],
+   "weakeningConditions": [
+    "隅神被冲穿破坏"
+   ],
+   "imagery": {
+    "core": [
+     "隅神性随和包容，是启动与移动的信号"
+    ],
+    "positive": [
+     "逢生逢用时主升迁调动、开辟新局"
+    ],
+    "negative": [
+     "受破时主奔波无功、迁移不顺"
+    ],
+    "realityChecks": [
+     "核对近期是否有调动、搬迁、出行类事项"
+    ]
+   },
+   "advice": [
+    "以隅神论启动与移动主题"
+   ],
+   "prohibitions": [
+    "不能把隅神受破直接断为交通事故"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "122",
+     "section": "四隅神",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qj_kuigang_blind_reading",
+   "title": "四魁罡的盲派解读：武神、靠山与食神不穷",
+   "category": "shensha-extend",
+   "domains": [
+    "self",
+    "career"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 63,
+   "gender": "all",
+   "queryKeywords": [
+    "魁罡",
+    "庚辰",
+    "庚戌",
+    "壬辰",
+    "戊戌"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "魁罡"
+    ]
+   },
+   "requires": [
+    "四魁罡：壬辰、庚辰、庚戌、戊戌",
+    "乙日主而魁罡为官者，官阶可观；若命局财生官、官生印而自己所合为财，则以发财论不以官论",
+    "魁罡为食神者，一生衣食无忧",
+    "命中得魁罡之人相助为大靠山：戊戌如土山可倚，壬辰如冰山不稳"
+   ],
+   "weakeningConditions": [
+    "魁罡柱受冲刑破坏"
+   ],
+   "imagery": {
+    "core": [
+     "魁罡如武神之气，果决刚猛、胆大心直"
+    ],
+    "positive": [
+     "有智慧毅力、不服输，能给身边人壮胆"
+    ],
+    "negative": [
+     "心无城府、有勇少谋，易与人正面冲突"
+    ],
+    "realityChecks": [
+     "核对性格是否直来直去、是否有强力靠山"
+    ]
+   },
+   "advice": [
+    "把魁罡解为性格力度与靠山质量的观察点"
+   ],
+   "prohibitions": [
+    "不能以魁罡单断牢狱或大凶"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "139",
+     "section": "四魁罡",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qj_four_green_dragon",
+   "title": "四青龙：吉神与由阴转阳",
+   "category": "shensha-extend",
+   "domains": [
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 60,
+   "gender": "all",
+   "queryKeywords": [
+    "青龙",
+    "甲辰",
+    "乙卯",
+    "乙未",
+    "甲寅"
+   ],
+   "trigger": {
+    "stemsAny": [
+     "甲",
+     "乙"
+    ],
+    "branchesAny": [
+     "辰",
+     "卯",
+     "未",
+     "寅"
+    ]
+   },
+   "requires": [
+    "四青龙柱：甲辰、乙卯、乙未、甲寅",
+    "寅木为春季之首、由阴转阳，走青龙运象征坏运翻篇、好运启动"
+   ],
+   "weakeningConditions": [
+    "青龙柱受冲刑破坏"
+   ],
+   "imagery": {
+    "core": [
+     "青龙为命中吉神，气质积极向上、以柔克刚"
+    ],
+    "positive": [
+     "多与传统信仰文化有缘，受挫时能从中获得支撑；行青龙运主台阶式上行"
+    ],
+    "negative": [
+     "无明显凶义，弱化时仅吉象减力"
+    ],
+    "realityChecks": [
+     "核对是否处于低谷转折、新周期启动的节点"
+    ]
+   },
+   "advice": [
+    "把青龙做为转运与韧性的正向观察点"
+   ],
+   "prohibitions": [
+    "不能以青龙保证结果，必须结合格局"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "139",
+     "section": "四青龙",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qj_mystic_religion_stars",
+   "title": "玄学星与宗教星的职业取象",
+   "category": "branch-class",
+   "domains": [
+    "career"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 61,
+   "gender": "all",
+   "queryKeywords": [
+    "玄学星",
+    "宗教星",
+    "职业"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "子",
+     "午",
+     "卯",
+     "酉",
+     "辰",
+     "戌",
+     "丑",
+     "未"
+    ]
+   },
+   "requires": [
+    "玄学星：子午卯酉，配华盖或枭神则玄学缘分更深",
+    "职业取象参考：酉近金融部队、午近网络、卯近传统文化、子近风水术数",
+    "宗教星：戌未偏佛缘，辰丑偏道与民间信仰",
+    "辰戌丑未整体主大机构，亦利法律、教师、地产、文化行业"
+   ],
+   "weakeningConditions": [
+    "相关支受破坏或与命主日主关联弱"
+   ],
+   "imagery": {
+    "core": [
+     "四正四库之支各有文化与行业的象义倾向"
+    ],
+    "positive": [
+     "配华盖、枭神者对特殊文化有独到领悟"
+    ],
+    "negative": [
+     "星弱受破时仅为兴趣，难成职业"
+    ],
+    "realityChecks": [
+     "核对实际职业与兴趣方向再作对应"
+    ]
+   },
+   "advice": [
+    "职业取象只作方向参考，配合十神定位使用"
+   ],
+   "prohibitions": [
+    "不能以单支断定职业"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "140",
+     "section": "地支玄学星宗教星及职业取象",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qj_ten_god_solid_hollow",
+   "title": "十神虚实：坐实与虚透",
+   "category": "ten-god-state",
+   "domains": [
+    "self",
+    "career",
+    "wealth",
+    "relationship"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 80,
+   "gender": "all",
+   "queryKeywords": [
+    "虚透",
+    "坐实",
+    "无根"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "透干",
+     "根气",
+     "虚透"
+    ]
+   },
+   "requires": [
+    "坐实：透干且同柱地支有根、有气或有生助，根基坚实",
+    "虚透：透干而同柱地支无根无气无生助，力小事虚",
+    "杀虚透无制主小麻烦一阵而过；杀坐实无制才是真性压力，其人性格亦带杀气",
+    "比劫有根坐实者重义气肯担当；比劫虚透者承诺多兑现少，若原局比劫见财更验",
+    "印虚透无根者如无实学之装点，专业能力存疑"
+   ],
+   "weakeningConditions": [
+    "岁运补根或拔根改变虚实"
+   ],
+   "imagery": {
+    "core": [
+     "天干是表象，虚实决定这个表象是否算数"
+    ],
+    "positive": [
+     "坐实之神言而有物，对应的人事可以倚仗"
+    ],
+    "negative": [
+     "虚透之神口惠而实不至，对应人事多属场面话"
+    ],
+    "realityChecks": [
+     "核对对应人事的实际兑现记录"
+    ]
+   },
+   "advice": [
+    "解读任何透干十神前先判虚实"
+   ],
+   "prohibitions": [
+    "不能把虚透之神当实力评估"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "144",
+     "section": "十神虚实",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qj_ten_god_true_false",
+   "title": "十神真假：有根为真，寻根基定假神",
+   "category": "ten-god-state",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 79,
+   "gender": "all",
+   "queryKeywords": [
+    "真神",
+    "假神",
+    "根基"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "透干",
+     "根气"
+    ]
+   },
+   "requires": [
+    "真神：所透天干在四支中有根气，不论虚实皆为真",
+    "假神：透干在地支无根无气且坐下无生助",
+    "坐实者必真，无须再寻根基；坐虚者须遍查四支寻根基定真假",
+    "坐虚而有根者仍为真神，只是力量相对小"
+   ],
+   "weakeningConditions": [
+    "根支被合化或冲拔改变真假"
+   ],
+   "imagery": {
+    "core": [
+     "真假决定十神所代表人事的存在感"
+    ],
+    "positive": [
+     "真神所主之事真实存在、可追可用"
+    ],
+    "negative": [
+     "假神所主之事多为幻影，追之落空"
+    ],
+    "realityChecks": [
+     "核对对应人事是否实际存在再下判断"
+    ]
+   },
+   "advice": [
+    "虚实与真假分开表述：虚实论力量，真假论存在"
+   ],
+   "prohibitions": [
+    "不能把虚透直接等同于假神"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "145",
+     "section": "十神真假",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qj_chuan_ten_god_landing",
+   "title": "相穿的十神落点细则",
+   "category": "relation",
+   "domains": [
+    "self",
+    "career",
+    "wealth",
+    "relationship",
+    "family",
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "穿",
+    "六害",
+    "落点"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "穿",
+     "害"
+    ]
+   },
+   "requires": [
+    "穿主互相破坏、两败俱伤，判受伤方先比双方力量（原局力量加岁运引动）",
+    "有星先看星、无星看宫位；星坐宫中被穿更凶",
+    "气化五行相穿事过如风，实五行相穿事真伤重、影响面广",
+    "落点细则：穿印主与母亲及文书房车之事不顺；穿禄主不懂享受、身体亏空；穿官主职场难坚持、女命婚姻多磨；穿比劫主兄弟朋友助力断；穿坐下兼应婚姻感情；用阳刃穿阴中之财有贪占之象"
+   ],
+   "weakeningConditions": [
+    "参与穿的一方被合走",
+    "穿的五行与问题领域无关"
+   ],
+   "imagery": {
+    "core": [
+     "穿是快速而相互的破坏，得到的东西也不完整"
+    ],
+    "positive": [
+     "以穿取财官虽能得，但须让利分成，所得打折"
+    ],
+    "negative": [
+     "穿动六亲宫星，对应领域出现折损与关系断层"
+    ],
+    "realityChecks": [
+     "先核对现实中是否已有折损迹象，再判轻重"
+    ]
+   },
+   "advice": [
+    "解穿先定力量与落点，避免泛泛断凶"
+   ],
+   "prohibitions": [
+    "不能见穿即断灾",
+    "健康类落点仅作提示，不作医疗判断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "63-65",
+     "section": "十二地支相穿及含义",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "qj_three_meeting_power",
+   "title": "三会局：力量大于三合",
+   "category": "relation",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 69,
+   "gender": "all",
+   "queryKeywords": [
+    "三会",
+    "会局"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "三会"
+    ]
+   },
+   "requires": [
+    "三会为同一五行本气与余气会聚，力量大于三合",
+    "亥子丑会水而原局有未土时，未穿不动子水，仅使子水减力"
+   ],
+   "weakeningConditions": [
+    "会局五行与问题领域无关"
+   ],
+   "imagery": {
+    "core": [
+     "一方之气会聚，主力量大、心齐、目标一致"
+    ],
+    "positive": [
+     "会成有用之神时是最强的助力形态"
+    ],
+    "negative": [
+     "会成忌神时对抗成本极高，不宜硬碰"
+    ],
+    "realityChecks": [
+     "核对是否存在整块领域性的强势力量"
+    ]
+   },
+   "advice": [
+    "三会优先于三合评估力量层级"
+   ],
+   "prohibitions": [
+    "不能把三会与三合混同定力量"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "59",
+     "section": "十二地支三会局",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "qj_child_fate_candidate",
+   "title": "童子命花姐命的结构候选（民俗参考）",
+   "category": "folk-culture",
+   "domains": [
+    "self",
+    "family"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "D",
+   "certainty": "candidate",
+   "priority": 40,
+   "gender": "all",
+   "queryKeywords": [
+    "童子命",
+    "花姐"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "墓库",
+     "入墓"
+    ]
+   },
+   "requires": [
+    "结构口径：原命印星或比劫与印同处一墓，且该墓受穿者，民俗称童子或花姐候选",
+    "民俗以印的五行推说法来处：木属观音系、火属如来系、金水属玉帝系",
+    "此条属民俗文化范畴，只作文化背景说明，不构成任何事实断言或行动建议"
+   ],
+   "weakeningConditions": [
+    "墓库未受穿",
+    "印比不同墓"
+   ],
+   "imagery": {
+    "core": [
+     "民俗传统中以印比同墓受穿为童子花姐的查法之一"
+    ],
+    "positive": [
+     "可作为向客户解释民俗说法来源的知识背景"
+    ],
+    "negative": [
+     "民俗描述中此类命多敏感多病、童年坎坷，仅为传说性描述"
+    ],
+    "realityChecks": [
+     "向用户明确说明这是民俗文化说法，无实证依据"
+    ]
+   },
+   "advice": [
+    "如用户主动询问童子命，仅解释结构口径与民俗背景，并建议理性看待"
+   ],
+   "prohibitions": [
+    "不能建议烧替身等民俗仪式",
+    "不能以童子命引发恐慌或诱导消费",
+    "不能对未成年人健康作任何断言"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "153",
+     "section": "查童子命花姐命的看法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "qingjuan-basic",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  }
+ ]
+}

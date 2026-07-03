@@ -25,6 +25,27 @@
       "pages": "278-297",
       "status": "research_only",
       "reason": "含高风险疾病、死亡、牢狱、灾祸和具体应期断语，不进入自动用户答案。"
+    },
+    {
+      "sourceId": "yang_qingjuan_basic_ebook",
+      "topic": "伤病的看法",
+      "pdfPage": "189-194",
+      "status": "pending_manual_review",
+      "reason": "涉及具体病灾断法，需人工核读并设安全边界后方可条件化入库"
+    },
+    {
+      "sourceId": "yang_qingjuan_basic_ebook",
+      "topic": "有灾违法的命例",
+      "pdfPage": "229-233",
+      "status": "pending_manual_review",
+      "reason": "涉及违法与灾祸案例，暂不入自动推理"
+    },
+    {
+      "sourceId": "yang_qingjuan_basic_ebook",
+      "topic": "命例篇",
+      "pdfPage": "233-241",
+      "status": "pending_manual_review",
+      "reason": "整案例集，适合作规则校验素材而非直接入库"
     }
   ]
 }

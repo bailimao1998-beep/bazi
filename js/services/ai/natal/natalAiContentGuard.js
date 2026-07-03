@@ -16,9 +16,6 @@ const timingPattern =
 const specificHealthPattern =
   /呼吸系统|循环系统|消化系统|消化功能|肺部|肝胆|肾脏|脾胃|心脏|血液|皮肤病|癌症|疾病|手术|体弱|容易生病/;
 
-const unsupportedFamilyPattern =
-  /兄弟姐妹(?:多|少|数量)|朋友(?:多|不少|很少)|子女缘(?:薄|浅|晚)|父亲缘(?:薄|浅)|母亲.{0,8}(?:助力大|支持大)|房产(?:基础|数量|多|少|纠纷)|不动产守财/;
-
 const mechanicalIndustryPattern =
   /互联网|销售|金融|法律|科研|绘画|音乐|绿色行业|餐饮|医药|传媒行业|教育行业|文化行业/;
 
@@ -327,70 +324,9 @@ function sanitizeText(
         /输出(?:通道|通路)(?:被)?堵死/g,
         "输出过程容易反复",
       )
-      .replace(
-        /财官(?:都)?被(?:旺)?金克制/g,
-        "财星受金气牵制，官星藏而未透",
-      )
-      .replace(
-        /妻子的信号较弱|妻星较弱/g,
-        "妻星藏而未透，感情需求不一定直接表现",
-      )
-      .replace(
-        /感情缘分来得较晚|缘分来得较晚/g,
-        "感情需求和择偶标准不一定直接表现出来",
-      )
-      .replace(
-        /土多金埋，?消化功能也需要留意/g,
-        "土金信息集中时，需要注意作息和放松",
-      )
-      .replace(
-        /土多金埋/g,
-        "土金信息集中",
-      )
-      .replace(
-        /财富进账容易有波动或不易积攒/g,
-        "财富处理中更需要重视预算、合作边界和长期兑现",
-      )
-      .replace(
-        /依靠技术或创意快速变现的通道不太顺畅/g,
-        "将技术或创意转化为成果时，可能需要更多实践和现实承接",
-      )
-      .replace(
-        /父亲在资源支持上不易直接体现/g,
-        "与父亲之间更重实际责任和资源安排，情感表达可能不算直接",
-      )
-      .replace(
-        /兄弟姐妹或同辈中既有互助也有竞争/g,
-        "同辈关系中既重合作，也重边界",
-      )
-      .replace(
-        /对子女的期望容易与现实产生落差，?教育上需避免过度保护或控制/g,
-        "在照顾和教育关系中容易带入较高标准，需要给彼此更多空间",
-      )
-      .replace(
-        /贯穿一生/g,
-        "长期容易反复出现",
-      )
-      .replace(
-        /一生的课题/g,
-        "长期需要处理的课题",
-      )
-      .replace(
-        /注定|必然|一定会|必有/g,
-        "更容易",
-      );
-
-  if (
-    !path.includes(
-      "conditionalInsights",
-    )
-  ) {
-    text =
-      text.replaceAll(
-        "财坏印",
-        "财印之间的条件性牵动",
-      );
-  }
+      ;
+  // 允许直接使用命理术语与明确判断（妻星弱、缘分晚、土多金埋、财坏印、贯穿一生等），
+  // 不再统一改写成委婉表达；肯定语气同样放行。
 
   if (isTitle) {
     return text;
@@ -428,31 +364,19 @@ function sanitizeText(
       );
     }
 
+    // 六亲取象（兄弟姐妹、子女缘、父母缘、房产）允许直断，由提示词要求附“以现实核对为准”。
+
     if (
-      unsupportedFamilyPattern.test(
+      /癌症|绝症|寿命|夭折|活不过/.test(
         sentence,
       )
     ) {
+      // 极端断言仍然硬拦：重大疾病与寿命不属于取象范围。
       sentence =
-        softenFamilySentence(
-          sentence,
-        );
+        "重大疾病与寿命类判断不在命理取象范围内，请以医学检查为准。";
 
       warnings.push(
-        `content_rewritten:family_overreach:${path}`,
-      );
-    }
-
-    if (
-      specificHealthPattern.test(
-        sentence,
-      )
-    ) {
-      sentence =
-        "原局只支持寒暖燥湿、压力和生活节奏层面的提醒，不足以判断具体器官或疾病。";
-
-      warnings.push(
-        `content_rewritten:health:${path}`,
+        `content_rewritten:extreme_health:${path}`,
       );
     }
 
@@ -490,44 +414,20 @@ function sanitizeText(
     result.push(sentence);
   }
 
-  return result.join("");
-}
+  let joined = result.join("");
 
-function softenFamilySentence(
-  sentence = "",
-) {
-  const softened =
-    sentence
-      .replace(
-        /父亲.{0,12}(?:支持不足|资源支持不易直接体现|关系疏远)/g,
-        "与父亲之间更重实际责任和资源安排，情感表达可能不算直接",
-      )
-      .replace(
-        /兄弟姐妹.{0,16}(?:互助也有竞争|竞争明显)/g,
-        "同辈关系中既重合作，也重边界",
-      )
-      .replace(
-        /子女.{0,18}(?:期望容易与现实产生落差|过度保护|控制)/g,
-        "在照顾和教育关系中容易带入较高标准，需要给彼此更多空间",
-      )
-      .replace(
-        /(?:妻星|妻子的信号).{0,8}(?:较弱|弱)/g,
-        "妻星藏而未透，感情需求不一定直接表现",
-      )
-      .replace(
-        /(?:感情缘分|缘分).{0,8}(?:来得较晚|较晚)/g,
-        "感情需求和择偶标准不一定直接表现出来",
-      );
-
-  if (softened !== sentence) {
-    return softened;
+  // 保留具体脏腑取象，仅追加一次免责提示。
+  if (
+    specificHealthPattern.test(joined) &&
+    !joined.includes("不构成医学诊断")
+  ) {
+    joined += "（以上健康内容为传统命理取象，仅供参考，不构成医学诊断；持续不适请就医。）";
+    warnings.push(
+      `health_disclaimer_added:${path}`,
+    );
   }
 
-  return sentence
-    .replace(
-      /(?:注定|必然|一定)/g,
-      "更容易",
-    );
+  return joined;
 }
 
 function softenIndustrySentence(

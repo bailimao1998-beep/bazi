@@ -29,16 +29,27 @@ export function buildBaziStructureAnalysis(chart = {}) {
   const dayMasterElement = stemElements[dayStem] ?? "";
   const monthBranch = pillars.month?.branch ?? "";
   const monthInfo = monthCommandMap[monthBranch] ?? {};
+  const monthElement = monthInfo.element ?? branchElements[monthBranch] ?? "";
+  // 火土同宫：戊己日主在巳午月按临官、帝旺之地论得令（与本项目十二长生表口径一致）。
+  const fireEarthSameHouse = dayMasterElement === "earth" && ["巳", "午"].includes(monthBranch);
+  const isDayMasterInSeason = Boolean(dayMasterElement && (monthElement === dayMasterElement || fireEarthSameHouse));
   const monthCommand = {
     branch: monthBranch,
     season: monthInfo.season ?? "unknown",
     seasonLabel: monthInfo.seasonLabel ?? "待查",
-    element: monthInfo.element ?? branchElements[monthBranch] ?? "",
-    elementLabel: elementLabels[monthInfo.element ?? branchElements[monthBranch]] ?? "",
+    element: monthElement,
+    elementLabel: elementLabels[monthElement] ?? "",
     dayMasterElement,
     dayMasterElementLabel: elementLabels[dayMasterElement] ?? "",
-    isDayMasterInSeason: Boolean(dayMasterElement && monthInfo.element === dayMasterElement),
-    description: monthInfo.description ?? "月令信息待复核。",
+    isDayMasterInSeason,
+    // 相：月令五行生日主（如金日主生于辰戌丑未月、木日主生于亥子月），得生但非当令。
+    isDayMasterGeneratedBySeason: Boolean(
+      !isDayMasterInSeason && dayMasterElement && generatedBy[dayMasterElement] === monthElement,
+    ),
+    fireEarthSameHouse,
+    description: fireEarthSameHouse
+      ? `${monthInfo.description ?? ""}戊己日主按火土同宫，于${monthBranch}月取临官帝旺之气论得令。`
+      : monthInfo.description ?? "月令信息待复核。",
   };
 
   const roots = buildRoots(pillars, dayStem, dayMasterElement);
@@ -138,7 +149,12 @@ function buildStrength({ chart, monthCommand, roots, stems, dayMasterElement }) 
 
   if (monthCommand.isDayMasterInSeason) {
     score += 20;
-    reasons.push(`月令${monthCommand.branch}属${monthCommand.elementLabel}，与日主同五行，得令可作为帮身依据。`);
+    reasons.push(monthCommand.fireEarthSameHouse
+      ? `月令${monthCommand.branch}，戊己日主按火土同宫论得令，可作为帮身依据。`
+      : `月令${monthCommand.branch}属${monthCommand.elementLabel}，与日主同五行，得令可作为帮身依据。`);
+  } else if (monthCommand.isDayMasterGeneratedBySeason) {
+    score += 10;
+    reasons.push(`月令${monthCommand.branch}属${monthCommand.elementLabel}，生日主${monthCommand.dayMasterElementLabel}，得生（相）可作为次一级帮身依据。`);
   } else {
     score -= 12;
     counterReasons.push(`月令${monthCommand.branch}主${monthCommand.elementLabel || "待查"}，日主${monthCommand.dayMasterElementLabel || "待查"}未直接得令。`);
@@ -176,22 +192,92 @@ function buildStrength({ chart, monthCommand, roots, stems, dayMasterElement }) 
     score -= 4;
     counterReasons.push("天干见食伤、财或官杀透出，需观察日主是否足以承载。");
   }
-  if ((chart.relations ?? []).some((relation) => relation.type.includes("冲") || relation.type === "天克地冲")) {
+  // 冲根：日主根气所在地支逢六冲时，根的稳定性打折，比一般冲动加重减分。
+  const rootedBranches = new Set(
+    roots.byPillar.filter((item) => item.level !== "none").map((item) => item.branch),
+  );
+  const clashRelations = (chart.relations ?? []).filter(
+    (relation) => relation.type === "地支六冲" || relation.type === "天克地冲",
+  );
+  const clashedRootBranches = [...new Set(
+    clashRelations.flatMap((relation) => relation.members).filter((member) => rootedBranches.has(member)),
+  )];
+  if (clashedRootBranches.length) {
+    score -= 8;
+    counterReasons.push(`日主根气所在地支（${clashedRootBranches.join("、")}）逢冲，根气稳定性打折，需结合旺衰与岁运复核。`);
+  } else if (clashRelations.length) {
     score -= 4;
     counterReasons.push("原局见冲动关系，根气与宫位稳定性需结合柱位复核。");
   }
 
   score = clamp(score, 0, 100);
+
+  // 从格候选检测：只做候选提示，不下结论。
+  // 若原局有三合局且局的五行为日主同类或印星，局中异类地支视为被化，
+  // 从克泄耗计数中扣除（如寅午戌合火，火土日主盘中寅木不再按官杀实算）。
+  const comboElementMap = { 水局条件: "water", 木局条件: "wood", 火局条件: "fire", 金局条件: "metal" };
+  const supportElements = [dayMasterElement, generatedBy[dayMasterElement]];
+  const opposingElements = [
+    elementGenerating[dayMasterElement],
+    elementControlling[dayMasterElement],
+    controlledBy[dayMasterElement],
+  ];
+  let transformedOpposing = 0;
+  for (const relation of chart.relations ?? []) {
+    if (relation.type !== "地支三合" || !supportElements.includes(comboElementMap[relation.effect])) continue;
+    for (const member of relation.members ?? []) {
+      if (opposingElements.includes(branchElements[member])) transformedOpposing += 1.4;
+    }
+  }
+  const effectiveOpposing = Math.max(0, drainCount + wealthCount + officerCount - transformedOpposing);
+  const totalCount = sameCount + resourceCount + drainCount + wealthCount + officerCount;
+  let specialPattern = null;
+  if (
+    roots.dayMasterRootLevel !== "none" &&
+    score >= 85 &&
+    effectiveOpposing <= 1.4 &&
+    sameCount + resourceCount >= totalCount * 0.75
+  ) {
+    specialPattern = {
+      candidate: "专旺/从强候选",
+      note: "满盘印比、克泄耗近乎无制，扶抑打分可能失真；若成真专旺则顺势为吉、逆势为凶，与常规取用相反。",
+    };
+  } else if (
+    roots.dayMasterRootLevel === "none" &&
+    !stems.hasPeer &&
+    !stems.hasResource &&
+    sameCount + resourceCount <= 1.5
+  ) {
+    specialPattern = {
+      candidate: "从弱候选",
+      note: "日主无根、印比不透且帮扶近乎为零；若成真从格则以顺从旺神为用，与身弱喜印比的常规取用相反。",
+    };
+  }
+  if (specialPattern) {
+    counterReasons.push(`检测到${specialPattern.candidate}：${specialPattern.note}`);
+  }
+
   return {
     level: score >= 70 ? "strong" : score < 42 ? "weak" : reasons.length >= 2 && counterReasons.length >= 2 ? "mixed" : "balanced",
     score,
     reasons,
     counterReasons,
-    confidence: "low",
+    specialPattern,
+    confidence: specialPattern ? "very-low" : "low",
   };
 }
 
 function buildUsefulGodHint({ strength, dayMasterElement }) {
+  // 从格/专旺候选盘：扶抑取用可能整体反向，不给元素倾向，交人工判断。
+  if (strength.specialPattern) {
+    return {
+      favorableElements: [],
+      unfavorableElements: [],
+      specialPattern: strength.specialPattern.candidate,
+      reasoning: `疑似${strength.specialPattern.candidate}：${strength.specialPattern.note}此处不按扶抑给元素倾向，需人工复核格局真假后再取用。`,
+      confidence: "very-low",
+    };
+  }
   const peerElement = dayMasterElement;
   const resourceElement = generatedBy[dayMasterElement];
   const outputElement = elementGenerating[dayMasterElement];

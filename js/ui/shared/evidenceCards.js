@@ -1,7 +1,11 @@
+import { renderReviewNotes } from "./reviewNotes.js";
+
 export function renderEvidenceCards(root, evidenceReport) {
   if (!root) return;
   const report = evidenceReport ?? {};
   const summary = report.summary ?? {};
+  // 规则卡片的复核点全局去重后集中展示，不再逐卡重复。
+  const ruleReviewNotes = (report.ruleCards ?? []).flatMap((card) => card?.needVerify ?? []);
   root.innerHTML = `
     <div class="plugin-header"><p class="eyebrow">证据链</p><h2>EvidenceCards 证据卡片</h2></div>
     <div class="board-title"><h3>年度证据总览</h3><span>${Number(summary.mainEventCount || 0)} 个主断</span></div>
@@ -16,6 +20,7 @@ export function renderEvidenceCards(root, evidenceReport) {
     ${renderEventSection("副线复核卡片", report.parallelEventCards, { parallel: true })}
     ${renderTimingCards(report.timingCards)}
     ${renderRuleCards(report.ruleCards)}
+    ${renderReviewNotes(ruleReviewNotes, { title: "师傅复核点（汇总）" })}
     ${renderReviewQuestions(report.reviewQuestions)}
   `;
 }
@@ -93,7 +98,6 @@ function renderRuleCard(card = {}) {
       </header>
       ${renderList("规则依据", card.evidence)}
       ${renderList("反证条件", card.counterEvidence)}
-      ${renderList("师傅复核点", card.needVerify)}
       <details>
         <summary>matchedFacts</summary>
         <pre>${escapeHtml(JSON.stringify(card.matchedFacts ?? [], null, 2))}</pre>

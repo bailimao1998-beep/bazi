@@ -74,7 +74,6 @@ function renderMonthInspector(data) {
         <article>
           <strong>${month?.month ?? ""}月 ${month?.pillar?.label ?? ""}</strong>
           <p>${escapeHtml(month?.evidence?.join("；") ?? "")}</p>
-          <small>${escapeHtml(month?.needVerify?.join("；") ?? "")}</small>
         </article>
       </div>
       <div class="tag-row month-tags">

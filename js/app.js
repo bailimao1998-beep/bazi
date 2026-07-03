@@ -1,5 +1,6 @@
 import { createAppController } from "./app/appController.js";
 import { defaultInput } from "./app/appState.js";
+import { ensureActivated } from "./app/activation.js";
 
 const roots = {
   birthForm: document.querySelector("#birthForm"),
@@ -24,4 +25,7 @@ const app = createAppController({
   initialInput: defaultInput,
 });
 
-app.init();
+// 内测激活门：邀请码校验通过后才初始化应用。
+ensureActivated().then(() => {
+  app.init();
+});

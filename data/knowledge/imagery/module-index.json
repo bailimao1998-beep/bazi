@@ -16,7 +16,11 @@
     "rules-wealth.json",
     "rules-health-state.json",
     "rules-transit.json",
-    "rules-boundaries.json"
+    "rules-boundaries.json",
+    "rules-qingjuan-basic.json",
+    "rules-qingjuan-method.json",
+    "rules-qingjuan-ten-gods.json",
+    "rules-qingjuan-domains.json"
   ],
   "modules": [
     {
@@ -114,6 +118,30 @@
       "label": "boundaries",
       "file": "rules-boundaries.json",
       "activeRuleCount": 14
+    },
+    {
+      "id": "qingjuan-basic",
+      "label": "清娟命理基础（杨清娟体系）",
+      "file": "rules-qingjuan-basic.json",
+      "activeRuleCount": 22
+    },
+    {
+      "id": "qingjuan-method",
+      "label": "清娟体系·方法论与旺衰",
+      "file": "rules-qingjuan-method.json",
+      "activeRuleCount": 20
+    },
+    {
+      "id": "qingjuan-ten-gods",
+      "label": "清娟体系·十神细解",
+      "file": "rules-qingjuan-ten-gods.json",
+      "activeRuleCount": 10
+    },
+    {
+      "id": "qingjuan-domains",
+      "label": "清娟体系·领域断法",
+      "file": "rules-qingjuan-domains.json",
+      "activeRuleCount": 13
     }
   ],
   "totalActiveRules": 365,

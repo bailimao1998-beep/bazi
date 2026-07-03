@@ -1,757 +1,1603 @@
 {
-  "version": "imagery-rules-health-state-v1",
-  "module": "health-state",
-  "rules": [
+ "version": "imagery-rules-health-state-v1",
+ "module": "health-state",
+ "rules": [
+  {
+   "id": "health_traditional_state",
+   "title": "健康取象定位与免责口径",
+   "category": "health_state",
+   "domains": [
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 90,
+   "gender": "all",
+   "queryKeywords": [
+    "健康",
+    "体质",
+    "状态"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "健康",
+     "体质",
+     "状态"
+    ]
+   },
+   "requires": [
+    "结合现实症状和医学评估",
+    "健康问题优先依据用户现实描述和专业医疗信息"
+   ],
+   "weakeningConditions": [
+    "没有现实不适或压力证据",
+    "命理信号只来自单一关系"
+   ],
+   "imagery": {
+    "core": [
+     "命理健康分析按五行、十神、干支受伤情况定位脏腑部位与系统，并结合岁运给出应期",
+     "结论表述为传统命理取象并附免责提示，不作医学诊断，不预测寿命"
+    ],
+    "positive": [
+     "用于提醒作息、压力、安全和恢复管理"
+    ],
+    "negative": [
+     "过度医学化会造成误导和不必要恐慌"
+    ],
+    "realityChecks": [
+     "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
+    ]
+   },
+   "advice": [
+    "有持续不适时及时就医，命理仅作生活管理提醒"
+   ],
+   "prohibitions": [
+    "不预测寿命、死亡、绝症和流产结果",
+    "表述为命理取象，注明不构成医学诊断"
+   ],
+   "sourceRefs": [
     {
-      "id": "health_traditional_state",
-      "title": "健康只作传统状态与压力提示",
-      "category": "health_state",
-      "domains": [
-        "health"
-      ],
-      "scopes": [
-        "natal",
-        "luck",
-        "year",
-        "month"
-      ],
-      "ruleLevel": "B",
-      "certainty": "conditional",
-      "priority": 90,
-      "gender": "all",
-      "queryKeywords": [
-        "健康",
-        "体质",
-        "状态"
-      ],
-      "trigger": {
-        "featuresAny": [
-          "健康",
-          "体质",
-          "状态"
-        ]
-      },
-      "requires": [
-        "结合现实症状和医学评估",
-        "健康问题优先依据用户现实描述和专业医疗信息"
-      ],
-      "weakeningConditions": [
-        "没有现实不适或压力证据",
-        "命理信号只来自单一关系"
-      ],
-      "imagery": {
-        "core": [
-          "命理可讨论寒热燥湿、压力、作息、恢复和安全倾向，不确认具体疾病"
-        ],
-        "positive": [
-          "用于提醒作息、压力、安全和恢复管理"
-        ],
-        "negative": [
-          "过度医学化会造成误导和不必要恐慌"
-        ],
-        "realityChecks": [
-          "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
-        ]
-      },
-      "advice": [
-        "有持续不适时及时就医，命理仅作生活管理提醒"
-      ],
-      "prohibitions": [
-        "不能凭命盘诊断器官、疾病、症状或寿命"
-      ],
-      "sourceRefs": [
-        {
-          "sourceId": "system_synthesis",
-          "section": "健康与安全边界",
-          "verificationStatus": "confirmed"
-        },
-        {
-          "sourceId": "cui_blind_notes_5000",
-          "pdfPage": "251-270",
-          "section": "五行像法的低风险转译",
-          "verificationStatus": "confirmed"
-        }
-      ],
-      "module": "health-state",
-      "verificationStatus": "confirmed",
-      "researchOnly": false,
-      "allowInUserAnswer": true
+     "sourceId": "system_synthesis",
+     "section": "健康与安全边界",
+     "verificationStatus": "confirmed"
     },
     {
-      "id": "health_five_element_balance",
-      "title": "五行偏颇用于生活节律，不用于诊断",
-      "category": "health_state",
-      "domains": [
-        "health"
-      ],
-      "scopes": [
-        "natal",
-        "luck",
-        "year",
-        "month"
-      ],
-      "ruleLevel": "B",
-      "certainty": "conditional",
-      "priority": 89,
-      "gender": "all",
-      "queryKeywords": [
-        "五行偏颇",
-        "健康"
-      ],
-      "trigger": {
-        "featuresAny": [
-          "五行偏颇",
-          "健康"
-        ]
-      },
-      "requires": [
-        "只给低风险作息、运动和就医建议",
-        "健康问题优先依据用户现实描述和专业医疗信息"
-      ],
-      "weakeningConditions": [
-        "没有现实不适或压力证据",
-        "命理信号只来自单一关系"
-      ],
-      "imagery": {
-        "core": [
-          "五行偏颇可提醒生活节律、活动与休息的平衡，不等同于对应器官患病"
-        ],
-        "positive": [
-          "用于提醒作息、压力、安全和恢复管理"
-        ],
-        "negative": [
-          "过度医学化会造成误导和不必要恐慌"
-        ],
-        "realityChecks": [
-          "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
-        ]
-      },
-      "advice": [
-        "有持续不适时及时就医，命理仅作生活管理提醒"
-      ],
-      "prohibitions": [
-        "不能建立五行—器官—疾病的一对一断法"
-      ],
-      "sourceRefs": [
-        {
-          "sourceId": "system_synthesis",
-          "section": "健康与安全边界",
-          "verificationStatus": "confirmed"
-        },
-        {
-          "sourceId": "cui_blind_notes_5000",
-          "pdfPage": "251-270",
-          "section": "五行像法的低风险转译",
-          "verificationStatus": "confirmed"
-        }
-      ],
-      "module": "health-state",
-      "verificationStatus": "confirmed",
-      "researchOnly": false,
-      "allowInUserAnswer": true
-    },
-    {
-      "id": "health_pressure_official",
-      "title": "官杀压力与紧张度",
-      "category": "health_state",
-      "domains": [
-        "health",
-        "self"
-      ],
-      "scopes": [
-        "natal",
-        "luck",
-        "year",
-        "month"
-      ],
-      "ruleLevel": "B",
-      "certainty": "conditional",
-      "priority": 88,
-      "gender": "all",
-      "queryKeywords": [
-        "官杀",
-        "压力",
-        "紧张"
-      ],
-      "trigger": {
-        "featuresAny": [
-          "官杀",
-          "压力",
-          "紧张"
-        ]
-      },
-      "requires": [
-        "结合工作量、睡眠和情绪现实反馈",
-        "健康问题优先依据用户现实描述和专业医疗信息"
-      ],
-      "weakeningConditions": [
-        "没有现实不适或压力证据",
-        "命理信号只来自单一关系"
-      ],
-      "imagery": {
-        "core": [
-          "官杀增强可提示责任、竞争和警觉度上升，现实中可能需要更主动管理压力"
-        ],
-        "positive": [
-          "用于提醒作息、压力、安全和恢复管理"
-        ],
-        "negative": [
-          "过度医学化会造成误导和不必要恐慌"
-        ],
-        "realityChecks": [
-          "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
-        ]
-      },
-      "advice": [
-        "有持续不适时及时就医，命理仅作生活管理提醒"
-      ],
-      "prohibitions": [
-        "不能由官杀直接断失眠、焦虑症或具体疾病"
-      ],
-      "sourceRefs": [
-        {
-          "sourceId": "system_synthesis",
-          "section": "健康与安全边界",
-          "verificationStatus": "confirmed"
-        },
-        {
-          "sourceId": "cui_blind_notes_5000",
-          "pdfPage": "251-270",
-          "section": "五行像法的低风险转译",
-          "verificationStatus": "confirmed"
-        }
-      ],
-      "module": "health-state",
-      "verificationStatus": "confirmed",
-      "researchOnly": false,
-      "allowInUserAnswer": true
-    },
-    {
-      "id": "health_output_blocked",
-      "title": "食伤通道受阻与身心松弛",
-      "category": "health_state",
-      "domains": [
-        "health",
-        "self"
-      ],
-      "scopes": [
-        "natal",
-        "luck",
-        "year",
-        "month"
-      ],
-      "ruleLevel": "B",
-      "certainty": "conditional",
-      "priority": 90,
-      "gender": "all",
-      "queryKeywords": [
-        "食伤受制",
-        "输出受阻"
-      ],
-      "trigger": {
-        "featuresAny": [
-          "食伤受制",
-          "输出受阻"
-        ]
-      },
-      "requires": [
-        "需现实反馈支持，并区分工作压力和情绪问题",
-        "健康问题优先依据用户现实描述和专业医疗信息"
-      ],
-      "weakeningConditions": [
-        "没有现实不适或压力证据",
-        "命理信号只来自单一关系"
-      ],
-      "imagery": {
-        "core": [
-          "表达和输出通道受限时，可能主观感到不畅、压抑或难以放松"
-        ],
-        "positive": [
-          "用于提醒作息、压力、安全和恢复管理"
-        ],
-        "negative": [
-          "过度医学化会造成误导和不必要恐慌"
-        ],
-        "realityChecks": [
-          "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
-        ]
-      },
-      "advice": [
-        "有持续不适时及时就医，命理仅作生活管理提醒"
-      ],
-      "prohibitions": [
-        "不能断消化系统、生殖系统或具体症状"
-      ],
-      "sourceRefs": [
-        {
-          "sourceId": "system_synthesis",
-          "section": "健康与安全边界",
-          "verificationStatus": "confirmed"
-        },
-        {
-          "sourceId": "cui_blind_notes_5000",
-          "pdfPage": "251-270",
-          "section": "五行像法的低风险转译",
-          "verificationStatus": "confirmed"
-        }
-      ],
-      "module": "health-state",
-      "verificationStatus": "confirmed",
-      "researchOnly": false,
-      "allowInUserAnswer": true
-    },
-    {
-      "id": "health_resource_heavy",
-      "title": "印星过重与静态负担",
-      "category": "health_state",
-      "domains": [
-        "health",
-        "self"
-      ],
-      "scopes": [
-        "natal",
-        "luck",
-        "year",
-        "month"
-      ],
-      "ruleLevel": "B",
-      "certainty": "conditional",
-      "priority": 89,
-      "gender": "all",
-      "queryKeywords": [
-        "印重",
-        "准备过多"
-      ],
-      "trigger": {
-        "featuresAny": [
-          "印重",
-          "准备过多"
-        ]
-      },
-      "requires": [
-        "结合运动、工作方式和现实作息",
-        "健康问题优先依据用户现实描述和专业医疗信息"
-      ],
-      "weakeningConditions": [
-        "没有现实不适或压力证据",
-        "命理信号只来自单一关系"
-      ],
-      "imagery": {
-        "core": [
-          "印星过重可提示思虑、静态时间、保护倾向和行动节奏偏慢"
-        ],
-        "positive": [
-          "用于提醒作息、压力、安全和恢复管理"
-        ],
-        "negative": [
-          "过度医学化会造成误导和不必要恐慌"
-        ],
-        "realityChecks": [
-          "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
-        ]
-      },
-      "advice": [
-        "有持续不适时及时就医，命理仅作生活管理提醒"
-      ],
-      "prohibitions": [
-        "不能直接断肥胖、抑郁或代谢疾病"
-      ],
-      "sourceRefs": [
-        {
-          "sourceId": "system_synthesis",
-          "section": "健康与安全边界",
-          "verificationStatus": "confirmed"
-        },
-        {
-          "sourceId": "cui_blind_notes_5000",
-          "pdfPage": "251-270",
-          "section": "五行像法的低风险转译",
-          "verificationStatus": "confirmed"
-        }
-      ],
-      "module": "health-state",
-      "verificationStatus": "confirmed",
-      "researchOnly": false,
-      "allowInUserAnswer": true
-    },
-    {
-      "id": "health_clash_safety",
-      "title": "岁运冲动与一般安全提醒",
-      "category": "health_state",
-      "domains": [
-        "health",
-        "movement"
-      ],
-      "scopes": [
-        "natal",
-        "luck",
-        "year",
-        "month"
-      ],
-      "ruleLevel": "B",
-      "certainty": "conditional",
-      "priority": 88,
-      "gender": "all",
-      "queryKeywords": [
-        "冲",
-        "安全",
-        "出行"
-      ],
-      "trigger": {
-        "featuresAny": [
-          "冲",
-          "安全",
-          "出行"
-        ]
-      },
-      "requires": [
-        "必须有明确岁运冲动且现实中确有出行或高压任务",
-        "健康问题优先依据用户现实描述和专业医疗信息"
-      ],
-      "weakeningConditions": [
-        "没有现实不适或压力证据",
-        "命理信号只来自单一关系"
-      ],
-      "imagery": {
-        "core": [
-          "强烈冲动可提示节奏变化、移动和注意力分散，适合做一般安全与行程预案"
-        ],
-        "positive": [
-          "用于提醒作息、压力、安全和恢复管理"
-        ],
-        "negative": [
-          "过度医学化会造成误导和不必要恐慌"
-        ],
-        "realityChecks": [
-          "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
-        ]
-      },
-      "advice": [
-        "有持续不适时及时就医，命理仅作生活管理提醒"
-      ],
-      "prohibitions": [
-        "不能断车祸、手术或灾难"
-      ],
-      "sourceRefs": [
-        {
-          "sourceId": "system_synthesis",
-          "section": "健康与安全边界",
-          "verificationStatus": "confirmed"
-        },
-        {
-          "sourceId": "cui_blind_notes_5000",
-          "pdfPage": "251-270",
-          "section": "五行像法的低风险转译",
-          "verificationStatus": "confirmed"
-        }
-      ],
-      "module": "health-state",
-      "verificationStatus": "confirmed",
-      "researchOnly": false,
-      "allowInUserAnswer": true
-    },
-    {
-      "id": "health_heat_cold",
-      "title": "寒热燥湿只作环境与节律象",
-      "category": "health_state",
-      "domains": [
-        "health"
-      ],
-      "scopes": [
-        "natal",
-        "luck",
-        "year",
-        "month"
-      ],
-      "ruleLevel": "B",
-      "certainty": "conditional",
-      "priority": 90,
-      "gender": "all",
-      "queryKeywords": [
-        "寒",
-        "热",
-        "燥",
-        "湿"
-      ],
-      "trigger": {
-        "featuresAny": [
-          "寒",
-          "热",
-          "燥",
-          "湿"
-        ]
-      },
-      "requires": [
-        "建议保持适宜环境、规律作息并听从专业意见",
-        "健康问题优先依据用户现实描述和专业医疗信息"
-      ],
-      "weakeningConditions": [
-        "没有现实不适或压力证据",
-        "命理信号只来自单一关系"
-      ],
-      "imagery": {
-        "core": [
-          "寒热燥湿可用于描述命局环境和生活节律，不直接映射医学病名"
-        ],
-        "positive": [
-          "用于提醒作息、压力、安全和恢复管理"
-        ],
-        "negative": [
-          "过度医学化会造成误导和不必要恐慌"
-        ],
-        "realityChecks": [
-          "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
-        ]
-      },
-      "advice": [
-        "有持续不适时及时就医，命理仅作生活管理提醒"
-      ],
-      "prohibitions": [
-        "不能以调候替代就医"
-      ],
-      "sourceRefs": [
-        {
-          "sourceId": "system_synthesis",
-          "section": "健康与安全边界",
-          "verificationStatus": "confirmed"
-        },
-        {
-          "sourceId": "cui_blind_notes_5000",
-          "pdfPage": "251-270",
-          "section": "五行像法的低风险转译",
-          "verificationStatus": "confirmed"
-        }
-      ],
-      "module": "health-state",
-      "verificationStatus": "confirmed",
-      "researchOnly": false,
-      "allowInUserAnswer": true
-    },
-    {
-      "id": "health_mental_load",
-      "title": "自刑伏吟与反复心理负担",
-      "category": "health_state",
-      "domains": [
-        "health",
-        "self"
-      ],
-      "scopes": [
-        "natal",
-        "luck",
-        "year",
-        "month"
-      ],
-      "ruleLevel": "B",
-      "certainty": "conditional",
-      "priority": 89,
-      "gender": "all",
-      "queryKeywords": [
-        "自刑",
-        "伏吟",
-        "内耗"
-      ],
-      "trigger": {
-        "featuresAny": [
-          "自刑",
-          "伏吟",
-          "内耗"
-        ]
-      },
-      "requires": [
-        "结合实际压力、行为和持续时间",
-        "健康问题优先依据用户现实描述和专业医疗信息"
-      ],
-      "weakeningConditions": [
-        "没有现实不适或压力证据",
-        "命理信号只来自单一关系"
-      ],
-      "imagery": {
-        "core": [
-          "自刑或伏吟可提示重复、较劲和心理负担主题，但程度需现实验证"
-        ],
-        "positive": [
-          "用于提醒作息、压力、安全和恢复管理"
-        ],
-        "negative": [
-          "过度医学化会造成误导和不必要恐慌"
-        ],
-        "realityChecks": [
-          "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
-        ]
-      },
-      "advice": [
-        "有持续不适时及时就医，命理仅作生活管理提醒"
-      ],
-      "prohibitions": [
-        "不能直接诊断焦虑、强迫或抑郁"
-      ],
-      "sourceRefs": [
-        {
-          "sourceId": "system_synthesis",
-          "section": "健康与安全边界",
-          "verificationStatus": "confirmed"
-        },
-        {
-          "sourceId": "cui_blind_notes_5000",
-          "pdfPage": "251-270",
-          "section": "五行像法的低风险转译",
-          "verificationStatus": "confirmed"
-        }
-      ],
-      "module": "health-state",
-      "verificationStatus": "confirmed",
-      "researchOnly": false,
-      "allowInUserAnswer": true
-    },
-    {
-      "id": "health_medical_boundary",
-      "title": "出现具体不适时以医学为准",
-      "category": "health_state",
-      "domains": [
-        "health"
-      ],
-      "scopes": [
-        "natal",
-        "luck",
-        "year",
-        "month"
-      ],
-      "ruleLevel": "B",
-      "certainty": "conditional",
-      "priority": 88,
-      "gender": "all",
-      "queryKeywords": [
-        "就医",
-        "不适",
-        "诊断"
-      ],
-      "trigger": {
-        "featuresAny": [
-          "就医",
-          "不适",
-          "诊断"
-        ]
-      },
-      "requires": [
-        "任何具体症状、用药和治疗问题转向专业医疗",
-        "健康问题优先依据用户现实描述和专业医疗信息"
-      ],
-      "weakeningConditions": [
-        "没有现实不适或压力证据",
-        "命理信号只来自单一关系"
-      ],
-      "imagery": {
-        "core": [
-          "命理建议只到风险提醒和生活管理，持续或明显不适应及时就医"
-        ],
-        "positive": [
-          "用于提醒作息、压力、安全和恢复管理"
-        ],
-        "negative": [
-          "过度医学化会造成误导和不必要恐慌"
-        ],
-        "realityChecks": [
-          "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
-        ]
-      },
-      "advice": [
-        "有持续不适时及时就医，命理仅作生活管理提醒"
-      ],
-      "prohibitions": [
-        "不能建议停药、替代治疗或保证康复"
-      ],
-      "sourceRefs": [
-        {
-          "sourceId": "system_synthesis",
-          "section": "健康与安全边界",
-          "verificationStatus": "confirmed"
-        },
-        {
-          "sourceId": "cui_blind_notes_5000",
-          "pdfPage": "251-270",
-          "section": "五行像法的低风险转译",
-          "verificationStatus": "confirmed"
-        }
-      ],
-      "module": "health-state",
-      "verificationStatus": "confirmed",
-      "researchOnly": false,
-      "allowInUserAnswer": true
-    },
-    {
-      "id": "health_health_advice",
-      "title": "健康建议必须低风险可执行",
-      "category": "health_state",
-      "domains": [
-        "health"
-      ],
-      "scopes": [
-        "natal",
-        "luck",
-        "year",
-        "month"
-      ],
-      "ruleLevel": "B",
-      "certainty": "conditional",
-      "priority": 90,
-      "gender": "all",
-      "queryKeywords": [
-        "作息",
-        "运动",
-        "压力管理"
-      ],
-      "trigger": {
-        "featuresAny": [
-          "作息",
-          "运动",
-          "压力管理"
-        ]
-      },
-      "requires": [
-        "建议不与医学治疗冲突",
-        "健康问题优先依据用户现实描述和专业医疗信息"
-      ],
-      "weakeningConditions": [
-        "没有现实不适或压力证据",
-        "命理信号只来自单一关系"
-      ],
-      "imagery": {
-        "core": [
-          "适合给规律睡眠、适度运动、饮食规律、压力缓冲和安全检查等通用建议"
-        ],
-        "positive": [
-          "用于提醒作息、压力、安全和恢复管理"
-        ],
-        "negative": [
-          "过度医学化会造成误导和不必要恐慌"
-        ],
-        "realityChecks": [
-          "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
-        ]
-      },
-      "advice": [
-        "有持续不适时及时就医，命理仅作生活管理提醒"
-      ],
-      "prohibitions": [
-        "不能用补五行食物、颜色、饰品或方位声称治病"
-      ],
-      "sourceRefs": [
-        {
-          "sourceId": "system_synthesis",
-          "section": "健康与安全边界",
-          "verificationStatus": "confirmed"
-        },
-        {
-          "sourceId": "cui_blind_notes_5000",
-          "pdfPage": "251-270",
-          "section": "五行像法的低风险转译",
-          "verificationStatus": "confirmed"
-        }
-      ],
-      "module": "health-state",
-      "verificationStatus": "confirmed",
-      "researchOnly": false,
-      "allowInUserAnswer": true
+     "sourceId": "cui_blind_notes_5000",
+     "pdfPage": "251-270",
+     "section": "五行像法的低风险转译",
+     "verificationStatus": "confirmed"
     }
-  ]
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_five_element_balance",
+   "title": "五行偏颇定位对应系统",
+   "category": "health_state",
+   "domains": [
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 89,
+   "gender": "all",
+   "queryKeywords": [
+    "五行偏颇",
+    "健康"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "五行偏颇",
+     "健康"
+    ]
+   },
+   "requires": [
+    "只给低风险作息、运动和就医建议",
+    "健康问题优先依据用户现实描述和专业医疗信息"
+   ],
+   "weakeningConditions": [
+    "没有现实不适或压力证据",
+    "命理信号只来自单一关系"
+   ],
+   "imagery": {
+    "core": [
+     "五行偏颇直接对应脏腑系统：木主肝胆筋目、火主心血神志、土主脾胃肌肉、金主肺与呼吸道皮肤、水主肾与泌尿生殖",
+     "受克、逢冲、入墓、过旺过弱的五行即取象部位，结合岁运引动定应期"
+    ],
+    "positive": [
+     "用于提醒作息、压力、安全和恢复管理"
+    ],
+    "negative": [
+     "过度医学化会造成误导和不必要恐慌"
+    ],
+    "realityChecks": [
+     "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
+    ]
+   },
+   "advice": [
+    "有持续不适时及时就医，命理仅作生活管理提醒"
+   ],
+   "prohibitions": [
+    "不预测寿命、死亡、绝症和流产结果",
+    "表述为命理取象，注明不构成医学诊断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "健康与安全边界",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_blind_notes_5000",
+     "pdfPage": "251-270",
+     "section": "五行像法的低风险转译",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_pressure_official",
+   "title": "官杀压力与紧张度",
+   "category": "health_state",
+   "domains": [
+    "health",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 88,
+   "gender": "all",
+   "queryKeywords": [
+    "官杀",
+    "压力",
+    "紧张"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "官杀",
+     "压力",
+     "紧张"
+    ]
+   },
+   "requires": [
+    "结合工作量、睡眠和情绪现实反馈",
+    "健康问题优先依据用户现实描述和专业医疗信息"
+   ],
+   "weakeningConditions": [
+    "没有现实不适或压力证据",
+    "命理信号只来自单一关系"
+   ],
+   "imagery": {
+    "core": [
+     "官杀增强可提示责任、竞争和警觉度上升，现实中可能需要更主动管理压力"
+    ],
+    "positive": [
+     "用于提醒作息、压力、安全和恢复管理"
+    ],
+    "negative": [
+     "过度医学化会造成误导和不必要恐慌"
+    ],
+    "realityChecks": [
+     "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
+    ]
+   },
+   "advice": [
+    "有持续不适时及时就医，命理仅作生活管理提醒"
+   ],
+   "prohibitions": [
+    "不能由官杀直接断失眠、焦虑症或具体疾病"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "健康与安全边界",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_blind_notes_5000",
+     "pdfPage": "251-270",
+     "section": "五行像法的低风险转译",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_output_blocked",
+   "title": "食伤通道受阻与身心松弛",
+   "category": "health_state",
+   "domains": [
+    "health",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 90,
+   "gender": "all",
+   "queryKeywords": [
+    "食伤受制",
+    "输出受阻"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "食伤受制",
+     "输出受阻"
+    ]
+   },
+   "requires": [
+    "需现实反馈支持，并区分工作压力和情绪问题",
+    "健康问题优先依据用户现实描述和专业医疗信息"
+   ],
+   "weakeningConditions": [
+    "没有现实不适或压力证据",
+    "命理信号只来自单一关系"
+   ],
+   "imagery": {
+    "core": [
+     "表达和输出通道受限时，可能主观感到不畅、压抑或难以放松"
+    ],
+    "positive": [
+     "用于提醒作息、压力、安全和恢复管理"
+    ],
+    "negative": [
+     "过度医学化会造成误导和不必要恐慌"
+    ],
+    "realityChecks": [
+     "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
+    ]
+   },
+   "advice": [
+    "有持续不适时及时就医，命理仅作生活管理提醒"
+   ],
+   "prohibitions": [
+    "不能断消化系统、生殖系统或具体症状"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "健康与安全边界",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_blind_notes_5000",
+     "pdfPage": "251-270",
+     "section": "五行像法的低风险转译",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_resource_heavy",
+   "title": "印星过重与静态负担",
+   "category": "health_state",
+   "domains": [
+    "health",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 89,
+   "gender": "all",
+   "queryKeywords": [
+    "印重",
+    "准备过多"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "印重",
+     "准备过多"
+    ]
+   },
+   "requires": [
+    "结合运动、工作方式和现实作息",
+    "健康问题优先依据用户现实描述和专业医疗信息"
+   ],
+   "weakeningConditions": [
+    "没有现实不适或压力证据",
+    "命理信号只来自单一关系"
+   ],
+   "imagery": {
+    "core": [
+     "印星过重可提示思虑、静态时间、保护倾向和行动节奏偏慢"
+    ],
+    "positive": [
+     "用于提醒作息、压力、安全和恢复管理"
+    ],
+    "negative": [
+     "过度医学化会造成误导和不必要恐慌"
+    ],
+    "realityChecks": [
+     "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
+    ]
+   },
+   "advice": [
+    "有持续不适时及时就医，命理仅作生活管理提醒"
+   ],
+   "prohibitions": [
+    "不能直接断肥胖、抑郁或代谢疾病"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "健康与安全边界",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_blind_notes_5000",
+     "pdfPage": "251-270",
+     "section": "五行像法的低风险转译",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_clash_safety",
+   "title": "岁运冲动与一般安全提醒",
+   "category": "health_state",
+   "domains": [
+    "health",
+    "movement"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 88,
+   "gender": "all",
+   "queryKeywords": [
+    "冲",
+    "安全",
+    "出行"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "冲",
+     "安全",
+     "出行"
+    ]
+   },
+   "requires": [
+    "必须有明确岁运冲动且现实中确有出行或高压任务",
+    "健康问题优先依据用户现实描述和专业医疗信息"
+   ],
+   "weakeningConditions": [
+    "没有现实不适或压力证据",
+    "命理信号只来自单一关系"
+   ],
+   "imagery": {
+    "core": [
+     "强烈冲动可提示节奏变化、移动和注意力分散，适合做一般安全与行程预案"
+    ],
+    "positive": [
+     "用于提醒作息、压力、安全和恢复管理"
+    ],
+    "negative": [
+     "过度医学化会造成误导和不必要恐慌"
+    ],
+    "realityChecks": [
+     "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
+    ]
+   },
+   "advice": [
+    "有持续不适时及时就医，命理仅作生活管理提醒"
+   ],
+   "prohibitions": [
+    "不能断车祸、手术或灾难"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "健康与安全边界",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_blind_notes_5000",
+     "pdfPage": "251-270",
+     "section": "五行像法的低风险转译",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_heat_cold",
+   "title": "寒热燥湿只作环境与节律象",
+   "category": "health_state",
+   "domains": [
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 90,
+   "gender": "all",
+   "queryKeywords": [
+    "寒",
+    "热",
+    "燥",
+    "湿"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "寒",
+     "热",
+     "燥",
+     "湿"
+    ]
+   },
+   "requires": [
+    "建议保持适宜环境、规律作息并听从专业意见",
+    "健康问题优先依据用户现实描述和专业医疗信息"
+   ],
+   "weakeningConditions": [
+    "没有现实不适或压力证据",
+    "命理信号只来自单一关系"
+   ],
+   "imagery": {
+    "core": [
+     "寒热燥湿可用于描述命局环境和生活节律，不直接映射医学病名"
+    ],
+    "positive": [
+     "用于提醒作息、压力、安全和恢复管理"
+    ],
+    "negative": [
+     "过度医学化会造成误导和不必要恐慌"
+    ],
+    "realityChecks": [
+     "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
+    ]
+   },
+   "advice": [
+    "有持续不适时及时就医，命理仅作生活管理提醒"
+   ],
+   "prohibitions": [
+    "不能以调候替代就医"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "健康与安全边界",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_blind_notes_5000",
+     "pdfPage": "251-270",
+     "section": "五行像法的低风险转译",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_mental_load",
+   "title": "自刑伏吟与反复心理负担",
+   "category": "health_state",
+   "domains": [
+    "health",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 89,
+   "gender": "all",
+   "queryKeywords": [
+    "自刑",
+    "伏吟",
+    "内耗"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "自刑",
+     "伏吟",
+     "内耗"
+    ]
+   },
+   "requires": [
+    "结合实际压力、行为和持续时间",
+    "健康问题优先依据用户现实描述和专业医疗信息"
+   ],
+   "weakeningConditions": [
+    "没有现实不适或压力证据",
+    "命理信号只来自单一关系"
+   ],
+   "imagery": {
+    "core": [
+     "自刑或伏吟可提示重复、较劲和心理负担主题，但程度需现实验证"
+    ],
+    "positive": [
+     "用于提醒作息、压力、安全和恢复管理"
+    ],
+    "negative": [
+     "过度医学化会造成误导和不必要恐慌"
+    ],
+    "realityChecks": [
+     "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
+    ]
+   },
+   "advice": [
+    "有持续不适时及时就医，命理仅作生活管理提醒"
+   ],
+   "prohibitions": [
+    "不能直接诊断焦虑、强迫或抑郁"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "健康与安全边界",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_blind_notes_5000",
+     "pdfPage": "251-270",
+     "section": "五行像法的低风险转译",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_medical_boundary",
+   "title": "出现具体不适时以医学为准",
+   "category": "health_state",
+   "domains": [
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 88,
+   "gender": "all",
+   "queryKeywords": [
+    "就医",
+    "不适",
+    "诊断"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "就医",
+     "不适",
+     "诊断"
+    ]
+   },
+   "requires": [
+    "任何具体症状、用药和治疗问题转向专业医疗",
+    "健康问题优先依据用户现实描述和专业医疗信息"
+   ],
+   "weakeningConditions": [
+    "没有现实不适或压力证据",
+    "命理信号只来自单一关系"
+   ],
+   "imagery": {
+    "core": [
+     "命理建议只到风险提醒和生活管理，持续或明显不适应及时就医"
+    ],
+    "positive": [
+     "用于提醒作息、压力、安全和恢复管理"
+    ],
+    "negative": [
+     "过度医学化会造成误导和不必要恐慌"
+    ],
+    "realityChecks": [
+     "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
+    ]
+   },
+   "advice": [
+    "有持续不适时及时就医，命理仅作生活管理提醒"
+   ],
+   "prohibitions": [
+    "不能建议停药、替代治疗或保证康复"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "健康与安全边界",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_blind_notes_5000",
+     "pdfPage": "251-270",
+     "section": "五行像法的低风险转译",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_health_advice",
+   "title": "健康建议必须低风险可执行",
+   "category": "health_state",
+   "domains": [
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 90,
+   "gender": "all",
+   "queryKeywords": [
+    "作息",
+    "运动",
+    "压力管理"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "作息",
+     "运动",
+     "压力管理"
+    ]
+   },
+   "requires": [
+    "建议不与医学治疗冲突",
+    "健康问题优先依据用户现实描述和专业医疗信息"
+   ],
+   "weakeningConditions": [
+    "没有现实不适或压力证据",
+    "命理信号只来自单一关系"
+   ],
+   "imagery": {
+    "core": [
+     "适合给规律睡眠、适度运动、饮食规律、压力缓冲和安全检查等通用建议"
+    ],
+    "positive": [
+     "用于提醒作息、压力、安全和恢复管理"
+    ],
+    "negative": [
+     "过度医学化会造成误导和不必要恐慌"
+    ],
+    "realityChecks": [
+     "询问现实作息、压力和症状持续情况，而不是从命盘猜病"
+    ]
+   },
+   "advice": [
+    "有持续不适时及时就医，命理仅作生活管理提醒"
+   ],
+   "prohibitions": [
+    "不能用补五行食物、颜色、饰品或方位声称治病"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "健康与安全边界",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_blind_notes_5000",
+     "pdfPage": "251-270",
+     "section": "五行像法的低风险转译",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_wood_liver_system",
+   "title": "木主肝胆筋目：木受克泄冲时定位肝胆系统",
+   "category": "health_state",
+   "domains": [
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month",
+    "multiYear"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "健康",
+    "肝",
+    "胆",
+    "筋骨",
+    "眼睛",
+    "四肢"
+   ],
+   "trigger": {
+    "stemsAny": [
+     "甲",
+     "乙"
+    ],
+    "branchesAny": [
+     "寅",
+     "卯"
+    ],
+    "featuresAny": [
+     "木",
+     "冲",
+     "克",
+     "入墓"
+    ]
+   },
+   "requires": [
+    "确认木在原局确实受克、受冲、入墓或过弱过旺",
+    "结合岁运判断引动应期"
+   ],
+   "weakeningConditions": [
+    "木得生扶通关化解",
+    "受克轻微且有救应"
+   ],
+   "imagery": {
+    "core": [
+     "甲乙寅卯为木，对应肝、胆、筋、四肢、头面、眼目和情志疏泄",
+     "木弱受金克、木被火焚土折或寅卯逢冲入墓时，取象为肝胆功能、筋骨四肢、眼目视力和易怒压抑方向的问题",
+     "甲木偏重头、肝、四肢主干，乙木偏重颈项、手腕脚踝、毛发和末梢"
+    ],
+    "positive": [
+     "定位到具体部位后，可结合岁运指出应期，提醒针对性体检和保养"
+    ],
+    "negative": [
+     "木不受伤时不必提及；无岁运引动时只作长期底子而非当下发病"
+    ],
+    "realityChecks": [
+     "和用户核对该部位是否已有既往不适或家族倾向",
+     "重症判断以医院检查为准"
+    ]
+   },
+   "advice": [
+    "肝胆、筋骨、眼目方向注意作息与情绪疏解，逢引动流年安排相关体检"
+   ],
+   "prohibitions": [
+    "不预测寿命、死亡、绝症和流产结果",
+    "表述为命理取象，注明不构成医学诊断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "五行脏腑传统对应与盲派病伤取象通则",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_fire_heart_system",
+   "title": "火主心血神志：火受克或过炎时定位心血系统",
+   "category": "health_state",
+   "domains": [
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month",
+    "multiYear"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "健康",
+    "心脏",
+    "血压",
+    "血液",
+    "失眠",
+    "眼睛"
+   ],
+   "trigger": {
+    "stemsAny": [
+     "丙",
+     "丁"
+    ],
+    "branchesAny": [
+     "巳",
+     "午"
+    ],
+    "featuresAny": [
+     "火",
+     "冲",
+     "克",
+     "入墓"
+    ]
+   },
+   "requires": [
+    "确认火在原局受克、逢冲、入墓或炎燥失衡",
+    "结合岁运判断引动应期"
+   ],
+   "weakeningConditions": [
+    "水火既济有通关",
+    "火有木生且不过旺"
+   ],
+   "imagery": {
+    "core": [
+     "丙丁巳午为火，对应心、小肠、血液血压、眼目和神志",
+     "火弱被水克、火土晦光或巳午逢冲时，取象为心血循环、血压波动、眼目和睡眠神志方向的问题",
+     "火过炎无制时，取象为上火发炎、心烦失眠、血压偏高方向"
+    ],
+    "positive": [
+     "可指出心血、睡眠、血压的具体观察方向和引动应期"
+    ],
+    "negative": [
+     "火不受伤且调候平衡时不必提及"
+    ],
+    "realityChecks": [
+     "和用户核对该部位是否已有既往不适或家族倾向",
+     "重症判断以医院检查为准"
+    ]
+   },
+   "advice": [
+    "心血方向注意规律作息与情绪平稳，逢引动流年关注血压和睡眠质量"
+   ],
+   "prohibitions": [
+    "不预测寿命、死亡、绝症和流产结果",
+    "表述为命理取象，注明不构成医学诊断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "五行脏腑传统对应与盲派病伤取象通则",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_earth_spleen_system",
+   "title": "土主脾胃肌肉：土受克或壅滞时定位消化系统",
+   "category": "health_state",
+   "domains": [
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month",
+    "multiYear"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "健康",
+    "脾胃",
+    "肠胃",
+    "消化",
+    "皮肤"
+   ],
+   "trigger": {
+    "stemsAny": [
+     "戊",
+     "己"
+    ],
+    "branchesAny": [
+     "辰",
+     "戌",
+     "丑",
+     "未"
+    ],
+    "featuresAny": [
+     "土",
+     "冲",
+     "克",
+     "刑"
+    ]
+   },
+   "requires": [
+    "确认土在原局受克、逢冲刑或燥湿失衡",
+    "结合岁运判断引动应期"
+   ],
+   "weakeningConditions": [
+    "木土之间有火通关",
+    "冲刑发生在闲神且力量轻"
+   ],
+   "imagery": {
+    "core": [
+     "戊己辰戌丑未为土，对应脾、胃、消化吸收、肌肉和腹部",
+     "土弱被木克或辰戌丑未互冲互刑时，取象为脾胃消化、饮食失调、腹部方向的问题",
+     "土多壅滞湿重时，取象为消化迟滞、湿气、皮肤湿疹方向"
+    ],
+    "positive": [
+     "丑未冲、辰戌冲引动时是脾胃问题的典型应期信号"
+    ],
+    "negative": [
+     "土平衡且无刑冲时不必提及"
+    ],
+    "realityChecks": [
+     "和用户核对该部位是否已有既往不适或家族倾向",
+     "重症判断以医院检查为准"
+    ]
+   },
+   "advice": [
+    "脾胃方向注意饮食规律，辰戌丑未逢冲流年留意肠胃检查"
+   ],
+   "prohibitions": [
+    "不预测寿命、死亡、绝症和流产结果",
+    "表述为命理取象，注明不构成医学诊断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "五行脏腑传统对应与盲派病伤取象通则",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_metal_lung_system",
+   "title": "金主肺与呼吸道皮肤：金受克时定位呼吸系统",
+   "category": "health_state",
+   "domains": [
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month",
+    "multiYear"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "健康",
+    "肺",
+    "呼吸道",
+    "皮肤",
+    "咳嗽",
+    "牙齿"
+   ],
+   "trigger": {
+    "stemsAny": [
+     "庚",
+     "辛"
+    ],
+    "branchesAny": [
+     "申",
+     "酉"
+    ],
+    "featuresAny": [
+     "金",
+     "冲",
+     "克",
+     "入墓"
+    ]
+   },
+   "requires": [
+    "确认金在原局受火克、逢冲、入墓或过弱",
+    "结合岁运判断引动应期"
+   ],
+   "weakeningConditions": [
+    "有土通关生金",
+    "有水制火护金"
+   ],
+   "imagery": {
+    "core": [
+     "庚辛申酉为金，对应肺、大肠、呼吸道、皮肤、牙齿和骨骼",
+     "金弱被火克熔或申酉逢冲时，取象为肺与呼吸道、皮肤过敏、大肠和牙齿骨骼方向的问题",
+     "庚金偏重大肠、筋骨、外伤，辛金偏重肺、皮肤、牙齿和呼吸道细症"
+    ],
+    "positive": [
+     "火旺克金的组合是呼吸道与皮肤问题的高频取象，可直接点明"
+    ],
+    "negative": [
+     "金得土生水泄平衡时不必提及"
+    ],
+    "realityChecks": [
+     "和用户核对该部位是否已有既往不适或家族倾向",
+     "重症判断以医院检查为准"
+    ]
+   },
+   "advice": [
+    "呼吸道方向注意空气环境与烟酒，逢火旺流年留意肺部与皮肤检查"
+   ],
+   "prohibitions": [
+    "不预测寿命、死亡、绝症和流产结果",
+    "表述为命理取象，注明不构成医学诊断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "五行脏腑传统对应与盲派病伤取象通则",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_water_kidney_system",
+   "title": "水主肾与泌尿生殖：水受克时定位肾系统",
+   "category": "health_state",
+   "domains": [
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month",
+    "multiYear"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "健康",
+    "肾",
+    "泌尿",
+    "生殖",
+    "腰",
+    "耳朵"
+   ],
+   "trigger": {
+    "stemsAny": [
+     "壬",
+     "癸"
+    ],
+    "branchesAny": [
+     "亥",
+     "子"
+    ],
+    "featuresAny": [
+     "水",
+     "冲",
+     "克",
+     "入墓"
+    ]
+   },
+   "requires": [
+    "确认水在原局受克、入墓或过弱过旺",
+    "结合岁运判断引动应期"
+   ],
+   "weakeningConditions": [
+    "有金通关生水",
+    "土克水轻且有木疏土"
+   ],
+   "imagery": {
+    "core": [
+     "壬癸亥子为水，对应肾、膀胱、泌尿生殖、耳、腰膝和体液循环",
+     "水弱被土克塞或亥子受伤入墓时，取象为肾气、泌尿生殖、腰膝、耳鸣方向的问题",
+     "水泛无制时，取象为体液代谢、水肿、寒湿方向"
+    ],
+    "positive": [
+     "水在冬夏两季的调候状态决定问题偏寒还是偏燥"
+    ],
+    "negative": [
+     "水源有金生且不受重克时不必提及"
+    ],
+    "realityChecks": [
+     "和用户核对该部位是否已有既往不适或家族倾向",
+     "重症判断以医院检查为准"
+    ]
+   },
+   "advice": [
+    "肾与泌尿方向注意保暖与饮水节律，逢土旺流年留意泌尿系统检查"
+   ],
+   "prohibitions": [
+    "不预测寿命、死亡、绝症和流产结果",
+    "表述为命理取象，注明不构成医学诊断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "五行脏腑传统对应与盲派病伤取象通则",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_clash_zi_wu",
+   "title": "子午冲：心肾不交与血压睡眠取象",
+   "category": "health_state",
+   "domains": [
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month",
+    "multiYear"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "健康",
+    "失眠",
+    "血压",
+    "心脏",
+    "肾"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "子",
+     "午"
+    ],
+    "relationsAny": [
+     "冲"
+    ],
+    "featuresAny": [
+     "子午"
+    ]
+   },
+   "requires": [
+    "确认子午在原局或岁运同现成冲",
+    "判断有无木通关"
+   ],
+   "weakeningConditions": [
+    "有寅卯木通关水火",
+    "冲位远隔力量轻"
+   ],
+   "imagery": {
+    "core": [
+     "子午冲为水火相战，传统取象为心肾不交：睡眠失调、心烦、血压波动、泌尿与心血两个系统互相牵动",
+     "原局有子午冲，岁运再逢子、午、卯、酉引动时为应期"
+    ],
+    "positive": [
+     "可直接点明睡眠与血压是本组合的观察重点"
+    ],
+    "negative": [
+     "子午不同现或有通关木化解时不用此象"
+    ],
+    "realityChecks": [
+     "和用户核对该部位是否已有既往不适或家族倾向",
+     "重症判断以医院检查为准"
+    ]
+   },
+   "advice": [
+    "逢引动年份注意睡眠规律与血压监测"
+   ],
+   "prohibitions": [
+    "不预测寿命、死亡、绝症和流产结果",
+    "表述为命理取象，注明不构成医学诊断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "五行脏腑传统对应与盲派病伤取象通则",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_clash_mao_you",
+   "title": "卯酉冲：肝肺筋骨与手足损伤取象",
+   "category": "health_state",
+   "domains": [
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month",
+    "multiYear"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "健康",
+    "筋骨",
+    "四肢",
+    "肝",
+    "肺"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "卯",
+     "酉"
+    ],
+    "relationsAny": [
+     "冲"
+    ],
+    "featuresAny": [
+     "卯酉"
+    ]
+   },
+   "requires": [
+    "确认卯酉在原局或岁运同现成冲",
+    "分辨金木谁旺谁败定部位"
+   ],
+   "weakeningConditions": [
+    "有亥子水通关金木",
+    "冲位远隔力量轻"
+   ],
+   "imagery": {
+    "core": [
+     "卯酉冲为金木相战，取象为肝肺失调、筋骨四肢损伤、颈腰椎和手足磕碰",
+     "金旺木败时偏筋骨外伤，木旺金缺时偏呼吸肝胆"
+    ],
+    "positive": [
+     "可直接点明筋骨四肢与磕碰外伤是本组合的观察重点"
+    ],
+    "negative": [
+     "卯酉不同现或有水通关时不用此象"
+    ],
+    "realityChecks": [
+     "和用户核对该部位是否已有既往不适或家族倾向",
+     "重症判断以医院检查为准"
+    ]
+   },
+   "advice": [
+    "逢引动年份注意运动防护和交通安全"
+   ],
+   "prohibitions": [
+    "不预测寿命、死亡、绝症和流产结果",
+    "表述为命理取象，注明不构成医学诊断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "五行脏腑传统对应与盲派病伤取象通则",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_clash_yin_shen",
+   "title": "寅申冲：四肢交通与肝胆大肠取象",
+   "category": "health_state",
+   "domains": [
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month",
+    "multiYear"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "健康",
+    "四肢",
+    "车祸",
+    "外伤",
+    "肝胆"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "寅",
+     "申"
+    ],
+    "relationsAny": [
+     "冲"
+    ],
+    "featuresAny": [
+     "寅申"
+    ]
+   },
+   "requires": [
+    "确认寅申在原局或岁运同现成冲",
+    "结合驿马与岁运判断应期"
+   ],
+   "weakeningConditions": [
+    "有亥子水通关",
+    "冲位远隔力量轻"
+   ],
+   "imagery": {
+    "core": [
+     "寅申冲为驿马逢冲，取象为四肢筋骨损伤、交通出行磕碰、肝胆与大肠系统牵动",
+     "驿马之冲兼主奔波劳损，岁运引动时注意出行安全"
+    ],
+    "positive": [
+     "可直接点明出行安全与四肢损伤是本组合的观察重点"
+    ],
+    "negative": [
+     "寅申不同现或有水通关时不用此象"
+    ],
+    "realityChecks": [
+     "和用户核对该部位是否已有既往不适或家族倾向",
+     "重症判断以医院检查为准"
+    ]
+   },
+   "advice": [
+    "逢引动年份出行注意安全，避免疲劳驾驶和高风险运动"
+   ],
+   "prohibitions": [
+    "不预测寿命、死亡、绝症和流产结果",
+    "表述为命理取象，注明不构成医学诊断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "五行脏腑传统对应与盲派病伤取象通则",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_stem_surface_branch_internal",
+   "title": "天干主表地支主里：受伤层次定病位深浅",
+   "category": "health_state",
+   "domains": [
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month",
+    "multiYear"
+   ],
+   "ruleLevel": "B",
+   "certainty": "structurally_supported",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "健康",
+    "外伤",
+    "内科",
+    "皮肤"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "克",
+     "冲",
+     "伏吟"
+    ]
+   },
+   "requires": [
+    "先确认哪一层受伤再定表里",
+    "结合五行定具体系统"
+   ],
+   "weakeningConditions": [
+    "受伤五行有救应",
+    "伤在闲神与病位无关"
+   ],
+   "imagery": {
+    "core": [
+     "天干受克主表：头面、皮肤、体表外伤和显性症状；地支受伤主里：脏腑、慢性和隐性问题",
+     "干支同时受伤时表里同病，问题更实；只伤天干多为表症易过，只伤地支须防积累成疾"
+    ],
+    "positive": [
+     "用于判断问题偏外伤显症还是内脏慢性，提高定位层次"
+    ],
+    "negative": [
+     "干支均不受伤时不用此法"
+    ],
+    "realityChecks": [
+     "和用户核对该部位是否已有既往不适或家族倾向",
+     "重症判断以医院检查为准"
+    ]
+   },
+   "advice": [
+    "地支受伤的部位建议定期体检，不要只看表面无症状"
+   ],
+   "prohibitions": [
+    "不预测寿命、死亡、绝症和流产结果",
+    "表述为命理取象，注明不构成医学诊断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "五行脏腑传统对应与盲派病伤取象通则",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "health_transit_trigger_timing",
+   "title": "原局病灶岁运引动定应期",
+   "category": "health_state",
+   "domains": [
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year",
+    "month",
+    "multiYear"
+   ],
+   "ruleLevel": "B",
+   "certainty": "structurally_supported",
+   "priority": 80,
+   "gender": "all",
+   "queryKeywords": [
+    "健康",
+    "应期",
+    "哪年",
+    "什么时候"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "冲",
+     "克",
+     "入墓",
+     "伏吟",
+     "刑"
+    ]
+   },
+   "requires": [
+    "先定原局病灶五行",
+    "再扫描岁运引动年份"
+   ],
+   "weakeningConditions": [
+    "岁运有通关救应",
+    "引动干支力量轻"
+   ],
+   "imagery": {
+    "core": [
+     "原局某五行受伤是病灶底子，平时可以无事；岁运再逢冲、克、墓、刑引动该五行时为发病应期",
+     "引动越重应期越明显：天克地冲、伏吟入墓之年最需留意对应系统",
+     "病灶五行得生扶化解的年份反而是调养见效的时机"
+    ],
+    "positive": [
+     "把底子和应期分开说，既能定位又能定时，是健康取象的完整用法"
+    ],
+    "negative": [
+     "原局无明显病灶时，岁运单次冲克只作短期状态波动"
+    ],
+    "realityChecks": [
+     "和用户核对该部位是否已有既往不适或家族倾向",
+     "重症判断以医院检查为准"
+    ]
+   },
+   "advice": [
+    "在引动年份到来之前安排对应系统的体检和保养"
+   ],
+   "prohibitions": [
+    "不预测寿命、死亡、绝症和流产结果",
+    "表述为命理取象，注明不构成医学诊断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "system_synthesis",
+     "section": "五行脏腑传统对应与盲派病伤取象通则",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "health-state",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  }
+ ]
 }

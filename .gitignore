@@ -14,3 +14,4 @@ __pycache__/
 .tmp-natal-ai-backup/
 .bazi-patch-backups/
 .bazi-patch-state/
+config/activation-private-key.json

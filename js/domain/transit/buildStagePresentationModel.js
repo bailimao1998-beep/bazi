@@ -368,8 +368,8 @@ export function buildStagePresentationModel({
       allowedEvidenceRefs,
       forbiddenClaims: [
         "不得脱离证据重新排盘",
-        "不得把结构触发写成必然事件",
-        "不得凭空断具体职业、金额、疾病、婚期或灾祸",
+        "单一结构触发不等于必然事件；多重证据同向时可下明确结论",
+        "不得凭空断具体职业、金额、疾病、婚期或灾祸；有取象与证据支持时可以明确指出方向",
       ],
     },
   };
@@ -1531,10 +1531,6 @@ function shortText(
 ) {
   const text =
     String(value || "")
-      .replace(
-        /必然|一定|注定|肯定发生/g,
-        "更容易",
-      )
       .replace(/\s+/g, " ")
       .trim();
 

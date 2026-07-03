@@ -26,6 +26,6 @@ const app = createAppController({
 });
 
 // 内测激活门：邀请码校验通过后才初始化应用。
-ensureActivated().then(() => {
+// ensureActivated().then(() => {
   app.init();
-});
+// });

@@ -19,3 +19,5 @@ config/master-content-key.json
 config/activation-admin-keys.json
 config/shared-api-key.json
 config/shared-api-key-content-key.json
+config/rule-content-key.json
+js/generated/imageryRuleBundleCipher.js

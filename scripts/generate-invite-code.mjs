@@ -71,6 +71,18 @@ function ensureMasterContentKey() {
 }
 
 const sharedApiKeyPath = path.join(root, "config", "shared-api-key-content-key.json");
+const ruleKeyPath = path.join(root, "config", "rule-content-key.json");
+
+// 规则库解锁钥匙：所有档位的码都必须携带（打包态规则库为密文）。
+function ensureRuleContentKey() {
+  if (fs.existsSync(ruleKeyPath)) {
+    return JSON.parse(fs.readFileSync(ruleKeyPath, "utf8")).key;
+  }
+  const key = Buffer.from(webcrypto.getRandomValues(new Uint8Array(32))).toString("base64url");
+  fs.writeFileSync(ruleKeyPath, `${JSON.stringify({ key }, null, 2)}\n`);
+  console.log(`已生成规则库内容密钥：${path.relative(root, ruleKeyPath)}（勿提交仓库、勿打进安装包）`);
+  return key;
+}
 
 function readSharedApiContentKey() {
   if (!fs.existsSync(sharedApiKeyPath)) {
@@ -111,6 +123,7 @@ async function main() {
     ...(expires ? { expiresAt: expires } : {}),
     ...(tier === "master" ? { mk: ensureMasterContentKey() } : {}),
     ...(shareKey ? { sk: readSharedApiContentKey() } : {}),
+    rk: ensureRuleContentKey(),
   };
   const payloadBytes = new TextEncoder().encode(JSON.stringify(payload));
   const key = await webcrypto.subtle.importKey(

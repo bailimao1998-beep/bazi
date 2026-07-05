@@ -120,8 +120,9 @@ test("package metadata points at the static Electron shell", () => {
     "config/ai-config.json",
     "electron/**/*",
     "data/**/*",
-    // 受限规则明文源不进安装包，只随 js/generated/masterRulePack.js 密文分发。
-    "!data/knowledge/imagery/rules-master-restricted.json",
+    // 知识库源JSON整体不进安装包：运行时只用 js/generated 产物
+    //（打包态规则库为密文，受限规则密文另行分发）。
+    "!data/knowledge/**/*",
   ]);
   assert.equal(packageJson.build.files.some((item) => item.startsWith("server")), false);
   assert.equal(packageJson.build.files.some((item) => item.startsWith("desktop")), false);

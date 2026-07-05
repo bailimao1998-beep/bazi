@@ -33,6 +33,11 @@ export function getSharedAiKeyGrant() {
   return state.payload?.sk ?? null;
 }
 
+// 规则库解锁钥匙：所有档位激活码均携带 rk（打包态规则库为密文，无码不可用）。
+export function getRuleContentKey() {
+  return state.payload?.rk ?? null;
+}
+
 export const TIER_LABELS = {
   basic: "基础版",
   pro: "专业版",

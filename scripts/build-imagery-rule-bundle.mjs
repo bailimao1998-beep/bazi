@@ -66,6 +66,9 @@ const payload = [
   `export const IMAGERY_SOURCE_CONFLICTS = ${JSON.stringify(conflicts.resolutions, null, 2)};`,
   `export const IMAGERY_RESEARCH_PENDING = ${JSON.stringify(researchPending.items, null, 2)};`,
   `export const IMAGERY_RULES = ${JSON.stringify(rules, null, 2)};`,
+
+  // 与打包态解密加载器同名接口：明文态无需解锁，直接可用。
+  "export async function initImageryRuleBundle() {\n  return true;\n}",
   "",
 ].join("\n\n");
 

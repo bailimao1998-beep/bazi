@@ -13,9 +13,9 @@
     "regression:natal-v2-real": "node scripts/check-natal-v2-real-charts.mjs",
     "dist:win": "electron-builder --win nsis --publish never",
     "dist:win-portable": "electron-builder --win portable --publish never",
-    "dist:win-pro": "node scripts/build-master-rule-pack.mjs --stub && electron-builder --win nsis --publish never -c.nsis.artifactName='bazi-${version}-pro-setup.${ext}' && node scripts/build-master-rule-pack.mjs",
-    "dist:win-master": "node scripts/build-master-rule-pack.mjs && electron-builder --win nsis --publish never -c.nsis.artifactName='bazi-${version}-master-setup.${ext}'",
-    "dist:win-admin": "node scripts/prepare-admin-keys.mjs && node scripts/build-master-rule-pack.mjs && electron-builder --win nsis --publish never --config scripts/electron-builder-admin.config.cjs",
+    "dist:win-pro": "node scripts/build-imagery-bundle-cipher.mjs --pack && node scripts/build-master-rule-pack.mjs --stub && electron-builder --win nsis --publish never -c.nsis.artifactName='bazi-${version}-pro-setup.${ext}' && node scripts/build-master-rule-pack.mjs && node scripts/build-imagery-rule-bundle.mjs",
+    "dist:win-master": "node scripts/build-imagery-bundle-cipher.mjs --pack && node scripts/build-master-rule-pack.mjs && electron-builder --win nsis --publish never -c.nsis.artifactName='bazi-${version}-master-setup.${ext}' && node scripts/build-imagery-rule-bundle.mjs",
+    "dist:win-admin": "node scripts/build-imagery-bundle-cipher.mjs --pack && node scripts/prepare-admin-keys.mjs && node scripts/build-master-rule-pack.mjs && electron-builder --win nsis --publish never --config scripts/electron-builder-admin.config.cjs && node scripts/build-imagery-rule-bundle.mjs",
     "test:portable-pro": "node scripts/build-master-rule-pack.mjs --stub && electron-builder --win portable --publish never -c.portable.artifactName='bazi-${version}-pro-portable.${ext}' && node scripts/build-master-rule-pack.mjs",
     "test:portable-master": "node scripts/build-master-rule-pack.mjs && electron-builder --win portable --publish never -c.portable.artifactName='bazi-${version}-master-portable.${ext}'"
   },
@@ -37,7 +37,7 @@
       "config/ai-config.json",
       "electron/**/*",
       "data/**/*",
-      "!data/knowledge/imagery/rules-master-restricted.json"
+      "!data/knowledge/**/*"
     ],
     "win": {
       "target": [

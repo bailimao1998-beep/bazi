@@ -67,8 +67,35 @@ const HEAVY_CONTEXT_KEYS =
     "raw",
   ]);
 
-const COMPILED_RULES =
-  IMAGERY_RULES
+/*
+ * 懒编译：打包态规则库需激活码解锁后才有数据，
+ * 模块加载时不可编译；以源数组身份为缓存键，解锁后首次调用时编译。
+ */
+let compiledRulesCache = null;
+let compiledRulesSource = null;
+let compiledMethodologyCache = null;
+let compiledMethodologySource = null;
+
+function getCompiledRules() {
+  if (compiledRulesSource !== IMAGERY_RULES) {
+    compiledRulesSource = IMAGERY_RULES;
+    compiledRulesCache = compileRules(IMAGERY_RULES);
+  }
+  return compiledRulesCache;
+}
+
+function getCompiledMethodology() {
+  if (compiledMethodologySource !== IMAGERY_METHODOLOGY_RULES) {
+    compiledMethodologySource = IMAGERY_METHODOLOGY_RULES;
+    compiledMethodologyCache = IMAGERY_METHODOLOGY_RULES.map((rule) => ({
+      rule,
+      appliesTo: array(rule?.appliesTo),
+    }));
+  }
+  return compiledMethodologyCache;
+}
+
+const compileRules = (rules) => rules
     .filter(
       (rule) =>
         !rule.researchOnly &&
@@ -119,18 +146,6 @@ const COMPILED_RULES =
       }),
     );
 
-const COMPILED_METHODOLOGY =
-  IMAGERY_METHODOLOGY_RULES
-    .map(
-      (rule) => ({
-        rule,
-        appliesTo:
-          array(
-            rule?.appliesTo,
-          ),
-      }),
-    );
-
 export function buildStageRulePack({
   stage = "luck",
   item = {},
@@ -164,7 +179,7 @@ export function buildStageRulePack({
     });
 
   const methodologyRules =
-    COMPILED_METHODOLOGY
+    getCompiledMethodology()
       .filter(
         (entry) =>
           methodologyApplies(
@@ -214,7 +229,7 @@ export function buildStageRulePack({
       );
 
   const matchedRules =
-    COMPILED_RULES
+    getCompiledRules()
       .map(
         (compiled) =>
           scoreRule(

@@ -16,6 +16,7 @@ import { loadMasterSummaryDatabase } from "../domain/natal/summary/masterSummary
 import { renderAiChatPanel, updateStreamingAnswer } from "../ui/chat/aiChatPanel.js";
 import { renderBaseBaziPanel } from "../ui/natal/baseBaziPanel.js";
 import { isMaster, canUseAi } from "../services/activation/licenseState.js";
+import { unlockRuleBundle } from "../services/activation/ruleBundleUnlock.js";
 import {
   loadMasterRules,
   matchMasterRules,
@@ -53,6 +54,8 @@ export function createAppController({ roots, initialInput }) {
   });
 
   async function init() {
+    // 打包态规则库为密文：先用激活码 rk 解锁（开发态为空操作）。
+    await unlockRuleBundle();
     store.locationCatalog = await loadLocationCatalog();
     store.masterSummaryDatabase = await loadMasterSummaryDatabase();
     await loadRuntimeAiSettings();

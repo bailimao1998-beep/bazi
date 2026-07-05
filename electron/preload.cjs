@@ -51,6 +51,7 @@ if (adminKeys) {
       issuedAt: new Date().toISOString().slice(0, 10),
       mk: adminKeys.masterContentKey,
       ...(adminKeys.sharedApiContentKey ? { sk: adminKeys.sharedApiContentKey } : {}),
+      ...(adminKeys.ruleContentKey ? { rk: adminKeys.ruleContentKey } : {}),
     },
   });
 }

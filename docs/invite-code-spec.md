@@ -83,3 +83,12 @@
 - 解析优先级：配置文件 Key（遗留） > 自备 Key > 共享 Key；均无则 AI 提示未配置。
 - 换共享 Key 三连：改 shared-api-key.json → 重新运行加密脚本并重打包 → 重签所有带 sk 的码（`mk` 同理不受影响）。
 - 边界：共享授权防"未授权者解包偷 Key"；被授权者理论可提取运行中的 Key，真正的用量控制需 API 中转服务器。
+
+## 规则库解锁钥匙（rk 字段，所有码必带）
+
+- 打包版的 503 条规则库为 AES-256-GCM 密文（`js/generated/imageryRuleBundleCipher.js`），解密钥匙在激活码 `rk` 字段——basic/pro/master 所有档位都携带（排盘取象人人要用）。
+- 无有效激活码 → 规则库解不出 → 取象/命中/AI候选全部为空。这是对盗版传播安装包的核心防线。
+- 密钥文件：`config/rule-content-key.json`（gitignore）；打包流程自动加密（dist 命令内置 `--pack` 与恢复），开发态保持明文，测试回归不受影响。
+- 知识库源 JSON（data/knowledge/**）已整体排除出安装包。
+- 换钥匙三连：删 rule-content-key.json → 重新打包 → 重签**所有**激活码。
+- 注意：启用加密打包后，**旧激活码（无 rk）在新安装包上解不开规则库**，全部需要重签。

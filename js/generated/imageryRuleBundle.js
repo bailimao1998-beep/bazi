@@ -41332,3 +41332,7 @@ export const IMAGERY_RULES = [
   }
 ];
 
+export async function initImageryRuleBundle() {
+  return true;
+}
+

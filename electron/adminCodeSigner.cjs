@@ -44,6 +44,8 @@ async function generateInviteCode(adminKeys, { name, tier = "basic", machineId, 
     ...(expiresAt ? { expiresAt: String(expiresAt).trim() } : {}),
     ...(tier === "master" ? { mk: adminKeys.masterContentKey } : {}),
     ...(shareAiKey ? { sk: adminKeys.sharedApiContentKey } : {}),
+    // 规则库解锁钥匙：所有档位必带（打包态规则库为密文，无rk规则库为空）
+    ...(adminKeys.ruleContentKey ? { rk: adminKeys.ruleContentKey } : {}),
   };
 
   const payloadBytes = new TextEncoder().encode(JSON.stringify(payload));

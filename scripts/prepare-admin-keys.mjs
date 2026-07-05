@@ -41,9 +41,19 @@ if (!sharedApiContentKey) {
   console.warn("提示：未找到共享Key内容密钥，签发面板的\"共享Key授权\"勾选将不可用。");
 }
 
+// 规则库内容密钥：打包态规则库为密文，所有码必须携带此钥匙
+const ruleKeyPath = path.join(root, "config", "rule-content-key.json");
+const ruleContentKey = fs.existsSync(ruleKeyPath)
+  ? JSON.parse(fs.readFileSync(ruleKeyPath, "utf8")).key
+  : null;
+if (!ruleContentKey) {
+  console.warn("提示：未找到规则库内容密钥，签出的码在加密打包版上将无法解锁规则库。");
+}
+
 fs.writeFileSync(outPath, `${JSON.stringify({
   privateKeyJwk,
   masterContentKey,
   ...(sharedApiContentKey ? { sharedApiContentKey } : {}),
+  ...(ruleContentKey ? { ruleContentKey } : {}),
 }, null, 2)}\n`);
 console.log(`已写入 ${path.relative(root, outPath)}（含签发私钥+内容密钥，勿外传）`);

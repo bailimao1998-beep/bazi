@@ -65,6 +65,8 @@ export function buildImageryRulePack({
   monthImageReports,
   requestedYearReports,
   selectedImagery,
+  // master 档解密后的受限规则（riskTier=restricted），与正式规则同池打分。
+  restrictedRules = [],
 } = {}) {
   if (!plan?.isBaziQuestion) {
     return {
@@ -113,8 +115,12 @@ export function buildImageryRulePack({
     .slice(0, methodologyLimit)
     .map(compactMethodologyRule);
 
-  const scored = IMAGERY_RULES
-    .filter((rule) => !rule.researchOnly && rule.allowInUserAnswer !== false)
+  const rulePool = [
+    ...IMAGERY_RULES.filter((rule) => !rule.researchOnly && rule.allowInUserAnswer !== false),
+    ...(Array.isArray(restrictedRules) ? restrictedRules : []),
+  ];
+
+  const scored = rulePool
     .map((rule) => scoreRule(rule, context))
     .filter(Boolean)
     .sort(compareScoredRules);
@@ -173,17 +179,32 @@ function buildRuleContext({
   requestedYearReports,
   selectedImagery,
 }) {
+  const pack = natalImageReport?.natalAiEvidencePack ?? natalImageReport?.natalDebug?.natalAiEvidencePack ?? {};
+
+  /*
+   * 性能关键：完整原局报告JSON可达数MB，逐关键词substring匹配一次要1秒+，
+   * 界面卡顿与聊天延迟皆源于此。匹配底文只取结构要点（四柱十神、硬事实、
+   * 岁运条目、选中取象），体积缩至KB级，匹配语义不变（要点已覆盖全部触发词源）。
+   */
   const raw = JSON.stringify({
-    natalImageReport,
-    luckImageReport,
-    yearImageReport,
-    monthImageReport,
-    monthImageReports,
-    requestedYearReports,
+    chartSummary: pack?.chartSummary,
+    facts: pack?.facts,
+    natalSummary: natalImageReport?.summary,
+    structureSynopsis: natalImageReport?.structureSynopsis ?? natalImageReport?.natalStructureSynopsis,
+    luckItem: compactContextStageItem(
+      luckImageReport?.luckItems?.find((item) => item?.isCurrent) ?? luckImageReport?.luckItems?.[0],
+    ),
+    yearItem: compactContextStageItem(yearImageReport?.yearItem),
+    monthItem: compactContextStageItem(monthImageReport?.monthItem),
+    monthItems: Array.isArray(monthImageReports)
+      ? monthImageReports.map((entry) => compactContextStageItem(entry?.monthItem))
+      : undefined,
+    requestedYears: Array.isArray(requestedYearReports)
+      ? requestedYearReports.map((entry) => compactContextStageItem(entry?.yearItem))
+      : undefined,
     selectedImagery,
   });
 
-  const pack = natalImageReport?.natalAiEvidencePack ?? natalImageReport?.natalDebug?.natalAiEvidencePack ?? {};
   const gender = String(pack?.chartSummary?.gender ?? "");
   const text = `${String(question ?? "")}\n${raw}`;
 
@@ -198,6 +219,24 @@ function buildRuleContext({
     stems: new Set(STEMS.filter((item) => text.includes(item))),
     branches: new Set(BRANCHES.filter((item) => text.includes(item))),
     featureText: text,
+  };
+}
+
+function compactContextStageItem(item) {
+  if (!item || typeof item !== "object") return undefined;
+  return {
+    ganZhi: item.ganZhi,
+    stem: item.stem,
+    branch: item.branch,
+    year: item.year,
+    month: item.month,
+    stemTenGod: item.stemTenGod ?? item.tenGod,
+    branchTenGod: item.branchTenGod,
+    relationToNatal: item.relationToNatal,
+    relationToLuck: item.relationToLuck,
+    transitStructure: item.transitStructure,
+    shortImage: item.shortImage,
+    triggerImages: item.triggerImages,
   };
 }
 

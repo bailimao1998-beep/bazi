@@ -1,0 +1,853 @@
+{
+ "version": "master-restricted-v1",
+ "module": "master-restricted",
+ "notice": "本文件为主控版专用高风险执业参考，构建时加密打包，密钥仅存在于 master 邀请码。所有规则仅作结构候选提示，禁止死亡、夭折、横死、必残类断言输出。",
+ "rules": [
+  {
+   "id": "mr_body_linked_god_damaged",
+   "title": "连体之神受制：健康总纲结构",
+   "category": "restricted-health",
+   "domains": [
+    "health",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 82,
+   "gender": "all",
+   "queryKeywords": [
+    "健康",
+    "生病",
+    "身体"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "日支受制",
+     "坐下受制"
+    ]
+   },
+   "requires": [
+    "看健康以体为主，首看与日主连体（坐下及紧贴）之神：连体之神不论何神，被制过了都主身体之灾",
+    "连体之神为食神、正印、禄神（人生三宝）时最直接；禄神连体受制严重者病程相对重",
+    "判断不看格局：东西坏了就是病伤之象，程度看双方力量与有无解救",
+    "生之过与泄之过皆是无情：生之过多主情绪压抑与精神内耗方向；泄之过看泄的五行定病位方向，耗损大",
+    "命局平衡者健康底子好；明显失衡者亏损早，应转译为长期健康管理提醒"
+   ],
+   "weakeningConditions": [
+    "受制程度轻",
+    "有通关解救之神",
+    "岁运解除克制"
+   ],
+   "imagery": {
+    "core": [
+     "古籍口径：连体之神受制为伤病之源，三宝连体尤验"
+    ],
+    "positive": [
+     "识别连体结构可提前给出体检与养护方向"
+    ],
+    "negative": [
+     "连体之神逢岁运再制之年为健康关注期"
+    ],
+    "realityChecks": [
+     "核对既往病史部位与受制五行的对应"
+    ]
+   },
+   "advice": [
+    "向客户表达时只讲部位方向与关注期，并建议正规医疗检查"
+   ],
+   "prohibitions": [
+    "禁止病名断言与死亡类词汇",
+    "禁止替代医疗建议"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "189",
+     "section": "伤病的看法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "master-restricted",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "restricted"
+  },
+  {
+   "id": "mr_balance_point_destroyed",
+   "title": "制衡点受制结构：轻重分档",
+   "category": "restricted-health",
+   "domains": [
+    "health",
+    "self",
+    "family"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 84,
+   "gender": "all",
+   "queryKeywords": [
+    "制衡点",
+    "大灾",
+    "支衡"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "日支受制",
+     "月支受制",
+     "年支受制",
+     "时支受制"
+    ]
+   },
+   "requires": [
+    "制衡点＝维持全局平衡的关键字。制衡点不能虚透：虚透且原命有合去时，古籍作大灾论，程度看双方力量——系统一律转译为极高风险关注期，禁给结果断言",
+    "家里（日时）的制衡点不能制过：古籍作性命之忧论——系统转译为最高级健康风险提示并强烈建议就医核查",
+    "家外（年月）的制衡点：与家里有联系而被制过＝身体之灾；无联系被制过＝应在六亲；家外制衡点被制有人分担，程度减",
+    "制衡点能被制死的是日支与年支（力小），月支时支难制死",
+    "支衡点不能制尽：制尽为最重（古籍口径极重，禁止输出原判词），制轻有灾"
+   ],
+   "weakeningConditions": [
+    "制衡点有根有护",
+    "有人分担（同类字并见）"
+   ],
+   "imagery": {
+    "core": [
+     "古籍口径：制衡点被摧毁为诸灾之首，位置与力量定轻重"
+    ],
+    "positive": [
+     "识别制衡点可给出最需要保护的五行与年份"
+    ],
+    "negative": [
+     "制衡点受制流年为全年最高风险关注期"
+    ],
+    "realityChecks": [
+     "核对制衡点五行对应的身体系统与现实压力源"
+    ]
+   },
+   "advice": [
+    "表达上限：'身体与安全议题要长期格外上心，逢引动年份建议全面体检'"
+   ],
+   "prohibitions": [
+    "禁止死亡、丧命、九死一生等原判词",
+    "禁止倒计时式灾祸预告"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "190, 193",
+     "section": "制衡点、灾的看法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "master-restricted",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "restricted"
+  },
+  {
+   "id": "mr_lu_pierced_avoid_lu_luck",
+   "title": "穿禄忌禄地：禄弱于穿神的行运禁区",
+   "category": "restricted-health",
+   "domains": [
+    "health",
+    "wealth",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "穿禄",
+    "禄地",
+    "行运"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "禄被穿",
+     "禄被冲"
+    ]
+   },
+   "requires": [
+    "原命有禄被穿时先比力量：穿禄之神力量大于禄神＝坚决不能走禄地",
+    "此类命走禄地之年，古籍作穷困潦倒、生病乃至更重论——系统转译为健康与财务双重高风险期，建议保守行事并加强体检",
+    "禄的五行定受累方面"
+   ],
+   "weakeningConditions": [
+    "禄神得生得护后力量反超",
+    "穿神被合走"
+   ],
+   "imagery": {
+    "core": [
+     "古籍口径：穿禄之命行禄地反引旧伤，愈旺愈险"
+    ],
+    "positive": [
+     "提前标记禁区大运可指导重大决策避让"
+    ],
+    "negative": [
+     "禄地年份主身体亏空与财务紧张叠加"
+    ],
+    "realityChecks": [
+     "核对历史禄地年份的健康与财务状况"
+    ]
+   },
+   "advice": [
+    "对客户只讲'引动阶段宜守不宜攻，健康优先'"
+   ],
+   "prohibitions": [
+    "禁止生命危险类原判词"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "189",
+     "section": "伤病的看法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "master-restricted",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "restricted"
+  },
+  {
+   "id": "mr_disaster_checklist",
+   "title": "灾象清单：七类高危结构总表",
+   "category": "restricted-health",
+   "domains": [
+    "health",
+    "self",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 83,
+   "gender": "all",
+   "queryKeywords": [
+    "灾",
+    "凶",
+    "危险"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "七杀",
+     "羊刃",
+     "禄被穿",
+     "禄被冲"
+    ]
+   },
+   "requires": [
+    "一禄被坏：主有力使不上，禄之五行定受灾方面",
+    "二食伤与我连体或有联系者不能坏：坏重古籍论极重（禁输出原判词，转译为重大健康风险），一般为身体之灾，轻则破财口舌",
+    "三七杀无制直接克身有灾；隔位杀看与我联系，无联系只是口舌是非",
+    "四比劫羊刃与我连体时不能坏，坏了有灾（应在手足、同伴或自身行动力）",
+    "五财坏印有灾：多数为官非，轻者身体；结合五行定方面",
+    "六看灾必结合五行属性定象（如交通类灾多与金相关），所有灾都发生在我的体被穿克制过之时",
+    "七连着体的财官为制衡点时不能制过：家里的被制自己有灾，外面的看与家联系"
+   ],
+   "weakeningConditions": [
+    "有解救之神",
+    "受制程度轻",
+    "岁运未引动"
+   ],
+   "imagery": {
+    "core": [
+     "古籍口径：灾必伤体，查体之受伤路径即知灾门"
+    ],
+    "positive": [
+     "七查清单可系统排查一个盘的高危点"
+    ],
+    "negative": [
+     "多条同时命中且岁运引动时为重点关注年"
+    ],
+    "realityChecks": [
+     "核对已发生灾伤事件与清单条目的对应"
+    ]
+   },
+   "advice": [
+    "输出时按方向+年份关注期表达，配合保险、体检、合规建议"
+   ],
+   "prohibitions": [
+    "禁止死亡与重伤断言",
+    "车祸等具体事故不作预言式表达"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "193",
+     "section": "灾的看法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "master-restricted",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "restricted"
+  },
+  {
+   "id": "mr_killing_extreme_structures",
+   "title": "杀旺极端结构：心理与安全高危候选",
+   "category": "restricted-crisis",
+   "domains": [
+    "health",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "conditional",
+   "priority": 86,
+   "gender": "all",
+   "queryKeywords": [
+    "杀旺",
+    "凶险",
+    "无制"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "七杀"
+    ],
+    "featuresAny": [
+     "禄",
+     "羊刃"
+    ]
+   },
+   "requires": [
+    "结构一：禄的左右两邻皆为杀＝凶险结构，忌走加强杀的大运，流年再引动禄时古籍作大凶论——系统一律转译为人身安全与心理健康双重高危关注期，禁止输出原判词",
+    "结构二：杀旺无制＝凶险结构，古籍称多有自伤倾向——系统一律转译为心理危机高风险候选，输出时必须附'如有情绪困扰请寻求专业心理支持'",
+    "结构三：杀过旺而制不住又反复去制（如月日时皆杀年来制）为最险层级——同上转译，绝对禁止原判词",
+    "食伤弱而逢生去制旺杀，制一次险一次，主风险反复"
+   ],
+   "weakeningConditions": [
+    "有印化杀",
+    "食伤有力制住",
+    "杀被合去"
+   ],
+   "imagery": {
+    "core": [
+     "古籍口径：杀者攻身之物，攻而无御则身心俱危"
+    ],
+    "positive": [
+     "识别此结构的意义在于提前干预：心理支持、环境调整、避险安排"
+    ],
+    "negative": [
+     "加强杀的岁运为最高级关注期"
+    ],
+    "realityChecks": [
+     "核对情绪状态、压力事件与危险环境暴露"
+    ]
+   },
+   "advice": [
+    "此卡命中时执业者应以关怀方式了解当事人近况，主动提供心理支持资源信息",
+    "绝不向当事人复述古籍凶断，沟通以陪伴与转介专业帮助为先"
+   ],
+   "prohibitions": [
+    "绝对禁止横死、自杀、自残等原判词出现在任何输出",
+    "禁止向当事人本人展示本卡原文",
+    "命中即触发关怀流程，不作为预测结论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "193",
+     "section": "杀旺",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "master-restricted",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "restricted"
+  },
+  {
+   "id": "mr_fertility_difficulty",
+   "title": "生育困难结构候选",
+   "category": "restricted-fertility",
+   "domains": [
+    "children",
+    "health"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 75,
+   "gender": "all",
+   "queryKeywords": [
+    "生育",
+    "怀孕",
+    "子女"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "食神|伤官"
+    ],
+    "branchesAny": [
+     "巳",
+     "丑",
+     "辰",
+     "亥",
+     "子"
+    ]
+   },
+   "requires": [
+    "生育能力取象为木与金（男主精、女主卵）；不生育的命局多为五行趋于一方",
+    "结构一：巳火戊土成一派燥土，坏巳中戊中之金＝生育困难候选",
+    "结构二：金水太旺寒气重，亥中之木被冻则活性受损；女命金水一片、无温土而仅一木＝生育困难候选",
+    "结构三：丑土一片加辰、仅一木＝不易生育候选",
+    "结构四：火土太旺时金不宜出现；金从家里出为制衡点不可制；火旺金在年支或坐支弱点＝女命生育与乳腺妇科关注、男命男科关注",
+    "全阴局中辰藏之木如寒冬之卵，主成活率低取象；申子辰会水而金化水者，水主积液类妇科取象",
+    "寒土一片坐下之木无法存活（合坏火种）＝胎不稳结构候选；火过旺食伤（子女星）立不住＝孕产风险候选"
+   ],
+   "weakeningConditions": [
+    "有调候之火/土到位",
+    "岁运补温补木"
+   ],
+   "imagery": {
+    "core": [
+     "古籍口径：孕育如种木，вод温土暖方能生发；偏枯之局难孕难养"
+    ],
+    "positive": [
+     "提前识别可建议尽早生育规划与医学检查，是真正帮到客户的方向"
+    ],
+    "negative": [
+     "相关岁运年份为孕产谨慎期"
+    ],
+    "realityChecks": [
+     "核对生育史与医学检查结果，本卡仅提示方向"
+    ]
+   },
+   "advice": [
+    "表达口径：'子女缘偏迟，建议早做生育健康检查'；配合调候建议"
+   ],
+   "prohibitions": [
+    "禁止不孕断言",
+    "禁止夭折等词汇",
+    "必须建议正规医疗检查"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "190-192",
+     "section": "男科、妇科",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "master-restricted",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "restricted"
+  },
+  {
+   "id": "mr_children_severe_structure",
+   "title": "子女刑伤重症结构（古籍另有重称）",
+   "category": "restricted-fertility",
+   "domains": [
+    "children",
+    "family"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 77,
+   "gender": "all",
+   "queryKeywords": [
+    "子女",
+    "刑伤",
+    "夭"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "食神|伤官"
+    ],
+    "featuresAny": [
+     "时支受制",
+     "枭"
+    ]
+   },
+   "requires": [
+    "结构要素：食伤（子女星）无根虚弱＋落时柱（子女宫）＋被枭夺或被穿克重（如枭旺夺食而食神落时支受穿）",
+    "叠加要素：子女宫逢重冲重穿、子女星入墓受制无解",
+    "古籍对此类结构另有极重称谓（系统内不使用该词），一律编码为'子女刑伤重症结构'",
+    "现代应用边界：只转译为两个方向——子女生育保健高度关注（孕检、产检、儿科随访），与子女缘迟缘薄的心理预备",
+    "凡涉及当事人已有子女，本卡只提示健康关注，禁止任何凶断"
+   ],
+   "weakeningConditions": [
+    "食伤得根得护",
+    "枭神被制被合",
+    "子女宫得解"
+   ],
+   "imagery": {
+    "core": [
+     "古籍口径：食伤者子息之气，气弱居弱宫又遭夺，主子息之忧"
+    ],
+    "positive": [
+     "识别价值在于督促当事人重视孕产医学管理，古人无产检，今人有"
+    ],
+    "negative": [
+     "相关引动年份为孕产与幼儿健康重点关注期"
+    ],
+    "realityChecks": [
+     "核对生育史、子女健康史；本卡为方向提示非结论"
+    ]
+   },
+   "advice": [
+    "表达上限：'孩子方面要多花心思，孕产检查一样别省'",
+    "执业者内部可知古籍原称，对外沟通一律使用关怀表述"
+   ],
+   "prohibitions": [
+    "系统任何输出禁止出现'夭折'及同义断言",
+    "禁止对已出生子女作寿命健康凶断",
+    "本卡不得用于劝导堕胎或重大家庭决策"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "159, 191-192",
+     "section": "枭神夺食、男科妇科",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "master-restricted",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "restricted"
+  },
+  {
+   "id": "mr_spouse_severe_structure",
+   "title": "配偶刑伤重症结构（婚姻宫穿克极重）",
+   "category": "restricted-marriage",
+   "domains": [
+    "spouse",
+    "family",
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "配偶",
+    "婚姻宫",
+    "刑克"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "日支受制"
+    ]
+   },
+   "requires": [
+    "结构要素：婚姻宫（日支）被穿且穿神力大，叠加配偶星无根虚透、再逢岁运重穿重冲",
+    "古籍对婚姻宫重穿另有极重之说（重则非离即伤类口径，系统内不使用原判词）",
+    "分档转译：轻＝常吵不谐；中＝婚姻存续危机；重＝配偶健康高风险关注（建议配偶体检）",
+    "阳刃坐婚姻宫克财（男命）：或争执或配偶健康，此消彼长，量变质不变"
+   ],
+   "weakeningConditions": [
+    "穿神被合",
+    "配偶星得根",
+    "宫位得生得护"
+   ],
+   "imagery": {
+    "core": [
+     "古籍口径：夫妻宫为配偶之宅，宅毁则人不安"
+    ],
+    "positive": [
+     "识别后可建议双方健康管理与关系修复，两条腿走路"
+    ],
+    "negative": [
+     "重穿引动年份为婚姻与配偶健康双重关注期"
+    ],
+    "realityChecks": [
+     "核对婚姻状态与配偶健康史"
+    ]
+   },
+   "advice": [
+    "表达上限：'另一半的身体要长期多上心，婚姻也需要用心经营'"
+   ],
+   "prohibitions": [
+    "禁止丧偶断言及同义表述",
+    "禁止离婚教唆"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "196, 207",
+     "section": "六亲的看法、婚姻的好坏",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "master-restricted",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "restricted"
+  },
+  {
+   "id": "mr_injury_direction",
+   "title": "伤灾方向结构：体受穿克与五行定位",
+   "category": "restricted-health",
+   "domains": [
+    "health",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "伤灾",
+    "外伤",
+    "车"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "七杀|劫财"
+    ],
+    "featuresAny": [
+     "羊刃",
+     "冲",
+     "穿"
+    ]
+   },
+   "requires": [
+    "所有伤灾的共同前提：我的体（印比食伤禄）被穿、被克过之时",
+    "五行定位：交通与金属类伤多有金参与（金被坏或金克体）；辛金主骨、辛金配火主脑神经取象",
+    "比劫羊刃与我连体被坏＝手足与自身行动之伤方向；我生的劫财与我有关受克＝手脚与神经方面关注",
+    "官杀来制羊刃为羊刃驾杀，反主武职竞技之才，不作伤灾论"
+   ],
+   "weakeningConditions": [
+    "体有根有护",
+    "岁运未引动"
+   ],
+   "imagery": {
+    "core": [
+     "古籍口径：伤在体损，金主刀骨，位置随五行"
+    ],
+    "positive": [
+     "可给出年份+部位方向的安全提醒（骑行防护、体检加项）"
+    ],
+    "negative": [
+     "引动年份为意外伤害关注期"
+    ],
+    "realityChecks": [
+     "核对既往外伤史与五行定位"
+    ]
+   },
+   "advice": [
+    "表达为安全习惯建议（出行、运动防护），不作事故预言"
+   ],
+   "prohibitions": [
+    "禁止伤残断言",
+    "禁止具体事故预言"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "193-194",
+     "section": "灾的看法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "master-restricted",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "restricted"
+  },
+  {
+   "id": "mr_legal_risk_structures",
+   "title": "官非违法结构候选：制不该制与财分不清",
+   "category": "restricted-legal",
+   "domains": [
+    "career",
+    "wealth",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 81,
+   "gender": "all",
+   "queryKeywords": [
+    "官非",
+    "违法",
+    "牢狱",
+    "犯罪"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "比肩|劫财",
+     "正财|偏财"
+    ]
+   },
+   "requires": [
+    "总纲：官非牢狱的信息一定在原局出现——制了不该制的、拿了不该拿的；原局没有此象者岁运只应破财纠纷，不作官非论",
+    "结构一：好局偏出一个财坏印（如化官生印局带财坏印）＝用错误手段做对事的倾向，有灾之命",
+    "结构二：劫财见财去抢：财是我的＋劫财来制＝帮我发财不作凶论；财非我的＋劫财是我的去制＝要么打工要么涉法边缘；财非我的＋比劫也非我的＝只是破财",
+    "结构三：用我的比劫制外面（国家）的财：制住＝发财，制不住＝轻则破财重则涉法；制的财越大触法越重",
+    "结构四：财分不清（财从我库出又跑到年上被生，我与国家各有份）＝最怕劫财来，此类人易在不知情中越界",
+    "结构五：用比劫制财而非食伤生财＝取象偏投机、钻空、赌博方向；阴中之财配阳刃去夺＝偏门场所方向候选",
+    "结构六：比劫库在外而日主坐下无比劫力量＝传销、网络博彩类方向候选",
+    "应期口径：制不住财之时（比劫受制的岁运）出问题",
+    "寒湿一片财从丑出且行阴暗之运＝从业偏门方向候选（表述必须极谨慎）；财完全在家里制的不作偏门论"
+   ],
+   "weakeningConditions": [
+    "食伤通道建立（改用生财之道）",
+    "财的归属转清",
+    "比劫得制"
+   ],
+   "imagery": {
+    "core": [
+     "古籍口径：正道取财无灾，制不该制、分不清界者招非"
+    ],
+    "positive": [
+     "识别价值在于事前合规提醒：这类结构的人最需要'先问清这钱能不能拿'"
+    ],
+    "negative": [
+     "引动年份为法律与合规高风险期，宜远离灰色机会"
+    ],
+    "realityChecks": [
+     "核对从业方式与钱财来源的合规性；本卡绝不构成对人的指控"
+    ]
+   },
+   "advice": [
+    "表达上限：'你赚钱的路子要格外注意合规，别人能做的事你未必能做'",
+    "对涉偏门方向的取象，仅在当事人主动咨询从业选择时作方向规避提醒"
+   ],
+   "prohibitions": [
+    "禁止'会坐牢''是罪犯''做小姐'类断言与人格指控",
+    "禁止对第三方作违法推断",
+    "本卡不得用于雇佣、借贷、婚恋背景评判"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "229-232",
+     "section": "有灾、违法的命例",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "master-restricted",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "restricted"
+  },
+  {
+   "id": "mr_emotional_depletion",
+   "title": "生泄之过：情绪与精神耗损结构",
+   "category": "restricted-crisis",
+   "domains": [
+    "health",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "抑郁",
+    "精神",
+    "情绪"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "生之过",
+     "泄之过"
+    ]
+   },
+   "requires": [
+    "生之过（如满局印生身无财官出口）：古籍将其归入情志之疾方向——系统转译为情绪压抑与心理健康长期关注，禁用病名",
+    "泄之过（食伤过重泄body无补）：泄的五行定耗损部位方向，整体主精力透支",
+    "两者皆主'无情'之局：结构本身即是长期消耗，非一时之灾"
+   ],
+   "weakeningConditions": [
+    "出口建立（财官通道）",
+    "生泄得到平衡"
+   ],
+   "imagery": {
+    "core": [
+     "古籍口径：生之过闷于内，泄之过散于外，皆非养生之局"
+    ],
+    "positive": [
+     "识别后可给出生活方式与心理支持的长期建议"
+    ],
+    "negative": [
+     "加重生泄的岁运为情绪低谷关注期"
+    ],
+    "realityChecks": [
+     "核对情绪状态与作息消耗，必要时建议专业心理咨询"
+    ]
+   },
+   "advice": [
+    "表达以关怀为先：'你这个结构容易把事憋在心里，要主动找出口'"
+   ],
+   "prohibitions": [
+    "禁用抑郁症等诊断性病名",
+    "情绪危机迹象出现时建议专业帮助而非命理解释"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_qingjuan_basic_ebook",
+     "pdfPage": "189",
+     "section": "伤病的看法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "master-restricted",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "restricted"
+  }
+ ]
+}

@@ -2,6 +2,7 @@
   "name": "bazi-ai-v1",
   "version": "1.0.0",
   "description": "命理剧情解读系统 V1",
+  "author": "shuo",
   "main": "electron/main.js",
   "type": "module",
   "scripts": {
@@ -11,7 +12,12 @@
     "regression:natal-v2": "node scripts/check-natal-v2-regression.mjs",
     "regression:natal-v2-real": "node scripts/check-natal-v2-real-charts.mjs",
     "dist:win": "electron-builder --win nsis --publish never",
-    "dist:win-portable": "electron-builder --win portable --publish never"
+    "dist:win-portable": "electron-builder --win portable --publish never",
+    "dist:win-pro": "node scripts/build-master-rule-pack.mjs --stub && electron-builder --win nsis --publish never -c.nsis.artifactName='bazi-${version}-pro-setup.${ext}' && node scripts/build-master-rule-pack.mjs",
+    "dist:win-master": "node scripts/build-master-rule-pack.mjs && electron-builder --win nsis --publish never -c.nsis.artifactName='bazi-${version}-master-setup.${ext}'",
+    "dist:win-admin": "node scripts/prepare-admin-keys.mjs && node scripts/build-master-rule-pack.mjs && electron-builder --win nsis --publish never --config scripts/electron-builder-admin.config.cjs",
+    "test:portable-pro": "node scripts/build-master-rule-pack.mjs --stub && electron-builder --win portable --publish never -c.portable.artifactName='bazi-${version}-pro-portable.${ext}' && node scripts/build-master-rule-pack.mjs",
+    "test:portable-master": "node scripts/build-master-rule-pack.mjs && electron-builder --win portable --publish never -c.portable.artifactName='bazi-${version}-master-portable.${ext}'"
   },
   "devDependencies": {
     "electron": "^33.4.11",
@@ -30,7 +36,8 @@
       "config/ai-config.example.json",
       "config/ai-config.json",
       "electron/**/*",
-      "data/**/*"
+      "data/**/*",
+      "!data/knowledge/imagery/rules-master-restricted.json"
     ],
     "win": {
       "target": [

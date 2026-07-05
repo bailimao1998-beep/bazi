@@ -1,0 +1,40 @@
+/*
+ * 全局许可状态：激活成功后记录当前档位与载荷，
+ * 供 AI 门禁（pro+）与高风险内容门禁（master）查询。
+ */
+const state = { payload: null };
+
+export function setActiveLicense(payload) {
+  state.payload = payload ?? null;
+}
+
+export function getActiveLicense() {
+  return state.payload;
+}
+
+export function getLicenseTier() {
+  return state.payload?.tier ?? "basic";
+}
+
+export function canUseAi() {
+  return ["pro", "master"].includes(getLicenseTier());
+}
+
+export function isMaster() {
+  return getLicenseTier() === "master";
+}
+
+export function getMasterContentKey() {
+  return state.payload?.mk ?? null;
+}
+
+// 共享AI Key授权：签发时勾选"允许使用我的共享Key"才会在码里携带 sk（解密钥匙）。
+export function getSharedAiKeyGrant() {
+  return state.payload?.sk ?? null;
+}
+
+export const TIER_LABELS = {
+  basic: "基础版",
+  pro: "专业版",
+  master: "主控版",
+};

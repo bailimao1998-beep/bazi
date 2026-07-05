@@ -15,3 +15,7 @@ __pycache__/
 .bazi-patch-backups/
 .bazi-patch-state/
 config/activation-private-key.json
+config/master-content-key.json
+config/activation-admin-keys.json
+config/shared-api-key.json
+config/shared-api-key-content-key.json

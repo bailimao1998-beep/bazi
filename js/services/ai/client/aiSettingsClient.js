@@ -1,3 +1,5 @@
+import { getCachedSharedAiKey, hasSharedAiKeyGrant } from "../../activation/sharedApiKey.js";
+
 const storageKey = "fortune-ai-settings";
 const defaultSettings = {
   provider: "mock",
@@ -15,10 +17,10 @@ export async function loadRuntimeAiSettings() {
     const response = await fetch("/config/ai-config.json", { cache: "no-store" });
     if (!response.ok) return null;
     const config = await response.json();
+    // 配置文件不再要求携带Key：无Key时仅提供 endpoint/model 缺省（Key走自备或共享授权）。
     const apiKey = String(config?.deepseek?.apiKey ?? config?.apiKey ?? "").trim();
-    if (!apiKey) return null;
     runtimeAiSettings = normalizeSettings({
-      enabled: true,
+      enabled: Boolean(apiKey),
       provider: "deepseek",
       deepseek: {
         apiKey,
@@ -32,9 +34,54 @@ export async function loadRuntimeAiSettings() {
   }
 }
 
+/*
+ * Key 解析优先级：配置文件Key（遗留兼容） > 用户自备Key（本地存储） > 共享Key（激活码sk授权）。
+ */
+function resolveBaseSettings() {
+  const stored = normalizeSettings(readStoredSettings());
+  if (!runtimeAiSettings) {
+    return { settings: stored, source: stored.deepseek.apiKey ? "own" : "none" };
+  }
+  if (runtimeAiSettings.deepseek.apiKey) {
+    return { settings: runtimeAiSettings, source: "config" };
+  }
+  if (stored.deepseek.apiKey) {
+    // 运行时配置只提供endpoint/model缺省，Key来自用户本地存储
+    return {
+      settings: normalizeSettings({
+        provider: "deepseek",
+        enabled: true,
+        deepseek: {
+          apiKey: stored.deepseek.apiKey,
+          endpoint: runtimeAiSettings.deepseek.endpoint,
+          model: runtimeAiSettings.deepseek.model,
+        },
+      }),
+      source: "own",
+    };
+  }
+  return { settings: runtimeAiSettings, source: "none" };
+}
+
 export function readAiSettings({ includeSecret = false } = {}) {
-  const settings = normalizeSettings(runtimeAiSettings ?? readStoredSettings());
-  return includeSecret ? settings : publicSettings(settings);
+  const { settings, source } = resolveBaseSettings();
+  let resolved = settings;
+  let keySource = source;
+
+  if (!resolved.deepseek.apiKey) {
+    const sharedKey = getCachedSharedAiKey();
+    if (sharedKey) {
+      resolved = normalizeSettings({
+        provider: "deepseek",
+        enabled: true,
+        deepseek: { ...settings.deepseek, apiKey: sharedKey },
+      });
+      keySource = "shared";
+    }
+  }
+
+  const result = includeSecret ? resolved : publicSettings(resolved);
+  return { ...result, keySource, sharedGrant: hasSharedAiKeyGrant() };
 }
 
 export function saveAiSettings(input = {}) {

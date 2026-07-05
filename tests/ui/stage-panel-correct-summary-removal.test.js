@@ -33,9 +33,10 @@ const quickSource =
 test(
   "阶段页继续渲染详细证据",
   () => {
+    // 允许携带 rulePack 第三参：知识库规则依据并入详细证据区
     assert.match(
       source,
-      /\$\{\s*renderStageEvidenceDetails\(\s*model\s*,\s*evidencePack\s*\)\s*\}/,
+      /\$\{\s*renderStageEvidenceDetails\(\s*model\s*,\s*evidencePack\s*(?:,\s*rulePack\s*)?\)\s*\}/,
     );
 
     assert.match(

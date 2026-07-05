@@ -1,4 +1,5 @@
 import { buildNatalEvidencePack } from "../../domain/shared/evidence/evidencePackBuilder.js";
+import { buildImageryRulePack } from "../../domain/shared/imagery/buildImageryRulePack.js";
 import {
   buildNatalMasterSummary as buildLegacyNatalMasterSummary,
 } from "../../domain/natal/summary/masterSummaryEngine.js";
@@ -200,6 +201,7 @@ export function renderNatalImagePanel(
     ${renderNatalIntegratedReport(
       report,
       context,
+      buildNatalKnowledgeRules(report),
     )}
 
     ${renderNatalHitListDisplay(
@@ -605,10 +607,13 @@ function resolveNatalMasterSummary(
 function renderNatalIntegratedReport(
   report = {},
   context = {},
+  knowledgeRules = [],
 ) {
   const domains =
-    buildNatalDomainCards(
-      report,
+    mergeKnowledgeIntoDomainCards(
+      buildNatalDomainCards(report),
+      knowledgeRules,
+      context.masterHits,
     );
 
   const summary =
@@ -652,6 +657,16 @@ function renderNatalIntegratedReport(
       1,
     );
 
+  const keyImageryText =
+    cleanCardText(
+      knowledgeRules
+        .slice(0, 3)
+        .map((rule) => rule.title)
+        .filter(Boolean)
+        .join("；"),
+      1,
+    );
+
   const overviewPoints = [
     {
       label:
@@ -667,6 +682,14 @@ function renderNatalIntegratedReport(
 
       text:
         tensionText,
+    },
+
+    {
+      label:
+        "主线取象",
+
+      text:
+        keyImageryText,
     },
 
     {
@@ -1125,6 +1148,7 @@ function renderNatalDomainCard(
             `
             : ""
         }
+        ${renderDomainKbHits(domain)}
       </div>
 
       <button
@@ -1982,6 +2006,58 @@ function buildNatalDomainCards(report = {}) {
 }
 
 export function buildNatalHitList(report = {}) {
+  return mergeKnowledgeIntoHitList(
+    buildNatalHitListBase(report),
+    buildNatalKnowledgeRules(report),
+    report,
+  );
+}
+
+/*
+ * 取象索引升级：知识库确定性命中并入索引行，
+ * 与旧引擎命中同表展示（类目：知识库取象）。
+ */
+function mergeKnowledgeIntoHitList(base, knowledgeRules = [], report = {}) {
+  if (!knowledgeRules.length) return base;
+  const existingIds = new Set(base.all.map((row) => row.id ?? row.title));
+
+  const kbRows = knowledgeRules
+    .filter((rule) => !existingIds.has(rule.id))
+    .map((rule) => normalizeHitRow({
+      id: rule.id,
+      title: rule.title,
+      type: rule.category || "结构象",
+      category: "知识库取象",
+      status: rule.certainty === "structurally_supported" ? "confirmed" : "conditional",
+      importance: Number(rule.priority) >= 80 ? "high" : "medium",
+      evidence: compact(rule.triggerEvidence),
+      image: compact(rule.imagery?.core),
+      domains: compact(rule.domains),
+      supports: compact(rule.domains),
+      confidence: rule.certainty === "structurally_supported" ? "high" : "medium",
+      conditions: compact(rule.requires),
+      counterEvidence: compact(rule.weakeningConditions),
+    }, report));
+
+  if (!kbRows.length) return base;
+
+  return {
+    ...base,
+    all: [...base.all, ...kbRows],
+    featured: [
+      ...base.featured,
+      ...kbRows.filter((row) => row.status === "confirmed").slice(0, 4),
+    ],
+    confirmed: [...base.confirmed, ...kbRows.filter((row) => row.status === "confirmed")],
+    conditional: [...base.conditional, ...kbRows.filter((row) => row.status === "conditional")],
+    byCategory: {
+      ...base.byCategory,
+      知识库取象: kbRows,
+    },
+  };
+}
+
+function buildNatalHitListBase(report = {}) {
   if (report.hitList?.all) {
     const all = report.hitList.all.map((item) => normalizeHitRow(item, report));
     return {
@@ -4206,6 +4282,123 @@ function display(value) {
       humanizeText(value),
     ),
   );
+}
+
+const NATAL_KNOWLEDGE_CERTAINTY_LABEL = {
+  structurally_supported: "结构支持",
+  conditional: "条件成立",
+  tendency: "倾向参考",
+};
+
+// KB规则domain → 十二领域key 映射（KB与领域引擎的领域词表不完全一致）
+const KB_DOMAIN_TO_TWELVE = {
+  self: ["self"],
+  career: ["career"],
+  wealth: ["wealth"],
+  children: ["children"],
+  parents: ["parents"],
+  family: ["parents", "siblings"],
+  siblings: ["siblings"],
+  relationship: ["spouse"],
+  spouse: ["spouse"],
+  health: ["health"],
+  learning: ["self"],
+  friends: ["friends"],
+};
+
+const natalKnowledgeRulesCache = new WeakMap();
+
+/*
+ * 原局知识库确定性命中（与AI/聊天同一匹配器），
+ * 供总批要点、十二领域详解与取象索引融合使用；按报告实例缓存。
+ */
+function buildNatalKnowledgeRules(report) {
+  if (!report || typeof report !== "object") return [];
+  if (natalKnowledgeRulesCache.has(report)) return natalKnowledgeRulesCache.get(report);
+
+  let rules = [];
+  try {
+    const pack = buildImageryRulePack({
+      question: "原局综合取象命中",
+      plan: {
+        isBaziQuestion: true,
+        timeScope: "natal",
+        answerDepth: "deep",
+        domainKeys: [
+          "self", "career", "wealth", "spouse",
+          "children", "parents", "health", "learning",
+        ],
+        limits: { imageryRules: 16, methodologyRules: 8 },
+      },
+      natalImageReport: report,
+      selectedImagery: { role: "reference_only", natal: [] },
+    });
+    rules = pack?.matchedRules ?? [];
+  } catch {
+    rules = [];
+  }
+  natalKnowledgeRulesCache.set(report, rules);
+  return rules;
+}
+
+function kbRuleTwelveKeys(rule) {
+  const keys = new Set();
+  for (const domain of Array.isArray(rule?.domains) ? rule.domains : []) {
+    for (const key of KB_DOMAIN_TO_TWELVE[domain] ?? []) keys.add(key);
+  }
+  return keys;
+}
+
+/*
+ * 把知识库命中与master高风险命中按领域并入十二领域卡。
+ */
+function mergeKnowledgeIntoDomainCards(domains, knowledgeRules = [], masterHits = []) {
+  for (const domain of domains) {
+    const key = domain.key;
+    domain.kbHits = knowledgeRules
+      .filter((rule) => kbRuleTwelveKeys(rule).has(key))
+      .slice(0, 3);
+    domain.masterKbHits = (Array.isArray(masterHits) ? masterHits : [])
+      .filter((rule) => kbRuleTwelveKeys(rule).has(key))
+      .slice(0, 2);
+  }
+  return domains;
+}
+
+function renderDomainKbHits(domain = {}) {
+  const hits = Array.isArray(domain.kbHits) ? domain.kbHits : [];
+  const masterHits = Array.isArray(domain.masterKbHits) ? domain.masterKbHits : [];
+  if (!hits.length && !masterHits.length) return "";
+
+  return `
+    ${hits.length ? `
+      <section class="natal-domain-info-row is-kb-hits">
+        <span class="natal-domain-row-label">知识库取象</span>
+        <ul class="natal-domain-kb-list">
+          ${hits.map((rule) => `
+            <li class="${rule.riskTier === "caution" ? "is-caution" : ""}">
+              <b>${display(rule.title ?? "")}</b>
+              <em>${display(NATAL_KNOWLEDGE_CERTAINTY_LABEL[rule.certainty] ?? "参考")}</em>
+              ${Array.isArray(rule.imagery?.core) && rule.imagery.core.length
+                ? `<p>${display(rule.imagery.core[0])}</p>` : ""}
+            </li>
+          `).join("")}
+        </ul>
+      </section>` : ""}
+    ${masterHits.length ? `
+      <section class="natal-domain-info-row is-master-kb-hits">
+        <span class="natal-domain-row-label">高风险内参</span>
+        <ul class="natal-domain-kb-list is-master">
+          ${masterHits.map((rule) => `
+            <li>
+              <b>${display(rule.title ?? "")}</b>
+              ${Array.isArray(rule.advice) && rule.advice.length
+                ? `<p>${display(rule.advice[0])}</p>` : ""}
+            </li>
+          `).join("")}
+        </ul>
+      </section>` : ""}
+  `;
 }
 
 function confidenceLabel(value) {

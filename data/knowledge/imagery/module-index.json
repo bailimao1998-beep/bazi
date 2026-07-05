@@ -20,7 +20,11 @@
     "rules-qingjuan-basic.json",
     "rules-qingjuan-method.json",
     "rules-qingjuan-ten-gods.json",
-    "rules-qingjuan-domains.json"
+    "rules-qingjuan-domains.json",
+    "rules-qingjuan-imagery-stems.json",
+    "rules-qingjuan-imagery-branches.json",
+    "rules-qingjuan-ten-gods-meanings.json",
+    "rules-qingjuan-foundation.json"
   ],
   "modules": [
     {
@@ -142,6 +146,30 @@
       "label": "清娟体系·领域断法",
       "file": "rules-qingjuan-domains.json",
       "activeRuleCount": 13
+    },
+    {
+      "id": "qingjuan-imagery-stems",
+      "label": "清娟体系·十天干类象",
+      "file": "rules-qingjuan-imagery-stems.json",
+      "activeRuleCount": 11
+    },
+    {
+      "id": "qingjuan-imagery-branches",
+      "label": "清娟体系·地支类象与六合物象",
+      "file": "rules-qingjuan-imagery-branches.json",
+      "activeRuleCount": 20
+    },
+    {
+      "id": "qingjuan-ten-gods-meanings",
+      "label": "清娟体系·十神含义与关系",
+      "file": "rules-qingjuan-ten-gods-meanings.json",
+      "activeRuleCount": 11
+    },
+    {
+      "id": "qingjuan-foundation",
+      "label": "清娟体系·算命基础与寻根基",
+      "file": "rules-qingjuan-foundation.json",
+      "activeRuleCount": 4
     }
   ],
   "totalActiveRules": 365,

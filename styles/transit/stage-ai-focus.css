@@ -172,6 +172,8 @@
   content: "";
   position: absolute;
   right: 20px;
+  top: 50%;
+  margin-top: -9px;
   width: 17px;
   height: 17px;
   border: 2px solid rgba(255, 255, 255, 0.42);

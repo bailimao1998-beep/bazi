@@ -302,7 +302,27 @@ function settleTransitScrollPositions(
         Math.max(0, Math.round(Number(previous[type]))),
       );
     }
+
+    /*
+     * 兜底：切换大运会整批重建流年/流月行，恢复旧 scrollLeft 后
+     * 选中卡片可能已不在可视区（这就是"选中的没有居中"的来源）。
+     * 只要选中卡片不完整可见，就重新居中该行；手动滚动且选中仍可见时不打扰。
+     */
+    if (!isActiveTransitCardVisible(list)) {
+      centerActiveTransitCard(list);
+    }
   });
+}
+
+function isActiveTransitCardVisible(list) {
+  const activeCard = list?.querySelector(".transit-select-card.is-active");
+  if (!activeCard) return true;
+
+  const listRect = list.getBoundingClientRect();
+  const cardRect = activeCard.getBoundingClientRect();
+  if (listRect.width <= 0) return true;
+
+  return cardRect.left >= listRect.left - 1 && cardRect.right <= listRect.right + 1;
 }
 
 function centerActiveTransitCard(list) {

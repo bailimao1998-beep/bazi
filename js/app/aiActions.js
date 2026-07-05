@@ -5,6 +5,7 @@ import { buildNatalAiPrompt } from "../services/ai/natal/buildNatalAiPrompt.js";
 import { buildYearAiPrompt } from "../services/ai/transit/buildYearAiPrompt.js";
 import { generateWithDeepSeek } from "../services/ai/client/deepseekClient.js?v=20260613b";
 import { generateStageAiReport } from "../services/ai/transit/stageAiReportService.js";
+import { repairTruncatedJson } from "../services/ai/contracts/stageAiReportContract.js";
 import {
   guardNatalAiContent,
 } from "../services/ai/natal/natalAiContentGuard.js";
@@ -12,9 +13,17 @@ import {
   normalizeNatalAiReport,
   validateNatalAiReport,
 } from "../services/ai/natal/natalAiReportContract.js";
+import { canUseAi } from "../services/activation/licenseState.js";
+
+const AI_TIER_MESSAGE = "当前档位为基础版，不包含 AI 解读功能；如需开通请联系主控者升级为专业版。";
 
 export function createAiActions({ store, renderBaseOnly }) {
   async function generateNatalAiNarrative() {
+    if (!canUseAi()) {
+      store.natalAiState = { loading: false, text: "", error: AI_TIER_MESSAGE };
+      renderBaseOnly();
+      return;
+    }
     const previousStructured =
       store.natalAiState
         ?.structured ??
@@ -159,6 +168,11 @@ export function createAiActions({ store, renderBaseOnly }) {
   }
 
 async function generateLuckAiNarrative() {
+    if (!canUseAi()) {
+      store.luckAiState = { loading: false, text: "", error: AI_TIER_MESSAGE };
+      renderBaseOnly();
+      return;
+    }
     const previousStructured = store.luckAiState?.structured ?? null;
     store.luckAiState = {
       loading: true,
@@ -210,6 +224,11 @@ async function generateLuckAiNarrative() {
   }
 
   async function generateYearAiNarrative() {
+    if (!canUseAi()) {
+      store.yearAiState = { loading: false, text: "", error: AI_TIER_MESSAGE };
+      renderBaseOnly();
+      return;
+    }
     const generationId = ++store.yearAiGenerationId;
     const targetYear = store.state?.yearImageReport?.yearItem?.year;
     store.yearAiState = { loading: true, text: "", error: "", warnings: [] };
@@ -317,6 +336,11 @@ async function generateLuckAiNarrative() {
   }
 
   async function generateMonthAiNarrative() {
+    if (!canUseAi()) {
+      store.monthAiState = { loading: false, text: "", error: AI_TIER_MESSAGE };
+      renderBaseOnly();
+      return;
+    }
     store.monthAiState = { loading: true, text: "", error: "", warnings: [] };
     renderBaseOnly();
     try {
@@ -1064,6 +1088,7 @@ function parseJsonObject(
       )
       .trim();
 
+  const jsonStart = raw.indexOf("{");
   const candidates =
     uniqueText([
       raw,
@@ -1071,6 +1096,9 @@ function parseJsonObject(
       extractFirstJsonObject(
         raw,
       ),
+
+      // 截断修复候选：输出被截断时丢弃残缺尾部并闭合括号
+      (jsonStart >= 0 && repairTruncatedJson(raw.slice(jsonStart))) || "",
     ]);
 
   for (

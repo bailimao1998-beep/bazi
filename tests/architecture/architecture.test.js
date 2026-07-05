@@ -120,6 +120,8 @@ test("package metadata points at the static Electron shell", () => {
     "config/ai-config.json",
     "electron/**/*",
     "data/**/*",
+    // 受限规则明文源不进安装包，只随 js/generated/masterRulePack.js 密文分发。
+    "!data/knowledge/imagery/rules-master-restricted.json",
   ]);
   assert.equal(packageJson.build.files.some((item) => item.startsWith("server")), false);
   assert.equal(packageJson.build.files.some((item) => item.startsWith("desktop")), false);
@@ -515,7 +517,9 @@ test("electron main serves index.html statically without desktop/server imports"
   assert.doesNotMatch(electronMain, /filePath\.startsWith\(rootDir\)/);
   assert.match(electronMain, /nodeIntegration:\s*false/);
   assert.match(electronMain, /contextIsolation:\s*true/);
-  assert.doesNotMatch(electronMain, /createAppServer|desktop|preload|server\/server|\/api\//);
+  // preload.cjs 仅用于暴露机器码（激活机器绑定），不属于旧后端残留。
+  assert.match(electronMain, /preload\.cjs/);
+  assert.doesNotMatch(electronMain, /createAppServer|desktop|server\/server|\/api\//);
 });
 
 test("frontend AI config and direct DeepSeek call stay in js/services/ai", () => {

@@ -49,14 +49,32 @@ function createStaticServer() {
     });
   });
 
+  /*
+   * 固定端口：localStorage 按"地址+端口"隔离，随机端口会导致
+   * 激活码与AI设置每次启动丢失。从固定端口起逐个尝试，全被占用才回退随机。
+   */
+  const preferredPorts = [17893, 17894, 17895, 17896, 0];
+
   return new Promise((resolve) => {
-    server.listen(0, "127.0.0.1", () => {
-      const address = server.address();
-      resolve({
-        server,
-        url: `http://127.0.0.1:${address.port}/index.html`
+    const tryListen = (index) => {
+      const port = preferredPorts[index];
+      server.once("error", (error) => {
+        if (error.code === "EADDRINUSE" && index + 1 < preferredPorts.length) {
+          tryListen(index + 1);
+        } else {
+          throw error;
+        }
       });
-    });
+      server.listen(port, "127.0.0.1", () => {
+        server.removeAllListeners("error");
+        const address = server.address();
+        resolve({
+          server,
+          url: `http://127.0.0.1:${address.port}/index.html`
+        });
+      });
+    };
+    tryListen(0);
   });
 }
 
@@ -75,7 +93,9 @@ async function createWindow() {
     backgroundColor: "#fffdf8",
     webPreferences: {
       contextIsolation: true,
-      nodeIntegration: false
+      nodeIntegration: false,
+      sandbox: false,
+      preload: path.join(__dirname, "preload.cjs")
     }
   });
 

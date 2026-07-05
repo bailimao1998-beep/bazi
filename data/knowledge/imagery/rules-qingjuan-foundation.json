@@ -1,0 +1,145 @@
+{
+  "version": "qingjuan-foundation-v1",
+  "module": "qingjuan-foundation",
+  "rules": [
+    {
+      "id": "qjf_relative_self",
+      "title": "算命基础：'我'是相对的，先找体",
+      "category": "methodology",
+      "domains": ["self", "career", "wealth"],
+      "scopes": ["natal"],
+      "ruleLevel": "A",
+      "certainty": "structurally_supported",
+      "priority": 83,
+      "gender": "all",
+      "queryKeywords": ["我克者为财", "体", "做功"],
+      "trigger": { "featuresAny": ["体", "做功", "取财官"] },
+      "requires": [
+        "八字里'我克者为财'的'我'不限于日主：印、比劫、食伤、禄皆可为'我'，看命主实际用什么做功",
+        "解盘先在八字里找出'体'，有什么样的体才能做什么样的事",
+        "有食神做功时，对食神而言财就是日主的官杀；所制皆为财，区别只在级别——制杀为高层次（用食伤制杀者事业与所接触人群层次偏高），制财相对低",
+        "刑冲克破穿是人生的一种状态：碰撞时可能彼此强化也可能彼此削弱"
+      ],
+      "weakeningConditions": ["体被破坏后做功主体转移"],
+      "imagery": {
+        "core": ["先定谁在干活，再论干的是什么活"],
+        "positive": ["体清晰者一眼可见人生主线"],
+        "negative": ["误把日主当唯一的'我'会看错做功"],
+        "realityChecks": ["核对实际谋生方式与体的对应"]
+      },
+      "advice": ["每盘先答'体是谁'再展开"],
+      "prohibitions": ["不脱离体谈财官得失"],
+      "sourceRefs": [{ "sourceId": "yang_qingjuan_basic_ebook", "pdfPage": "217-218", "section": "算命的基础", "verificationStatus": "confirmed" }],
+      "module": "qingjuan-foundation",
+      "verificationStatus": "confirmed",
+      "researchOnly": false,
+      "allowInUserAnswer": true,
+      "riskTier": "safe"
+    },
+    {
+      "id": "qjf_achievement_by_strength",
+      "title": "成就大小看实力，不看做功名目",
+      "category": "methodology",
+      "domains": ["career", "wealth", "self"],
+      "scopes": ["natal"],
+      "ruleLevel": "B",
+      "certainty": "structurally_supported",
+      "priority": 78,
+      "gender": "all",
+      "queryKeywords": ["成就", "层次", "大官"],
+      "trigger": { "featuresAny": ["格局", "做功", "制杀"] },
+      "requires": [
+        "食神制杀不必然大成、化杀生印不必然大名、劫财制财不必然贫困——成就大小与做功名目无直接关系",
+        "决定成就的是双方实力：制住杀不等于大官，还要把杀的大小、力量、宫位一并放进去衡量",
+        "比劫制财的命里也有当官吃皇粮的，此类官多为亲力亲为爱搭把手的类型",
+        "单一化杀生印、单一食伤生财这类干净的好格局很少见，普通命格居多；找格局先查有无反局悖格再定命"
+      ],
+      "weakeningConditions": ["实力评估随岁运变化"],
+      "imagery": {
+        "core": ["名目相同的格局，实力不同则命运档次不同"],
+        "positive": ["实力评估让断语有分寸"],
+        "negative": ["只认格局名目会高估或低估命主"],
+        "realityChecks": ["以现实成就校准力量评估"]
+      },
+      "advice": ["断层次时把力量宫位放在格局名目之前"],
+      "prohibitions": ["不以格局名目直接许诺富贵"],
+      "sourceRefs": [{ "sourceId": "yang_qingjuan_basic_ebook", "pdfPage": "218", "section": "算命的基础", "verificationStatus": "confirmed" }],
+      "module": "qingjuan-foundation",
+      "verificationStatus": "confirmed",
+      "researchOnly": false,
+      "allowInUserAnswer": true,
+      "riskTier": "safe"
+    },
+    {
+      "id": "qjf_fanju_beige",
+      "title": "反局与悖格：做功之体被坏",
+      "category": "structure",
+      "domains": ["career", "self", "health", "family"],
+      "scopes": ["natal", "luck", "year"],
+      "ruleLevel": "B",
+      "certainty": "conditional",
+      "priority": 77,
+      "gender": "all",
+      "queryKeywords": ["反局", "悖格", "格局被破"],
+      "trigger": { "tenGodsAny": ["七杀", "食神", "偏印", "正印"] },
+      "requires": [
+        "反局：化杀生印又去制杀＝反局，或一格两用",
+        "悖格：食神制杀本是克制威胁日主的凶神，若枭来夺食使制杀之体减力或坏掉＝悖格",
+        "化杀生印被坏印：印易出问题——印在家里被坏首先应在家与我，从父母宫出来落此则父母方向有忧（关怀口径）",
+        "化杀之印坏了、化不了杀或化杀能力降低＝悖格：不只破财，严重年份连工作都难做；杀是国家的＝官非方向提示，杀是自己的＝此时开店问事业必受阻",
+        "悖格应在事业与身体两面，事业更突出（做事的格局被破坏）"
+      ],
+      "weakeningConditions": ["坏体之神被制被合", "岁运恢复做功链"],
+      "imagery": {
+        "core": ["格局的命门在做功之体：体坏则格悖"],
+        "positive": ["识别悖格可提前劝缓重大动作"],
+        "negative": ["悖格引动年份事业身体双重承压"],
+        "realityChecks": ["核对事业受阻年份与体被坏的对应"]
+      },
+      "advice": ["格局判断三步：立格、查反局、查悖格"],
+      "prohibitions": ["官非父母类仅作提示"],
+      "sourceRefs": [{ "sourceId": "yang_qingjuan_basic_ebook", "pdfPage": "218", "section": "反局悖格与悖禄的区别", "verificationStatus": "confirmed" }],
+      "module": "qingjuan-foundation",
+      "verificationStatus": "confirmed",
+      "researchOnly": false,
+      "allowInUserAnswer": true,
+      "riskTier": "caution"
+    },
+    {
+      "id": "qjf_root_qi_table",
+      "title": "十天干根基表与根气之别",
+      "category": "methodology",
+      "domains": ["self"],
+      "scopes": ["natal"],
+      "ruleLevel": "A",
+      "certainty": "structurally_supported",
+      "priority": 82,
+      "gender": "all",
+      "queryKeywords": ["根基", "根气", "余气", "禄"],
+      "trigger": { "featuresAny": ["根气", "通根", "根基"] },
+      "requires": [
+        "根基表：甲乙木在寅卯辰未；丙丁火在巳午未戌；戊己土在巳午未戌（辰丑勉强算）；庚辛金在申酉戌丑；壬癸水在亥子辰丑",
+        "寻根基首选自己的禄和比劫为根；天干透神旺衰看从哪个地方出来，根的力量大于气或库",
+        "根与气之别：根是本五行、气是本五行余气（所有气都在四墓库），根旺于余气——如甲坐辰只算有一点根、更多是气",
+        "亲疏顺位：天干与地支最亲是禄（自己的手脚身体），其次羊刃，再次本库与余气库，另有长生；如甲：禄寅、刃卯、长生亥、本库未、余气库辰",
+        "并见取近：地支寅卯并见时都与甲有关但寅最亲（亲兄弟与表兄弟之别）；辰未两库并见时乙从哪里出看配置",
+        "判旺看主体：乙亥柱乙坐亥（亥藏甲）乙有根，但这是水旺不是木旺——根的旺弱由配置决定"
+      ],
+      "weakeningConditions": ["根支受冲穿刑合"],
+      "imagery": {
+        "core": ["根基决定透神的成色，禄刃库生亲疏有序"],
+        "positive": ["按亲疏顺位定根可精确评估承载"],
+        "negative": ["把余气当强根会高估力量"],
+        "realityChecks": ["与旺衰引擎打分互相校核"]
+      },
+      "advice": ["寻根基按禄刃库生的顺位查"],
+      "prohibitions": ["不以余气充强根下结论"],
+      "sourceRefs": [{ "sourceId": "yang_qingjuan_basic_ebook", "pdfPage": "224", "section": "十天干的根基", "verificationStatus": "confirmed" }],
+      "module": "qingjuan-foundation",
+      "verificationStatus": "confirmed",
+      "researchOnly": false,
+      "allowInUserAnswer": true,
+      "riskTier": "safe"
+    }
+  ]
+}

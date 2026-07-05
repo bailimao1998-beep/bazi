@@ -32,7 +32,7 @@ export async function generateStageAiReport({
     throw error;
   }
 
-  const rawText = String(result?.text || "").trim();
+  let rawText = String(result?.text || "").trim();
   attempts.push({
     attempt: 1,
     finishReason: result?.finishReason ?? null,
@@ -44,8 +44,43 @@ export async function generateStageAiReport({
     throw new Error("AI未返回任何内容。");
   }
 
+  /*
+   * 首轮解析失败（多为截断或格式跑偏）时自动纠错重试一次，
+   * 用户无感；重试仍失败才走友好兜底，不把原始JSON甩给用户。
+   */
+  let parsedReport = null;
+  let parseError = null;
   try {
-    const parsed = parseStageAiReport(rawText);
+    parsedReport = parseStageAiReport(rawText);
+  } catch (error) {
+    parseError = error;
+  }
+
+  if (!parsedReport) {
+    try {
+      const retryResult = await generate({
+        settings,
+        prompt: buildRetryPrompt(prompt, [parseError?.message || "JSON无法解析"], stage),
+      });
+      const retryText = String(retryResult?.text || "").trim();
+      attempts.push({
+        attempt: 2,
+        finishReason: retryResult?.finishReason ?? null,
+        textLength: retryText.length,
+        usable: null,
+        autoRetry: true,
+      });
+      parsedReport = parseStageAiReport(retryText);
+      rawText = retryText;
+      result = retryResult;
+    } catch (retryError) {
+      parseError = retryError;
+    }
+  }
+
+  try {
+    if (!parsedReport) throw parseError ?? new Error("AI返回内容不是有效JSON对象。");
+    const parsed = parsedReport;
     const validation = validateStageAiReport({
       report: parsed,
       stage,
@@ -88,9 +123,22 @@ export async function generateStageAiReport({
       error: error?.message || "structured_parse_failed",
     };
 
-    // 即使不是有效JSON，也照常展示模型原文；校验只做诊断，不再吞掉结果。
+    /*
+     * 模型返回的是无法解析的JSON（多为超长截断）时，不能把原始JSON直接甩给用户。
+     * 给出可读的失败说明；若模型返回的是自然语言原文，则照常展示。
+     */
+    const looksLikeJson = /^\s*[{[]/.test(rawText) || /^```(?:json)?/i.test(rawText);
+    const fallbackText = looksLikeJson
+      ? [
+          "### 本次AI报告生成不完整",
+          "模型返回的结构化内容不完整（多见于输出超长被截断），系统已拦截原始数据。",
+          "",
+          "请点击重新生成；若连续出现，可减少当前问题范围或稍后再试。",
+        ].join("\n")
+      : rawText;
+
     return {
-      text: rawText,
+      text: fallbackText,
       structured: null,
       fallbackUsed: true,
       attempts,

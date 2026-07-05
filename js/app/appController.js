@@ -1,4 +1,10 @@
-import { loadRuntimeAiSettings } from "../services/ai/client/aiSettingsClient.js?v=20260613c";
+import {
+  loadRuntimeAiSettings,
+  readAiSettings,
+  saveAiSettings,
+  clearAiSettings,
+} from "../services/ai/client/aiSettingsClient.js?v=20260613c";
+import { renderAiKeyPanel } from "../ui/shared/aiKeyPanel.js";
 import { buildLuckImageReport } from "../domain/transit/reports/buildLuckImageReport.js";
 import { buildMonthImageReport } from "../domain/transit/reports/buildMonthImageReport.js";
 import { buildNatalImageReport } from "../domain/natal/reports/buildNatalImageReport.js";
@@ -7,8 +13,16 @@ import { buildBaseBaziViewModel } from "../domain/bazi/buildBaseBaziViewModel.js
 import { calculateBazi } from "../domain/bazi/calculateBazi.js";
 import { loadLocationCatalog } from "../services/location/locationCatalogClient.js";
 import { loadMasterSummaryDatabase } from "../domain/natal/summary/masterSummaryEngine.js";
-import { renderAiChatPanel } from "../ui/chat/aiChatPanel.js";
+import { renderAiChatPanel, updateStreamingAnswer } from "../ui/chat/aiChatPanel.js";
 import { renderBaseBaziPanel } from "../ui/natal/baseBaziPanel.js";
+import { isMaster, canUseAi } from "../services/activation/licenseState.js";
+import {
+  loadMasterRules,
+  matchMasterRules,
+  matchMasterRulesForStage,
+  buildMasterMatchContext,
+  getCachedMasterRules,
+} from "../services/activation/masterContent.js";
 import { renderBirthForm } from "../ui/shared/birthForm.js";
 import { renderChartSummary } from "../ui/shared/chartSummary.js";
 import { renderFloatingAssistPanel } from "../ui/shared/floatingAssistPanel.js";
@@ -25,12 +39,38 @@ import { bindShenshaPopupEvents } from "./shenshaPopup.js";
 export function createAppController({ roots, initialInput }) {
   const store = createAppState(initialInput);
   const aiActions = createAiActions({ store, renderBaseOnly });
-  const chatActions = createChatActions({ store, renderBaseOnly });
+  const chatActions = createChatActions({
+    store,
+    renderBaseOnly,
+    // 流式增量只重渲聊天面板（renderChatOnly 为函数声明，可安全前引）
+    renderChatOnly: () => renderChatOnly(),
+    // 流式增量优先做局部更新（只换生成中的文字块），面板未建时才完整渲染
+    renderChatStream: () => {
+      if (!updateStreamingAnswer(roots.aiChatPanel, store.chatState)) {
+        renderChatOnly();
+      }
+    },
+  });
 
   async function init() {
     store.locationCatalog = await loadLocationCatalog();
     store.masterSummaryDatabase = await loadMasterSummaryDatabase();
     await loadRuntimeAiSettings();
+
+    // 右上角 AI Key 状态入口：自备Key优先，其次共享Key授权。
+    renderAiKeyPanel({
+      getStatus: () => {
+        const settings = readAiSettings();
+        return {
+          keySource: settings.keySource,
+          maskedApiKey: settings.deepseek?.maskedApiKey ?? "",
+          sharedGrant: settings.sharedGrant,
+          canUseAi: canUseAi(),
+        };
+      },
+      onSaveKey: (apiKey) => saveAiSettings({ provider: "deepseek", enabled: true, deepseek: { apiKey } }),
+      onClearKey: () => clearAiSettings(),
+    });
 
     renderBirthForm(roots.birthForm, {
       initialValue: store.currentInput,
@@ -176,13 +216,65 @@ export function createAppController({ roots, initialInput }) {
     renderFloatingAssistPanel(roots.floatingAssist, { state: store.state });
   }
 
+  // 高风险结构卡（仅 master 档）：解密加载一次后确定性匹配当前命盘。
+  // master 档：原局命中的高风险结构（同步读缓存，供十二领域卡内参行）。
+  function buildMasterNatalHits() {
+    if (!isMaster() || !store.state?.chart || !store.state?.natalImageReport) return [];
+    const context = buildMasterMatchContext({
+      chart: store.state.chart,
+      natalImageReport: store.state.natalImageReport,
+    });
+    return matchMasterRules(getCachedMasterRules(), context);
+  }
+
+  // 三个岁运面板共用的证据上下文：固定取象的知识库命中需要全套报告。
+  function buildStageEvidenceContext() {
+    return {
+      baseBaziViewModel: store.state.baseBaziViewModel,
+      natalImageReport: store.state.natalImageReport,
+      luckImageReport: store.state.luckImageReport,
+      yearImageReport: store.state.yearImageReport,
+      monthImageReport: store.state.monthImageReport,
+    };
+  }
+
+  /*
+   * master 档：当前选中的大运/流年若真实引动了原局命中的高风险结构，
+   * 返回对应受限规则用于岁运面板提示（流月不设高风险提示层级）。
+   */
+  function buildMasterStageHits(stage) {
+    if (!isMaster() || !store.state?.chart || !store.state?.natalImageReport) return [];
+    const item = stage === "luck"
+      ? store.state.luckImageReport?.luckItems?.find((entry) => entry.isCurrent) ?? null
+      : stage === "year"
+        ? store.state.yearImageReport?.yearItem ?? null
+        : null;
+    if (!item) return [];
+    const context = buildMasterMatchContext({
+      chart: store.state.chart,
+      natalImageReport: store.state.natalImageReport,
+    });
+    return matchMasterRulesForStage(getCachedMasterRules(), context, { stage, item });
+  }
+
+  /*
+   * 高风险内容已融入十二领域卡"高风险内参"行与岁运引动提示，
+   * 独立主控专区面板已裁撤；首个渲染前确保受限规则缓存就绪。
+   */
   function renderBaseOnly() {
     renderChartSummary(roots.chartSummary, store.state);
     renderBaseBaziPanel(roots.baseBaziPanel, store.state.baseBaziViewModel);
+    if (isMaster() && !getCachedMasterRules().length) {
+      // 缓存未就绪时异步预热后重渲一次，保证内参行不漏显示。
+      loadMasterRules().then((rules) => {
+        if (rules.length) renderBaseOnly();
+      });
+    }
     renderNatalImagePanel(roots.natalImagePanel, store.state.natalImageReport, {
       chart: store.state.chart,
       baseBaziViewModel: store.state.baseBaziViewModel,
       masterSummaryDatabase: store.masterSummaryDatabase,
+      masterHits: buildMasterNatalHits(),
     });
     renderNatalAiNarrativePanel(roots.natalAiNarrative, {
       state: store.natalAiState,
@@ -208,9 +300,8 @@ export function createAppController({ roots, initialInput }) {
       report: store.state.luckImageReport,
       stage: "luck",
       selector: buildLuckStageSelector(store.state),
-      evidenceContext: {
-        baseBaziViewModel: store.state.baseBaziViewModel,
-      },
+      evidenceContext: buildStageEvidenceContext(),
+      masterHits: buildMasterStageHits("luck"),
       aiState: store.luckAiState,
       aiTitle: "AI 大运分析",
       aiButton: "生成大运 AI 分析",
@@ -223,10 +314,8 @@ export function createAppController({ roots, initialInput }) {
       report: store.state.yearImageReport,
       stage: "year",
       selector: buildYearStageSelector(store.state),
-      evidenceContext: {
-        baseBaziViewModel: store.state.baseBaziViewModel,
-        luckImageReport: store.state.luckImageReport,
-      },
+      evidenceContext: buildStageEvidenceContext(),
+      masterHits: buildMasterStageHits("year"),
       aiState: store.yearAiState,
       aiTitle: "AI 流年分析",
       aiButton: "生成流年 AI 分析",
@@ -239,11 +328,7 @@ export function createAppController({ roots, initialInput }) {
       report: store.state.monthImageReport,
       stage: "month",
       selector: buildMonthStageSelector(store.state),
-      evidenceContext: {
-        baseBaziViewModel: store.state.baseBaziViewModel,
-        luckImageReport: store.state.luckImageReport,
-        yearImageReport: store.state.yearImageReport,
-      },
+      evidenceContext: buildStageEvidenceContext(),
       aiState: store.monthAiState,
       aiTitle: "AI 流月分析",
       aiButton: "生成流月 AI 分析",
@@ -259,6 +344,17 @@ export function createAppController({ roots, initialInput }) {
     setAiChatOpen(store.aiChatOpen);
     bindShenshaPopupEvents();
     renderFloatingAssistPanel(roots.floatingAssist, { state: store.state });
+  }
+
+  // 聊天流式输出专用：只重绘聊天面板，不动其他区域
+  function renderChatOnly() {
+    renderAiChatPanel(roots.aiChatPanel, {
+      state: store.chatState,
+      hasReport: Boolean(store.state?.natalImageReport),
+      chartContext: store.state,
+      onAsk: chatActions.askAiQuestion,
+    });
+    setAiChatOpen(store.aiChatOpen);
   }
 
   function selectTargetLuckFromSelector(value) {
@@ -439,6 +535,9 @@ export function createAppController({ roots, initialInput }) {
   }
 
   function renderTransitOnly() {
+    // 命盘顶部的大运/流年/流月柱跟随当前选择，切换后必须同步重渲。
+    renderChartSummary(roots.chartSummary, store.state);
+
     renderFortuneTransitPanel(
       roots.fortuneTransitPanel,
       {
@@ -473,10 +572,8 @@ export function createAppController({ roots, initialInput }) {
         selector:
           buildLuckStageSelector(store.state),
 
-        evidenceContext: {
-          baseBaziViewModel:
-            store.state.baseBaziViewModel,
-        },
+        evidenceContext: buildStageEvidenceContext(),
+        masterHits: buildMasterStageHits("luck"),
 
         aiState: store.luckAiState,
         aiTitle: "AI 大运分析",
@@ -501,13 +598,8 @@ export function createAppController({ roots, initialInput }) {
         selector:
           buildYearStageSelector(store.state),
 
-        evidenceContext: {
-          baseBaziViewModel:
-            store.state.baseBaziViewModel,
-
-          luckImageReport:
-            store.state.luckImageReport,
-        },
+        evidenceContext: buildStageEvidenceContext(),
+        masterHits: buildMasterStageHits("year"),
 
         aiState: store.yearAiState,
         aiTitle: "AI 流年分析",
@@ -532,16 +624,7 @@ export function createAppController({ roots, initialInput }) {
         selector:
           buildMonthStageSelector(store.state),
 
-        evidenceContext: {
-          baseBaziViewModel:
-            store.state.baseBaziViewModel,
-
-          luckImageReport:
-            store.state.luckImageReport,
-
-          yearImageReport:
-            store.state.yearImageReport,
-        },
+        evidenceContext: buildStageEvidenceContext(),
 
         aiState: store.monthAiState,
         aiTitle: "AI 流月分析",
@@ -617,6 +700,8 @@ export function createAppController({ roots, initialInput }) {
     store.aiChatOpen = Boolean(open);
     if (roots.aiChatDrawer) roots.aiChatDrawer.hidden = !store.aiChatOpen;
     roots.aiChatToggle?.setAttribute("aria-expanded", store.aiChatOpen ? "true" : "false");
+    // 抽屉打开时隐藏右侧悬浮按钮（签发激活码 / AI Key），避免遮挡对话内容
+    document.body?.classList?.toggle("ai-chat-drawer-open", store.aiChatOpen);
   }
 
   return {

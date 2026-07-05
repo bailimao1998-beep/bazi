@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 
-import { parseInviteCode, verifyInviteCode } from "../../js/app/activation.js";
+import { parseInviteCode, verifyInviteCode } from "../../js/services/activation/verifyInviteCode.js";
 
 async function makeKeyPairAndCode(payload) {
   const pair = await webcrypto.subtle.generateKey(

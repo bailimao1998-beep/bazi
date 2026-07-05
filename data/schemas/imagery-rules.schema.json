@@ -132,9 +132,10 @@
       "enum": [
         "safe",
         "caution",
+        "restricted",
         "blocked"
       ],
-      "description": "风险分级：safe正常输出；caution转译为提醒语气；blocked不允许自动输出"
+      "description": "风险分级：safe正常输出；caution转提醒语气；restricted仅master档加密分发；blocked永不自动输出"
     }
   }
 }

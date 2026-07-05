@@ -16,6 +16,8 @@ import {
   buildImageryRulePack,
 } from "../domain/shared/imagery/buildImageryRulePack.js";
 import { generateWithDeepSeek } from "../services/ai/client/deepseekClient.js?v=20260613b";
+import { canUseAi, isMaster } from "../services/activation/licenseState.js";
+import { loadMasterRules } from "../services/activation/masterContent.js";
 import { buildLuckImageReport } from "../domain/transit/reports/buildLuckImageReport.js";
 import { buildYearImageReport } from "../domain/transit/reports/buildYearImageReport.js";
 import { buildMonthImageReport } from "../domain/transit/reports/buildMonthImageReport.js";
@@ -28,7 +30,21 @@ import {
 export function createChatActions({
   store,
   renderBaseOnly,
+  renderChatOnly,
+  renderChatStream,
 }) {
+  // 流式增量只重渲聊天面板，避免整页重绘造成卡顿
+  const renderChat = renderChatOnly ?? renderBaseOnly;
+  // 增量更新优先：只替换生成中的文字块，滚动不被打断
+  const renderStream = renderChatStream ?? renderChat;
+
+  // 流式预览：规则审计注释块（<!-- RULE_AUDIT ... -->）不给用户看
+  function sanitizeStreamingPreview(text) {
+    const raw = String(text ?? "");
+    const auditStart = raw.indexOf("<!--");
+    return (auditStart >= 0 ? raw.slice(0, auditStart) : raw).trimEnd();
+  }
+
   async function askAiQuestion(
     question,
   ) {
@@ -41,6 +57,17 @@ export function createChatActions({
     if (
       !trimmedQuestion
     ) {
+      return;
+    }
+
+    if (!canUseAi()) {
+      store.chatState = {
+        ...store.chatState,
+        question: trimmedQuestion,
+        loading: false,
+        error: "当前档位为基础版，不包含 AI 问答功能；如需开通请联系主控者升级为专业版。",
+      };
+      renderBaseOnly();
       return;
     }
 
@@ -313,6 +340,12 @@ export function createChatActions({
           requestedYearReports,
 
           selectedImagery,
+
+          // master 档：注入解密后的高风险受限规则，供AI谨慎引用。
+          restrictedRules:
+            isMaster()
+              ? await loadMasterRules()
+              : [],
         });
 
       const prompt =
@@ -376,6 +409,19 @@ export function createChatActions({
         await generateWithDeepSeek({
           settings,
           prompt,
+
+          /*
+           * 流式输出：边生成边显示（顺序不变，仍是直接回答先出）；
+           * 完成后照常走校验与修复，最终成稿与非流式完全一致。
+           */
+          onDelta: (fullText) => {
+            store.chatState = {
+              ...store.chatState,
+              streamingAnswer:
+                sanitizeStreamingPreview(fullText),
+            };
+            renderStream();
+          },
         });
 
       const firstValidation =
@@ -566,6 +612,8 @@ export function createChatActions({
         ...store.chatState,
         loading:
           false,
+        streamingAnswer:
+          "",
         error:
           error.message,
       };

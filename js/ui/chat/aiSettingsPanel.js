@@ -3,22 +3,29 @@ export function renderAiSettingsPanel(root, state = {}, actions = {}) {
   const settings = state.settings ?? {};
   const deepseek = settings.deepseek ?? {};
   const hasLocalKey = Boolean(deepseek.hasApiKey || deepseek.apiKey);
+  const sourceLabels = {
+    config: "内置配置",
+    own: "自备 Key",
+    shared: "共享 Key（激活码授权）",
+    none: "未配置",
+  };
+  const sourceLabel = sourceLabels[settings.keySource] ?? (hasLocalKey ? "已配置" : "未配置");
   root.innerHTML = `
     <div class="plugin-header">
       <p class="eyebrow">AI 配置</p>
-      <h2>配置文件 DeepSeek 设置</h2>
+      <h2>DeepSeek 设置</h2>
     </div>
     <p class="${hasLocalKey ? "muted" : "error-text"}">
       ${hasLocalKey
-        ? "已读取 config/ai-config.json 中的 DeepSeek Key，点击原局 AI 分析即可生成。"
-        : "未检测到 config/ai-config.json 中的 DeepSeek Key，请在本地创建该文件并填写 DeepSeek Key。"}
+        ? `AI Key 已就绪（来源：${escapeHtml(sourceLabel)}），点击原局 AI 分析即可生成。`
+        : "未配置 AI Key：点击右上角“AI Key”填入自己的 DeepSeek Key，或联系主控者签发带共享 Key 授权的激活码。"}
     </p>
     <p class="muted">${escapeHtml(state.status ?? "")}</p>
     <div class="settings-grid readonly-settings">
       ${renderReadonlyField("Provider", settings.provider ?? "mock")}
       ${renderReadonlyField("Endpoint", deepseek.endpoint ?? "https://api.deepseek.com/chat/completions")}
       ${renderReadonlyField("Model", deepseek.model ?? "deepseek-chat")}
-      ${renderReadonlyField("API Key", hasLocalKey ? "已配置" : "未配置")}
+      ${renderReadonlyField("API Key", hasLocalKey ? `已配置 · ${sourceLabel}` : "未配置")}
     </div>
   `;
 }

@@ -10,6 +10,7 @@ import {
 import { buildLocalNarrative } from "../../domain/shared/evidence/narrativeBuilder.js";
 import { escapeHtml } from "../../shared/html.js";
 import { buildStagePresentationModel } from "../../domain/transit/buildStagePresentationModel.js";
+import { buildStageRulePack } from "../../domain/transit/buildStageRulePack.js";
 
 export function renderStageAnalysisPanel(root, {
   title,
@@ -21,6 +22,7 @@ export function renderStageAnalysisPanel(root, {
   aiButton = "生成 AI 分析",
   selector,
   evidenceContext = {},
+  masterHits = [],
   onGenerateAi,
   onSelectStageValue,
 } = {}) {
@@ -47,7 +49,7 @@ export function renderStageAnalysisPanel(root, {
       })}
     </section>
     <section class="stage-image-content">
-      ${hasReport ? renderStageImageCards(report, item, stage, evidenceContext) : `<p class="muted">等待基础排盘后生成取象内容。</p>`}
+      ${hasReport ? renderStageImageCards(report, item, stage, evidenceContext, masterHits) : `<p class="muted">等待基础排盘后生成取象内容。</p>`}
     </section>
   `;
 
@@ -55,6 +57,38 @@ export function renderStageAnalysisPanel(root, {
   root.querySelector("[data-stage-selector]")?.addEventListener("change", (event) => {
     onSelectStageValue?.(event.currentTarget.value);
   });
+}
+
+const STAGE_SCOPE_LABEL = { luck: "本运", year: "本年", month: "本月" };
+const CERTAINTY_LABEL = {
+  structurally_supported: "结构支持",
+  conditional: "条件成立",
+  tendency: "倾向参考",
+};
+
+/*
+ * master 档专属：当前岁运引动原局高风险结构时的内参提示。
+ * 只出标题与表达上限，完整卡片见原局主控专区。
+ */
+function renderStageMasterHits(masterHits = [], stage = "luck") {
+  const rules = Array.isArray(masterHits) ? masterHits : [];
+  if (!rules.length) return "";
+  const scopeLabel = STAGE_SCOPE_LABEL[stage] ?? "本阶段";
+
+  return `
+    <section class="stage-master-hits">
+      <p class="master-risk-notice">${escapeHtml(scopeLabel)}引动以下高风险结构（内参，完整卡片见原局主控专区；表达按各卡上限口径）：</p>
+      <ul>
+        ${rules.map((rule) => `
+          <li>
+            <strong>${escapeHtml(rule.title ?? "")}</strong>
+            ${Array.isArray(rule.advice) && rule.advice.length
+              ? `<span>${escapeHtml(rule.advice[0])}</span>` : ""}
+          </li>
+        `).join("")}
+      </ul>
+    </section>
+  `;
 }
 
 function renderStageLocalSelector(selector = {}) {
@@ -195,7 +229,7 @@ function renderAiWarnings(values = []) {
   `;
 }
 
-function renderStageImageCards(report = {}, item = {}, stage = "luck", evidenceContext = {}) {
+function renderStageImageCards(report = {}, item = {}, stage = "luck", evidenceContext = {}, masterHits = []) {
   const evidencePack = buildStageEvidencePack({
     report,
     stage,
@@ -212,12 +246,85 @@ function renderStageImageCards(report = {}, item = {}, stage = "luck", evidenceC
     localNarrative,
   });
 
+  // 知识库确定性命中（与AI引导同一匹配器）：升级速断结构行与证据区，而非另开板块。
+  const rulePack = buildStageKnowledgePack(report, item, stage, evidenceContext);
+  mergeKnowledgeIntoStageModel(model, rulePack);
+
   return `
     <div class="stage-card-grid stage-card-grid-v2">
+      ${renderStageMasterHits(masterHits, stage)}
       ${renderStageQuickSummary(model)}
-      ${renderStageEvidenceDetails(model, evidencePack)}
+      ${renderStageEvidenceDetails(model, evidencePack, rulePack)}
     </div>
   `;
+}
+
+// 同一份阶段报告只做一次规则匹配：AI状态变化等重渲染直接走缓存，避免界面卡顿。
+const stageKnowledgePackCache = new WeakMap();
+
+function buildStageKnowledgePack(report, item, stage, evidenceContext = {}) {
+  if (report && typeof report === "object" && stageKnowledgePackCache.has(report)) {
+    return stageKnowledgePackCache.get(report);
+  }
+  const pack = computeStageKnowledgePack(report, item, stage, evidenceContext);
+  if (report && typeof report === "object") stageKnowledgePackCache.set(report, pack);
+  return pack;
+}
+
+function computeStageKnowledgePack(report, item, stage, evidenceContext = {}) {
+  try {
+    return buildStageRulePack({
+      stage,
+      item,
+      natalImageReport: evidenceContext.natalImageReport,
+      luckImageReport: evidenceContext.luckImageReport ?? (stage === "luck" ? report : undefined),
+      yearImageReport: evidenceContext.yearImageReport ?? (stage === "year" ? report : undefined),
+      monthImageReport: evidenceContext.monthImageReport ?? (stage === "month" ? report : undefined),
+    });
+  } catch {
+    return null;
+  }
+}
+
+/*
+ * 把知识库命中并入阶段速断：
+ * 主要结构行并入命中规则标题，现实落点并入规则领域，
+ * 有利/压力行并入 safe/caution 规则的正负象。
+ */
+function mergeKnowledgeIntoStageModel(model, rulePack) {
+  const rules = rulePack?.matchedRules ?? [];
+  if (!rules.length || !model?.pageDigest) return;
+
+  const digest = model.pageDigest;
+  // 只取标题冒号前的短名并入"主要结构"，长句放在下方知识库依据里看全文
+  const titles = rules
+    .slice(0, 3)
+    .map((rule) => String(rule.title ?? "").split(/[：:（(]/)[0].trim())
+    .filter((title) => title && title.length <= 14);
+  digest.structures = dedupeStrings([
+    ...(Array.isArray(digest.structures) ? digest.structures : []),
+    ...titles,
+  ]).slice(0, 6);
+
+  const advantages = rules
+    .filter((rule) => rule.riskTier !== "caution")
+    .flatMap((rule) => (Array.isArray(rule.imagery?.positive) ? rule.imagery.positive.slice(0, 1) : []));
+  const pressures = rules
+    .filter((rule) => rule.riskTier === "caution")
+    .flatMap((rule) => (Array.isArray(rule.imagery?.negative) ? rule.imagery.negative.slice(0, 1) : []));
+
+  digest.advantages = dedupeStrings([
+    ...(Array.isArray(digest.advantages) ? digest.advantages : []),
+    ...advantages,
+  ]).slice(0, 6);
+  digest.pressures = dedupeStrings([
+    ...(Array.isArray(digest.pressures) ? digest.pressures : []),
+    ...pressures,
+  ]).slice(0, 6);
+}
+
+function dedupeStrings(values) {
+  return [...new Set(values.map((value) => String(value ?? "").trim()).filter(Boolean))];
 }
 
 function renderStageQuickSummary(model = {}) {
@@ -323,6 +430,7 @@ function renderStageQuickSummary(model = {}) {
             ? structures.join("、")
             : "暂无强结构",
           "",
+          { variant: "list" },
         )}
 
         ${stageCompactDigestRow(
@@ -333,6 +441,7 @@ function renderStageQuickSummary(model = {}) {
                 .join("、")
             : "暂无明显集中领域",
           "",
+          { variant: "list" },
         )}
       </section>
 
@@ -443,9 +552,13 @@ function renderStageTriggeredImages(triggeredImages = {}) {
 function renderStageEvidenceDetails(
   model = {},
   evidencePack = {},
+  rulePack = null,
 ) {
   const evidence =
     model.pageDigest?.evidence ?? {};
+
+  const knowledgeRules =
+    (rulePack?.matchedRules ?? []).slice(0, 8);
 
   const baseRows =
     Array.isArray(evidence.base)
@@ -475,6 +588,7 @@ function renderStageEvidenceDetails(
           <small>
             十神与基础关系 ${baseRows.length} ·
             层级组合 ${structureRows.length} ·
+            知识库规则 ${knowledgeRules.length} ·
             条件与反证 ${conditions.length + counterEvidence.length}
           </small>
         </span>
@@ -502,6 +616,31 @@ function renderStageEvidenceDetails(
             structureRows,
           )}
         </section>
+
+        ${knowledgeRules.length ? `
+        <section>
+          <header>
+            <h4>知识库规则依据</h4>
+            <span>${knowledgeRules.length}</span>
+          </header>
+
+          <div class="stage-knowledge-grid">
+            ${knowledgeRules.map((rule) => `
+              <article class="stage-knowledge-card${rule.riskTier === "caution" ? " is-caution" : ""}">
+                <header>
+                  <strong>${escapeHtml(rule.title ?? "")}</strong>
+                  <span>${escapeHtml(CERTAINTY_LABEL[rule.certainty] ?? "参考")}</span>
+                </header>
+                ${Array.isArray(rule.imagery?.core) && rule.imagery.core.length
+                  ? `<p>${escapeHtml(rule.imagery.core[0])}</p>` : ""}
+                ${Array.isArray(rule.requires) && rule.requires.length
+                  ? `<p class="stage-knowledge-advice">成立条件：${escapeHtml(rule.requires[0])}</p>` : ""}
+                ${Array.isArray(rule.advice) && rule.advice.length
+                  ? `<p class="stage-knowledge-advice">建议：${escapeHtml(rule.advice[0])}</p>` : ""}
+              </article>
+            `).join("")}
+          </div>
+        </section>` : ""}
 
         <section class="stage-compact-condition-grid">
           ${stageCompactTextList(
@@ -1076,9 +1215,10 @@ function stageCompactDigestRow(
   label,
   value,
   detail = "",
+  { variant = "" } = {},
 ) {
   return `
-    <div>
+    <div class="${variant === "list" ? "is-list-cell" : ""}">
       <b>${escapeHtml(label)}</b>
       <span>${escapeHtml(value || "待复核")}</span>
       ${detail

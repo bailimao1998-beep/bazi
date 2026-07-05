@@ -248,9 +248,85 @@ export function parseStageAiReport(text) {
     .replace(/\s*```$/i, "")
     .trim();
   const start = unfenced.indexOf("{");
+  if (start < 0) throw new Error("AI返回内容不是有效JSON对象。");
   const end = unfenced.lastIndexOf("}");
-  if (start < 0 || end <= start) throw new Error("AI返回内容不是有效JSON对象。");
-  return JSON.parse(unfenced.slice(start, end + 1));
+  if (end > start) {
+    try {
+      return JSON.parse(unfenced.slice(start, end + 1));
+    } catch {
+      // 常见于输出被截断，进入修复分支
+    }
+  }
+  const repaired = repairTruncatedJson(unfenced.slice(start));
+  if (repaired) {
+    try {
+      return JSON.parse(repaired);
+    } catch {
+      // 修复失败，抛出统一错误
+    }
+  }
+  throw new Error("AI返回内容不是有效JSON对象。");
+}
+
+/*
+ * 截断JSON修复：模型输出中途被截断（max_tokens 命中等）时，
+ * 去掉最后一个不完整的键值，再按栈闭合未关闭的字符串与括号。
+ * 修复后的对象缺少尾部字段没关系——normalizeReport 会兜底补齐。
+ */
+export function repairTruncatedJson(input) {
+  const source = String(input || "");
+  if (!source.startsWith("{")) return null;
+
+  const stack = [];
+  let inString = false;
+  let escaped = false;
+  let lastStableIndex = -1; // 顶层结构完整、可安全截断的位置
+
+  for (let index = 0; index < source.length; index += 1) {
+    const char = source[index];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === '"') inString = false;
+      continue;
+    }
+    if (char === '"') inString = true;
+    else if (char === "{" || char === "[") stack.push(char);
+    else if (char === "}" || char === "]") {
+      stack.pop();
+      lastStableIndex = index;
+    } else if (char === ",") {
+      lastStableIndex = index - 1;
+    }
+  }
+
+  if (!stack.length && !inString) return null; // 本就完整，无需修复
+
+  // 回退到最后一个完整的值边界，丢弃残缺的尾部键值
+  let candidate = lastStableIndex >= 0 ? source.slice(0, lastStableIndex + 1) : "";
+  if (!candidate.startsWith("{")) return null;
+  candidate = candidate.replace(/,\s*$/, "");
+
+  // 重新扫描截断后的文本，补全未闭合的括号
+  const closeStack = [];
+  let strOpen = false;
+  let esc = false;
+  for (const char of candidate) {
+    if (strOpen) {
+      if (esc) esc = false;
+      else if (char === "\\") esc = true;
+      else if (char === '"') strOpen = false;
+      continue;
+    }
+    if (char === '"') strOpen = true;
+    else if (char === "{" || char === "[") closeStack.push(char);
+    else if (char === "}" || char === "]") closeStack.pop();
+  }
+  if (strOpen) candidate += '"';
+  while (closeStack.length) {
+    candidate += closeStack.pop() === "{" ? "}" : "]";
+  }
+  return candidate;
 }
 
 export function validateStageAiReport({

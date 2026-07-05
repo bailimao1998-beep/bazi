@@ -123,15 +123,22 @@ export const IMAGERY_SOURCE_REGISTRY = [
     "pageCount": 260,
     "ingestionStatus": "selected_chapters_structured",
     "verifiedRanges": [
-      "13-16",
-      "56-59",
-      "63-65",
-      "82",
       "111-135",
+      "13-16",
       "139-153",
       "158-188",
       "195-209",
-      "215-216"
+      "21-32",
+      "215-216",
+      "217-224",
+      "41-46",
+      "48-55",
+      "56-59",
+      "63-65",
+      "71-72",
+      "81",
+      "82",
+      "85-111"
     ],
     "excludedRanges": [
       {
@@ -149,24 +156,38 @@ export const IMAGERY_SOURCE_REGISTRY = [
       {
         "pages": "112(调理部分)",
         "reason": "吉祥物调候民俗内容不入自动推理"
+      },
+      {
+        "pages": "154-158",
+        "reason": "算年卦章节为躲星接神类民俗仪式内容，按项目边界不入自动推理"
       }
     ],
     "ingestedSections": [
       "三合三会与生地墓地半合",
       "人生三宝与羊刃华盖",
       "六亲学历官命职业情感",
+      "六合产生的物质现象",
+      "十二地支类象与形态",
+      "十天干根基",
+      "十天干类象",
+      "十神之间的关系",
+      "十神的含义(杨氏口径)",
       "十神细解系列",
       "十神虚实真假",
+      "反局悖格",
       "四中神四隅神四魁罡四青龙玄学宗教星",
       "地支暗合与天干自合",
       "官统财财统官与开财库",
+      "宫位距离",
       "家居物品取象",
       "家里家外",
       "层次格局与身体承载",
       "干头禄刃与人生三宝",
       "搅局星与三合干扰星",
+      "相破含义",
       "相穿十神落点",
       "看命方法与三者关系",
+      "算命的基础",
       "观动静寻根基",
       "财富级别"
     ],
@@ -910,6 +931,30 @@ export const IMAGERY_RULE_MODULES = [
     "file": "rules-qingjuan-domains.json",
     "version": "qingjuan-domains-v1",
     "ruleCount": 13
+  },
+  {
+    "id": "qingjuan-imagery-stems",
+    "file": "rules-qingjuan-imagery-stems.json",
+    "version": "qingjuan-imagery-stems-v1",
+    "ruleCount": 11
+  },
+  {
+    "id": "qingjuan-imagery-branches",
+    "file": "rules-qingjuan-imagery-branches.json",
+    "version": "qingjuan-imagery-branches-v1",
+    "ruleCount": 20
+  },
+  {
+    "id": "qingjuan-ten-gods-meanings",
+    "file": "rules-qingjuan-ten-gods-meanings.json",
+    "version": "qingjuan-ten-gods-meanings-v1",
+    "ruleCount": 11
+  },
+  {
+    "id": "qingjuan-foundation",
+    "file": "rules-qingjuan-foundation.json",
+    "version": "qingjuan-foundation-v1",
+    "ruleCount": 4
   }
 ];
 
@@ -37920,6 +37965,3370 @@ export const IMAGERY_RULES = [
     "researchOnly": false,
     "allowInUserAnswer": true,
     "riskTier": "caution"
+  },
+  {
+    "id": "qis_jia_wood",
+    "title": "甲木类象：栋梁首领与担当",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 62,
+    "gender": "all",
+    "queryKeywords": [
+      "甲木",
+      "甲"
+    ],
+    "trigger": {
+      "stemsAny": [
+        "甲"
+      ]
+    },
+    "requires": [
+      "天地象：在天为雷，在地为大树，在人为首领",
+      "物象方向：森林树木栋梁电杆牌匾神位公门头领、笔直道路、传统与文字文化；甲为官印且相配者多入公门；日主旁见甲主与书有缘（配丑卯尤验，床边多书之象）",
+      "人体：头、毛发胡须、指甲、上肢、肝胆、神经系统；甲受克制过则此部位为健康关注方向",
+      "人性：为我帮身＝宽仁磊落有担当、能庇护他人（非权贵即有钱）；为用受制＝不敢担当、前怕狼后怕虎",
+      "形态：直而高，如参天大树"
+    ],
+    "weakeningConditions": [
+      "甲虚透无根",
+      "甲被合去"
+    ],
+    "imagery": {
+      "core": [
+        "参天大树：有出息方能庇护他人，庇护力即能力"
+      ],
+      "positive": [
+        "甲为用得生者坐有坐相、敢担当"
+      ],
+      "negative": [
+        "甲受制者胆小谨慎，头面肝胆方向留意"
+      ],
+      "realityChecks": [
+        "核对当事人的担当风格与体检重点"
+      ]
+    },
+    "advice": [
+      "取象结合甲的十神身份与受生受制状态定方向"
+    ],
+    "prohibitions": [
+      "人体取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "22",
+        "section": "十天干类象·甲木",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-stems",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qis_yi_wood",
+    "title": "乙木类象：花草藤蔓与柔韧",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 61,
+    "gender": "all",
+    "queryKeywords": [
+      "乙木",
+      "乙"
+    ],
+    "trigger": {
+      "stemsAny": [
+        "乙"
+      ]
+    },
+    "requires": [
+      "天地象：在天为风（配辰或巳时为强风），在地为小树花草禾苗",
+      "物象方向：花草藤条蔬菜庄稼绿地花园山林毛笔纺织丝线；通根年时多主文字传媒",
+      "人体：颈椎颈肩、四肢、稀疏毛发胡须、脊椎手腕脚腕、肝胆经脉神经（与甲的区别：甲发浓密乙发稀疏）",
+      "人性：朴实善良儒雅仁慈、柔中带刚、能屈能伸、抗压吃苦",
+      "乙为用又逢生＝正处幸福受欣赏之时，其家中多有花草；形态弯曲柔美，主点缀与喜悦"
+    ],
+    "weakeningConditions": [
+      "乙被金重克",
+      "乙无根无生"
+    ],
+    "imagery": {
+      "core": [
+        "花草是给人欣赏的：受宠之时方得人爱"
+      ],
+      "positive": [
+        "乙为用逢生者人缘好、居所有生气"
+      ],
+      "negative": [
+        "乙受制者身段过软、易委曲求全"
+      ],
+      "realityChecks": [
+        "核对家中办公室车内是否多花草绿植"
+      ]
+    },
+    "advice": [
+      "乙的状态可作家居与状态验证的快速取象点"
+    ],
+    "prohibitions": [
+      "人体取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "23",
+        "section": "十天干类象·乙木",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-stems",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qis_bing_fire",
+    "title": "丙火类象：太阳权光与表达",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 62,
+    "gender": "all",
+    "queryKeywords": [
+      "丙火",
+      "丙"
+    ],
+    "trigger": {
+      "stemsAny": [
+        "丙"
+      ]
+    },
+    "requires": [
+      "天地象：在天为日，在地为光；丙火日主表达能力强、精力旺，权力之象",
+      "物象方向：光芒帝王权力温暖色彩影视传媒信息名气花朵装饰文章书画表演演说电器；配壬水更显色彩；活木见丙为泄秀（女主漂亮男主才华）",
+      "边界：丙不宜过旺（自焚之虞）也不宜过弱（落地即灭不成大象）",
+      "人体：额头脸面、肩胸、眼目、小肠、心脏系统、思想精神、血液（命中火水并见时血液方向留意）",
+      "人性：正面激情热情愿助人；丙旺者易火爆，宜让其宣泄后自愈，勿火上浇油"
+    ],
+    "weakeningConditions": [
+      "丙无根落弱",
+      "丙被壬癸盖头"
+    ],
+    "imagery": {
+      "core": [
+        "太阳普照：为用生我帮我者开朗热情而主动"
+      ],
+      "positive": [
+        "丙为用者有名气缘与传播力"
+      ],
+      "negative": [
+        "丙过旺者脾气急，心脑血眼方向留意"
+      ],
+      "realityChecks": [
+        "核对性格外向度与用眼用脑强度"
+      ]
+    },
+    "advice": [
+      "与传媒表达类职业取象联动使用"
+    ],
+    "prohibitions": [
+      "人体取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "24",
+        "section": "十天干类象·丙火",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-stems",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qis_ding_fire",
+    "title": "丁火类象：灯烛文字与外柔内刚",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "learning",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 61,
+    "gender": "all",
+    "queryKeywords": [
+      "丁火",
+      "丁"
+    ],
+    "trigger": {
+      "stemsAny": [
+        "丁"
+      ]
+    },
+    "requires": [
+      "天地象：在天为星，在地为灯，灯烛之火；长生在酉",
+      "物象方向：星光灵光灯火文明文化思想玄学神学电电子网络文章书籍报刊荣誉名望；丁有文字之意可表文化水平；卯配丁为文字之象；主文字与教师",
+      "组合：活木见丁主秀气；木火伤官配印主权",
+      "人体：面、七窍、舌、眼睛、心脏血管、思想精神系统",
+      "人性：外柔内刚（与丙外刚内柔相反）、文雅多思神秘智慧、感情细腻持久、思维敏捷有同情心责任心、守礼略多疑；表达拿捏分寸偶显做作"
+    ],
+    "weakeningConditions": [
+      "丁无根",
+      "丁被癸水直克"
+    ],
+    "imagery": {
+      "core": [
+        "灯烛之火幽而有光：不炽烈但持久"
+      ],
+      "positive": [
+        "丁为用者文字口才与洞察兼具"
+      ],
+      "negative": [
+        "丁弱受制者优柔寡断多愁善感"
+      ],
+      "realityChecks": [
+        "核对文字工作缘分与情感表达方式"
+      ]
+    },
+    "advice": [
+      "丁与文教玄学取象联动"
+    ],
+    "prohibitions": [
+      "人体取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "25",
+        "section": "十天干类象·丁火",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-stems",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qis_wu_earth",
+    "title": "戊土类象：高岗大地与讲台",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 61,
+    "gender": "all",
+    "queryKeywords": [
+      "戊土",
+      "戊"
+    ],
+    "trigger": {
+      "stemsAny": [
+        "戊"
+      ]
+    },
+    "requires": [
+      "天地象：在天为霞（戊寅柱为朝霞；戊日主见癸如雨后虹阳，文明之象），在地为高岗大地之土",
+      "物象方向：山丘高坡护岸城池政府房地产仓库涂料高台舞台讲台；戊土独透者易为师（群阴独阳戊透尤验）",
+      "人体：皮肤（逢生皮肤好，受制粗糙）；戊己又主血液杂质（血稠胆固醇方向）",
+      "人性：得用者心胸大度包容",
+      "形态：广阔浩瀚而圆（家中多圆形物件之象）"
+    ],
+    "weakeningConditions": [
+      "戊被木重克",
+      "戊湿陷失温"
+    ],
+    "imagery": {
+      "core": [
+        "大地之土：能承载方显厚德"
+      ],
+      "positive": [
+        "戊为用者气量大、有讲台缘"
+      ],
+      "negative": [
+        "戊受制者皮肤与消化方向留意"
+      ],
+      "realityChecks": [
+        "核对职业中讲授属性与皮肤状态"
+      ]
+    },
+    "advice": [
+      "与教师、地产、政府类职业取象联动"
+    ],
+    "prohibitions": [
+      "人体取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "26",
+        "section": "十天干类象·戊土",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-stems",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qis_ji_earth",
+    "title": "己土类象：田园含蓄与痦斑定位",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 61,
+    "gender": "all",
+    "queryKeywords": [
+      "己土",
+      "己"
+    ],
+    "trigger": {
+      "stemsAny": [
+        "己"
+      ]
+    },
+    "requires": [
+      "天地象：在天为云，在地为田园之土（有界限，不似戊之无边）",
+      "物象方向：田园平原墓地土产农业水泥建材装饰材料书本通道管道道路斑点；己临食神者爱读书",
+      "人体：脾、腹部、肌肉、乳房、胰腺、消化系统、皮肤；戊己主血液杂质与胆固醇方向",
+      "痦斑定位法：土在局中起坏作用主长痦，部位按十天干人体对应——生扶凶神时长在凶神对应部位，制我用神时长在用神对应方位部位",
+      "人性：含蓄谨慎多疑；得用者守规矩气量不大，为凶神者偏算计",
+      "形态：小圆（有制为圆，无制为方）"
+    ],
+    "weakeningConditions": [
+      "己被旺木克破",
+      "己湿寒失温"
+    ],
+    "imagery": {
+      "core": [
+        "田园之土：有界限的承载"
+      ],
+      "positive": [
+        "己为用者本分踏实"
+      ],
+      "negative": [
+        "己为忌者心思细而多疑"
+      ],
+      "realityChecks": [
+        "痦斑位置可作快速验证点"
+      ]
+    },
+    "advice": [
+      "痦斑定位是盲派验证信任的实用小技"
+    ],
+    "prohibitions": [
+      "人体取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "27",
+        "section": "十天干类象·己土",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-stems",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qis_geng_metal",
+    "title": "庚金类象：顽金改变与刚强",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 62,
+    "gender": "all",
+    "queryKeywords": [
+      "庚金",
+      "庚"
+    ],
+    "trigger": {
+      "stemsAny": [
+        "庚"
+      ]
+    },
+    "requires": [
+      "庚主改变：人逢庚年多有变化",
+      "天地象：在天为月亮，在地为霜为金",
+      "物象方向：顽石利器铁器五金钢材矿物矿山机械制造金融军队警察车医院；庚喜火炼方成器，金旺无火为顽金；庚见癸为生锈之象",
+      "人体：鼻（庚为用受生者鼻大挺，受制者鼻梁塌）、筋、大肠、大骨骼、肺、牙齿（金主齿白）、嗓音",
+      "人性：刚强威武暴躁固执；顽金无火炼者形大而冷、严肃苛刻（表情温度看命主所用五行）"
+    ],
+    "weakeningConditions": [
+      "庚得火炼成器",
+      "庚被合化"
+    ],
+    "imagery": {
+      "core": [
+        "顽金待炼：有火则成器，无火则冷硬"
+      ],
+      "positive": [
+        "庚为用有制者执行力强、适武职技术"
+      ],
+      "negative": [
+        "庚为忌无制者与人多硬碰"
+      ],
+      "realityChecks": [
+        "鼻形牙齿与性格硬度可作验证点"
+      ]
+    },
+    "advice": [
+      "逢庚之岁运提示变动主题"
+    ],
+    "prohibitions": [
+      "人体取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "28",
+        "section": "十天干类象·庚金",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-stems",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qis_xin_metal",
+    "title": "辛金类象：珠玉精致与随和",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "wealth",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 61,
+    "gender": "all",
+    "queryKeywords": [
+      "辛金",
+      "辛"
+    ],
+    "trigger": {
+      "stemsAny": [
+        "辛"
+      ]
+    },
+    "requires": [
+      "天地象：在天为月，在地为霜，首饰之金；长生在子",
+      "物象方向：金子珠宝玉器钻石金饰晶体乐器针剪笔钱币金融医院精加工法律；辛酉金为财者可往律师方向参考",
+      "配合：辛喜配癸水（金白水清，女命尤主清丽），不喜己土",
+      "人体：肺、鼻、呼吸系统、牙齿、经络经血；辛亦为万物万事之星，关联六亲财富理想",
+      "人性：通达灵动好面子；得用为随和（不是圆滑）；形态小巧柔曲，圆者如戒指耳环方者如胸针"
+    ],
+    "weakeningConditions": [
+      "辛被丁火克",
+      "辛陷己土"
+    ],
+    "imagery": {
+      "core": [
+        "首饰之金：精致而贴身"
+      ],
+      "positive": [
+        "辛为用者为人随和有品位"
+      ],
+      "negative": [
+        "辛受制者呼吸道与皮肤敏感方向留意"
+      ],
+      "realityChecks": [
+        "核对精致度与随和度"
+      ]
+    },
+    "advice": [
+      "与金融法律精加工职业取象联动"
+    ],
+    "prohibitions": [
+      "人体取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "29",
+        "section": "十天干类象·辛金",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-stems",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qis_ren_water",
+    "title": "壬水类象：江海智谋与数字",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 61,
+    "gender": "all",
+    "queryKeywords": [
+      "壬水",
+      "壬"
+    ],
+    "trigger": {
+      "stemsAny": [
+        "壬"
+      ]
+    },
+    "requires": [
+      "天地象：在天为云海，在地为江河湖海",
+      "物象方向：大海江河湖泊航运运输贸易水产浴业石油运算数字；壬多与数字相关，配组合可往会计财务方向",
+      "人体：耳（大耳）、口、膀胱、血液、循环系统、三焦、骨髓、肾、生殖系统",
+      "人性：智谋好动任性；壬为害为忌者是非心重、易煽动口舌，宜远是非远小人（表述以提醒为度）",
+      "形态：大水凶猛，如长江大海"
+    ],
+    "weakeningConditions": [
+      "壬得戊土堤防",
+      "壬弱无源"
+    ],
+    "imagery": {
+      "core": [
+        "江海之水：善动善谋，堤防定其善恶"
+      ],
+      "positive": [
+        "壬为用者思路活、算力强"
+      ],
+      "negative": [
+        "壬为忌无制者情绪与是非波动大"
+      ],
+      "realityChecks": [
+        "核对数字敏感度与人际口舌状况"
+      ]
+    },
+    "advice": [
+      "与财务航运贸易职业取象联动"
+    ],
+    "prohibitions": [
+      "不以壬为忌指控人品，仅作相处提醒"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "30",
+        "section": "十天干类象·壬水",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-stems",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qis_gui_water",
+    "title": "癸水类象：雨露玄学与阴柔",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 61,
+    "gender": "all",
+    "queryKeywords": [
+      "癸水",
+      "癸"
+    ],
+    "trigger": {
+      "stemsAny": [
+        "癸"
+      ]
+    },
+    "requires": [
+      "天地象：在天为雨，在地为泉，雨露之水；十干之最阴（最阳为丙）",
+      "物象方向：泉水霜雪池塘结晶眼泪墨水水产浴业玄学谋略美容药",
+      "人体：骨髓、生殖系统、肾、耳朵（癸主小耳）；女命癸为害者妇科方向多留意（积液肌瘤类取象，丑未土主瘤象；癸从丑出或无丑未时癸亦主包块象）——仅作体检提醒",
+      "人性：智谋聪明机敏温柔；为害者偏阴暗狭隘自私自卑、见利忘义（合伙评估提醒用）",
+      "形态：滴水圆润而小；癸为忌者另有隐晦积习取象，表述须极谨慎"
+    ],
+    "weakeningConditions": [
+      "癸得辛金生",
+      "癸被戊合"
+    ],
+    "imagery": {
+      "core": [
+        "雨露之水：润物无声，也最藏于暗处"
+      ],
+      "positive": [
+        "癸为用者心思细、玄学缘深"
+      ],
+      "negative": [
+        "癸为忌者心思偏窄，妇科肾系方向留意"
+      ],
+      "realityChecks": [
+        "核对性格倾向与体检重点"
+      ]
+    },
+    "advice": [
+      "合伙评估遇癸为忌时提醒守好利益边界"
+    ],
+    "prohibitions": [
+      "妇科取象仅作体检提醒",
+      "隐晦积习类取象不作断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "31",
+        "section": "十天干类象·癸水",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-stems",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "caution"
+  },
+  {
+    "id": "qis_liberal_science",
+    "title": "文理科取向：木火文金水理",
+    "category": "education",
+    "domains": [
+      "learning",
+      "self"
+    ],
+    "scopes": [
+      "natal"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 60,
+    "gender": "all",
+    "queryKeywords": [
+      "文科",
+      "理科",
+      "专业",
+      "语种"
+    ],
+    "trigger": {
+      "featuresAny": [
+        "学历",
+        "专业",
+        "文理"
+      ]
+    },
+    "requires": [
+      "木火为文科，金水为理科；土看原命组合有时文有时理",
+      "语种取象：辛金为小语种，庚金为大语种（英语法语类）",
+      "学科补充口径：申金主物理，辰配子水主化学，子亥与戌土主数学"
+    ],
+    "weakeningConditions": [
+      "取用五行混杂时倾向不明"
+    ],
+    "imagery": {
+      "core": [
+        "以取用五行判学科倾向"
+      ],
+      "positive": [
+        "方向清晰者选科顺"
+      ],
+      "negative": [
+        "混杂者宜按兴趣实测"
+      ],
+      "realityChecks": [
+        "与实际成绩单对照"
+      ]
+    },
+    "advice": [
+      "选科咨询给倾向不给定论"
+    ],
+    "prohibitions": [
+      "不作选科的唯一依据"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "32, 44",
+        "section": "十天干代表的文理科",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-stems",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_yin",
+    "title": "寅木类象：公门栋梁与肝胆",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 60,
+    "gender": "all",
+    "queryKeywords": [
+      "寅木",
+      "寅"
+    ],
+    "trigger": {
+      "branchesAny": [
+        "寅"
+      ]
+    },
+    "requires": [
+      "物象方向：木头栋梁电杆牌匾神位公门（甲木为官、官印相配者多入公门）",
+      "人体：头面、头发、眉、臂、肢体、肝胆、经脉神经",
+      "寅主肝：最怕亥来合（肝怕湿气，寅亥一合肝胆方向留意）",
+      "寅木旺者爱喝酒有酒量；形态方正而壮"
+    ],
+    "weakeningConditions": [
+      "寅被冲穿制"
+    ],
+    "imagery": {
+      "core": [
+        "寅为阳木之始，公门与栋梁之象"
+      ],
+      "positive": [
+        "寅得用者有体制缘与骨干气质"
+      ],
+      "negative": [
+        "寅亥合者肝胆保养提醒"
+      ],
+      "realityChecks": [
+        "核对饮酒习惯与肝功能体检"
+      ]
+    },
+    "advice": [
+      "结合十神身份定公门或技术方向"
+    ],
+    "prohibitions": [
+      "健康取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "42",
+        "section": "十二地支类象·寅",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_mao",
+    "title": "卯木类象：花草传媒与建筑缘",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 60,
+    "gender": "all",
+    "queryKeywords": [
+      "卯木",
+      "卯"
+    ],
+    "trigger": {
+      "branchesAny": [
+        "卯"
+      ]
+    },
+    "requires": [
+      "物象方向：乔木花草藤条蔬菜庄稼绿地花园山林毛笔纺织丝线；通根年时多主文字传媒",
+      "卯见戌未：可往房地产建筑行业取象",
+      "人体：颈、脊椎、手腕脚腕、胆、头发、经脉",
+      "形态圆而曲"
+    ],
+    "weakeningConditions": [
+      "卯被酉冲金克"
+    ],
+    "imagery": {
+      "core": [
+        "卯为阴木繁茂之地，文字与生机之象"
+      ],
+      "positive": [
+        "卯得用者文笔手艺兼具"
+      ],
+      "negative": [
+        "卯受伤者颈椎手腕方向留意"
+      ],
+      "realityChecks": [
+        "核对职业与颈椎状态"
+      ]
+    },
+    "advice": [
+      "卯戌卯未组合优先考虑建筑地产取象"
+    ],
+    "prohibitions": [
+      "健康取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "42",
+        "section": "十二地支类象·卯",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_chen",
+    "title": "辰土类象：水库网络与大机构",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 60,
+    "gender": "all",
+    "queryKeywords": [
+      "辰土",
+      "辰"
+    ],
+    "trigger": {
+      "branchesAny": [
+        "辰"
+      ]
+    },
+    "requires": [
+      "辰为阳土（阳中之阴，如医院监狱之象），性温湿",
+      "物象方向：泥巴水库池塘水井田园；引申车辆机器计算机网络化工；另主牢狱、中药、大机构、大市场",
+      "人体：肾、内分泌、胰腺、脾、肩、胸、腹、胃、肋",
+      "形态圆如池塘"
+    ],
+    "weakeningConditions": [
+      "辰被合闭或冲开改性"
+    ],
+    "imagery": {
+      "core": [
+        "辰为水库湿土，藏而能容"
+      ],
+      "positive": [
+        "辰得用者与大机构大平台有缘"
+      ],
+      "negative": [
+        "辰受制者脾胃内分泌方向留意"
+      ],
+      "realityChecks": [
+        "核对单位规模与体检重点"
+      ]
+    },
+    "advice": [
+      "辰吉时可加中医中药取象"
+    ],
+    "prohibitions": [
+      "牢狱取象仅限受限档使用",
+      "健康取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "42",
+        "section": "十二地支类象·辰",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_si",
+    "title": "巳火类象：文明多变与网络",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 60,
+    "gender": "all",
+    "queryKeywords": [
+      "巳火",
+      "巳"
+    ],
+    "trigger": {
+      "branchesAny": [
+        "巳"
+      ]
+    },
+    "requires": [
+      "物象方向：星光灵光灯火文明文化思想玄学神学电电子网络文章书籍报刊荣誉名望",
+      "巳最易变化；巳配卯有漂亮服饰之象",
+      "人体：面、齿、眼睛、心脏、血管、神经、下肛",
+      "形态向上"
+    ],
+    "weakeningConditions": [
+      "巳被亥冲申合"
+    ],
+    "imagery": {
+      "core": [
+        "巳为阴中之火，文明灵动而善变"
+      ],
+      "positive": [
+        "巳得用者与网络文教有缘"
+      ],
+      "negative": [
+        "巳受伤者心血管方向留意"
+      ],
+      "realityChecks": [
+        "核对职业属性与心血管体检"
+      ]
+    },
+    "advice": [
+      "与玄学网络取象联动"
+    ],
+    "prohibitions": [
+      "健康取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "43",
+        "section": "十二地支类象·巳",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_wu",
+    "title": "午火类象：传媒名气与心脑",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 60,
+    "gender": "all",
+    "queryKeywords": [
+      "午火",
+      "午"
+    ],
+    "trigger": {
+      "branchesAny": [
+        "午"
+      ]
+    },
+    "requires": [
+      "物象方向：温暖色彩影视传媒信息名气花朵靓丽装饰文章书画表面表演演说电电器",
+      "人体：眼睛、神经、大脑、血压、血液、舌头",
+      "形态跳跃灵动"
+    ],
+    "weakeningConditions": [
+      "午被子冲丑合"
+    ],
+    "imagery": {
+      "core": [
+        "午为阳火极盛之地，名气与展示之象"
+      ],
+      "positive": [
+        "午得用者有传播缘与舞台感"
+      ],
+      "negative": [
+        "午受伤者血压神经方向留意"
+      ],
+      "realityChecks": [
+        "核对表达欲与血压状态"
+      ]
+    },
+    "advice": [
+      "与影视表达职业取象联动"
+    ],
+    "prohibitions": [
+      "健康取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "43",
+        "section": "十二地支类象·午",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_wei",
+    "title": "未土类象：酒食休闲与建筑",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 60,
+    "gender": "all",
+    "queryKeywords": [
+      "未土",
+      "未"
+    ],
+    "trigger": {
+      "branchesAny": [
+        "未"
+      ]
+    },
+    "requires": [
+      "未为干燥之土，温而不火；有酒食休闲之意",
+      "物象方向：田园公园食物；因藏木又主建筑营造高墙",
+      "人体：胃、腕、腹、口腔、肌肤、脊梁",
+      "组合取象：未在坐下或家里、用比劫做事且透比劫、家有枭或印者，可往农副产品贸易方向"
+    ],
+    "weakeningConditions": [
+      "未被丑冲子穿"
+    ],
+    "imagery": {
+      "core": [
+        "未为木库燥土，滋味与营造之象"
+      ],
+      "positive": [
+        "未得用者有口福与休闲缘"
+      ],
+      "negative": [
+        "未受伤者脾胃口腔方向留意"
+      ],
+      "realityChecks": [
+        "核对饮食偏好与职业属性"
+      ]
+    },
+    "advice": [
+      "与餐饮建筑取象联动"
+    ],
+    "prohibitions": [
+      "健康取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "43, 46",
+        "section": "十二地支类象·未",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_shen",
+    "title": "申金类象：兵刑金融与道路",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 60,
+    "gender": "all",
+    "queryKeywords": [
+      "申金",
+      "申"
+    ],
+    "trigger": {
+      "branchesAny": [
+        "申"
+      ]
+    },
+    "requires": [
+      "物象方向：顽金利器铁器五金钢材矿物矿山机械制造业车医院；收敛肃杀之象，又主金融军队警察",
+      "学科取象：申主物理；辰配子水主化学；子亥与戌土主数学",
+      "人体：大肠、大骨骼、肺、嗓音、气管",
+      "形态严肃威武；申金驿马在年月不受破坏时兼有道路交通之象"
+    ],
+    "weakeningConditions": [
+      "申被寅冲巳合"
+    ],
+    "imagery": {
+      "core": [
+        "申为阳金肃杀之地，器械与纪律之象"
+      ],
+      "positive": [
+        "申得用者适纪律部门与工科"
+      ],
+      "negative": [
+        "申受伤者呼吸道骨骼方向留意"
+      ],
+      "realityChecks": [
+        "核对职业属性与体检重点"
+      ]
+    },
+    "advice": [
+      "与军警机械金融取象联动"
+    ],
+    "prohibitions": [
+      "健康取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "44",
+        "section": "十二地支类象·申",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_you",
+    "title": "酉金类象：珠玉行业与大盖帽判别",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 61,
+    "gender": "all",
+    "queryKeywords": [
+      "酉金",
+      "酉"
+    ],
+    "trigger": {
+      "branchesAny": [
+        "酉"
+      ]
+    },
+    "requires": [
+      "酉为阴中之阴，全阴之金",
+      "物象方向：金子珠宝玉器钻石金饰金融医院酒店教育KTV精加工法律玄学",
+      "行业判别：命局能制住酉金＝拿公家饭之象（含教师等财政供养）；制不住＝从事酉金本行（金融酒店教育精加工等）",
+      "人体：肺、小肠、耳朵、筋骨、小骨骼、牙齿；酉另主萎顿病态之象（表述谨慎，仅作状态观察）"
+    ],
+    "weakeningConditions": [
+      "酉被卯冲辰合"
+    ],
+    "imagery": {
+      "core": [
+        "酉为精金，制之为权、用之为业"
+      ],
+      "positive": [
+        "制住酉金者有体制身份缘"
+      ],
+      "negative": [
+        "酉在月在外者兄弟姐妹身体偏弱之象"
+      ],
+      "realityChecks": [
+        "核对单位性质与行业属性"
+      ]
+    },
+    "advice": [
+      "酉的制与不制是行业判别关键开关"
+    ],
+    "prohibitions": [
+      "病态取象不作断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "44, 204",
+        "section": "十二地支类象·酉",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "caution"
+  },
+  {
+    "id": "qib_xu",
+    "title": "戌土类象：火库军火与文教",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 60,
+    "gender": "all",
+    "queryKeywords": [
+      "戌土",
+      "戌"
+    ],
+    "trigger": {
+      "branchesAny": [
+        "戌"
+      ]
+    },
+    "requires": [
+      "戌为阳土，性温燥",
+      "物象方向：窑冶城墙坟墓山岗；火库引申枪弹军火加油站动力电站发动机汽车互联网煤矿、影院歌舞场所；文库（火主文）引申学校编辑部教育部门；另主建筑高楼建材化工数学",
+      "人体：心、命门、背、胃、鼻、肌肉、腿、踝足",
+      "形态乐呵（家有弥勒佛之象；财神属土、关公属金）"
+    ],
+    "weakeningConditions": [
+      "戌被辰冲卯合"
+    ],
+    "imagery": {
+      "core": [
+        "戌为火库，能量与文教并藏"
+      ],
+      "positive": [
+        "戌得用者性情乐观、行业面宽"
+      ],
+      "negative": [
+        "戌受伤者心背腿足方向留意"
+      ],
+      "realityChecks": [
+        "核对行业属性与家居摆件"
+      ]
+    },
+    "advice": [
+      "火库开闭状态决定戌的能量能否取用"
+    ],
+    "prohibitions": [
+      "健康取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "44, 46",
+        "section": "十二地支类象·戌",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_hai",
+    "title": "亥水类象：玄学谋略与数学",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 60,
+    "gender": "all",
+    "queryKeywords": [
+      "亥水",
+      "亥"
+    ],
+    "trigger": {
+      "branchesAny": [
+        "亥"
+      ]
+    },
+    "requires": [
+      "物象方向：泉水池塘眼泪墨水水产浴业玄学谋略美容；亦主数学网络",
+      "人体：头、血液、膀胱、尿道",
+      "形态如大海长江之水"
+    ],
+    "weakeningConditions": [
+      "亥被巳冲寅合"
+    ],
+    "imagery": {
+      "core": [
+        "亥为阴水归藏之地，谋略与暗流之象"
+      ],
+      "positive": [
+        "亥得用者心思深、玄学数理有缘"
+      ],
+      "negative": [
+        "亥受伤者泌尿血液方向留意"
+      ],
+      "realityChecks": [
+        "核对思维风格与体检重点"
+      ]
+    },
+    "advice": [
+      "与玄学水产美容取象联动"
+    ],
+    "prohibitions": [
+      "健康取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "45",
+        "section": "十二地支类象·亥",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_zi",
+    "title": "子水类象：精密运算与不生木",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 61,
+    "gender": "all",
+    "queryKeywords": [
+      "子水",
+      "子"
+    ],
+    "trigger": {
+      "branchesAny": [
+        "子"
+      ]
+    },
+    "requires": [
+      "重要口径：子水一般不生木（不见寅木基本不生）",
+      "物象方向：江河湖泊航运运输贸易水产浴业石油、小而精密的运算、数字、转动轮子；有子水者脑子转得快聪明",
+      "人体：肾脏、膀胱、耳朵、血液、泌尿系统",
+      "形态如露水一滴"
+    ],
+    "weakeningConditions": [
+      "子被午冲丑合未穿"
+    ],
+    "imagery": {
+      "core": [
+        "子为阴极之水，精密与灵思之象"
+      ],
+      "positive": [
+        "子得用者算力敏捷"
+      ],
+      "negative": [
+        "子受伤者肾系泌尿方向留意"
+      ],
+      "realityChecks": [
+        "核对思维速度与体检重点"
+      ]
+    },
+    "advice": [
+      "取象时牢记子不生木的口径，防止误判水生木通道"
+    ],
+    "prohibitions": [
+      "健康取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "45",
+        "section": "十二地支类象·子",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_chou",
+    "title": "丑土类象：至阴之地与金库",
+    "category": "stem_branch",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 61,
+    "gender": "all",
+    "queryKeywords": [
+      "丑土",
+      "丑"
+    ],
+    "trigger": {
+      "branchesAny": [
+        "丑"
+      ]
+    },
+    "requires": [
+      "丑为阴土，性寒湿，阴中之至阴",
+      "物象方向：冻土湿土泥沼泽堤坝；暗处之象：地下室下水道厕所矿井煤炭坟墓黑暗场所私密玄学；亦主银行军营地产田园",
+      "人体：腹、肌肉、肾、子宫、性器官；丑未土主瘤象（仅作体检提醒方向）",
+      "丑为杀者古称八字不清、民间有刀病之说（表述谨慎）；日主见丑为害且无制时提高健康警觉",
+      "形态阴暗如坟地地下矿；重症之人命中多丑土的口径仅作研究参考不作断言"
+    ],
+    "weakeningConditions": [
+      "丑被未冲午穿子合"
+    ],
+    "imagery": {
+      "core": [
+        "丑为金库寒土，藏得深也锁得紧"
+      ],
+      "positive": [
+        "丑得用者耐得住寂寞、适银行地产"
+      ],
+      "negative": [
+        "丑为忌者妇科肾系与阴暗环境留意"
+      ],
+      "realityChecks": [
+        "核对工作环境与体检重点"
+      ]
+    },
+    "advice": [
+      "丑的开库与受穿状态优先于类象本身"
+    ],
+    "prohibitions": [
+      "瘤症类取象仅作体检提醒",
+      "不作重病断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "45-46",
+        "section": "十二地支类象·丑",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "caution"
+  },
+  {
+    "id": "qib_hehua_zichou",
+    "title": "子丑合化土：闭金库与钥匙",
+    "category": "relation",
+    "domains": [
+      "wealth",
+      "career",
+      "spouse"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 68,
+    "gender": "all",
+    "queryKeywords": [
+      "子丑合",
+      "闭库"
+    ],
+    "trigger": {
+      "relationsAny": [
+        "六合"
+      ],
+      "branchesAny": [
+        "子",
+        "丑"
+      ]
+    },
+    "requires": [
+      "子丑合化湿土：固定子水（水不流动）、闭金库（丑中金拿不出）",
+      "金为财而子丑合者＝辛财难取；不逢未戌运刑冲开丑＝财路受困",
+      "官星为金不透干、流年子来合丑闭库＝当年婚缘难成、考编难上（用神被闭）",
+      "丑如上锁的房间：开库之神即钥匙，钥匙到（刑冲开库或库中物透出）方能取用",
+      "阴多阳少之局逢戌年或火旺年＝有灾之象（水火电类，转译为安全提醒）"
+    ],
+    "weakeningConditions": [
+      "库中金已透干",
+      "有未戌开库"
+    ],
+    "imagery": {
+      "core": [
+        "合是关门：门里的东西看得见拿不着"
+      ],
+      "positive": [
+        "识别闭库可解释求而不得的年份"
+      ],
+      "negative": [
+        "闭库之年烂事缠身、好事难成"
+      ],
+      "realityChecks": [
+        "核对对应年份的求财婚考结果"
+      ]
+    },
+    "advice": [
+      "先查库中物是否透出再断得失"
+    ],
+    "prohibitions": [
+      "灾类表述仅作安全提醒"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "48",
+        "section": "子丑合化土",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_hehua_wuwei",
+    "title": "午未合化土：热土与灰尘土之辨",
+    "category": "relation",
+    "domains": [
+      "wealth",
+      "career"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 68,
+    "gender": "all",
+    "queryKeywords": [
+      "午未合",
+      "灰尘土"
+    ],
+    "trigger": {
+      "relationsAny": [
+        "六合"
+      ],
+      "branchesAny": [
+        "午",
+        "未"
+      ]
+    },
+    "requires": [
+      "午未合化土分两种：原局有水或金＝热土（实，能得到）；火土旺无水无金＝灰尘土（虚，风吹即散）",
+      "午为食神未为财本为食神生财：合成灰尘土＝投资必损（财是灰握不住）；合成热土＝仍能得",
+      "午未合闭木库：未中木拿不出（看组合）",
+      "落点：午为伤官被合变性不制官＝职务之忧；午为食神被合＝收入降；用未者午是贵人，不用未者午帮倒忙有小人",
+      "未为财原命午未合＝预期与实际收益不符；火大变灰土＝亏损或钱拿不到甚至被骗",
+      "应病方向：后背脸部疙瘩、土过则脾胃不适（仅作提醒）"
+    ],
+    "weakeningConditions": [
+      "水金到位转为热土"
+    ],
+    "imagery": {
+      "core": [
+        "同一个合，土的质地决定拿得住拿不住"
+      ],
+      "positive": [
+        "热土之合仍是实得"
+      ],
+      "negative": [
+        "灰尘土之合竹篮打水，忌投资走后门"
+      ],
+      "realityChecks": [
+        "核对投资项目与实际回款"
+      ]
+    },
+    "advice": [
+      "午未合盘先验水金定土质再谈得失"
+    ],
+    "prohibitions": [
+      "不作具体投资指令"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "49",
+        "section": "午未合化土",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_hehua_yinhai",
+    "title": "寅亥合化木：伤丙与印禄相随",
+    "category": "relation",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 68,
+    "gender": "all",
+    "queryKeywords": [
+      "寅亥合"
+    ],
+    "trigger": {
+      "relationsAny": [
+        "六合"
+      ],
+      "branchesAny": [
+        "寅",
+        "亥"
+      ]
+    },
+    "requires": [
+      "寅亥合化木：亥生寅木增力、亥水减力，必伤寅中丙火",
+      "丙为我之杀＝以亥合寅反能得杀（得杀之财大于得财之财）",
+      "寅为禄亥为印＝印禄相随，贵；丙为禄亥为官杀＝禄见财官，劳碌且性格偏懦、言语不着边",
+      "用寅者此合为好；用丙做事者丙被灭：丙为伤官＝技能受损工作出问题；丙为食神＝福气头脑受损",
+      "应病：肝遇湿气，肝胆方向留意（仅作提醒）"
+    ],
+    "weakeningConditions": [
+      "丙已透干不赖寅中之火"
+    ],
+    "imagery": {
+      "core": [
+        "寅亥一合木旺火熄，得失全看用哪一头"
+      ],
+      "positive": [
+        "用木者得生扶"
+      ],
+      "negative": [
+        "用丙者暗损其火"
+      ],
+      "realityChecks": [
+        "核对技能发挥与肝胆体检"
+      ]
+    },
+    "advice": [
+      "先定用神在木在火再断吉凶"
+    ],
+    "prohibitions": [
+      "健康取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "50",
+        "section": "寅亥合化木",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_hehua_maoxu",
+    "title": "卯戌合化火：暗火闭库与皮肤应象",
+    "category": "relation",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 68,
+    "gender": "all",
+    "queryKeywords": [
+      "卯戌合"
+    ],
+    "trigger": {
+      "relationsAny": [
+        "六合"
+      ],
+      "branchesAny": [
+        "卯",
+        "戌"
+      ]
+    },
+    "requires": [
+      "卯戌合为克中带合：合出丁午暗火，同时闭火库锁住丁火",
+      "卯克戌土：卯耗力、戌受伤；卯戌皆实五行；卯木旺或有亥生卯＝必能得到戌",
+      "应病方向（火主神经，仅作提醒）：脑神经、后背胸前肌肉跳动、皮肤过敏（原命无水时卯戌合多面部背部疙瘩，寅戌拱午同象；有水程度轻）、易脱发"
+    ],
+    "weakeningConditions": [
+      "有水调候则皮肤应象轻"
+    ],
+    "imagery": {
+      "core": [
+        "克中带合是拿别人的东西还带火气"
+      ],
+      "positive": [
+        "卯旺得戌者得财得库"
+      ],
+      "negative": [
+        "无水之局皮肤神经方向留意"
+      ],
+      "realityChecks": [
+        "皮肤疙瘩与脱发是快速验证点"
+      ]
+    },
+    "advice": [
+      "卯戌盘看水的有无定应象轻重"
+    ],
+    "prohibitions": [
+      "健康取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "51",
+        "section": "卯戌合化火",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_hehua_chenyou",
+    "title": "辰酉合化金：锁水库与娘娘命",
+    "category": "relation",
+    "domains": [
+      "wealth",
+      "career",
+      "self"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 69,
+    "gender": "all",
+    "queryKeywords": [
+      "辰酉合",
+      "锁库"
+    ],
+    "trigger": {
+      "relationsAny": [
+        "六合"
+      ],
+      "branchesAny": [
+        "辰",
+        "酉"
+      ]
+    },
+    "requires": [
+      "辰酉合化金：酉增力辰减力，闭水库伤辰中乙、锁辰中癸（缺癸之象）",
+      "水为财官者：辰中水未透＝锁死得不到（困顿之象），开辰库之时方得；原命水已跑出来＝闭不住照样得到（闭库不锁死）；原命有戌＝辰库自然开，财路不断",
+      "力量判别：酉金旺合制辰中乙官杀——原命无卯辰穿＝合制乙官为当官之象（或降职看组合）；有卯辰穿乙被坏＝乙官当财看主发财（财大但不完整要分人）",
+      "酉为禄＋辰酉合＝印禄相随之贵（安享型），不吃苦而荣誉财富自来",
+      "甲日主时月无根、见酉辰酉合铲乙＝甲受伤：非困即病或能力不济",
+      "性格：金水旺火弱者表情严肃、话直冲不喜笑"
+    ],
+    "weakeningConditions": [
+      "辰中水已透",
+      "有戌开库"
+    ],
+    "imagery": {
+      "core": [
+        "辰酉合是锁与钥匙的关系题"
+      ],
+      "positive": [
+        "印禄相随格安享清福"
+      ],
+      "negative": [
+        "锁死水财者求而不得"
+      ],
+      "realityChecks": [
+        "核对财路顺阻与开库年份"
+      ]
+    },
+    "advice": [
+      "辰酉盘先查水透否、有戌否、有卯穿否三开关"
+    ],
+    "prohibitions": [
+      "健康与降职类仅作提示"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "52-54",
+        "section": "辰酉合化金",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_hehua_sishen",
+    "title": "巳申合化水：唯一双减的合",
+    "category": "relation",
+    "domains": [
+      "wealth",
+      "self"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 68,
+    "gender": "all",
+    "queryKeywords": [
+      "巳申合"
+    ],
+    "trigger": {
+      "relationsAny": [
+        "六合"
+      ],
+      "branchesAny": [
+        "巳",
+        "申"
+      ]
+    },
+    "requires": [
+      "巳申合为克中带合：巳克申、巳减力申受伤——六合中唯一双方减力的组合",
+      "巳无论多旺永远制不住申（巳中庚金杂气多、非纯火；申中壬水使合不真）",
+      "巳为禄比劫、申为财＝财不大难言富；巳得卯木生者合时所得相对多",
+      "以巳申合取申财＝必不能全得：要分人、被克扣、中途生变（到手打折之象）",
+      "总诀：任何合克都看双方力量，力大者制服对方；合制财官者爱动脑，冲制财官者少思考偏莽"
+    ],
+    "weakeningConditions": [
+      "巳得木火强助"
+    ],
+    "imagery": {
+      "core": [
+        "双减之合：拿到手的永远比谈好的少"
+      ],
+      "positive": [
+        "预先按七折预期管理财务"
+      ],
+      "negative": [
+        "合同款项类事项多有折损"
+      ],
+      "realityChecks": [
+        "核对合同金额与实收差额"
+      ]
+    },
+    "advice": [
+      "巳申盘的求财预期主动打折沟通"
+    ],
+    "prohibitions": [
+      "不作具体投资指令"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "55",
+        "section": "巳申合化水",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_po_detail",
+    "title": "相破细则：卯子破卯午破与合的保护",
+    "category": "relation",
+    "domains": [
+      "self",
+      "health",
+      "relationship"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 66,
+    "gender": "all",
+    "queryKeywords": [
+      "相破",
+      "卯子破",
+      "卯午破"
+    ],
+    "trigger": {
+      "relationsAny": [
+        "破"
+      ]
+    },
+    "requires": [
+      "实务中相破重点为两组：卯子破、卯午破（皆是卯与中神之争，说明卯有力量）",
+      "卯子破：卯木破子水、子水亦破卯木——卯力大＝耳朵方向留意且子水对应部位受伤重；子力大＝往肝上断",
+      "卯午破：一切看力量——午旺则卯生午（不作破论）；午弱则卯破午；木燃有声＝转氨酶心脏方向取象（仅作提醒）；卯在旺点时卯午方是破",
+      "顺序口径：原局有合先论合，合住即保护，被保护后穿破力量变小；卯子破多为一闪而过的现象",
+      "相破性格：互不相让都厉害、来快去快互相较劲；工作上不愿干心情差，钱财上反而大方；相破互不生、个性强"
+    ],
+    "weakeningConditions": [
+      "参与支被合保护",
+      "力量悬殊不成破"
+    ],
+    "imagery": {
+      "core": [
+        "破是中神之间的意气之争，快来快去"
+      ],
+      "positive": [
+        "识别破可解释间歇性的不顺与烦躁"
+      ],
+      "negative": [
+        "破重叠岁运引动时对应部位与情绪留意"
+      ],
+      "realityChecks": [
+        "核对争执模式与肝耳心方向体检"
+      ]
+    },
+    "advice": [
+      "先查合的保护再断破的轻重"
+    ],
+    "prohibitions": [
+      "健康取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "71-72",
+        "section": "十二地支相破及其含义",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qib_palace_distance",
+    "title": "四柱宫位距离：远近与层级",
+    "category": "palace",
+    "domains": [
+      "self",
+      "career",
+      "family",
+      "movement"
+    ],
+    "scopes": [
+      "natal"
+    ],
+    "ruleLevel": "B",
+    "certainty": "structurally_supported",
+    "priority": 70,
+    "gender": "all",
+    "queryKeywords": [
+      "宫位距离",
+      "远方",
+      "外地"
+    ],
+    "trigger": {
+      "featuresAny": [
+        "宫位",
+        "年柱",
+        "月柱"
+      ]
+    },
+    "requires": [
+      "距离口径：年月为外为远方，时亦可作远方（不绝对），日为家",
+      "现代取象补充：真正的远方为申金酉金（西方远邦之象），酉比申稍近",
+      "财官在家外者必看天干所透：透比劫＝比劫的财官；透其他＝我的；再结合宫位看",
+      "层级口径：年＞月＞时＞日；年为中央、月为省（或年为省、月为市）",
+      "节气应期用法：某支来制某支之事，必应在该支当令月份之后"
+    ],
+    "weakeningConditions": [
+      "宫位被合改写归属"
+    ],
+    "imagery": {
+      "core": [
+        "宫位既是亲疏也是行政层级的坐标"
+      ],
+      "positive": [
+        "贵人星宫位在年者靠山层级高"
+      ],
+      "negative": [
+        "用神在远宫者取用成本高"
+      ],
+      "realityChecks": [
+        "核对发展地域与贵人层级"
+      ]
+    },
+    "advice": [
+      "外地发展咨询结合年月宫与申酉取象"
+    ],
+    "prohibitions": [
+      "层级取象相对而论，不作绝对官阶断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "81",
+        "section": "四柱宫位代表的距离",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-imagery-branches",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qtm_shishen",
+    "title": "食神杨氏口径：爵星寿星与制杀生财",
+    "category": "ten-god-detail",
+    "domains": [
+      "self",
+      "career",
+      "wealth",
+      "children",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 75,
+    "gender": "all",
+    "queryKeywords": [
+      "食神",
+      "口福",
+      "爵星"
+    ],
+    "trigger": {
+      "tenGodsAny": [
+        "食神"
+      ]
+    },
+    "requires": [
+      "基础象：艺术思想口才名声玩乐打扮财富寿禄；女命主女儿；食伤旺者多浪漫；有食神者朋友多（食伤在家里自己朋友多，在年月借他人之光）",
+      "性情（不受制状态）：大度快乐愿奉献、喜自由不受约束、爱表现不计名次、正统守德聪明、好幻想重感情、喜打扮；被化则失本性",
+      "生财古称爵星、制杀护身称寿星；无禄无印时食神代寿禄财富权利，食神并逢生者为幸运儿",
+      "制杀链条：杀象为兵、小人、员工、机器、病人，故食神又主管理者医生；原命食旺制旺杀＝大官；食神坏＝职务之忧；制不住＝生意人技术员管理者；食神受制者多脑神经与头部不适方向（提示用）",
+      "家里食神：有杀制住近贵、制不住或无杀能生财主富；在年月非家里＝可制，制之发财不当官",
+      "当财口径：身旺无财官时食神即财即官，制住即得；食神当财只能合制不能克制（克制得财而失健康财富心情之一）",
+      "状态分档：食神旺头脑灵活精力旺为富态；虚透无根＝困顿忧郁抱怨口拙；食神合官＝常因管闲事被批评",
+      "风格按五行：木火食神阳光风趣时尚艳丽、金水食神冷静高雅庄重、土食神实在厚道正统"
+    ],
+    "weakeningConditions": [
+      "枭神夺食",
+      "食神被合被化"
+    ],
+    "imagery": {
+      "core": [
+        "食神是福气的出口：能生财能制杀，坏一处堵一路"
+      ],
+      "positive": [
+        "食神净旺者有口福有人缘，某领域可为领军"
+      ],
+      "negative": [
+        "食伤旺不见财官者不知进退较真"
+      ],
+      "realityChecks": [
+        "核对口福人缘与职业属性"
+      ]
+    },
+    "advice": [
+      "食神议题先查受制与归属再谈富贵"
+    ],
+    "prohibitions": [
+      "健康取象不作病名断言"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "86-87",
+        "section": "十神食神",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-ten-gods-meanings",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qtm_shangguan",
+    "title": "伤官杨氏口径：灵气自由人与见官条件",
+    "category": "ten-god-detail",
+    "domains": [
+      "self",
+      "career",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 75,
+    "gender": "all",
+    "queryKeywords": [
+      "伤官",
+      "伤官见官",
+      "自由职业"
+    ],
+    "trigger": {
+      "tenGodsAny": [
+        "伤官"
+      ]
+    },
+    "requires": [
+      "优点：思维敏捷聪明善言、专注活跃孤傲不服输、悟性高于食神、有灵气（研学玄学之才）、乐观有创造性（科研型八字多见）、独立不依赖、爱帮人爱出风头",
+      "缺点：自我冲动心直口快不藏事、气量小记仇难管束、言行偏激口无遮拦、胆大规则意识淡、施恩望报、叛逆抗上好评是非、不拘礼节（配印则收敛为好格局）",
+      "自由职业倾向：食伤旺者早晚走自由路（小生意、无底薪销售、专业人士如摄影律师会计牙医顾问艺术家），时机在制食伤之神来时",
+      "伤官见官条件论：伤官力量小于等于官且伤官是我的＝古称为祸之忧（应官非或健康），岁运给官加力时应之；原命有财即能化解且有贵人帮（伤官生虚财者爱显能）；伤官配印为佳配",
+      "伤官制官：伤官弱于官打官司难赢且暗耗财（官旺耗大官弱耗小）；伤官旺于官可赢少耗；官为假时官当财看可制，制了发财（须原局伤官力大、岁运再助）；伤官旺制虚官者须改道，稳定工作难long",
+      "食伤弱表现：不会享受欠浪漫处理事欠冷静；弱而强制官＝显得不聪明情商低",
+      "表情装扮：土食伤憨笑稳重、木火食伤大笑时髦、金水食伤浅笑内敛；女命伤官主儿子"
+    ],
+    "weakeningConditions": [
+      "伤官配印",
+      "原命有财通关"
+    ],
+    "imagery": {
+      "core": [
+        "伤官是才华与锋芒的一体两面"
+      ],
+      "positive": [
+        "配印或生财者才华落地"
+      ],
+      "negative": [
+        "见官无财无印之岁运为职场与健康关注期"
+      ],
+      "realityChecks": [
+        "核对职业自由度与职场冲突史"
+      ]
+    },
+    "advice": [
+      "伤官盘先查财印两个安全阀"
+    ],
+    "prohibitions": [
+      "官非健康仅作提示"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "89-90",
+        "section": "十神伤官",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-ten-gods-meanings",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qtm_zhengyin",
+    "title": "正印杨氏口径：吉星不可坏与十四则",
+    "category": "ten-god-detail",
+    "domains": [
+      "self",
+      "learning",
+      "career",
+      "family",
+      "property"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 75,
+    "gender": "all",
+    "queryKeywords": [
+      "正印",
+      "印星",
+      "母亲"
+    ],
+    "trigger": {
+      "tenGodsAny": [
+        "正印"
+      ]
+    },
+    "requires": [
+      "物象：学历脸面寿禄思想心情房车权力；人象：母亲领导上司；无禄无食神时正印代寿禄，被克制则按其所代定灾之方面",
+      "坐下有印或印库：大爱重情、思考力富、聪明内敛、随机应变能谋大事、有精气神；生我者异性为吉、帮我者同性为吉",
+      "状态分档：受克或过旺＝利己空想不行动、记忆强而耿耿于怀、死要面子；过旺＝懒依赖心强；过弱＝卑微抱怨",
+      "配置论：有印无官无比劫＝读书不做事之象；印生身力大＝无官也主贵；印弱离日主远＝喜官来生；家里的官生年上印＝有学历有编制之象",
+      "受损定象：印为水火受冲＝名声受损遭议论（气化只断名声）；印为土金木受损＝购房吃亏价高方向",
+      "财印关系：印坐下为财＝自私自利之象；财来坏印＝名声受损见利忘义、应事去职困顿，女命兼看婚变；正印虚透＝不实在爱显能有目的地帮人",
+      "杂则：有印化杀者财来即近官贵（送礼文化取象）；印实落地＝慈善包容；印坐年月受伤＝母亲健康手术方向（结合宫位，谨慎表述）；无官生印＝证书非官方；有印无官＝书呆子；家里印食伤并见＝取有用弃次者"
+    ],
+    "weakeningConditions": [
+      "财星坏印",
+      "印被合走"
+    ],
+    "imagery": {
+      "core": [
+        "正印是吉星、护身符与脸面，坏不得"
+      ],
+      "positive": [
+        "印净有生者贵人学历双全"
+      ],
+      "negative": [
+        "财印交战之年名声文书房产多扰"
+      ],
+      "realityChecks": [
+        "核对学历证书与房产事项"
+      ]
+    },
+    "advice": [
+      "印星议题先查财的位置"
+    ],
+    "prohibitions": [
+      "母亲健康仅作关怀提示"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "93",
+        "section": "十神正印",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-ten-gods-meanings",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "caution"
+  },
+  {
+    "id": "qtm_pianyin",
+    "title": "偏印与枭杨氏口径：判别、心性与制枭",
+    "category": "ten-god-detail",
+    "domains": [
+      "self",
+      "learning",
+      "career",
+      "wealth"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 75,
+    "gender": "all",
+    "queryKeywords": [
+      "偏印",
+      "枭神",
+      "制枭"
+    ],
+    "trigger": {
+      "tenGodsAny": [
+        "偏印"
+      ]
+    },
+    "requires": [
+      "判别口径：枭神生身有力贴身（月上或时上）且不见食神＝偏印；食神出来即成枭神；偏印不见比劫、有财来破也不叫枭印",
+      "偏印特点：领悟力极强（用好比华盖更聪明），适科研；头脑灵活心思缜密甚至诡异，有超前意识",
+      "枭为忌心性：占有欲强、怨气重、难以满足、言语虚浮、疑心重冷漠（见食神时）；枭夺食组合者喜画饼吹嘘（传销型话术提醒）",
+      "枭起好作用：善观察心思缜密、喜传统文化易学、给异性安全感、神秘先知、看透世故超凡脱俗不重名利",
+      "枭遇比劫＝转偏印成吉星（本性难改）；枭生比劫＝往发财断（比劫帮夺之财有我份），且常替比劫着想",
+      "制枭口径：食神是我的＋原命有枭＝制枭发财也可当官；食神不是我的＝制食神发财不能当官",
+      "枭旺夺食一生波折的方面按食神所代定：管理职务、权益、财富健康（高处坠磕类取象仅作安全提醒）；枭夺食者求谋不顺温饱费力",
+      "枭夺食而原命用食神者：言语冲长、内容空泛"
+    ],
+    "weakeningConditions": [
+      "财星破枭",
+      "比劫引化"
+    ],
+    "imagery": {
+      "core": [
+        "枭与偏印一体两面，见不见食神定吉凶"
+      ],
+      "positive": [
+        "偏印为用者技艺深邃直觉过人"
+      ],
+      "negative": [
+        "枭旺夺食者机会常在眼前溜走"
+      ],
+      "realityChecks": [
+        "核对技能深度与谋事成败模式"
+      ]
+    },
+    "advice": [
+      "先按判别口径定枭或偏印再解读"
+    ],
+    "prohibitions": [
+      "不作人格贬损断言",
+      "伤灾取象仅安全提醒"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "95-97",
+        "section": "十神偏印（枭）",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-ten-gods-meanings",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qtm_bijian",
+    "title": "比肩杨氏口径：禄之自尊与合作判别",
+    "category": "ten-god-detail",
+    "domains": [
+      "self",
+      "wealth",
+      "relationship",
+      "career"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 74,
+    "gender": "all",
+    "queryKeywords": [
+      "比肩",
+      "合伙",
+      "兄弟"
+    ],
+    "trigger": {
+      "tenGodsAny": [
+        "比肩"
+      ]
+    },
+    "requires": [
+      "基础象：手脚财富兄弟姐妹同学朋友同事；既助我也竞我；地支为禄＝自尊自信自主独立果断冷静亲力亲为忙碌",
+      "有根无根：比肩有根＝重义气实在肯帮人、夺财轻有贵人；无根虚透＝多不实在、易被骗财骗感情；天干透比劫者行事低调",
+      "见财口径：比肩见财也夺财但不如劫凶（占小便宜层级）；比肩不见财是好兄弟、见到财就变小人；配食神为贵",
+      "比肩制财＝多体力劳动者；比肩力量小于财＝投资亏损提醒年、上班也难胜任的闹心年；财为白虎金而比肩制之＝多有从武经历取象",
+      "职业方向：比劫有用者宜运动员演员生意人司机体力中介军人",
+      "合作判别：原命比劫帮我还是夺我定能否合作；同宫出＝有血缘之缘可合作互利；主从：年月比劫与我力量相当以宫位论、我在后＝二把手；年月比劫弱于我＝实为一把手",
+      "比劫一片＝爱占小便宜、身旺财官弱，不走财官运无平台难赚大钱、花钱如流水"
+    ],
+    "weakeningConditions": [
+      "比肩被官杀制",
+      "比肩被合"
+    ],
+    "imagery": {
+      "core": [
+        "比肩是同行者：无财时是兄弟，见财时看人品结构"
+      ],
+      "positive": [
+        "有根配食者可共创业"
+      ],
+      "negative": [
+        "虚透者承诺难兑现"
+      ],
+      "realityChecks": [
+        "核对合伙历史与利益分配"
+      ]
+    },
+    "advice": [
+      "合作咨询按帮夺与主从两步答"
+    ],
+    "prohibitions": [
+      "不作人品指控"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "98-99",
+        "section": "十神比肩",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-ten-gods-meanings",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qtm_jiecai",
+    "title": "劫财杨氏口径：凶神阳刃与破财结构",
+    "category": "ten-god-detail",
+    "domains": [
+      "self",
+      "wealth",
+      "relationship",
+      "career"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 76,
+    "gender": "all",
+    "queryKeywords": [
+      "劫财",
+      "阳刃",
+      "破财"
+    ],
+    "trigger": {
+      "tenGodsAny": [
+        "劫财"
+      ]
+    },
+    "requires": [
+      "定性：夺财之物为凶神，且不怎么生食神；地支为阳刃五行极地极刚；帮日主要付出代价",
+      "习性：有根讲义气、见财即夺财真劫；劫财旺财来破财、劫财弱引动亦破财；心胸窄胆大攻击性强投机冒险急切冲动嫉妒",
+      "同宫论：劫财与我同宫且有根＝帮我的贵人合伙人可共同投资；无此条件＝劫我财之人；同宫者反喜走比劫运，核心条件是财在自己家里",
+      "破财结构：财在月劫财在年走比劫运必破财（财大破大）、旧合伙人反目；原命财在外面怕走比劫运；命有比劫不见财怕走财运走几年破几年，有财不见比劫怕走比劫运同理；原命劫财见财最怕比劫运；富者骤败多为劫财见财再叠劫财岁运；家里的财被外劫且家里多只手＝失窃之象",
+      "化解：化敌为友为上策，配食伤化凶为吉（引导其做正当投入）；劫财配食伤＝非富即贵有贵人；配杀以暴制暴＝武将之才",
+      "羊刃合杀：得杀有制压服众人；力量相当＝当官；刃旺杀旺＝多为大官；刃旺杀弱＝小领导；杀无制主富、有制化生身主贵",
+      "杂则：劫财坐主位合财＝有事做不劫财；男命劫财坐妻宫旺＝婚姻磨损提醒；大运上来的劫为外来无情劫；家里有禄食印任一＝年月他星皆可制",
+      "受限方向（master档展开）：比劫一片全阴或全阳羊刃过旺的偏门与涉法结构候选"
+    ],
+    "weakeningConditions": [
+      "食伤通关",
+      "官杀制劫"
+    ],
+    "imagery": {
+      "core": [
+        "劫财是同一只手：либо帮你干活，либо掏你口袋——看同宫与财位"
+      ],
+      "positive": [
+        "同宫有根者是最硬的合伙人"
+      ],
+      "negative": [
+        "异宫外来的劫无情不留"
+      ],
+      "realityChecks": [
+        "核对破财年份与合伙变故"
+      ]
+    },
+    "advice": [
+      "破财问题按财位、同宫、引动三查"
+    ],
+    "prohibitions": [
+      "涉法方向仅受限档展开",
+      "不作人品指控"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "100-101",
+        "section": "十神劫财",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-ten-gods-meanings",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "caution"
+  },
+  {
+    "id": "qtm_zhengguan",
+    "title": "正官杨氏口径：动力之官与合化制穿",
+    "category": "ten-god-detail",
+    "domains": [
+      "career",
+      "self",
+      "spouse"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 75,
+    "gender": "all",
+    "queryKeywords": [
+      "正官",
+      "官星",
+      "丈夫"
+    ],
+    "trigger": {
+      "tenGodsAny": [
+        "正官"
+      ]
+    },
+    "requires": [
+      "基础象：事业法律上进心权力保护神，日主之衣食父母；男命女儿、女命丈夫；官是人生发展动力——官来则做事投资变动提升随之",
+      "官印相生：正官月干透出最佳称正气官星；官喜露不喜藏、需正印配合（印为权力），日主健旺方胜任；行官旺之乡者登高位掌实权",
+      "为我所用两式：化官生印或合官到身；两式皆无＝行业与官五行相关且常有压力紧迫感",
+      "特征：厚道稳重认真求稳、清高廉洁公正、自尊心强重名利、端庄善良讲礼",
+      "状态：年月官印相生＝大富之命；正官过旺无制＝胆小怕事墨守成规唯诺自卑；官虚无根或被制＝没动力没魄力",
+      "制合原则：官不能制最好是合（五合或自合），合住即得；一般不制官（制官有官非之忧），官起坏作用（如坏禄）时方可制，制官者得而复失、化官则平安",
+      "官怕穿：一穿即坏或不完整或变小，穿官者级别缩水与官方缘薄；官最好配印化之则完整",
+      "女命口径：官星与日主发生几次关系即几段婚缘（表述谨慎）；伤官制官组合得官暂时，伤官弱受制年份职务之忧"
+    ],
+    "weakeningConditions": [
+      "官被穿",
+      "伤官强制"
+    ],
+    "imagery": {
+      "core": [
+        "官是发动机：合之化之则为我用，硬制则反伤"
+      ],
+      "positive": [
+        "官印相生者名权兼得"
+      ],
+      "negative": [
+        "官过旺无制者被规矩压住手脚"
+      ],
+      "realityChecks": [
+        "核对职务变动与婚缘段落"
+      ]
+    },
+    "advice": [
+      "官星议题先分用式（合/化）再谈成败"
+    ],
+    "prohibitions": [
+      "婚姻次数表述谨慎",
+      "官非仅提示"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "103",
+        "section": "十神正官",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-ten-gods-meanings",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "caution"
+  },
+  {
+    "id": "qtm_qisha",
+    "title": "七杀杨氏口径：无制之难与心性同构",
+    "category": "ten-god-detail",
+    "domains": [
+      "career",
+      "self",
+      "health"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 75,
+    "gender": "all",
+    "queryKeywords": [
+      "七杀",
+      "偏官",
+      "小人"
+    ],
+    "trigger": {
+      "tenGodsAny": [
+        "七杀"
+      ]
+    },
+    "requires": [
+      "判别：杀有制化叫偏官，无制化叫七杀；男命儿子（同性）、女命情人",
+      "心性：同性之克为无情之克——强制凶狠专制好胜冲动权威之象，性刚烈叛逆，需制化方可驾驭；杀多须制",
+      "七杀无制：一生多磨受人欺负挨批评；过旺无制＝贵人无靠处处犯小人、犯后爱诉苦；本人亦带杀之心性（或极软或极狠、只顾自己）",
+      "化解路径：寻根基找化杀制杀之神；无印弱印难化强杀——受欺是相对的（杀旺印弱则印弱，弱食伤同理）",
+      "咨询口径：七杀无制表明其自身有短板故被指责，直言可改正之处、程度降低则处境改观（命理师兼心理疏导角色）",
+      "官杀克比劫看灾（提示用）：原命官杀无制化者克比劫之岁运多不顺，按官杀五行定象——金主疤、火主烫、木主磕碰、水主水患（安全提醒口径）"
+    ],
+    "weakeningConditions": [
+      "印化杀",
+      "食神制杀",
+      "羊刃合杀"
+    ],
+    "imagery": {
+      "core": [
+        "七杀是压力本体：驾驭则成权，失控则成难"
+      ],
+      "positive": [
+        "有制化者压力转平台"
+      ],
+      "negative": [
+        "无制者职场人际两头受气"
+      ],
+      "realityChecks": [
+        "核对压力源与人际处境"
+      ]
+    },
+    "advice": [
+      "七杀盘先找印食刃三种驾驭工具"
+    ],
+    "prohibitions": [
+      "灾伤仅安全提醒",
+      "不作人格贬损"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "104, 110",
+        "section": "十神七杀",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-ten-gods-meanings",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "caution"
+  },
+  {
+    "id": "qtm_zhengcai",
+    "title": "正财杨氏口径：真坐实完整三要",
+    "category": "ten-god-detail",
+    "domains": [
+      "wealth",
+      "self",
+      "spouse",
+      "career"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 75,
+    "gender": "all",
+    "queryKeywords": [
+      "正财",
+      "财星",
+      "妻子"
+    ],
+    "trigger": {
+      "tenGodsAny": [
+        "正财"
+      ]
+    },
+    "requires": [
+      "性格：正义明辨是非（能制财者尤爱打抱不平）、诚实责任感豪爽大方礼貌热情可信赖；温柔深虑谨慎（偶胆小）、脚踏实地不虚伪、顾家守财勤俭；正财＝凭本事挣的正大光明之财或体制俸禄",
+      "人象：男命妻子（财多压身则累）、女命婆婆（财生官＝官之母）",
+      "财之三要：一要真（地支通根通气为真财，真财做事长久收入高；无根坐虚收入少常换工作）；二要坐实（坐实得财多级别大，真财坐虚降级）；三要完整（命中无伤财五行＝完整之财＝稳定工作；财受伤＝零工不稳定）",
+      "口诀义：富者财气通门户，贫者财神反不真",
+      "取财层次：阳干五合直接合财——财实通根则大、虚则小；用印取财（财生官官生印生身）所得最大；用劫财或禄取财最低层（克财更低、合财略高）＝普通劳动者方式",
+      "财多心乱事情压身顾忌多；财星虚透＝虚荣心，实则有才华"
+    ],
+    "weakeningConditions": [
+      "比劫夺财",
+      "财入墓被锁"
+    ],
+    "imagery": {
+      "core": [
+        "财的成色三查：真、实、整"
+      ],
+      "positive": [
+        "三要俱全者职业稳收入高"
+      ],
+      "negative": [
+        "财虚不整者频繁换工零工化"
+      ],
+      "realityChecks": [
+        "核对收入稳定度与工作变动率"
+      ]
+    },
+    "advice": [
+      "财运问题先跑三要清单再谈层次"
+    ],
+    "prohibitions": [
+      "不承诺具体收入"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "106",
+        "section": "十神正财",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-ten-gods-meanings",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qtm_piancai",
+    "title": "偏财杨氏口径：流动之财不执着",
+    "category": "ten-god-detail",
+    "domains": [
+      "wealth",
+      "self",
+      "family"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "C",
+    "certainty": "conditional",
+    "priority": 70,
+    "gender": "all",
+    "queryKeywords": [
+      "偏财",
+      "父亲",
+      "流动"
+    ],
+    "trigger": {
+      "tenGodsAny": [
+        "偏财"
+      ]
+    },
+    "requires": [
+      "定义：能控制的具体事物但不执着于其上；偏财具流动性——交易投机借贷中介生意咨询服务方向",
+      "人象：父亲；男命另主情缘",
+      "财多之人操心：顾此顾彼、照顾不到处心里别扭"
+    ],
+    "weakeningConditions": [
+      "比劫分夺",
+      "财虚无根"
+    ],
+    "imagery": {
+      "core": [
+        "偏财是流经手里的水，握太紧反失"
+      ],
+      "positive": [
+        "善用流动性者宜贸易中介"
+      ],
+      "negative": [
+        "财多者心力被瓜分"
+      ],
+      "realityChecks": [
+        "核对收入结构的流动属性"
+      ]
+    },
+    "advice": [
+      "偏财为主者职业宜活不宜死守"
+    ],
+    "prohibitions": [
+      "不作投机鼓励"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "106",
+        "section": "十神偏财",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-ten-gods-meanings",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qtm_shengke_chains",
+    "title": "十神生克两链：成事看生、看灾看克",
+    "category": "methodology",
+    "domains": [
+      "self",
+      "career",
+      "wealth"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "A",
+    "certainty": "structurally_supported",
+    "priority": 84,
+    "gender": "all",
+    "queryKeywords": [
+      "十神关系",
+      "相生",
+      "相克"
+    ],
+    "trigger": {
+      "tenGodsAny": [
+        "比肩",
+        "劫财",
+        "食神",
+        "伤官",
+        "正财",
+        "偏财",
+        "正官",
+        "七杀",
+        "正印",
+        "偏印"
+      ]
+    },
+    "requires": [
+      "相生链（看好事）：比劫生食伤→食伤生财→财生官→官生印→印生身；事成与否与过程看整体组合",
+      "财生官细则：日主合官官完整＝官级别大（无财生官只合完整官＝当官但级别有限）；日主合的是财＝发财非官；透比劫时合官只是理想（比劫制财则财生官无力＝劳动者）",
+      "官生印细则：官生印印贴身生我有力＝当官且大（比财生官更大）且有名气；印透生比劫大于生我＝二把手或自营；坐下印+时上印库+年上财生官+官生坐下印+日主出自印库＝一把手大官；官来生印无财引者：用比劫做事＝企业、用食伤做事＝政府",
+      "比劫生食伤细则：不见财官＝多为当官（食伤旺暗制官）；比劫食伤俱根食伤旺不见财官＝当官；见官能制且官旺＝大官、官弱＝小官；食伤生财+家里比劫＝劳动者；食伤不生财＝管理者；主位食伤不破＝管理白领",
+      "相克链（看灾）：比劫克财→财克印枭→印枭克食伤→食伤克官杀→官杀克比劫；官杀克比劫无制化者按官杀五行定象（金疤火烫木磕水患，安全提醒）",
+      "平台论：每个神都有对应要做的事，无对应之事＝无平台空有理想；比劫生食伤而食伤不生财不制杀＝无所事事；家里有体能干事、事的大小看体旺衰",
+      "保护与制夺：家里的东西要保护；家里有人生三宝任一（禄印食）＝外面的东西皆可制；枭在家里+家里有禄+食神在外＝可夺，夺住即财富",
+      "化官生印能化得官＝当大官化不了＝担不起；枭化官组合＝想当官担不起干不长这山望那山；化杀生枭之官大于化官生印，化了才能干"
+    ],
+    "weakeningConditions": [
+      "链条中任一环受伤则全链降级"
+    ],
+    "imagery": {
+      "core": [
+        "十神是链条不是孤星：顺链看成事，克链看破口"
+      ],
+      "positive": [
+        "全链通者富贵有路径"
+      ],
+      "negative": [
+        "断链之处即人生卡点"
+      ],
+      "realityChecks": [
+        "核对事业路径与链条通断"
+      ]
+    },
+    "advice": [
+      "解盘先画生克两链再落断语"
+    ],
+    "prohibitions": [
+      "灾类按安全提醒口径"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "107-110",
+        "section": "十神之间的关系",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-ten-gods-meanings",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qjf_relative_self",
+    "title": "算命基础：'我'是相对的，先找体",
+    "category": "methodology",
+    "domains": [
+      "self",
+      "career",
+      "wealth"
+    ],
+    "scopes": [
+      "natal"
+    ],
+    "ruleLevel": "A",
+    "certainty": "structurally_supported",
+    "priority": 83,
+    "gender": "all",
+    "queryKeywords": [
+      "我克者为财",
+      "体",
+      "做功"
+    ],
+    "trigger": {
+      "featuresAny": [
+        "体",
+        "做功",
+        "取财官"
+      ]
+    },
+    "requires": [
+      "八字里'我克者为财'的'我'不限于日主：印、比劫、食伤、禄皆可为'我'，看命主实际用什么做功",
+      "解盘先在八字里找出'体'，有什么样的体才能做什么样的事",
+      "有食神做功时，对食神而言财就是日主的官杀；所制皆为财，区别只在级别——制杀为高层次（用食伤制杀者事业与所接触人群层次偏高），制财相对低",
+      "刑冲克破穿是人生的一种状态：碰撞时可能彼此强化也可能彼此削弱"
+    ],
+    "weakeningConditions": [
+      "体被破坏后做功主体转移"
+    ],
+    "imagery": {
+      "core": [
+        "先定谁在干活，再论干的是什么活"
+      ],
+      "positive": [
+        "体清晰者一眼可见人生主线"
+      ],
+      "negative": [
+        "误把日主当唯一的'我'会看错做功"
+      ],
+      "realityChecks": [
+        "核对实际谋生方式与体的对应"
+      ]
+    },
+    "advice": [
+      "每盘先答'体是谁'再展开"
+    ],
+    "prohibitions": [
+      "不脱离体谈财官得失"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "217-218",
+        "section": "算命的基础",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-foundation",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qjf_achievement_by_strength",
+    "title": "成就大小看实力，不看做功名目",
+    "category": "methodology",
+    "domains": [
+      "career",
+      "wealth",
+      "self"
+    ],
+    "scopes": [
+      "natal"
+    ],
+    "ruleLevel": "B",
+    "certainty": "structurally_supported",
+    "priority": 78,
+    "gender": "all",
+    "queryKeywords": [
+      "成就",
+      "层次",
+      "大官"
+    ],
+    "trigger": {
+      "featuresAny": [
+        "格局",
+        "做功",
+        "制杀"
+      ]
+    },
+    "requires": [
+      "食神制杀不必然大成、化杀生印不必然大名、劫财制财不必然贫困——成就大小与做功名目无直接关系",
+      "决定成就的是双方实力：制住杀不等于大官，还要把杀的大小、力量、宫位一并放进去衡量",
+      "比劫制财的命里也有当官吃皇粮的，此类官多为亲力亲为爱搭把手的类型",
+      "单一化杀生印、单一食伤生财这类干净的好格局很少见，普通命格居多；找格局先查有无反局悖格再定命"
+    ],
+    "weakeningConditions": [
+      "实力评估随岁运变化"
+    ],
+    "imagery": {
+      "core": [
+        "名目相同的格局，实力不同则命运档次不同"
+      ],
+      "positive": [
+        "实力评估让断语有分寸"
+      ],
+      "negative": [
+        "只认格局名目会高估或低估命主"
+      ],
+      "realityChecks": [
+        "以现实成就校准力量评估"
+      ]
+    },
+    "advice": [
+      "断层次时把力量宫位放在格局名目之前"
+    ],
+    "prohibitions": [
+      "不以格局名目直接许诺富贵"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "218",
+        "section": "算命的基础",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-foundation",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
+  },
+  {
+    "id": "qjf_fanju_beige",
+    "title": "反局与悖格：做功之体被坏",
+    "category": "structure",
+    "domains": [
+      "career",
+      "self",
+      "health",
+      "family"
+    ],
+    "scopes": [
+      "natal",
+      "luck",
+      "year"
+    ],
+    "ruleLevel": "B",
+    "certainty": "conditional",
+    "priority": 77,
+    "gender": "all",
+    "queryKeywords": [
+      "反局",
+      "悖格",
+      "格局被破"
+    ],
+    "trigger": {
+      "tenGodsAny": [
+        "七杀",
+        "食神",
+        "偏印",
+        "正印"
+      ]
+    },
+    "requires": [
+      "反局：化杀生印又去制杀＝反局，或一格两用",
+      "悖格：食神制杀本是克制威胁日主的凶神，若枭来夺食使制杀之体减力或坏掉＝悖格",
+      "化杀生印被坏印：印易出问题——印在家里被坏首先应在家与我，从父母宫出来落此则父母方向有忧（关怀口径）",
+      "化杀之印坏了、化不了杀或化杀能力降低＝悖格：不只破财，严重年份连工作都难做；杀是国家的＝官非方向提示，杀是自己的＝此时开店问事业必受阻",
+      "悖格应在事业与身体两面，事业更突出（做事的格局被破坏）"
+    ],
+    "weakeningConditions": [
+      "坏体之神被制被合",
+      "岁运恢复做功链"
+    ],
+    "imagery": {
+      "core": [
+        "格局的命门在做功之体：体坏则格悖"
+      ],
+      "positive": [
+        "识别悖格可提前劝缓重大动作"
+      ],
+      "negative": [
+        "悖格引动年份事业身体双重承压"
+      ],
+      "realityChecks": [
+        "核对事业受阻年份与体被坏的对应"
+      ]
+    },
+    "advice": [
+      "格局判断三步：立格、查反局、查悖格"
+    ],
+    "prohibitions": [
+      "官非父母类仅作提示"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "218",
+        "section": "反局悖格与悖禄的区别",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-foundation",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "caution"
+  },
+  {
+    "id": "qjf_root_qi_table",
+    "title": "十天干根基表与根气之别",
+    "category": "methodology",
+    "domains": [
+      "self"
+    ],
+    "scopes": [
+      "natal"
+    ],
+    "ruleLevel": "A",
+    "certainty": "structurally_supported",
+    "priority": 82,
+    "gender": "all",
+    "queryKeywords": [
+      "根基",
+      "根气",
+      "余气",
+      "禄"
+    ],
+    "trigger": {
+      "featuresAny": [
+        "根气",
+        "通根",
+        "根基"
+      ]
+    },
+    "requires": [
+      "根基表：甲乙木在寅卯辰未；丙丁火在巳午未戌；戊己土在巳午未戌（辰丑勉强算）；庚辛金在申酉戌丑；壬癸水在亥子辰丑",
+      "寻根基首选自己的禄和比劫为根；天干透神旺衰看从哪个地方出来，根的力量大于气或库",
+      "根与气之别：根是本五行、气是本五行余气（所有气都在四墓库），根旺于余气——如甲坐辰只算有一点根、更多是气",
+      "亲疏顺位：天干与地支最亲是禄（自己的手脚身体），其次羊刃，再次本库与余气库，另有长生；如甲：禄寅、刃卯、长生亥、本库未、余气库辰",
+      "并见取近：地支寅卯并见时都与甲有关但寅最亲（亲兄弟与表兄弟之别）；辰未两库并见时乙从哪里出看配置",
+      "判旺看主体：乙亥柱乙坐亥（亥藏甲）乙有根，但这是水旺不是木旺——根的旺弱由配置决定"
+    ],
+    "weakeningConditions": [
+      "根支受冲穿刑合"
+    ],
+    "imagery": {
+      "core": [
+        "根基决定透神的成色，禄刃库生亲疏有序"
+      ],
+      "positive": [
+        "按亲疏顺位定根可精确评估承载"
+      ],
+      "negative": [
+        "把余气当强根会高估力量"
+      ],
+      "realityChecks": [
+        "与旺衰引擎打分互相校核"
+      ]
+    },
+    "advice": [
+      "寻根基按禄刃库生的顺位查"
+    ],
+    "prohibitions": [
+      "不以余气充强根下结论"
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "yang_qingjuan_basic_ebook",
+        "pdfPage": "224",
+        "section": "十天干的根基",
+        "verificationStatus": "confirmed"
+      }
+    ],
+    "module": "qingjuan-foundation",
+    "verificationStatus": "confirmed",
+    "researchOnly": false,
+    "allowInUserAnswer": true,
+    "riskTier": "safe"
   }
 ];
 

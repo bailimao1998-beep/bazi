@@ -30,6 +30,18 @@ export function renderAiChatPanel(root, payload = {}, actions = {}) {
   });
   const contextLabel = buildChatContextLabel(chartContext);
 
+  // 流式重渲前记录历史区滚动位置：贴底则继续跟随，否则原位不动
+  const previousHistory = root.querySelector?.(".ai-chat-history");
+  const previousScroll = previousHistory
+    ? {
+        top: previousHistory.scrollTop,
+        nearBottom:
+          previousHistory.scrollHeight - previousHistory.scrollTop - previousHistory.clientHeight < 120,
+      }
+    : null;
+
+  const isStreaming = Boolean(state.loading && state.streamingAnswer);
+
   root.innerHTML = `
     <section class="ai-chat-shell ai-chat-chatmode ai-chat-reading-v3">
       <header class="ai-chat-context-bar">
@@ -52,8 +64,8 @@ export function renderAiChatPanel(root, payload = {}, actions = {}) {
 
       <section class="ai-chat-history-section">
         ${
-          messages.length
-            ? `<div class="ai-chat-history">${messages.map((message, index) => renderMessage(message, index)).join("")}</div>`
+          messages.length || isStreaming
+            ? `<div class="ai-chat-history">${messages.map((message, index) => renderMessage(message, index)).join("")}${isStreaming ? renderStreamingTurn(state) : ""}</div>`
             : renderEmptyState(hasReport)
         }
       </section>
@@ -69,7 +81,7 @@ export function renderAiChatPanel(root, payload = {}, actions = {}) {
         defaultOpen: false,
       }) : ""}
 
-      ${state.loading ? `
+      ${state.loading && !state.streamingAnswer ? `
         <div class="ai-chat-loading" role="status">
           <span class="ai-chat-loading-dot"></span>
           <span>正在整理命盘依据与现实落点……</span>
@@ -197,6 +209,75 @@ export function renderAiChatPanel(root, payload = {}, actions = {}) {
   });
 
   bindAiChatDismissInteractions(root);
+
+  // 恢复/跟随滚动：流式且此前贴底则自动滚到底，否则保持原位置
+  const history = root.querySelector?.(".ai-chat-history");
+  if (history) {
+    const previousBehavior = history.style.scrollBehavior;
+    history.style.scrollBehavior = "auto";
+    if (isStreaming && (!previousScroll || previousScroll.nearBottom)) {
+      history.scrollTop = history.scrollHeight;
+    } else if (previousScroll) {
+      history.scrollTop = previousScroll.top;
+    }
+    history.style.scrollBehavior = previousBehavior;
+  }
+}
+
+function renderStreamingTurn(state = {}) {
+  return `
+    <article class="ai-conversation-turn is-streaming">
+      <div class="ai-chat-user-row">
+        <div class="ai-chat-question user-bubble">
+          <small>你</small>
+          <strong>${escapeHtml(state.question || "")}</strong>
+        </div>
+      </div>
+      <div class="ai-chat-assistant-row">
+        <div class="ai-chat-assistant-mark" aria-hidden="true">✦</div>
+        <div class="ai-chat-answer ai-bubble">
+          <div class="ai-chat-answer-head">
+            <div>
+              <b>AI 命理解读</b>
+              <span>正在作答…</span>
+            </div>
+          </div>
+          <div class="ai-chat-streaming-body" data-streaming-body>
+            ${renderAiText(state.streamingAnswer, { className: "ai-chat-answer-output" })}
+            <span class="ai-stream-cursor" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+/*
+ * 流式增量更新：只替换正在生成的回答内容，不重建整个面板。
+ * 返回 false 表示流式节点尚不存在（首个增量），需调用方做一次完整渲染。
+ */
+export function updateStreamingAnswer(root, state = {}) {
+  const body = root?.querySelector?.("[data-streaming-body]");
+  if (!body) return false;
+
+  const history = root.querySelector?.(".ai-chat-history");
+  const nearBottom = history
+    ? history.scrollHeight - history.scrollTop - history.clientHeight < 160
+    : false;
+
+  body.innerHTML = `
+    ${renderAiText(state.streamingAnswer ?? "", { className: "ai-chat-answer-output" })}
+    <span class="ai-stream-cursor" aria-hidden="true"></span>
+  `;
+
+  // 只有用户本就贴底时才跟随滚动；在上方看内容时绝不打扰
+  if (history && nearBottom) {
+    const previousBehavior = history.style.scrollBehavior;
+    history.style.scrollBehavior = "auto";
+    history.scrollTop = history.scrollHeight;
+    history.style.scrollBehavior = previousBehavior;
+  }
+  return true;
 }
 
 function bindAiChatDismissInteractions(root) {

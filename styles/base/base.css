@@ -154,3 +154,476 @@ pre {
   color: #dc2626;
   font-size: 12px;
 }
+
+.master-risk-notice {
+  padding: 10px 14px;
+  border-left: 3px solid #dc2626;
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-size: 13px;
+  border-radius: 0 8px 8px 0;
+}
+
+.master-risk-card {
+  margin: 14px 0;
+  padding: 16px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fffafa;
+}
+
+.master-risk-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.master-risk-card header strong {
+  color: #b91c1c;
+}
+
+.master-risk-block h4 {
+  margin: 10px 0 4px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.master-risk-block ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+/* 签发版专属：激活码生成面板（仅 admin 构建出现） */
+.admin-code-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 72px;
+  z-index: 9000;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  background: #7c2d12;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(124, 45, 18, 0.35);
+}
+
+.admin-code-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 120px;
+  z-index: 9001;
+  width: min(380px, 92vw);
+  max-height: 76vh;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+  font-size: 13px;
+}
+
+.admin-code-panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.admin-code-panel header strong {
+  color: #7c2d12;
+}
+
+.admin-code-panel header button {
+  border: none;
+  background: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #64748b;
+}
+
+.admin-code-panel label {
+  display: block;
+  margin: 8px 0;
+  color: #334155;
+}
+
+.admin-code-panel input,
+.admin-code-panel select,
+.admin-code-panel textarea {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.admin-code-panel > button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #7c2d12;
+  color: #fff;
+  cursor: pointer;
+}
+
+.admin-code-error {
+  min-height: 16px;
+  margin: 4px 0 0;
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.admin-code-result {
+  margin-top: 10px;
+}
+
+.admin-code-result textarea {
+  font-family: monospace;
+  word-break: break-all;
+}
+
+.admin-code-result button {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid #7c2d12;
+  border-radius: 8px;
+  background: #fff;
+  color: #7c2d12;
+  cursor: pointer;
+}
+
+.admin-code-summary {
+  margin: 6px 0 0;
+  color: #475569;
+  font-size: 12px;
+}
+
+/* 激活申请码与签发面板提示 */
+.activation-machine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+
+.activation-machine button {
+  width: auto;
+  margin: 0;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.activation-copy-hint {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.admin-code-machine-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #16a34a;
+}
+
+/* 知识库固定取象命中（原局+岁运面板） */
+.stage-knowledge-hits {
+  margin: 14px 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fbfcfe;
+  padding: 4px 14px 10px;
+}
+
+.stage-knowledge-hits summary {
+  cursor: pointer;
+  padding: 8px 0;
+  font-weight: 600;
+  color: #334155;
+  font-size: 14px;
+}
+
+.stage-knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.stage-knowledge-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.stage-knowledge-card.is-caution {
+  border-color: #fde68a;
+  background: #fffdf5;
+}
+
+.stage-knowledge-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.stage-knowledge-card header span {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.stage-knowledge-card p {
+  margin: 4px 0;
+  color: #475569;
+}
+
+.stage-knowledge-advice {
+  color: #334155;
+}
+
+.stage-knowledge-note {
+  margin: 10px 0 4px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* master 岁运引动高风险提示 */
+.stage-master-hits {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fffafa;
+}
+
+.stage-master-hits ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.stage-master-hits li {
+  margin: 4px 0;
+}
+
+.stage-master-hits li strong {
+  color: #b91c1c;
+  margin-right: 6px;
+}
+
+.stage-master-hits li span {
+  color: #7f1d1d;
+}
+
+/* 十二领域卡内的知识库取象与高风险内参行 */
+.natal-domain-kb-list {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.natal-domain-kb-list li {
+  padding: 6px 8px;
+  margin: 4px 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fbfcfe;
+  font-size: 12.5px;
+}
+
+.natal-domain-kb-list li.is-caution {
+  border-color: #fde68a;
+  background: #fffdf5;
+}
+
+.natal-domain-kb-list li b {
+  color: #334155;
+  margin-right: 6px;
+}
+
+.natal-domain-kb-list li em {
+  font-style: normal;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.natal-domain-kb-list li p {
+  margin: 3px 0 0;
+  color: #475569;
+}
+
+.natal-domain-kb-list.is-master li {
+  border-color: #fecaca;
+  background: #fffafa;
+}
+
+.natal-domain-kb-list.is-master li b {
+  color: #b91c1c;
+}
+
+/* 右上角 AI Key 状态入口 */
+.ai-key-chip {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 9000;
+  padding: 6px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #fff;
+  color: #334155;
+  font-size: 12.5px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.ai-key-chip.is-missing {
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.ai-key-panel {
+  position: fixed;
+  top: 52px;
+  right: 16px;
+  z-index: 9001;
+  width: min(360px, 92vw);
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.22);
+  font-size: 13px;
+}
+
+.ai-key-panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.ai-key-panel header button {
+  border: none;
+  background: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #64748b;
+}
+
+.ai-key-status {
+  margin: 6px 0;
+  color: #334155;
+}
+
+.ai-key-note {
+  margin: 6px 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.ai-key-note.is-warn {
+  color: #b45309;
+}
+
+.ai-key-panel label {
+  display: block;
+  margin: 10px 0 6px;
+  color: #334155;
+}
+
+.ai-key-panel input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.ai-key-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ai-key-actions button {
+  flex: 1;
+  padding: 9px;
+  border: none;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.ai-key-actions button.is-secondary {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+}
+
+.ai-key-error {
+  min-height: 16px;
+  margin: 6px 0 0;
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.admin-code-checkbox {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.admin-code-checkbox input {
+  width: auto !important;
+  margin-top: 3px;
+}
+
+/* 聊天流式输出光标 */
+.ai-stream-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  margin-left: 2px;
+  background: #64748b;
+  vertical-align: text-bottom;
+  animation: aiStreamBlink 0.9s steps(2) infinite;
+}
+
+@keyframes aiStreamBlink {
+  50% { opacity: 0; }
+}
+
+/* AI问答抽屉打开时，右侧悬浮按钮让位 */
+body.ai-chat-drawer-open .admin-code-toggle,
+body.ai-chat-drawer-open .admin-code-panel,
+body.ai-chat-drawer-open .ai-key-chip,
+body.ai-chat-drawer-open .ai-key-panel {
+  display: none;
+}

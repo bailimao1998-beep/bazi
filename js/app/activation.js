@@ -2,78 +2,53 @@
  * 内测激活门：
  * 主控者用 scripts/generate-invite-code.mjs 签发邀请码（ECDSA P-256 离线签名），
  * 应用启动时校验本机保存的激活码；无效或缺失时显示激活界面。
- * 公钥由生成器写入 js/generated/activationPublicKey.js，私钥只保留在主控者本机。
+ * 签名校验逻辑在 js/services/activation/verifyInviteCode.js
+ *（services 层允许依赖 generated 公钥，app 层不允许，故拆分至此，见架构边界测试）。
  */
-import { ACTIVATION_PUBLIC_KEY_JWK } from "../generated/activationPublicKey.js";
+import { verifyInviteCode, getMachineCode } from "../services/activation/verifyInviteCode.js";
+import { buildActivationRequestCode } from "../services/activation/requestCode.js";
+import { setActiveLicense, TIER_LABELS } from "../services/activation/licenseState.js";
 
 const STORAGE_KEY = "bazi-activation-code";
 
-function base64UrlToBytes(text) {
-  const normalized = String(text).replaceAll("-", "+").replaceAll("_", "/");
-  const padded = normalized + "=".repeat((4 - (normalized.length % 4)) % 4);
-  const binary = atob(padded);
-  return Uint8Array.from(binary, (char) => char.charCodeAt(0));
-}
-
-export function parseInviteCode(code) {
-  const parts = String(code ?? "").trim().split(".");
-  if (parts.length !== 2) return null;
-  try {
-    const payloadBytes = base64UrlToBytes(parts[0]);
-    const payload = JSON.parse(new TextDecoder().decode(payloadBytes));
-    return { payload, payloadBytes, signatureBytes: base64UrlToBytes(parts[1]) };
-  } catch {
-    return null;
-  }
-}
-
-export async function verifyInviteCode(code, { publicKeyJwk = ACTIVATION_PUBLIC_KEY_JWK, now = Date.now() } = {}) {
-  const parsed = parseInviteCode(code);
-  if (!parsed) return { valid: false, reason: "格式不正确" };
-  const { payload, payloadBytes, signatureBytes } = parsed;
-  try {
-    const key = await crypto.subtle.importKey(
-      "jwk",
-      publicKeyJwk,
-      { name: "ECDSA", namedCurve: "P-256" },
-      false,
-      ["verify"],
-    );
-    const valid = await crypto.subtle.verify(
-      { name: "ECDSA", hash: "SHA-256" },
-      key,
-      signatureBytes,
-      payloadBytes,
-    );
-    if (!valid) return { valid: false, reason: "签名校验失败" };
-  } catch {
-    return { valid: false, reason: "签名校验失败" };
-  }
-  if (payload.expiresAt && now > Date.parse(payload.expiresAt)) {
-    return { valid: false, reason: `邀请码已于 ${payload.expiresAt} 过期` };
-  }
-  return { valid: true, payload };
-}
-
 export async function ensureActivated({ documentRef = document } = {}) {
+  // 签发版（admin构建）：随包密钥在场即自动以 master 身份激活，不出激活界面。
+  const selfLicense = globalThis.baziAdmin?.selfLicense;
+  if (selfLicense?.tier === "master") {
+    setActiveLicense(selfLicense);
+    return selfLicense;
+  }
+
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
     const result = await verifyInviteCode(saved);
-    if (result.valid) return result.payload;
+    if (result.valid) {
+      setActiveLicense(result.payload);
+      return result.payload;
+    }
     localStorage.removeItem(STORAGE_KEY);
   }
-  return showActivationGate({ documentRef });
+  const payload = await showActivationGate({ documentRef });
+  setActiveLicense(payload);
+  return payload;
 }
 
 function showActivationGate({ documentRef }) {
   return new Promise((resolve) => {
+    const machineCode = getMachineCode();
+    const requestCode = buildActivationRequestCode(machineCode);
     const overlay = documentRef.createElement("div");
     overlay.className = "activation-overlay";
     overlay.innerHTML = `
       <div class="activation-card">
-        <h2>内测激活</h2>
-        <p>本软件目前为内测版本，请输入主控者提供的邀请码。</p>
-        <textarea id="activationInput" rows="3" placeholder="粘贴邀请码"></textarea>
+        <h2>软件激活</h2>
+        <p>第一次使用请把申请码发给为你开通的人，收到激活码后粘贴到下方完成激活。</p>
+        ${requestCode ? `
+        <div class="activation-machine">
+          <button type="button" id="activationCopyRequest">复制申请码</button>
+          <span class="activation-copy-hint" id="activationCopyHint">申请码只用于开通本机授权，不包含个人信息。</span>
+        </div>` : `<p class="activation-machine-missing">当前为浏览器开发环境，无法生成申请码，仅可使用未绑定的激活码。</p>`}
+        <textarea id="activationInput" rows="3" placeholder="粘贴激活码"></textarea>
         <p class="activation-error" id="activationError"></p>
         <button type="button" id="activationSubmit">激活</button>
       </div>
@@ -81,6 +56,11 @@ function showActivationGate({ documentRef }) {
     documentRef.body.appendChild(overlay);
     const input = overlay.querySelector("#activationInput");
     const errorBox = overlay.querySelector("#activationError");
+    overlay.querySelector("#activationCopyRequest")?.addEventListener("click", () => {
+      navigator.clipboard?.writeText(requestCode).catch(() => {});
+      const hint = overlay.querySelector("#activationCopyHint");
+      if (hint) hint.textContent = "已复制，微信发给对方即可。";
+    });
     overlay.querySelector("#activationSubmit").addEventListener("click", async () => {
       const code = input.value.trim();
       const result = await verifyInviteCode(code);
@@ -90,6 +70,8 @@ function showActivationGate({ documentRef }) {
       }
       localStorage.setItem(STORAGE_KEY, code);
       overlay.remove();
+      const tierLabel = TIER_LABELS[result.payload.tier] ?? result.payload.tier;
+      console.info(`已激活：${result.payload.name ?? ""}（${tierLabel}）`);
       resolve(result.payload);
     });
   });

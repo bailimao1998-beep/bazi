@@ -1,0 +1,412 @@
+{
+  "version": "qingjuan-imagery-stems-v1",
+  "module": "qingjuan-imagery-stems",
+  "rules": [
+    {
+      "id": "qis_jia_wood",
+      "title": "甲木类象：栋梁首领与担当",
+      "category": "stem_branch",
+      "domains": ["self", "career", "health"],
+      "scopes": ["natal", "luck", "year"],
+      "ruleLevel": "C",
+      "certainty": "conditional",
+      "priority": 62,
+      "gender": "all",
+      "queryKeywords": ["甲木", "甲"],
+      "trigger": { "stemsAny": ["甲"] },
+      "requires": [
+        "天地象：在天为雷，在地为大树，在人为首领",
+        "物象方向：森林树木栋梁电杆牌匾神位公门头领、笔直道路、传统与文字文化；甲为官印且相配者多入公门；日主旁见甲主与书有缘（配丑卯尤验，床边多书之象）",
+        "人体：头、毛发胡须、指甲、上肢、肝胆、神经系统；甲受克制过则此部位为健康关注方向",
+        "人性：为我帮身＝宽仁磊落有担当、能庇护他人（非权贵即有钱）；为用受制＝不敢担当、前怕狼后怕虎",
+        "形态：直而高，如参天大树"
+      ],
+      "weakeningConditions": ["甲虚透无根", "甲被合去"],
+      "imagery": {
+        "core": ["参天大树：有出息方能庇护他人，庇护力即能力"],
+        "positive": ["甲为用得生者坐有坐相、敢担当"],
+        "negative": ["甲受制者胆小谨慎，头面肝胆方向留意"],
+        "realityChecks": ["核对当事人的担当风格与体检重点"]
+      },
+      "advice": ["取象结合甲的十神身份与受生受制状态定方向"],
+      "prohibitions": ["人体取象不作病名断言"],
+      "sourceRefs": [
+        { "sourceId": "yang_qingjuan_basic_ebook", "pdfPage": "22", "section": "十天干类象·甲木", "verificationStatus": "confirmed" }
+      ],
+      "module": "qingjuan-imagery-stems",
+      "verificationStatus": "confirmed",
+      "researchOnly": false,
+      "allowInUserAnswer": true,
+      "riskTier": "safe"
+    },
+    {
+      "id": "qis_yi_wood",
+      "title": "乙木类象：花草藤蔓与柔韧",
+      "category": "stem_branch",
+      "domains": ["self", "career", "health"],
+      "scopes": ["natal", "luck", "year"],
+      "ruleLevel": "C",
+      "certainty": "conditional",
+      "priority": 61,
+      "gender": "all",
+      "queryKeywords": ["乙木", "乙"],
+      "trigger": { "stemsAny": ["乙"] },
+      "requires": [
+        "天地象：在天为风（配辰或巳时为强风），在地为小树花草禾苗",
+        "物象方向：花草藤条蔬菜庄稼绿地花园山林毛笔纺织丝线；通根年时多主文字传媒",
+        "人体：颈椎颈肩、四肢、稀疏毛发胡须、脊椎手腕脚腕、肝胆经脉神经（与甲的区别：甲发浓密乙发稀疏）",
+        "人性：朴实善良儒雅仁慈、柔中带刚、能屈能伸、抗压吃苦",
+        "乙为用又逢生＝正处幸福受欣赏之时，其家中多有花草；形态弯曲柔美，主点缀与喜悦"
+      ],
+      "weakeningConditions": ["乙被金重克", "乙无根无生"],
+      "imagery": {
+        "core": ["花草是给人欣赏的：受宠之时方得人爱"],
+        "positive": ["乙为用逢生者人缘好、居所有生气"],
+        "negative": ["乙受制者身段过软、易委曲求全"],
+        "realityChecks": ["核对家中办公室车内是否多花草绿植"]
+      },
+      "advice": ["乙的状态可作家居与状态验证的快速取象点"],
+      "prohibitions": ["人体取象不作病名断言"],
+      "sourceRefs": [
+        { "sourceId": "yang_qingjuan_basic_ebook", "pdfPage": "23", "section": "十天干类象·乙木", "verificationStatus": "confirmed" }
+      ],
+      "module": "qingjuan-imagery-stems",
+      "verificationStatus": "confirmed",
+      "researchOnly": false,
+      "allowInUserAnswer": true,
+      "riskTier": "safe"
+    },
+    {
+      "id": "qis_bing_fire",
+      "title": "丙火类象：太阳权光与表达",
+      "category": "stem_branch",
+      "domains": ["self", "career", "health"],
+      "scopes": ["natal", "luck", "year"],
+      "ruleLevel": "C",
+      "certainty": "conditional",
+      "priority": 62,
+      "gender": "all",
+      "queryKeywords": ["丙火", "丙"],
+      "trigger": { "stemsAny": ["丙"] },
+      "requires": [
+        "天地象：在天为日，在地为光；丙火日主表达能力强、精力旺，权力之象",
+        "物象方向：光芒帝王权力温暖色彩影视传媒信息名气花朵装饰文章书画表演演说电器；配壬水更显色彩；活木见丙为泄秀（女主漂亮男主才华）",
+        "边界：丙不宜过旺（自焚之虞）也不宜过弱（落地即灭不成大象）",
+        "人体：额头脸面、肩胸、眼目、小肠、心脏系统、思想精神、血液（命中火水并见时血液方向留意）",
+        "人性：正面激情热情愿助人；丙旺者易火爆，宜让其宣泄后自愈，勿火上浇油"
+      ],
+      "weakeningConditions": ["丙无根落弱", "丙被壬癸盖头"],
+      "imagery": {
+        "core": ["太阳普照：为用生我帮我者开朗热情而主动"],
+        "positive": ["丙为用者有名气缘与传播力"],
+        "negative": ["丙过旺者脾气急，心脑血眼方向留意"],
+        "realityChecks": ["核对性格外向度与用眼用脑强度"]
+      },
+      "advice": ["与传媒表达类职业取象联动使用"],
+      "prohibitions": ["人体取象不作病名断言"],
+      "sourceRefs": [
+        { "sourceId": "yang_qingjuan_basic_ebook", "pdfPage": "24", "section": "十天干类象·丙火", "verificationStatus": "confirmed" }
+      ],
+      "module": "qingjuan-imagery-stems",
+      "verificationStatus": "confirmed",
+      "researchOnly": false,
+      "allowInUserAnswer": true,
+      "riskTier": "safe"
+    },
+    {
+      "id": "qis_ding_fire",
+      "title": "丁火类象：灯烛文字与外柔内刚",
+      "category": "stem_branch",
+      "domains": ["self", "career", "learning", "health"],
+      "scopes": ["natal", "luck", "year"],
+      "ruleLevel": "C",
+      "certainty": "conditional",
+      "priority": 61,
+      "gender": "all",
+      "queryKeywords": ["丁火", "丁"],
+      "trigger": { "stemsAny": ["丁"] },
+      "requires": [
+        "天地象：在天为星，在地为灯，灯烛之火；长生在酉",
+        "物象方向：星光灵光灯火文明文化思想玄学神学电电子网络文章书籍报刊荣誉名望；丁有文字之意可表文化水平；卯配丁为文字之象；主文字与教师",
+        "组合：活木见丁主秀气；木火伤官配印主权",
+        "人体：面、七窍、舌、眼睛、心脏血管、思想精神系统",
+        "人性：外柔内刚（与丙外刚内柔相反）、文雅多思神秘智慧、感情细腻持久、思维敏捷有同情心责任心、守礼略多疑；表达拿捏分寸偶显做作"
+      ],
+      "weakeningConditions": ["丁无根", "丁被癸水直克"],
+      "imagery": {
+        "core": ["灯烛之火幽而有光：不炽烈但持久"],
+        "positive": ["丁为用者文字口才与洞察兼具"],
+        "negative": ["丁弱受制者优柔寡断多愁善感"],
+        "realityChecks": ["核对文字工作缘分与情感表达方式"]
+      },
+      "advice": ["丁与文教玄学取象联动"],
+      "prohibitions": ["人体取象不作病名断言"],
+      "sourceRefs": [
+        { "sourceId": "yang_qingjuan_basic_ebook", "pdfPage": "25", "section": "十天干类象·丁火", "verificationStatus": "confirmed" }
+      ],
+      "module": "qingjuan-imagery-stems",
+      "verificationStatus": "confirmed",
+      "researchOnly": false,
+      "allowInUserAnswer": true,
+      "riskTier": "safe"
+    },
+    {
+      "id": "qis_wu_earth",
+      "title": "戊土类象：高岗大地与讲台",
+      "category": "stem_branch",
+      "domains": ["self", "career", "health"],
+      "scopes": ["natal", "luck", "year"],
+      "ruleLevel": "C",
+      "certainty": "conditional",
+      "priority": 61,
+      "gender": "all",
+      "queryKeywords": ["戊土", "戊"],
+      "trigger": { "stemsAny": ["戊"] },
+      "requires": [
+        "天地象：在天为霞（戊寅柱为朝霞；戊日主见癸如雨后虹阳，文明之象），在地为高岗大地之土",
+        "物象方向：山丘高坡护岸城池政府房地产仓库涂料高台舞台讲台；戊土独透者易为师（群阴独阳戊透尤验）",
+        "人体：皮肤（逢生皮肤好，受制粗糙）；戊己又主血液杂质（血稠胆固醇方向）",
+        "人性：得用者心胸大度包容",
+        "形态：广阔浩瀚而圆（家中多圆形物件之象）"
+      ],
+      "weakeningConditions": ["戊被木重克", "戊湿陷失温"],
+      "imagery": {
+        "core": ["大地之土：能承载方显厚德"],
+        "positive": ["戊为用者气量大、有讲台缘"],
+        "negative": ["戊受制者皮肤与消化方向留意"],
+        "realityChecks": ["核对职业中讲授属性与皮肤状态"]
+      },
+      "advice": ["与教师、地产、政府类职业取象联动"],
+      "prohibitions": ["人体取象不作病名断言"],
+      "sourceRefs": [
+        { "sourceId": "yang_qingjuan_basic_ebook", "pdfPage": "26", "section": "十天干类象·戊土", "verificationStatus": "confirmed" }
+      ],
+      "module": "qingjuan-imagery-stems",
+      "verificationStatus": "confirmed",
+      "researchOnly": false,
+      "allowInUserAnswer": true,
+      "riskTier": "safe"
+    },
+    {
+      "id": "qis_ji_earth",
+      "title": "己土类象：田园含蓄与痦斑定位",
+      "category": "stem_branch",
+      "domains": ["self", "career", "health"],
+      "scopes": ["natal", "luck", "year"],
+      "ruleLevel": "C",
+      "certainty": "conditional",
+      "priority": 61,
+      "gender": "all",
+      "queryKeywords": ["己土", "己"],
+      "trigger": { "stemsAny": ["己"] },
+      "requires": [
+        "天地象：在天为云，在地为田园之土（有界限，不似戊之无边）",
+        "物象方向：田园平原墓地土产农业水泥建材装饰材料书本通道管道道路斑点；己临食神者爱读书",
+        "人体：脾、腹部、肌肉、乳房、胰腺、消化系统、皮肤；戊己主血液杂质与胆固醇方向",
+        "痦斑定位法：土在局中起坏作用主长痦，部位按十天干人体对应——生扶凶神时长在凶神对应部位，制我用神时长在用神对应方位部位",
+        "人性：含蓄谨慎多疑；得用者守规矩气量不大，为凶神者偏算计",
+        "形态：小圆（有制为圆，无制为方）"
+      ],
+      "weakeningConditions": ["己被旺木克破", "己湿寒失温"],
+      "imagery": {
+        "core": ["田园之土：有界限的承载"],
+        "positive": ["己为用者本分踏实"],
+        "negative": ["己为忌者心思细而多疑"],
+        "realityChecks": ["痦斑位置可作快速验证点"]
+      },
+      "advice": ["痦斑定位是盲派验证信任的实用小技"],
+      "prohibitions": ["人体取象不作病名断言"],
+      "sourceRefs": [
+        { "sourceId": "yang_qingjuan_basic_ebook", "pdfPage": "27", "section": "十天干类象·己土", "verificationStatus": "confirmed" }
+      ],
+      "module": "qingjuan-imagery-stems",
+      "verificationStatus": "confirmed",
+      "researchOnly": false,
+      "allowInUserAnswer": true,
+      "riskTier": "safe"
+    },
+    {
+      "id": "qis_geng_metal",
+      "title": "庚金类象：顽金改变与刚强",
+      "category": "stem_branch",
+      "domains": ["self", "career", "health"],
+      "scopes": ["natal", "luck", "year"],
+      "ruleLevel": "C",
+      "certainty": "conditional",
+      "priority": 62,
+      "gender": "all",
+      "queryKeywords": ["庚金", "庚"],
+      "trigger": { "stemsAny": ["庚"] },
+      "requires": [
+        "庚主改变：人逢庚年多有变化",
+        "天地象：在天为月亮，在地为霜为金",
+        "物象方向：顽石利器铁器五金钢材矿物矿山机械制造金融军队警察车医院；庚喜火炼方成器，金旺无火为顽金；庚见癸为生锈之象",
+        "人体：鼻（庚为用受生者鼻大挺，受制者鼻梁塌）、筋、大肠、大骨骼、肺、牙齿（金主齿白）、嗓音",
+        "人性：刚强威武暴躁固执；顽金无火炼者形大而冷、严肃苛刻（表情温度看命主所用五行）"
+      ],
+      "weakeningConditions": ["庚得火炼成器", "庚被合化"],
+      "imagery": {
+        "core": ["顽金待炼：有火则成器，无火则冷硬"],
+        "positive": ["庚为用有制者执行力强、适武职技术"],
+        "negative": ["庚为忌无制者与人多硬碰"],
+        "realityChecks": ["鼻形牙齿与性格硬度可作验证点"]
+      },
+      "advice": ["逢庚之岁运提示变动主题"],
+      "prohibitions": ["人体取象不作病名断言"],
+      "sourceRefs": [
+        { "sourceId": "yang_qingjuan_basic_ebook", "pdfPage": "28", "section": "十天干类象·庚金", "verificationStatus": "confirmed" }
+      ],
+      "module": "qingjuan-imagery-stems",
+      "verificationStatus": "confirmed",
+      "researchOnly": false,
+      "allowInUserAnswer": true,
+      "riskTier": "safe"
+    },
+    {
+      "id": "qis_xin_metal",
+      "title": "辛金类象：珠玉精致与随和",
+      "category": "stem_branch",
+      "domains": ["self", "career", "wealth", "health"],
+      "scopes": ["natal", "luck", "year"],
+      "ruleLevel": "C",
+      "certainty": "conditional",
+      "priority": 61,
+      "gender": "all",
+      "queryKeywords": ["辛金", "辛"],
+      "trigger": { "stemsAny": ["辛"] },
+      "requires": [
+        "天地象：在天为月，在地为霜，首饰之金；长生在子",
+        "物象方向：金子珠宝玉器钻石金饰晶体乐器针剪笔钱币金融医院精加工法律；辛酉金为财者可往律师方向参考",
+        "配合：辛喜配癸水（金白水清，女命尤主清丽），不喜己土",
+        "人体：肺、鼻、呼吸系统、牙齿、经络经血；辛亦为万物万事之星，关联六亲财富理想",
+        "人性：通达灵动好面子；得用为随和（不是圆滑）；形态小巧柔曲，圆者如戒指耳环方者如胸针"
+      ],
+      "weakeningConditions": ["辛被丁火克", "辛陷己土"],
+      "imagery": {
+        "core": ["首饰之金：精致而贴身"],
+        "positive": ["辛为用者为人随和有品位"],
+        "negative": ["辛受制者呼吸道与皮肤敏感方向留意"],
+        "realityChecks": ["核对精致度与随和度"]
+      },
+      "advice": ["与金融法律精加工职业取象联动"],
+      "prohibitions": ["人体取象不作病名断言"],
+      "sourceRefs": [
+        { "sourceId": "yang_qingjuan_basic_ebook", "pdfPage": "29", "section": "十天干类象·辛金", "verificationStatus": "confirmed" }
+      ],
+      "module": "qingjuan-imagery-stems",
+      "verificationStatus": "confirmed",
+      "researchOnly": false,
+      "allowInUserAnswer": true,
+      "riskTier": "safe"
+    },
+    {
+      "id": "qis_ren_water",
+      "title": "壬水类象：江海智谋与数字",
+      "category": "stem_branch",
+      "domains": ["self", "career", "health"],
+      "scopes": ["natal", "luck", "year"],
+      "ruleLevel": "C",
+      "certainty": "conditional",
+      "priority": 61,
+      "gender": "all",
+      "queryKeywords": ["壬水", "壬"],
+      "trigger": { "stemsAny": ["壬"] },
+      "requires": [
+        "天地象：在天为云海，在地为江河湖海",
+        "物象方向：大海江河湖泊航运运输贸易水产浴业石油运算数字；壬多与数字相关，配组合可往会计财务方向",
+        "人体：耳（大耳）、口、膀胱、血液、循环系统、三焦、骨髓、肾、生殖系统",
+        "人性：智谋好动任性；壬为害为忌者是非心重、易煽动口舌，宜远是非远小人（表述以提醒为度）",
+        "形态：大水凶猛，如长江大海"
+      ],
+      "weakeningConditions": ["壬得戊土堤防", "壬弱无源"],
+      "imagery": {
+        "core": ["江海之水：善动善谋，堤防定其善恶"],
+        "positive": ["壬为用者思路活、算力强"],
+        "negative": ["壬为忌无制者情绪与是非波动大"],
+        "realityChecks": ["核对数字敏感度与人际口舌状况"]
+      },
+      "advice": ["与财务航运贸易职业取象联动"],
+      "prohibitions": ["不以壬为忌指控人品，仅作相处提醒"],
+      "sourceRefs": [
+        { "sourceId": "yang_qingjuan_basic_ebook", "pdfPage": "30", "section": "十天干类象·壬水", "verificationStatus": "confirmed" }
+      ],
+      "module": "qingjuan-imagery-stems",
+      "verificationStatus": "confirmed",
+      "researchOnly": false,
+      "allowInUserAnswer": true,
+      "riskTier": "safe"
+    },
+    {
+      "id": "qis_gui_water",
+      "title": "癸水类象：雨露玄学与阴柔",
+      "category": "stem_branch",
+      "domains": ["self", "career", "health"],
+      "scopes": ["natal", "luck", "year"],
+      "ruleLevel": "C",
+      "certainty": "conditional",
+      "priority": 61,
+      "gender": "all",
+      "queryKeywords": ["癸水", "癸"],
+      "trigger": { "stemsAny": ["癸"] },
+      "requires": [
+        "天地象：在天为雨，在地为泉，雨露之水；十干之最阴（最阳为丙）",
+        "物象方向：泉水霜雪池塘结晶眼泪墨水水产浴业玄学谋略美容药",
+        "人体：骨髓、生殖系统、肾、耳朵（癸主小耳）；女命癸为害者妇科方向多留意（积液肌瘤类取象，丑未土主瘤象；癸从丑出或无丑未时癸亦主包块象）——仅作体检提醒",
+        "人性：智谋聪明机敏温柔；为害者偏阴暗狭隘自私自卑、见利忘义（合伙评估提醒用）",
+        "形态：滴水圆润而小；癸为忌者另有隐晦积习取象，表述须极谨慎"
+      ],
+      "weakeningConditions": ["癸得辛金生", "癸被戊合"],
+      "imagery": {
+        "core": ["雨露之水：润物无声，也最藏于暗处"],
+        "positive": ["癸为用者心思细、玄学缘深"],
+        "negative": ["癸为忌者心思偏窄，妇科肾系方向留意"],
+        "realityChecks": ["核对性格倾向与体检重点"]
+      },
+      "advice": ["合伙评估遇癸为忌时提醒守好利益边界"],
+      "prohibitions": ["妇科取象仅作体检提醒", "隐晦积习类取象不作断言"],
+      "sourceRefs": [
+        { "sourceId": "yang_qingjuan_basic_ebook", "pdfPage": "31", "section": "十天干类象·癸水", "verificationStatus": "confirmed" }
+      ],
+      "module": "qingjuan-imagery-stems",
+      "verificationStatus": "confirmed",
+      "researchOnly": false,
+      "allowInUserAnswer": true,
+      "riskTier": "caution"
+    },
+    {
+      "id": "qis_liberal_science",
+      "title": "文理科取向：木火文金水理",
+      "category": "education",
+      "domains": ["learning", "self"],
+      "scopes": ["natal"],
+      "ruleLevel": "C",
+      "certainty": "conditional",
+      "priority": 60,
+      "gender": "all",
+      "queryKeywords": ["文科", "理科", "专业", "语种"],
+      "trigger": { "featuresAny": ["学历", "专业", "文理"] },
+      "requires": [
+        "木火为文科，金水为理科；土看原命组合有时文有时理",
+        "语种取象：辛金为小语种，庚金为大语种（英语法语类）",
+        "学科补充口径：申金主物理，辰配子水主化学，子亥与戌土主数学"
+      ],
+      "weakeningConditions": ["取用五行混杂时倾向不明"],
+      "imagery": {
+        "core": ["以取用五行判学科倾向"],
+        "positive": ["方向清晰者选科顺"],
+        "negative": ["混杂者宜按兴趣实测"],
+        "realityChecks": ["与实际成绩单对照"]
+      },
+      "advice": ["选科咨询给倾向不给定论"],
+      "prohibitions": ["不作选科的唯一依据"],
+      "sourceRefs": [
+        { "sourceId": "yang_qingjuan_basic_ebook", "pdfPage": "32, 44", "section": "十天干代表的文理科", "verificationStatus": "confirmed" }
+      ],
+      "module": "qingjuan-imagery-stems",
+      "verificationStatus": "confirmed",
+      "researchOnly": false,
+      "allowInUserAnswer": true,
+      "riskTier": "safe"
+    }
+  ]
+}

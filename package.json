@@ -1,7 +1,7 @@
 {
   "name": "bazi-ai-v1",
   "version": "1.0.0",
-  "description": "命理剧情解读系统 V1",
+  "description": "问猫",
   "author": "shuo",
   "main": "electron/main.js",
   "type": "module",
@@ -13,11 +13,15 @@
     "regression:natal-v2-real": "node scripts/check-natal-v2-real-charts.mjs",
     "dist:win": "electron-builder --win nsis --publish never",
     "dist:win-portable": "electron-builder --win portable --publish never",
+    "dist:win-dir": "electron-builder --win dir --publish never",
     "dist:win-pro": "node scripts/build-imagery-bundle-cipher.mjs --pack && node scripts/build-master-rule-pack.mjs --stub && electron-builder --win nsis --publish never -c.nsis.artifactName='bazi-${version}-pro-setup.${ext}' && node scripts/build-master-rule-pack.mjs && node scripts/build-imagery-rule-bundle.mjs",
     "dist:win-master": "node scripts/build-imagery-bundle-cipher.mjs --pack && node scripts/build-master-rule-pack.mjs && electron-builder --win nsis --publish never -c.nsis.artifactName='bazi-${version}-master-setup.${ext}' && node scripts/build-imagery-rule-bundle.mjs",
     "dist:win-admin": "node scripts/build-imagery-bundle-cipher.mjs --pack && node scripts/prepare-admin-keys.mjs && node scripts/build-master-rule-pack.mjs && electron-builder --win nsis --publish never --config scripts/electron-builder-admin.config.cjs && node scripts/build-imagery-rule-bundle.mjs",
     "test:portable-pro": "node scripts/build-master-rule-pack.mjs --stub && electron-builder --win portable --publish never -c.portable.artifactName='bazi-${version}-pro-portable.${ext}' && node scripts/build-master-rule-pack.mjs",
-    "test:portable-master": "node scripts/build-master-rule-pack.mjs && electron-builder --win portable --publish never -c.portable.artifactName='bazi-${version}-master-portable.${ext}'"
+    "test:portable-master": "node scripts/build-master-rule-pack.mjs && electron-builder --win portable --publish never -c.portable.artifactName='bazi-${version}-master-portable.${ext}'",
+    "dist:win-admin-portable": "node scripts/build-imagery-bundle-cipher.mjs --pack && node scripts/prepare-admin-keys.mjs && node scripts/build-master-rule-pack.mjs && electron-builder --win portable --publish never --config scripts/electron-builder-admin.config.cjs -c.portable.artifactName='bazi-${version}-admin-portable.${ext}' && node scripts/build-imagery-rule-bundle.mjs",
+    "dist:win-pro-portable": "node scripts/build-imagery-bundle-cipher.mjs --pack && node scripts/build-master-rule-pack.mjs --stub && electron-builder --win portable --publish never -c.portable.artifactName='bazi-${version}-pro-portable.${ext}' && node scripts/build-master-rule-pack.mjs && node scripts/build-imagery-rule-bundle.mjs",
+    "dist:win-master-portable": "node scripts/build-imagery-bundle-cipher.mjs --pack && node scripts/build-master-rule-pack.mjs && electron-builder --win portable --publish never -c.portable.artifactName='bazi-${version}-master-portable.${ext}' && node scripts/build-imagery-rule-bundle.mjs"
   },
   "devDependencies": {
     "electron": "^33.4.11",
@@ -25,7 +29,7 @@
   },
   "build": {
     "appId": "com.bazi.ai.v1",
-    "productName": "命理剧情解读系统",
+    "productName": "问猫",
     "directories": {
       "output": "dist"
     },
@@ -40,6 +44,7 @@
       "!data/knowledge/**/*"
     ],
     "win": {
+      "icon": "build/icon.ico",
       "target": [
         "nsis"
       ]
@@ -49,7 +54,9 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "命理剧情解读系统"
+      "shortcutName": "问猫",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
     }
   }
 }

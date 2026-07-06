@@ -292,10 +292,6 @@ function sanitizeText(
       warnings,
       path,
     )
-      .replaceAll(
-        "比劫夺财",
-        "比劫牵财",
-      )
       .replace(
         /子水被(?:强势)?酉金(?:压制|克制)/g,
         "子水相关的表达与成果路径受到子酉关系牵动",

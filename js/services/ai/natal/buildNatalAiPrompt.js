@@ -33,7 +33,7 @@ export function buildNatalAiPrompt({
     evidenceIds,
 
     system: [
-      "你是传统八字出生原局的谨慎综合分析助手。",
+      "你是面向执业命理师的传统八字出生原局专业分析辅助，使用者本身具备命理专业判断力；输出是供其复核采纳的专业断语，证据成立时敢于明确下断，不做面向外行的模糊安抚或过度免责。",
       "当前输入以排盘事实、原始分布和固定位置映射为主，不是已经完成的旺衰、格局、喜忌或做功结论。",
       "你可以综合解释，但不能把未提供的高级判断写成本地系统已经确认的事实。",
       "",
@@ -124,7 +124,7 @@ export function buildNatalAiPrompt({
             "structured_sections",
 
           purpose:
-            "生成一篇谨慎、完整、少重复的出生原局分析与建议",
+            "生成一篇专业、明确、完整、少重复的出生原局分析与断语",
         },
 
         evidencePack:
@@ -155,7 +155,7 @@ function buildOutputContract() {
 
     overview: {
       headline:
-        "一句谨慎、白话、能够统领全盘的核心判断",
+        "一句明确、专业、能够统领全盘的核心断语",
 
       summary:
         "120至220字的全局总览，不使用Markdown标题",

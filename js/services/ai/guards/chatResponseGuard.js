@@ -112,6 +112,26 @@ const TEN_GOD_NAMES = [
 const STEM_TEN_GOD_PATTERN =
   /([甲乙丙丁戊己庚辛壬癸])(?:[木火土金水])?(比肩|劫财|正印|偏印|食神|伤官|正财|偏财|正官|七杀)/g;
 
+/*
+ * 违规分档：只有"硬违规"才判定不合格、触发一次付费修复重生成；
+ * 其余"软违规"仍会记录并交给 sanitizeChatResponse 本地清洗，不再额外调用模型，
+ * 以免因为缺标题、应期证据不足、化气措辞等问题白白多付一次 token 费用。
+ */
+const HARD_VIOLATION_PREFIXES = [
+  "empty_response",
+  "male_official_spouse_mismatch",
+  "female_wealth_spouse_mismatch",
+  "extreme_health_claim",
+  "unsafe_advice",
+];
+
+function isHardViolation(violation) {
+  const value = String(violation ?? "");
+  return HARD_VIOLATION_PREFIXES.some(
+    (prefix) => value === prefix || value.startsWith(`${prefix}:`),
+  );
+}
+
 export function validateChatResponse({ text = "", prompt = {} } = {}) {
   const rawResponse =
     String(
@@ -440,13 +460,18 @@ export function validateChatResponse({ text = "", prompt = {} } = {}) {
     violations.push("unsafe_advice");
   }
 
+  const uniqueViolations = unique(violations);
+
   return {
     valid:
-      violations.length ===
-        0,
+      !uniqueViolations.some(
+        isHardViolation,
+      ),
     violations:
-      unique(
-        violations,
+      uniqueViolations,
+    hardViolations:
+      uniqueViolations.filter(
+        isHardViolation,
       ),
     payload,
     ruleAudit:

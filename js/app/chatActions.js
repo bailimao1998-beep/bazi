@@ -570,7 +570,7 @@ export function createChatActions({
             "open",
 
           reasoningMode:
-            "rule_guided_balanced",
+            "rule_guided_decisive",
 
           attempts,
 

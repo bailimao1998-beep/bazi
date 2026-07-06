@@ -1,4 +1,4 @@
-import { app, BrowserWindow } from "electron";
+import { app, BrowserWindow, nativeImage } from "electron";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -89,7 +89,8 @@ async function createWindow() {
     height: 860,
     minWidth: 1100,
     minHeight: 720,
-    title: "命理剧情解读系统 V1",
+    title: "问猫",
+    icon: path.join(__dirname, "icon.png"),
     backgroundColor: "#fffdf8",
     webPreferences: {
       contextIsolation: true,
@@ -102,7 +103,13 @@ async function createWindow() {
   await win.loadURL(url);
 }
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+  // macOS 开发时（npm start）在程序坞显示应用图标
+  if (process.platform === "darwin" && app.dock) {
+    app.dock.setIcon(nativeImage.createFromPath(path.join(__dirname, "icon.png")));
+  }
+  return createWindow();
+});
 
 app.on("window-all-closed", () => {
   if (staticServer) {

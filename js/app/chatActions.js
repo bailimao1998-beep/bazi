@@ -405,6 +405,28 @@ export function createChatActions({
             store.currentInput,
         });
 
+      // 流式渲染节流：一帧内的多个增量合并成一次渲染，避免逐字重解析整段回答造成滚动卡顿。
+      let pendingStreamText = null;
+      let streamRenderScheduled = false;
+      const scheduleStreamRender = () => {
+        if (streamRenderScheduled) return;
+        streamRenderScheduled = true;
+        const raf =
+          globalThis.requestAnimationFrame ??
+          ((cb) => globalThis.setTimeout(cb, 16));
+        raf(() => {
+          streamRenderScheduled = false;
+          if (pendingStreamText == null) return;
+          store.chatState = {
+            ...store.chatState,
+            streamingAnswer:
+              sanitizeStreamingPreview(pendingStreamText),
+          };
+          pendingStreamText = null;
+          renderStream();
+        });
+      };
+
       const firstResult =
         await generateWithDeepSeek({
           settings,
@@ -415,12 +437,9 @@ export function createChatActions({
            * 完成后照常走校验与修复，最终成稿与非流式完全一致。
            */
           onDelta: (fullText) => {
-            store.chatState = {
-              ...store.chatState,
-              streamingAnswer:
-                sanitizeStreamingPreview(fullText),
-            };
-            renderStream();
+            // 只记录最新全文，渲染交给下一帧统一处理（合并高频增量）。
+            pendingStreamText = fullText;
+            scheduleStreamRender();
           },
         });
 

@@ -48,8 +48,11 @@ const CONCISE_REQUIRED_HEADINGS = [
   "## 注意边界",
 ];
 
+// 任何"小写字母/数字 + 至少一个下划线"的 snake_case 记号一律视为内部规则ID／字段名，
+// 统一替换掉。命理中文正文里不会出现这种英文标识符，改成通用匹配可避免新增规则类别再次泄漏
+// （旧写法只白名单了 tg/pattern/rel 等前缀，health_/wealth_/spouse_ 之类会漏网）。
 const INTERNAL_RULE_ID_PATTERN =
-  /\b(?:tg|pattern|rel|work|career|palace|transit|element|method|rule)_[a-z0-9_]+\b/gi;
+  /\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b/gi;
 
 const STEM_ELEMENT = {
   甲: "木",

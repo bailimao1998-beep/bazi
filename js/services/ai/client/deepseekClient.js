@@ -79,7 +79,7 @@ export async function generateWithDeepSeek({
     temperature:
       wantsJson
         ? 0.1
-        : 0.25,
+        : 0.2,
 
     stream:
       useStream,

@@ -555,15 +555,20 @@ export function sanitizeChatResponse({ text = "", prompt = {} } = {}) {
     if (/化[木火土金水]/.test(next) && !hasConditionalMarker(next)) {
       next = next.replace(/化([木火土金水])/g, "具备向$1气牵连的条件，但尚不能确认化$1");
     }
-    if (/合住/.test(next) && !hasConditionalMarker(next)) {
-      next = next.replace(/合住/g, "构成五合条件并产生牵连");
-    }
+    // 合住不再改写：感情断命高度依赖"合"（配偶星被合走=第三者夺爱），软化会把第三者之象冲淡。
+    // 如需恢复，取消下面注释即可。
+    // if (/合住/.test(next) && !hasConditionalMarker(next)) {
+    //   next = next.replace(/合住/g, "构成五合条件并产生牵连");
+    // }
     return next;
   }).join("");
 
-  if (hasUnsupportedSpecificTiming(output, payload)) {
-    output = removeUnsupportedTiming(output, payload);
-  }
+  // 应期不再整句删除：删掉会让流式里"某年感情有变"这类应期在成品中凭空消失。
+  // 面向执业者保留应期，证据是否充分交由执业者判断（specific_timing_without_evidence 仍作软违规记录）。
+  // 如需恢复删除，取消下面注释即可。
+  // if (hasUnsupportedSpecificTiming(output, payload)) {
+  //   output = removeUnsupportedTiming(output, payload);
+  // }
 
   output = appendHealthDisclaimer(output);
 

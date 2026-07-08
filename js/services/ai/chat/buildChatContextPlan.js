@@ -324,7 +324,7 @@ export function buildChatContextPlan({
           : 3,
 
       chatTurns:
-        4,
+        2,
     },
 
     availability: {

@@ -260,7 +260,7 @@ export function buildChatPrompt({
           contextPlan
             ?.limits
             ?.chatTurns ??
-          4,
+          2,
       }),
   };
 

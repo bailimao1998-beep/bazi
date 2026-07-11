@@ -1,0 +1,1218 @@
+{
+ "version": "cui-marriage-v1",
+ "module": "cui-marriage",
+ "rules": [
+  {
+   "id": "cuim_peach_blossom_structures",
+   "title": "桃花触发结构清单（崔氏十三式）",
+   "category": "kinship",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 79,
+   "gender": "all",
+   "queryKeywords": [
+    "桃花",
+    "异性缘",
+    "暧昧"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "桃花",
+     "配偶",
+     "禄",
+     "财官"
+    ]
+   },
+   "requires": [
+    "家里的财官跑外、我用体去合去生＝我方桃花触发；我的星跑外被合或透天＝对方方向的桃花触发",
+    "外面的财官生到我家里、禄在外、禄合财官＝桃花候选，出现时看谁先动",
+    "八字所需之物出来也算桃花（如火太旺来水）；食神生财、财到桃花到",
+    "身弱用印比：印比出来即桃花；身弱来财担不住＝桃花伴随破财（桃花劫方向）",
+    "库中官星或财星透出＝犯桃花候选；木见土为桃花（寅禄见土泛滥口径）",
+    "身弱用印之桃花多见年龄差明显（七岁以上口径）",
+    "方向补充（精进班）：男命本以财为妻、逢官之年及女命本以官为夫、逢财之年，为短暂情缘扰动提示（非正缘方向），提醒感情边界自律"
+   ],
+   "weakeningConditions": [
+    "触发之星被制被合去",
+    "宫位安静无引动"
+   ],
+   "imagery": {
+    "core": [
+     "桃花是星与体在外发生关系的信号"
+    ],
+    "positive": [
+     "身旺用财之桃花是正缘窗口"
+    ],
+    "negative": [
+     "身弱担不住之桃花多耗财耗神"
+    ],
+    "realityChecks": [
+     "核对桃花年份与实际异性缘起落"
+    ]
+   },
+   "advice": [
+    "区分桃花运与桃花劫再给建议：担得住是缘，担不住是耗"
+   ],
+   "prohibitions": [
+    "不作私生活道德指控",
+    "滚浪露水类原文断语禁用，转译为短暂缘分与消耗型缘分"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "189-190",
+     "section": "婚姻·桃花",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "87-88",
+     "section": "基础回顾·桃花方向与男女财官",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuim_marriage_grade",
+   "title": "婚姻上中下等判别",
+   "category": "kinship",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 77,
+   "gender": "all",
+   "queryKeywords": [
+    "婚姻好坏",
+    "合婚",
+    "般配"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "配偶",
+     "夫妻宫",
+     "财官"
+    ]
+   },
+   "requires": [
+    "上等婚：夫妻双方有共同的喜用之星（如双方皆喜印）",
+    "中等婚：无共同喜星但有共同幸运星不在原局；或家里财官被穿被合——若是自己穿的，多为吵闹一生但不散的组合",
+    "下等婚：两命彼此穿对方夫妻宫",
+    "此为合婚参考口径，需双方八字才可用"
+   ],
+   "weakeningConditions": [
+    "岁运长期通关缓和"
+   ],
+   "imagery": {
+    "core": [
+     "共同喜星是两个人往同一处使劲的命理基础"
+    ],
+    "positive": [
+     "共星之婚同频省力"
+    ],
+    "negative": [
+     "互穿宫之配磨损费力"
+    ],
+    "realityChecks": [
+     "核对双方相处的实际消耗感"
+    ]
+   },
+   "advice": [
+    "合婚只讲适配度与经营重点，不判死刑"
+   ],
+   "prohibitions": [
+    "不以下等婚断必离",
+    "不劝分"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "191",
+     "section": "婚姻·婚姻分类",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuim_spouse_age_direction",
+   "title": "配偶年龄大小判别",
+   "category": "kinship",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 72,
+   "gender": "all",
+   "queryKeywords": [
+    "年龄",
+    "大小",
+    "姐弟恋",
+    "配偶特征"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "配偶",
+     "财官"
+    ]
+   },
+   "requires": [
+    "日主与财官星比大小：按土金老成年龄大、水火相比水最小的五行序参照",
+    "十神验证：官印显旺者对方偏大；比劫食伤财显旺者所选对象偏小",
+    "两党力量均衡差不大：同柱同气者多同龄",
+    "戊癸合口径：女命戊癸合多配偏小的伴侣，男命戊癸合多配偏小的伴侣（年龄差方向候选）",
+    "身弱用印之缘分年龄差偏大（七岁以上口径）"
+   ],
+   "weakeningConditions": [
+    "现实择偶圈层影响强于命理倾向"
+   ],
+   "imagery": {
+    "core": [
+     "星的老嫩映射对方的年龄气质"
+    ],
+    "positive": [
+     "判对年龄方向可提高识人效率"
+    ],
+    "negative": [
+     "只作方向参考，不作硬指标"
+    ],
+    "realityChecks": [
+     "核对既往交往对象的年龄分布"
+    ]
+   },
+   "advice": [
+    "年龄判断给方向不给具体岁数"
+   ],
+   "prohibitions": [
+    "不承诺具体年龄差"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "191",
+     "section": "婚姻·差婚姻岁数大小",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuim_spouse_star_order",
+   "title": "定夫妻星顺序（崔氏口径）",
+   "category": "kinship",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "structurally_supported",
+   "priority": 82,
+   "gender": "all",
+   "queryKeywords": [
+    "夫妻星",
+    "配偶星",
+    "定星"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "配偶",
+     "夫妻宫",
+     "阴阳"
+    ]
+   },
+   "requires": [
+    "崔氏定星顺序：1先从阴阳不平衡角度找（阴多找阳、阳多找阴即为夫妻星）；2找坐下宫位；3找家里；4月上；5年上",
+    "男以财为主兼看食伤；女以官为主兼看财",
+    "财官与我身体发生关系的即是那颗星；家中财官太弱或化尽则找外面的财官",
+    "天干五合是夫妻，地支六合不是夫妻（合婚配定星时天干五合优先级高）",
+    "星是辰戌丑未时：找辰戌丑未的年份，第二年跟着财官和印",
+    "本条为崔氏口径，与杨氏四步定星并行使用，以来源区分，两口径冲突时以宫位实证与现实核对定夺"
+   ],
+   "weakeningConditions": [
+    "阴阳大体平衡时此第一步不适用"
+   ],
+   "imagery": {
+    "core": [
+     "阴阳失衡的盘，缺的那一半就是伴侣的影子"
+    ],
+    "positive": [
+     "定准星后应期计算才有靶心"
+    ],
+    "negative": [
+     "定错星全盘皆错"
+    ],
+    "realityChecks": [
+     "以既往对象特征反推验证所定之星"
+    ]
+   },
+   "advice": [
+    "感情问题两套定星口径都跑一遍，取与现实吻合者"
+   ],
+   "prohibitions": [
+    "不得混用两口径拼凑结论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "192-193",
+     "section": "婚姻·定夫妻星顺序",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuim_spouse_zodiac",
+   "title": "找配偶属相：星的源头定方向",
+   "category": "kinship",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "tendency",
+   "priority": 66,
+   "gender": "all",
+   "queryKeywords": [
+    "属相",
+    "生肖",
+    "对方属什么"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "配偶",
+     "源头"
+    ]
+   },
+   "requires": [
+    "看配偶星出自哪里（源头之支），以源头之支及其五行数序推对方属相候选",
+    "星出于库支时，找同时具备该库五行与星五行的年份段推属相",
+    "星的位置佐证年龄：星在时柱多偏小",
+    "此法为倾向参考，命中率有限，只作辅助印证"
+   ],
+   "weakeningConditions": [
+    "源头不明或多源头时不用此法"
+   ],
+   "imagery": {
+    "core": [
+     "星从哪个字出，对方就带哪个字的气"
+    ],
+    "positive": [
+     "属相方向可作认人辅助"
+    ],
+    "negative": [
+     "单用属相断配偶不可靠"
+    ],
+    "realityChecks": [
+     "与现实对象属相核对后再采信"
+    ]
+   },
+   "advice": [
+    "属相只给二到三个候选，明示为参考"
+   ],
+   "prohibitions": [
+    "不承诺属相必中"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "197",
+     "section": "婚姻·如何找对方属相",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuim_stand_firm_framework",
+   "title": "立得住框架：婚成的前提",
+   "category": "kinship",
+   "domains": [
+    "spouse",
+    "relationship",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 83,
+   "gender": "all",
+   "queryKeywords": [
+    "立得住",
+    "结婚条件",
+    "什么时候结婚"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "配偶",
+     "根",
+     "印",
+     "比"
+    ]
+   },
+   "requires": [
+    "结婚先看双方是否立得住（有根有气）：自己立不住先找印、比、根的大运让自己立住",
+    "自己立住则找对方的星：对方也立住，星出现即结婚；对方立不住，找对方的印比根到位的大运流年",
+    "双方都立不住看大运：大运帮我找帮我的流年，大运帮对方找帮对方的流年",
+    "原局有病先治病：男犯劫财见财找官大运（流年来官不算）；女犯伤官见官找印大运流年；先立住再解决病",
+    "大运来哪个先算哪个"
+   ],
+   "weakeningConditions": [
+    "岁运同时帮扶双方时窗口最宽"
+   ],
+   "imagery": {
+    "core": [
+     "婚姻是两个立得住的人才能签的约"
+    ],
+    "positive": [
+     "立住之年感情推进顺畅"
+    ],
+    "negative": [
+     "立不住时强推多反复"
+    ],
+    "realityChecks": [
+     "核对关系稳定期与帮身运的重合"
+    ]
+   },
+   "advice": [
+    "答婚期先查立住，再给应期窗口"
+   ],
+   "prohibitions": [
+    "不给单点年份保证"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "199-203",
+     "section": "结婚应期·结婚条件与立得住",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuim_marry_timing_methods",
+   "title": "结婚应期三路：桃花运、四马引动、印运",
+   "category": "timing",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 84,
+   "gender": "all",
+   "queryKeywords": [
+    "结婚应期",
+    "什么时候结婚",
+    "婚期"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "配偶",
+     "应期",
+     "桃花",
+     "印"
+    ]
+   },
+   "requires": [
+    "路一桃花运：大运先找子午卯酉桃花运；男命财后有印、女命财后有官的流年为应期候选（星后找印、星后找财、财后有印的链条）",
+    "路二四马星引动：原局无桃花星时看寅申巳亥是否引动宫位与桃花星；原局有病（劫财见财、伤官制官、枭夺食、阴阳不平衡）者，制病之运成婚（伤官重制伤官运、劫财重制劫财运）",
+    "路三印运：有印运找印运、有星运找星运——印运星到结、星运印到结；印星碰面的流年为强候选",
+    "库中之星必须冲开（不选刑开）；禄到亦为成婚候选；引动婚姻宫之字不可穿破害伤刑",
+    "通用口诀：我的身体和我的星放在一起的年份即应期（象法：自己和对方抱在一起的年份）",
+    "流年细则：阴阳平衡优先、身弱见根结、羊刃年结不了婚、天干五合须翻天或扎根（原局没有不算）",
+    "补充（精进班总原则）·大原则先找印运：印到星到＝结婚时间（印是结婚证，印运找到星/寒神之字出现的年份即成婚窗口）；原局太燥者需寒神（水/金）运引动",
+    "补充·晚婚倾向：男命有劫财见财者偏晚婚、女命伤官见官者偏晚婚；二婚者对应窗口为第二次结婚时间"
+   ],
+   "weakeningConditions": [
+    "立不住之年星到亦不成",
+    "宫逢冲之年多动不成"
+   ],
+   "imagery": {
+    "core": [
+     "星到、印到、宫动三线交汇处就是婚期窗口"
+    ],
+    "positive": [
+     "多路同指之年成婚概率最高"
+    ],
+    "negative": [
+     "单路弱信号只作接触与恋爱论"
+    ],
+    "realityChecks": [
+     "以既往恋爱订婚年份回验三路方法"
+    ]
+   },
+   "advice": [
+    "给两到三个窗口年并说明各自引动逻辑"
+   ],
+   "prohibitions": [
+    "不承诺必婚",
+    "羊刃年口径只作不利提示"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "200-206",
+     "section": "结婚应期·三路方法",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "162-164",
+     "section": "第七章 结婚应期总原则（印刷162-164）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuim_wuhe_marriage",
+   "title": "天干五合看婚姻",
+   "category": "kinship",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "五合",
+    "合婚",
+    "夫妻缘"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "天干五合",
+     "自合"
+    ]
+   },
+   "requires": [
+    "天干五合是夫妻之合（地支六合不是夫妻）：如丙辛合，丙到、辛到为应期，结合身旺身弱判承接",
+    "五合应期须翻天或扎根：天干来了或我扎根之年，我到、财官到为应期",
+    "地支六合半合作用于宫位：合财官引动夫妻宫时也是婚缘信号（如卯未合、未土翻天己到成婚）",
+    "自合不一定是夫妻：看能否与我的宫位发生关系",
+    "库中五合：只要双方之字见面即牵动对方缘分"
+   ],
+   "weakeningConditions": [
+    "合而被争（多方合一）力散",
+    "合神虚透无根"
+   ],
+   "imagery": {
+    "core": [
+     "五合是两个人命里签好的相遇契约"
+    ],
+    "positive": [
+     "合而有根之年缘分实"
+    ],
+    "negative": [
+     "虚合之年多牵扯少落定"
+    ],
+    "realityChecks": [
+     "核对五合引动年与关系里程碑"
+    ]
+   },
+   "advice": [
+    "区分夫妻之合与宫位之合，分别给应期"
+   ],
+   "prohibitions": [
+    "不把六合直接当夫妻断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "196",
+     "section": "婚姻·天干五合看婚姻",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuim_jiecai_marriage_verdict",
+   "title": "劫财见财婚姻定离条件（崔氏细则）",
+   "category": "kinship",
+   "domains": [
+    "spouse",
+    "relationship",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 81,
+   "gender": "male",
+   "queryKeywords": [
+    "劫财见财",
+    "婚姻危机",
+    "离婚"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "比肩|劫财",
+     "正财|偏财"
+    ]
+   },
+   "requires": [
+    "劫财见财不散的五个条件：劫旁有食伤（食伤生财，嘴上说散散不了）；劫旁有官（劫无力劫不走）；原局有印；劫的力量比我小；日主旺（未必散且易复合）",
+    "劫财见财走向破裂的条件：劫财旺等财来之年；财旺等劫财来之年",
+    "力量差不多时多为分居状态",
+    "此结构同时是破财结构，感情与钱财常同振",
+    "补充（精进班细则）·离婚方式：劫财见财离婚多伴破财，劫财力量大＝净身出户；劫财力量小＝留部分财产（五行土留房产、五行金留现金）",
+    "补充·劫财旺弱定离度：劫财旺则必离（多因配偶犯桃花被合走），给精准结论；劫财弱则闹而未必离成（可表述为忍过一两年引动期即缓）"
+   ],
+   "weakeningConditions": [
+    "官星到位管劫",
+    "食伤通关成链"
+   ],
+   "imagery": {
+    "core": [
+     "劫财见财是关系里的第三只手，能否得手看力量对比"
+    ],
+    "positive": [
+     "有官有食伤者危机转为磨合"
+    ],
+    "negative": [
+     "劫旺无制时财与情同破"
+    ],
+    "realityChecks": [
+     "核对感情危机年与破财年的重合度"
+    ]
+   },
+   "advice": [
+    "按五条件逐一核对再判危机等级，给引动年份预警"
+   ],
+   "prohibitions": [
+    "不作必离宣判，用关系重大考验期表述"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "194",
+     "section": "婚姻·劫财见财看婚姻",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "141-153",
+     "section": "第七章 劫财见财看婚姻（印刷141-153）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuim_shishang_wealth_marriage",
+   "title": "食伤生财看婚姻：食伤归属定权",
+   "category": "kinship",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "食伤生财",
+    "感情段数",
+    "分手"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "食神|伤官",
+     "正财|偏财"
+    ]
+   },
+   "requires": [
+    "食伤生财结构先看食伤归属：食伤有别人的份＝婚变候选；食伤是我的、财是别人的＝未必变",
+    "财为婚姻星时必看食神是几个人的：食神自己的相安无事；有别人的份，那人一来多把缘分带走",
+    "财为感情时：有几个财多有几段感情；食神到多分手一段（食来投资同时拿走财之口径）",
+    "应期：食伤或劫财来的时候；制、克、合都能拿走婚缘",
+    "补充（精进班条件版）·食伤生财四条件对应婚姻：食神有别人份者婚必离、离婚时间＝食伤到的时间；财为婚姻须看食伤是几个人的（我自己的相安无事）",
+    "补充·财为感情时有几个财就几段感情，能否成于财是谁的；食神到分手/离异（食来投资同时拿走财之口径）"
+   ],
+   "weakeningConditions": [
+    "食伤同根同源归属清晰",
+    "财得护"
+   ],
+   "imagery": {
+    "core": [
+     "食伤是给出感情的手，手是谁的决定感情归谁"
+    ],
+    "positive": [
+     "归属清晰者感情线单纯"
+    ],
+    "negative": [
+     "份额混杂者感情多头消耗"
+    ],
+    "realityChecks": [
+     "核对分手年与食伤引动年"
+    ]
+   },
+   "advice": [
+    "先查食伤归属再谈感情稳定性"
+   ],
+   "prohibitions": [
+    "不作第三者指认"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "195",
+     "section": "婚姻·食伤生财看婚姻",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "156-157",
+     "section": "第七章 食伤生财条件及断语（印刷156-157）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuim_dangerous_marriage_checklist",
+   "title": "危险婚姻结构清单（崔氏十四查）",
+   "category": "kinship",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 80,
+   "gender": "all",
+   "queryKeywords": [
+    "婚姻危机",
+    "婚姻稳不稳",
+    "危险"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "配偶",
+     "夫妻宫",
+     "虚透",
+     "财官"
+    ]
+   },
+   "requires": [
+    "结构查项：劫财见财；食伤生财（份额混杂）；财官虚透；原局无真根须借根（借根之字再现即危）；星被穿冲克严重立不住",
+    "财官多现或生星者多；合财官的体多或多人且别人力量大；家中财官又为星时来源头引动",
+    "天干五合而日主是别人的根且旺；女命伤官太重（月柱时柱一柱即算重）、男命劫财重",
+    "官印相生生身的局：财来坏印或财来合印皆为婚变引动；食伤合官之年；星在库中怕穿怕刑怕克",
+    "查中条数越多婚姻越需要经营投入，逐条给出对应的化解方向（制劫、佩印、通关、避引动年冲动决策）"
+   ],
+   "weakeningConditions": [
+    "岁运长期补救结构",
+    "双方现实经营意愿强"
+   ],
+   "imagery": {
+    "core": [
+     "危险清单是婚姻的体检表，不是判决书"
+    ],
+    "positive": [
+     "查得早经营得当可安然渡过引动年"
+    ],
+    "negative": [
+     "多项叠加又逢引动之年最需克制"
+    ],
+    "realityChecks": [
+     "核对婚姻波折年与清单引动项"
+    ]
+   },
+   "advice": [
+    "答婚姻稳定性时跑完清单给分级与经营重点"
+   ],
+   "prohibitions": [
+    "禁用不死即离类原文",
+    "不作必离断言",
+    "不劝分"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "210-215",
+     "section": "离婚应期·危险的婚姻与离婚条件",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuim_divorce_timing",
+   "title": "关系破裂应期（崔氏口径）",
+   "category": "timing",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 79,
+   "gender": "all",
+   "queryKeywords": [
+    "离婚",
+    "分手",
+    "什么时候离"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "配偶",
+     "夫妻宫",
+     "虚透"
+    ]
+   },
+   "requires": [
+    "财官旺我担不住：财官到之年为考验期；穿冲合星的力量大了之年",
+    "无根无气的财官怕见根：见根之年分合转折（虚透见根人来、再见根关系散之口径）",
+    "女命官生印印生比之局：坏链之年；官来生印后财来坏印或合印之年",
+    "夫妻宫忌刑穿破害冲合暗合三合六合：大运与家里合了穿了之年婚事难成或生变",
+    "我的体合财官发生关系之年婚变（成与散都在此类年）；星在外被合走之年；伤官旺等官来、伤官不旺等伤官之根",
+    "以上年份一律表述为关系重大考验期或转折期，配合双方现实状态判断方向"
+   ],
+   "weakeningConditions": [
+    "同年份有强帮身或通关信号则转为磨合",
+    "双方立得住时转折偏向成而非散"
+   ],
+   "imagery": {
+    "core": [
+     "同一个引动年，立得住是转机，立不住是散场"
+    ],
+    "positive": [
+     "预知考验年可提前降杠杆、少做不可逆决定"
+    ],
+    "negative": [
+     "引动年叠加清单多项时波动最烈"
+    ],
+    "realityChecks": [
+     "核对既往关系破裂或大吵年份"
+    ]
+   },
+   "advice": [
+    "考验年给'避免冲动决策+经营动作'双建议"
+   ],
+   "prohibitions": [
+    "不作必离宣判",
+    "不给离婚建议"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "216-218",
+     "section": "离婚应期",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuim_palace_pierce_female",
+   "title": "女命日支被穿与自合禁忌",
+   "category": "kinship",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 77,
+   "gender": "female",
+   "queryKeywords": [
+    "日支被穿",
+    "夫妻宫",
+    "婚变"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "日支受制",
+     "夫妻宫"
+    ]
+   },
+   "requires": [
+    "女命日支被穿＝婚姻重大考验候选；例外：穿我之支从我支中所出（如卯从辰出之卯辰穿）不作此论；酉戌穿亦不作此论",
+    "家里的星不能被暗合拱合遥合六合（家里有子外边有丑之类＝缘分被外力牵走候选）",
+    "自合之柱（如戊子、丙戌等九自合）其支不能被刑穿破害合：被引动之年关系转折（戊子自合午来、丙戌自合未来丑来为引动年）",
+    "水火气化之物不能被冲，一冲则散（家和坐下都算，天干五冲也算）"
+   ],
+   "weakeningConditions": [
+    "穿神受制",
+    "有通关缓冲"
+   ],
+   "imagery": {
+    "core": [
+     "宫是关系的容器，容器被穿要先补容器"
+    ],
+    "positive": [
+     "知道引动年可提前把矛盾前置解决"
+    ],
+    "negative": [
+     "引动年叠加冷战最伤"
+    ],
+    "realityChecks": [
+     "核对关系危机年与宫被穿合之年"
+    ]
+   },
+   "advice": [
+    "宫受制之年给关系维护的具体动作建议"
+   ],
+   "prohibitions": [
+    "不作必离断言"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "213-215",
+     "section": "离婚条件·宫与自合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuim_marriage_count",
+   "title": "婚恋段数计数口径（崔氏）",
+   "category": "kinship",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "几次婚姻",
+    "二婚",
+    "几段感情"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "配偶",
+     "库",
+     "羊刃"
+    ]
+   },
+   "requires": [
+    "我的体和我的星发生几次关系＝几段深度缘分候选；女命伤官见官有几个官（含天干）＝几段考验",
+    "坐下两现（官或财两现于坐下）＝二段婚缘候选；日主出自两个库＝二段候选；财官在天干有两个根＝二段候选",
+    "自合之支被刑穿破害合几次＝几段波折候选",
+    "天干透双财或双印且被合两次＝父母辈有再婚信息候选（谨慎表述）",
+    "段数口径一律为缘分段数候选，不等于必然婚次",
+    "婚姻宫（日支所藏）之十神在天干杂透、多透＝对配偶专一度偏低、感情易分心候选；某夫妻星在天干透现几次＝对应几段深度婚缘候选（精进班·电视台命例甲丙丁三透口径），仍为缘分段数候选、不等于必然婚次"
+   ],
+   "weakeningConditions": [
+    "立得住且经营得当可并段为一",
+    "虚透之星不计段"
+   ],
+   "imagery": {
+    "core": [
+     "计数计的是缘分的波峰，不是命运的判决"
+    ],
+    "positive": [
+     "知道自己缘分多波峰者更懂珍惜当下段"
+    ],
+    "negative": [
+     "多段结构叠危险清单时感情路曲折"
+    ],
+    "realityChecks": [
+     "核对既往深度关系段数"
+    ]
+   },
+   "advice": [
+    "段数只作参考，落点放在当前关系经营"
+   ],
+   "prohibitions": [
+    "不断言必离必再婚",
+    "父母再婚信息仅在被问及时谨慎提示"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "212-222",
+     "section": "离婚条件与二婚",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "197",
+     "section": "官运案例·婚姻宫天干多透与婚缘段数（附带象法）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuim_second_marriage",
+   "title": "二婚判别与应期流程",
+   "category": "timing",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "二婚",
+    "再婚",
+    "复婚"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "配偶",
+     "库",
+     "伤官"
+    ]
+   },
+   "requires": [
+    "二婚结构：日主出自两库；身体（体）被破；我的星被他人所占（此局找有过婚史的对象反而相安之口径）；原局伤官制官（伤官、官到为应期且官来也带桃花）；财官天干两根；坐下两现",
+    "二婚应期五步：先定二婚之星是哪颗→找出首段应期→找出首段结束应期→再定二婚星的应期→星在原局的状态定对方状态",
+    "取星顺序：优先取家里的，之后去外边取，看大运谁先来",
+    "过气作废口径：换大运后旧星过气，以新引动为准"
+   ],
+   "weakeningConditions": [
+    "首段经营得当则二婚结构不显化"
+   ],
+   "imagery": {
+    "core": [
+     "二婚之星常常一开始就站在旧星旁边"
+    ],
+    "positive": [
+     "识别二婚星可帮再婚者看准新缘"
+    ],
+    "negative": [
+     "旧星未清时新缘多纠缠"
+    ],
+    "realityChecks": [
+     "核对再婚者两段婚缘的年份"
+    ]
+   },
+   "advice": [
+    "再婚咨询按五步流程走，先厘清旧段再谈新段"
+   ],
+   "prohibitions": [
+    "不鼓动离婚再婚",
+    "找二婚对象之口径仅作缘分适配提示"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "219-222",
+     "section": "二婚",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuim_weak_marriage_karma",
+   "title": "婚缘偏弱结构（无婚晚婚候选）",
+   "category": "kinship",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 75,
+   "gender": "all",
+   "queryKeywords": [
+    "晚婚",
+    "不婚",
+    "结不了婚",
+    "单身"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "配偶",
+     "库",
+     "比劫",
+     "伤官"
+    ]
+   },
+   "requires": [
+    "婚缘偏弱结构：命里不见财官；财官被化被合变性；我的星关在库里出不来（须岁运开库才显缘）",
+    "地支三合三会成我的体（体势独旺缘难入）；男命家里全是劫财（伴侣难进家门）；男命比劫特旺而原局无官、岁运不帮",
+    "女命坐下时上都是伤官＝晚婚候选；女命满盘伤官须配印，无印或印坏则婚缘显化极难",
+    "命中有财而被制死＝缘分被压制候选",
+    "以上一律表述为婚缘偏弱、需岁运强引动（开库、官至、印至）方显，禁用无婚婚缘难显断语"
+   ],
+   "weakeningConditions": [
+    "岁运开库见星",
+    "印到解伤官",
+    "官到制比劫"
+   ],
+   "imagery": {
+    "core": [
+     "缘不是没有，是被锁住或被挤出了家门"
+    ],
+    "positive": [
+     "找准解锁之运，晚成之婚更稳"
+    ],
+    "negative": [
+     "强引动年错过则下个窗口偏远"
+    ],
+    "realityChecks": [
+     "核对感情空窗期与结构锁定期"
+    ]
+   },
+   "advice": [
+    "给出解锁运的年份窗口与主动社交建议"
+   ],
+   "prohibitions": [
+    "禁用无婚、光棍、圣女类断语",
+    "不作一生无缘断言"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "223-225",
+     "section": "无婚八字",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-marriage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  }
+ ]
+}

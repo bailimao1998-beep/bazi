@@ -1,0 +1,558 @@
+{
+ "version": "yang-advanced-zhiyong-detail-v1",
+ "module": "yang-advanced-zhiyong-detail",
+ "rules": [
+  {
+   "id": "yga_muyong_zuogong",
+   "title": "墓用结构做功：入墓也是一种做功，墓象征得到、控制、管理、拥有、占据（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "墓用结构",
+    "入墓",
+    "墓库做功",
+    "财库",
+    "控制管理"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "墓用",
+     "入墓",
+     "墓库",
+     "财库"
+    ]
+   },
+   "requires": [
+    "墓用结构做功：入墓也是一种做功方式；此处的墓可以理解为得到、控制、管理、拥有、占据等含义",
+    "命主用某字把财官等入到墓库，等于把这一份财官控制、管理、拥有起来（如财入墓=掌控财、比劫入墓=统领同辈资源）",
+    "开库时成倍得用，闭库则再多也非自己所得，须结合墓库开闭来判",
+    "断墓用须先认哪一柱作墓、所墓者为何十神、墓是开是闭"
+   ],
+   "weakeningConditions": [
+    "墓闭而不开时所墓之物拿不到",
+    "作墓之字被冲散或被合走时控制关系瓦解"
+   ],
+   "imagery": {
+    "core": [
+     "以墓库收纳、掌控所求之物"
+    ],
+    "positive": [
+     "开库得用则善于掌控、管理、拥有资源"
+    ],
+    "negative": [
+     "闭库或墓破则拥而不得、管而不顺"
+    ],
+    "realityChecks": [
+     "核对命主是否从事管理、掌控资源、拥有产业之事"
+    ]
+   },
+   "advice": [
+    "断墓用先认作墓之柱与所墓十神，再看墓库开闭"
+   ],
+   "prohibitions": [
+    "不把闭库之墓断为已得已掌控"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "56",
+     "section": "第七章 制用·五 墓用结构做功",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-zhiyong-detail",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_fuhe_zuogong",
+   "title": "复合结构做功：一命兼具多种做功方式，一生可能从事多种职业（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "复合结构",
+    "多种做功",
+    "多种职业",
+    "一生多职",
+    "跨界"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "复合结构",
+     "多种做功",
+     "多种职业"
+    ]
+   },
+   "requires": [
+    "复合结构做功：有的八字不仅仅是一种做功方式，而是有多种做功方式并存",
+    "此类命主一生可能会从事多种职业、身兼多种角色（如既制又化、既生又合，或原局一种、行运再现另一种）",
+    "复合结构常见于层次较高者：多条做功线并行，机会与领域更宽（如金水成势兼数理才华、三种做功兼任要职）",
+    "断复合结构须逐条列出各做功方式，再按大运分辨何时哪一条显现"
+   ],
+   "weakeningConditions": [
+    "各做功方式互相牵扯、无一做净时反而杂而不精",
+    "岁运只引动其中弱线时该阶段发展受限"
+   ],
+   "imagery": {
+    "core": [
+     "多线并行的复合做功"
+    ],
+    "positive": [
+     "多种做功并行则一生多元、机会宽广"
+    ],
+    "negative": [
+     "杂而不专则样样通样样松"
+    ],
+    "realityChecks": [
+     "核对命主是否跨领域、身兼多职或阶段性转行"
+    ]
+   },
+   "advice": [
+    "复合结构逐条列做功方式，再按大运分辨显现时段"
+   ],
+   "prohibitions": [
+    "不把复合做功强行归为单一职业方向"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "57",
+     "section": "第七章 制用·六 复合结构做功",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-zhiyong-detail",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_zuoxia_guansha_zhi",
+   "title": "坐下官杀必须作为制：坐下官星不能被制，一定要去制别人（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "坐下官杀",
+    "坐下官星",
+    "必须作为制",
+    "制别人",
+    "管理统治"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "坐下官杀",
+     "坐下官星",
+     "坐官",
+     "坐杀"
+    ]
+   },
+   "requires": [
+    "坐下官杀必须作为制来用：日主坐下是官杀者，这个官星不能被制，一定要去制别人",
+    "坐下官杀作制，取象为命主主动管理、统治、约束他人（官是管理和统治、去制比肩即管理同事朋友）",
+    "此类结构宜以火与燥土有势制金、以官杀制比肩等‘我去制人’的方向立象，而非被人所制",
+    "断坐下官杀须确认其作制方向朝外（制宾位/制他人），并结合成势与否论层次"
+   ],
+   "weakeningConditions": [
+    "坐下官杀反被岁运制住时，管理统治之权受夺",
+    "制不干净、效率低时管理之象打折"
+   ],
+   "imagery": {
+    "core": [
+     "以坐下官杀主动约束、统领他人"
+    ],
+    "positive": [
+     "官杀作制成势则宜掌权、管理、统治他人"
+    ],
+    "negative": [
+     "坐下官杀被制则权柄旁落、受人约束"
+    ],
+    "realityChecks": [
+     "核对命主是否处管理、执法、约束他人之位"
+    ]
+   },
+   "advice": [
+    "坐下官杀先定其作制方向朝外，再论管理层次"
+   ],
+   "prohibitions": [
+    "不把坐下官杀当作被制之用星来论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "59",
+     "section": "第七章 制用·八 坐下官杀必须作为制",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-zhiyong-detail",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_zhiyong_wulei",
+   "title": "制用结构五类型总纲：制用得财官利益，常伴顾此失彼的一面（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "制用结构详解",
+    "制用五类型",
+    "比劫制财",
+    "财旺制比劫",
+    "顾此失彼"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "制用结构",
+     "制用详解",
+     "比劫制财",
+     "财旺制比劫"
+    ]
+   },
+   "requires": [
+    "制用结构的做功方式占八字多数、又非常繁杂，须专门细分：所谓制用，就是用我的手段去追求我能够得到的财、官、利益",
+    "此类八字往往人生有顾此失彼的一面——某一领域成就突出时，另一领域（家庭、亲情、子女、健康）可能需要更多经营与关注",
+    "制用结构可细分五种类型，其一为比劫与财的配置：A 比肩制财局、B 财旺制比劫局；此种结构一般是求财的命或企业管理，很少有官职",
+    "其余类型分别落在官杀与比劫、食伤与财等配置上，断时先认属于哪一类配置，再看制是否干净、做功是否到位"
+   ],
+   "weakeningConditions": [
+    "制不干净、效率低时，只能得中等成就",
+    "行忌神运（如求财结构行官杀/印比夺财运）时做功受阻"
+   ],
+   "imagery": {
+    "core": [
+     "以手段追求可得的财官利益"
+    ],
+    "positive": [
+     "制用干净到位则求财求名有成、善经营管理"
+    ],
+    "negative": [
+     "制用往往顾此失彼，一处得力则另一处需多用心经营"
+    ],
+    "realityChecks": [
+     "核对命主主攻方向（求财/管理）与需要额外经营的生活面"
+    ]
+   },
+   "advice": [
+    "断制用先归类（比劫财/官杀比劫/食伤财等），再看制是否干净",
+    "提示命主在主攻领域发力的同时，主动经营容易被忽略的家庭与健康面"
+   ],
+   "prohibitions": [
+    "不使用克妻、克父母、败家等断语，改以顾此失彼、需多经营中性表述",
+    "不把求财结构强断为有官职"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "61",
+     "section": "第七章 制用·九 制用结构详解",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "67-72",
+     "section": "九 制用结构详解（同底本合并）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-zhiyong-detail",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_zheng_fan_zhi",
+   "title": "正制与反制：克的关系为正制、耗的关系为反制（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 72,
+   "gender": "all",
+   "queryKeywords": [
+    "正制",
+    "反制",
+    "水制火",
+    "火制水",
+    "耗"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "正制",
+     "反制"
+    ]
+   },
+   "requires": [
+    "五行本有金克木、木克土、土克水、水克火、火克金；但到具体八字组合中，制的方向不一定顺着相克",
+    "以水制火为例：水是克火的，把水制火称为正制；反过来火制水（火本被水克，火去耗制水）称为反制，因为在此局中是耗的关系",
+    "正制为顺克、效率高、来得直接；反制为逆用/耗制、层次相对低、来得曲折费力",
+    "断正反制须先看制的双方谁克谁，顺克为正、逆耗为反"
+   ],
+   "weakeningConditions": [
+    "反制结构制不干净时，成事更为费力反复",
+    "岁运改变制的方向时正反制随之转换"
+   ],
+   "imagery": {
+    "core": [
+     "顺克为正制、逆耗为反制"
+    ],
+    "positive": [
+     "正制顺畅则得用直接、效率高"
+    ],
+    "negative": [
+     "反制逆费则成事曲折、层次偏低"
+    ],
+    "realityChecks": [
+     "核对命主做事是顺势直取还是逆势费力"
+    ]
+   },
+   "advice": [
+    "断制先分正反：顺克为正、逆耗为反，据以判效率与层次"
+   ],
+   "prohibitions": [
+    "不把反制一律断为不成，只是层次与费力程度不同"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "78",
+     "section": "第八章 预测用语·四 正制与反制",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "73-78",
+     "section": "第八章 预测用语（功神绳牛/内外党/正反制，同底本合并）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-zhiyong-detail",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_shunla_daola",
+   "title": "顺拉与倒拉：绳拉牛回家为顺拉得财，牛反拉命主为倒拉主破耗（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "wealth",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "顺拉",
+    "倒拉",
+    "绳子拉牛",
+    "牛不听话",
+    "破财"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "顺拉",
+     "倒拉",
+     "绳子",
+     "牛"
+    ]
+   },
+   "requires": [
+    "顺拉：命主用绳子（制）把牛（用）拉回来，意为命主顺利得到了牛，即得财得官；正制、金水/火土成党团团围绕把牛围住者，得用轻而易举，习惯称为富贵双全",
+    "倒拉：有的命局牛不听话，根本不肯听命主使唤，反而把命主拉走，造成人仰马翻的局面；表现为忙而无功、越忙越破耗、亏空反复、身心俱疲",
+    "顺拉倒拉之别在于绳（制）与牛（用）谁主导：制强能拉牛为顺拉，牛旺反牵制为倒拉；坐下连体作绳被冲坏、绳子被合坏都易转为倒拉",
+    "断顺倒拉须比较制与用的力量与方向，并结合岁运是否引动"
+   ],
+   "weakeningConditions": [
+    "绳（制）被冲被合坏时，顺拉转为倒拉",
+    "牛（用）过旺无制、命主无力驾驭时成倒拉"
+   ],
+   "imagery": {
+    "core": [
+     "绳拉牛为顺、牛拉人为倒"
+    ],
+    "positive": [
+     "顺拉得用则求财求位轻而易举、富贵双全"
+    ],
+    "negative": [
+     "倒拉失控则忙而无功、破耗反复、身心俱疲"
+    ],
+    "realityChecks": [
+     "核对命主求财是顺手可得还是越忙越亏、力不从心"
+    ]
+   },
+   "advice": [
+    "断顺倒拉先比制与用的力量方向，再看岁运引动",
+    "遇倒拉之象宜提示量力而为、稳健理财、勿盲目扩张"
+   ],
+   "prohibitions": [
+    "不使用亏债连连、祸不单行等惊悚断语，改以破耗反复、需稳健经营中性表述"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "80",
+     "section": "第八章 预测用语·五 顺拉与倒拉",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-zhiyong-detail",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_neidang_xiangzhi",
+   "title": "内党相制与外党相制：内党相制主内部/家里问题，外党相制主外部/市场问题（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "career",
+    "wealth",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 71,
+   "gender": "all",
+   "queryKeywords": [
+    "内党相制",
+    "外党相制",
+    "内部矛盾",
+    "外部问题",
+    "问题定位"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "内党相制",
+     "外党相制",
+     "内党",
+     "外党"
+    ]
+   },
+   "requires": [
+    "内部有矛盾称为内党相制，外部有矛盾称为外党相制；八字中日时为内、为家里，年月为外、为远方",
+    "内党相制是内部的矛盾：家里的问题、自己思想的问题、或产品/生产环节的问题（如坐下与月令相刑主家庭内耗、与家人多摩擦）",
+    "外党相制是外面的问题：产品销售后的质量问题、资金不能回收的问题、政策改变、外部形势动荡等",
+    "内部有问题容易被外方占空子，外党有问题容易被我方占空子；断问题先定其落在内党还是外党，据以判问题的来源与性质",
+    "内党与外党、宾位与主位两者关系不能混杂，但看人生时可联系起来综合判断"
+   ],
+   "weakeningConditions": [
+    "内外党矛盾同时出现时，须分清主次先后",
+    "岁运引动某一方相制时该领域问题突出"
+   ],
+   "imagery": {
+    "core": [
+     "内党相制主内、外党相制主外"
+    ],
+    "positive": [
+     "分清内外相制则能对症化解、各个击破"
+    ],
+    "negative": [
+     "内党相制主家庭内耗与自身思想反复；外党相制主市场、回款、外部环境的阻力"
+    ],
+    "realityChecks": [
+     "核对命主困扰是来自家里/自身，还是来自市场/外部"
+    ]
+   },
+   "advice": [
+    "断问题先定内党还是外党相制，再对应内部经营或外部应对"
+   ],
+   "prohibitions": [
+    "不把内外党相制混为一谈笼统论断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "75",
+     "section": "第八章 预测用语·二 内党和外党·宾位和主位",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-zhiyong-detail",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  }
+ ]
+}

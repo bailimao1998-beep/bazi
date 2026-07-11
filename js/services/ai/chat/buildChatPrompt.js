@@ -1,3 +1,6 @@
+import { buildSpouseEvidence } from "../../../domain/natal/spouse/buildSpouseEvidence.js";
+import { buildTimeAtlas } from "../../../domain/transit/buildTimeAtlas.js";
+
 const INTERNAL_FIELD_NAMES = [
   "natalHardFacts",
   "natalAuxiliaryFacts",
@@ -49,6 +52,9 @@ const BASE_CHAT_RULES = [
   "喜忌取用必须说明服务于什么结构问题，例如制旺、扶弱、调候、通关、制化；不得只因某五行少就说喜。没有完整取用链条时，优先写某五行具有疏泄、制衡或承接价值，不直接写某星就是用神。",
   "正式格局名称只能在所需角色、力量、位置和制化链条基本齐备时使用；否则写成结构倾向或条件。",
   "男命感情优先结合财星、日支、夫妻结构与当前岁运；女命感情优先结合官杀、日支、夫妻结构与当前岁运。",
+  "输入含 spouseEvidence 时（感情类问题）：配偶星定位、夫妻宫关系、应期候选年份以该字段的确定性计算为准，禁止自行另推配偶星或应期年份；答应期时从 timingCandidates 中选择并解释引动逻辑（配偶星到/印到=家到、前后一年原则），候选之外的年份不得写为应期。",
+  "时间铁律：凡提及任何公历年份的干支、或该年所处的大运，必须查载荷中的 timeAtlas 对照表，严禁心算年份干支或心推大运区间；答应期给'年份窗口'（如某年前后一至二年）而非单点保证；timeAtlas.years 覆盖范围之外的远期年份不要展开具体断语。",
+  "月级时间铁律：凡提及某年某月，必须查 timeAtlas.months[年份] 月表（含流月干支、公历日期区间、对日主十神），严禁心算流月干支；表述必须同时给节气月与公历区间（如'午月（公历6月5日—7月6日）'），不得按公历自然月直接对位；月级断语只允许出现在有月表覆盖的年份，感情类月级应期优先引用 spouseEvidence.monthlyCandidates。",
   "婚姻类取象允许点破关系人：当规则召回或硬事实中出现比劫夺财、争合妒合、财星（男命）或官杀（女命）被合去、桃花咸池引动等象时，可直接指出第三者介入、竞争者夺爱、感情被夺或多角关系的取象方向，并写清由哪步大运流年引动、成立条件与削弱因素——这属于对已召回象的合理点破，不受下一条'单信号不得拟人化'限制；但至少要有一条明确的婚姻类象支撑，且严禁虚构系统未提供的关系。要坐实成确定事件仍需两条独立依据汇合，只点取象方向时一条明确象即可。",
   "事业与权威类取象允许点破冲突对象：当规则召回或硬事实中出现伤官见官／伤官克杀（顶撞上司、与领导或权威剧烈冲突、官非是非）、官杀被冲克刑、比劫夺权等象时，可直接点明与领导／上司／权威发生对抗冲突的取象方向；按年龄映射对象——未成年映射为老师、学校、父亲等管束方，成年后才映射为领导、上司。须写清由哪步大运流年引动、成立条件与削弱因素；这属于对已召回象的合理点破，坐实为确定事件仍需两条独立依据，只点方向时一条明确象即可。",
   "十神与干支作用先描述主题，再映射现实。除上两条已召回的婚姻类与事业权威类象外，七杀、正官、财星等不能仅凭一个信号直接拟人化成某类对象；害、破、冲、刑也不要一次扩展成家庭、距离、子女、金钱等多个具体场景。",
@@ -156,6 +162,28 @@ function buildChatSystemPrompt() {
   ].join("\n");
 }
 
+const SPOUSE_QUESTION_PATTERN = /感情|婚|恋|对象|配偶|另一半|桃花|脱单|结婚|离婚|情感|喜欢的人|合适的人/;
+
+function buildSpouseEvidenceSection({ question, contextPlan, chart, natalImageReport, currentInput }) {
+  const domains = Array.isArray(contextPlan?.domainKeys) ? contextPlan.domainKeys : [];
+  const relevant =
+    domains.some((key) => ["spouse", "relationship"].includes(key)) ||
+    SPOUSE_QUESTION_PATTERN.test(String(question ?? ""));
+  if (!relevant || !chart || !natalImageReport) return undefined;
+
+  try {
+    const fromYear = Number(currentInput?.targetYear) || new Date().getFullYear();
+    return buildSpouseEvidence({
+      chart,
+      natalImageReport,
+      fromYear: Math.min(fromYear, new Date().getFullYear()),
+      horizon: 12,
+    }) ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function buildChatPrompt({
   question,
   natalImageReport,
@@ -224,6 +252,25 @@ export function buildChatPrompt({
         contextPlan,
       ),
 
+    /*
+     * 确定性时间图谱：年份↔干支对照 + 大运起止年表 + 交运信息。
+     * 治理断命时间偏差：AI 不得心算年份干支与大运归属。
+     */
+    timeAtlas:
+      chart
+        ? buildTimeAtlas({
+            chart,
+            fromYear:
+              Number(currentInput?.targetYear) ||
+              new Date().getFullYear(),
+            // 用户问到的年份必须有月表（月级断语的唯一时间词源）
+            monthYears:
+              Array.isArray(requestedYears)
+                ? requestedYears
+                : [],
+          })
+        : undefined,
+
     subjectContext:
       compactSubjectContext({
         natalImageReport,
@@ -241,6 +288,19 @@ export function buildChatPrompt({
       compactNatalHardFacts(
         natalImageReport,
       ),
+
+    /*
+     * 感情类问题的确定性配偶证据：配偶星定位、夫妻宫关系、应期候选年份
+     * 由系统按杨氏口径算死，AI必须以此为准，不得自行另推。
+     */
+    spouseEvidence:
+      buildSpouseEvidenceSection({
+        question,
+        contextPlan,
+        chart,
+        natalImageReport,
+        currentInput,
+      }),
 
     natalAuxiliaryFacts:
       compactNatalAuxiliaryFacts(

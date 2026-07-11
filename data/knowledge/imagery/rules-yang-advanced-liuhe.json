@@ -1,0 +1,479 @@
+{
+ "version": "yang-advanced-liuhe-v1",
+ "module": "yang-advanced-liuhe",
+ "rules": [
+  {
+   "id": "yga_liuhe_general",
+   "title": "六合总纲：以合为主以化为辅，合之吉凶先分功与用（杨高级班）",
+   "category": "relation",
+   "domains": [
+    "general",
+    "self",
+    "wealth",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "六合",
+    "六合是结亲",
+    "合好合坏",
+    "六合能量"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "六合"
+    ]
+   },
+   "requires": [
+    "六合是结亲，以合为主、以化为辅",
+    "六合、半合、暗合、天地合都是做功方式的一种，属制用的高层运用",
+    "判定合是好还是坏，一定要先分清八字中的功和用，以此为前提条件——合到功神多论好，合坏功神多论坏",
+    "有些组合还要看是生合还是克合，不能只凭合名论吉凶"
+   ],
+   "weakeningConditions": [
+    "合被搅局星或冲、刑干扰时合力受损",
+    "所合非功用所系之支时影响有限"
+   ],
+   "imagery": {
+    "core": [
+     "结亲缔约之象：能量的聚合与转化"
+    ],
+    "positive": [
+     "合到功神、成就做功则事得而稳"
+    ],
+    "negative": [
+     "合坏功神则耗损，合到忌神反受其扰"
+    ],
+    "realityChecks": [
+     "核对所合之支是功神还是忌神、合后事项走向"
+    ]
+   },
+   "advice": [
+    "论六合先定功用，再判合之吉凶，勿以合名直接定断"
+   ],
+   "prohibitions": [
+    "不把六合一律断为吉",
+    "不脱离功用结构谈合化成败"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "24",
+     "section": "第四章 地支六合的能量与效益·总纲",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-liuhe",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_liuhe_yinhai",
+   "title": "寅亥合：湿木不生火、坏寅中丙火（杨高级班）",
+   "category": "relation",
+   "domains": [
+    "self",
+    "health",
+    "wealth",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "寅亥合",
+    "寅亥合坏丙火",
+    "湿木不生火"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "六合"
+    ],
+    "branchesAny": [
+     "寅",
+     "亥"
+    ]
+   },
+   "requires": [
+    "寅亥合的机理：亥水合寅成湿木，湿木不生火，坏了寅中的丙火",
+    "寅若为禄、为身体，则寅中丙火被坏常对应身体状态偏弱、精神能力受损",
+    "若丙火为局中关键之用神被合坏，则相关领域（思想、能力、光明之事）受阻",
+    "同时亥合寅也可理解为想得到寅中之物（如寅中丙火之财），须结合功用判断得失"
+   ],
+   "weakeningConditions": [
+    "局中另有丙丁透出或强根护火时，坏火之力减轻",
+    "寅亥合被冲开时机理改变"
+   ],
+   "imagery": {
+    "core": [
+     "湿木压住火苗：光明与暖气受抑之象"
+    ],
+    "positive": [
+     "合得当可作牵引寅中之物之用"
+    ],
+    "negative": [
+     "丙火被坏则身体、思想、能力偏弱"
+    ],
+    "realityChecks": [
+     "核对身体、精神能力或用火之事是否受挫"
+    ]
+   },
+   "advice": [
+    "以寅亥合论坏丙火之向，得失仍看丙火是否为功用"
+   ],
+   "prohibitions": [
+    "不把寅亥合坏丙火直接断为疾病结论",
+    "不脱离功用谈寅亥合吉凶"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "25",
+     "section": "第四章 六合·寅亥合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-liuhe",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_liuhe_maoxu",
+   "title": "卯戌合：火闭库、丁火闭气、制戌中辛金而克合（杨高级班）",
+   "category": "relation",
+   "domains": [
+    "career",
+    "wealth",
+    "relationship",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "卯戌合",
+    "火闭库",
+    "卯戌合闭火库",
+    "得戌中金"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "六合"
+    ],
+    "branchesAny": [
+     "卯",
+     "戌"
+    ]
+   },
+   "requires": [
+    "卯戌合的机理：火闭库，丁火闭气，卯木制戌中辛金，属克合",
+    "卯戌合目的常在得到戌中之金（如做金融、得官杀之类），须看戌藏何十神",
+    "戌为火库，卯戌合则闭火库：无论八字火多旺，只要闭了活库，再旺的火也变得很一般",
+    "戌兼有砖、歌舞厅、庙、房地产等象，可结合职业场所取象"
+   ],
+   "weakeningConditions": [
+    "火库被冲开（戌逢辰冲）则火复用，闭库效应解除",
+    "卯木被制被合去时克合力减弱"
+   ],
+   "imagery": {
+    "core": [
+     "卯木叩戌取金、同时封闭火库之象"
+    ],
+    "positive": [
+     "得戌中金可对应金融、得官等发展"
+    ],
+    "negative": [
+     "火库一闭，再旺之火亦平庸，光明之事受抑"
+    ],
+    "realityChecks": [
+     "核对是否有取金求财、或火被闭而才气受抑之事"
+    ]
+   },
+   "advice": [
+    "卯戌合先看意在得戌中何物、是否闭了活火库"
+   ],
+   "prohibitions": [
+    "不把卯戌合闭库直接断为事业败亡",
+    "官非类结局按合规风险提示表达"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "26",
+     "section": "第四章 六合·卯戌合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-liuhe",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_liuhe_chenyou",
+   "title": "辰酉合：闭水库、铲断辰中乙木（杨高级班）",
+   "category": "relation",
+   "domains": [
+    "learning",
+    "career",
+    "wealth",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "辰酉合",
+    "闭水库",
+    "辰酉合铲断乙木",
+    "水变污水"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "六合"
+    ],
+    "branchesAny": [
+     "辰",
+     "酉"
+    ]
+   },
+   "requires": [
+    "辰酉合的机理：闭水库，铲断辰中乙木",
+    "辰中乙木常代表印、文化、木根；辰酉合断木根则对应学业、文化、财源之根受损",
+    "辰为水库，辰酉合后水闭库不流动，再旺的水也变成污水；水若为日主本人则主思想、易懒散消极",
+    "看辰、酉各系何十神与宫位，判断被断之根属于何领域"
+   ],
+   "weakeningConditions": [
+    "辰酉合被冲开或另有生扶木根时，断根之害减轻",
+    "乙木另有强根时受损减轻"
+   ],
+   "imagery": {
+    "core": [
+     "合金锁住水库、铲断木根之象"
+    ],
+    "positive": [
+     "得当则可作收敛、封存之用"
+    ],
+    "negative": [
+     "文化学业之根或财源之根被断，思想易停滞懒散"
+    ],
+    "realityChecks": [
+     "核对学业、文化或财源之根是否受挫"
+    ]
+   },
+   "advice": [
+    "以辰酉合论断根闭库之向，具体影响看被断之十神"
+   ],
+   "prohibitions": [
+    "不把辰酉合断根直接断为学业注定失败",
+    "不以此作对当事人能力的贬低断语"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "28",
+     "section": "第四章 六合·辰酉合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-liuhe",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_liuhe_sishen",
+   "title": "巳申合：巳火克申金，六合中能量最大（杨高级班）",
+   "category": "relation",
+   "domains": [
+    "career",
+    "wealth",
+    "self",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 75,
+   "gender": "all",
+   "queryKeywords": [
+    "巳申合",
+    "巳火克申金",
+    "巳申合能量最大"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "六合"
+    ],
+    "branchesAny": [
+     "巳",
+     "申"
+    ]
+   },
+   "requires": [
+    "巳申合的机理：巳火克申金，是六合中能量最大的一组",
+    "巳申合能量大、克合力强，做功或制忌的力度显著，须重点看合后成何结构",
+    "看巳、申各系何十神与宫位：如申为财、为官、为门户、为军队等，据以取事象",
+    "能量大者成败也大，合到功神则成就显著，合坏功神则损耗显著"
+   ],
+   "weakeningConditions": [
+    "巳火或申金被其他字合去、冲散时能量下降",
+    "申有强根或得生时受克减轻"
+   ],
+   "imagery": {
+    "core": [
+     "火金相激、力度最猛的一组合"
+    ],
+    "positive": [
+     "合到功神时可成就较大格局"
+    ],
+    "negative": [
+     "能量大若作用于忌神方向则损耗也大"
+    ],
+    "realityChecks": [
+     "核对巳申所系十神与合后事项的量级"
+    ]
+   },
+   "advice": [
+    "巳申合力大，务必先判合到的是功神还是忌神"
+   ],
+   "prohibitions": [
+    "不因巳申合能量大就直接拔高或贬低结论",
+    "不脱离功用谈其吉凶"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "29",
+     "section": "第四章 六合·巳申合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-liuhe",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_liuhe_weiwu_zichou_maowei",
+   "title": "午未合闭木库、子丑合闭金库、卯未合制未功效最小（杨高级班）",
+   "category": "relation",
+   "domains": [
+    "self",
+    "wealth",
+    "career",
+    "family"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "午未合",
+    "子丑合",
+    "卯未合",
+    "木库闭气",
+    "丑库闭气"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "六合",
+     "半合"
+    ],
+    "branchesAny": [
+     "午",
+     "未",
+     "子",
+     "丑",
+     "卯"
+    ]
+   },
+   "requires": [
+    "午未合的机理：木库闭气、土气增强；午未合常使自己想法（午为伤为思想）被闭，须结合宫位取象",
+    "子丑合的机理：丑库闭气、子水被绊、丑中辛金闭气；日时子丑合闭丑库常象征晚年收藏、不再经营",
+    "卯未合（可作半合理解）：卯木做功制未土的功效最小，意在得到未中的己土",
+    "凡合到库者先看闭的是何库、库中藏何十神，据以判断被封存的领域"
+   ],
+   "weakeningConditions": [
+    "相关库逢冲被开时闭库效应解除",
+    "被绊之支得救应时作用减轻"
+   ],
+   "imagery": {
+    "core": [
+     "合而闭库：能量被收藏封存之象"
+    ],
+    "positive": [
+     "得用时可作收敛、储备、稳守之力"
+    ],
+    "negative": [
+     "库一闭则库中十神所主之事停滞或收束"
+    ],
+    "realityChecks": [
+     "核对被闭之库对应领域是否有停滞、收藏之事"
+    ]
+   },
+   "advice": [
+    "按各合组机理判断所闭之库与被绊之支，再结合宫位十神取象"
+   ],
+   "prohibitions": [
+    "不把闭库一律断为凶",
+    "不脱离功用结构谈这些合的吉凶"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "30",
+     "section": "第四章 六合·午未/子丑/卯未合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-liuhe",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  }
+ ]
+}

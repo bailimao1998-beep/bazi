@@ -1,0 +1,242 @@
+{
+ "version": "cui-xiangfa-v1",
+ "module": "cui-xiangfa",
+ "rules": [
+  {
+   "id": "cuix_wood_environment",
+   "title": "木的像法：生存环境定水平（崔氏）",
+   "category": "element",
+   "domains": [
+    "career",
+    "wealth",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 77,
+   "gender": "all",
+   "queryKeywords": [
+    "木",
+    "甲木",
+    "乙木",
+    "环境"
+   ],
+   "trigger": {
+    "stemsAny": [
+     "甲",
+     "乙"
+    ],
+    "branchesAny": [
+     "寅",
+     "卯",
+     "辰",
+     "未",
+     "戌",
+     "丑"
+    ]
+   },
+   "requires": [
+    "木（多指日主、禄、食神）先看原局生存环境定富贵层级，再看岁运中木的水平如何体现",
+    "木见辰土：万物复苏找到平台，有机会有贵人，但也有'被重视不重用'的备用干部之象；木见未土：壮大事业开分店扩大经营",
+    "木见戌土：环境转差、破财下坡、需转行换领域；木见丑土：面上扩大实则委缩、名声暗降、易背锅停职（丑不让木长高）",
+    "生意角度：见火扩大、见土换环境、见水建设新单位、见金缩小成本或投资失败后舍旧建新",
+    "官命角度：见土升职（原局有土见土换领导，分我土者为竞争）、见火提升实权、见水贵人相助、见金收获看原局",
+    "木见寅卯：贵人来也是竞争来（群带关系，乙依赖甲看甲是否有利）",
+    "干湿活死之辨：无土水阳光为干木（可成栋梁）；有根有水有阳光为活木（求财技术人员）；水大木飘最怕、金来制次怕"
+   ],
+   "weakeningConditions": [
+    "环境支被合冲改变属性"
+   ],
+   "imagery": {
+    "core": [
+     "木的富贵不在木本身，在它扎根的那片土"
+    ],
+    "positive": [
+     "辰未之土上的木有平台有成长"
+    ],
+    "negative": [
+     "戌丑之土上的木耗损背锅"
+    ],
+    "realityChecks": [
+     "核对换环境年份与际遇变化"
+    ]
+   },
+   "advice": [
+    "木性日主答事业先看落土，再看岁运换土"
+   ],
+   "prohibitions": [
+    "早夭断语禁用"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "253-256",
+     "section": "像法·木的像法与干湿木",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-xiangfa",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuix_earth_value",
+   "title": "土的像法：戊己成就论（崔氏）",
+   "category": "element",
+   "domains": [
+    "career",
+    "self",
+    "family"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "戊土",
+    "己土",
+    "土"
+   ],
+   "trigger": {
+    "stemsAny": [
+     "戊",
+     "己"
+    ]
+   },
+   "requires": [
+    "戊为高山之土：生金成就大、长出寅甲大树成就大；长出的是小草则价值难显",
+    "己为田园之土：不以生金论成就；长出甲木则不匹配（一生多抱怨、屈才）；长出寅木者一生多为他人活",
+    "戊土长乙木：一生辛劳多为别人做贡献；土去克水：为事业奔波为父母操劳（婚姻多顾不上）",
+    "戊周围金水多：土被冲刷之象，心多不安",
+    "木不能长太多也不能太少：多则土崩（承载风险提示）、少则价值不显；土在原局的环境决定学历高低（符合自然条件者高）"
+   ],
+   "weakeningConditions": [
+    "火来生土改变环境"
+   ],
+   "imagery": {
+    "core": [
+     "土的价值看它养出了什么庄稼"
+    ],
+    "positive": [
+     "戊养甲、己养草各得其所"
+    ],
+    "negative": [
+     "错配的土一生使不上劲"
+    ],
+    "realityChecks": [
+     "核对付出与回报的匹配感"
+    ]
+   },
+   "advice": [
+    "土性日主答人生方向先看所养之木配不配"
+   ],
+   "prohibitions": [
+    "早夭断语禁用",
+    "一生无价值类表述转译为价值待激活"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "257",
+     "section": "像法·土的像法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-xiangfa",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuix_water_metal",
+   "title": "水与金的像法（崔氏）",
+   "category": "element",
+   "domains": [
+    "career",
+    "self",
+    "learning"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "壬水",
+    "癸水",
+    "庚金",
+    "辛金"
+   ],
+   "trigger": {
+    "stemsAny": [
+     "壬",
+     "癸",
+     "庚",
+     "辛"
+    ]
+   },
+   "requires": [
+    "壬水：水旺宜泄秀（以木泄之为文人雅士宜富）；水旺用土制显贵气；水太弱喜金生也显贵",
+    "水长出木、水多用土＝公务员单位方向；水生不出木＝迷茫投资失败方向（来木也不是我的）；水来土＝找到目标来机会但成就偏小",
+    "癸水：在天为雨露在地为泉水，与玄学易学有缘",
+    "庚辛金：喜火炼（成器）、喜木体现价值、喜水稍润；金无火炼者材质未开",
+    "五行像法一律与十神落点结合使用，不单独定吉凶"
+   ],
+   "weakeningConditions": [
+    "调候改变喜忌"
+   ],
+   "imagery": {
+    "core": [
+     "水要流得出去，金要炼得成器"
+    ],
+    "positive": [
+     "泄秀有门的水、有火炼的金都成材"
+    ],
+    "negative": [
+     "生不出木的水在原地打转"
+    ],
+    "realityChecks": [
+     "核对表达输出通道与成才路径"
+    ]
+   },
+   "advice": [
+    "金水日主答方向先看泄与炼的通道"
+   ],
+   "prohibitions": [
+    "不单以五行断贵贱"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "258-260",
+     "section": "像法·水金火的像法",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "102-103",
+     "section": "第五章 什么是象法·五行日主价值呈现（同口径合并）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-xiangfa",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  }
+ ]
+}

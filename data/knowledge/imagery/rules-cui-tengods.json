@@ -1,0 +1,671 @@
+{
+ "version": "cui-tengods-v1",
+ "module": "cui-tengods",
+ "rules": [
+  {
+   "id": "cuit_guan_sha_usage",
+   "title": "论官论杀：制化合的用法（崔氏）",
+   "category": "ten-god-detail",
+   "domains": [
+    "career",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 80,
+   "gender": "all",
+   "queryKeywords": [
+    "七杀",
+    "制杀",
+    "合杀",
+    "官"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正官",
+     "七杀"
+    ]
+   },
+   "requires": [
+    "食神对杀要么制要么化，既制又化贵气全无；官生印以官为中心论提升（公务员方向）",
+    "官来制禄＝多重不顺方向（受气、破财、纠纷，谨慎表述）；官来制比＝自己惹祸有人帮担",
+    "劫财合杀：有格局者公安纪检司法车辆管理方向，无格局者机械开车方向；配印者检察法院方向；食神合杀＝技术与派出所方向",
+    "劫财合杀之局逢劫财大运＝还外债、换工作、投资求财方向",
+    "财生官官生印：老板来官公司不变名声好、来财得财；皇粮来官真提升、来财是荣誉政绩不提升",
+    "官找源头制住源头得官；官制了禄则不吃皇粮"
+   ],
+   "weakeningConditions": [
+    "官杀虚透无根",
+    "制化链被破坏"
+   ],
+   "imagery": {
+    "core": [
+     "官杀是压力也是台阶，用对方式才踩得上去"
+    ],
+    "positive": [
+     "合杀化杀得当者掌实权"
+    ],
+    "negative": [
+     "既制又化者两头落空"
+    ],
+    "realityChecks": [
+     "核对职业性质与制化方式"
+    ]
+   },
+   "advice": [
+    "答官运先定制化合哪一路，再谈层次"
+   ],
+   "prohibitions": [
+    "血光之灾类断语转安全提示"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "43-44",
+     "section": "论十神·论官论杀",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-tengods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuit_guansha_mixed",
+   "title": "官杀混杂细则：去留与破格（崔氏）",
+   "category": "ten-god-detail",
+   "domains": [
+    "career",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 79,
+   "gender": "all",
+   "queryKeywords": [
+    "官杀混杂",
+    "去官留杀"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "正官",
+     "七杀"
+    ]
+   },
+   "requires": [
+    "官杀混杂即破格，必用食伤去官或去杀；去官留杀为贵",
+    "官杀混杂主打官司破财方向、做事杂乱没方向；官杀印相生生身者除外",
+    "所有财官杀跑我家＝命中有纠纷，应期财官到之年",
+    "多了的十神要制住，制不住是灾；官多变杀、印多变枭（枭旺见食神年份为重大合规风险提示）",
+    "官杀印上透比劫都降低层次；官杀在月柱者手脚四肢注意（健康提示）"
+   ],
+   "weakeningConditions": [
+    "食伤有力去清一头",
+    "印化通关"
+   ],
+   "imagery": {
+    "core": [
+     "两个领导同时下令，先辞掉一个才能干活"
+    ],
+    "positive": [
+     "去清之后升迁反而快"
+    ],
+    "negative": [
+     "混杂期决策反复内耗"
+    ],
+    "realityChecks": [
+     "核对多头管理与官非纠纷年份"
+    ]
+   },
+   "advice": [
+    "混杂盘先找去留手段再谈前程"
+   ],
+   "prohibitions": [
+    "牢狱字眼转合规风险提示"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "45-46",
+     "section": "论十神·论官杀混杂与破格",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-tengods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuit_seal_usage",
+   "title": "论印与分印（崔氏）",
+   "category": "ten-god-detail",
+   "domains": [
+    "career",
+    "learning",
+    "family"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "印",
+    "分印",
+    "工作变动"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正印",
+     "偏印"
+    ]
+   },
+   "requires": [
+    "我的印主单干方向；国家的印主皇粮或打工，看原局层次；别人的印生我身＝分别人的、别人给予我",
+    "身弱印来是贵人；身旺比旺印也是贵人；印旺时印反是小人（别人让我旺）",
+    "印合财＝脑力与技术赚钱，官到会变动、印到提升；制印而印有别人的份＝工作变动方向（如被合走之年辞职）",
+    "枭夺食局制印得权；财破印局制财得权；印多就是枭（心神议题提示）",
+    "分印：比劫和印放一起即分印——福气被分、功劳被人抢先、犯小人、二次学历；比来化印者分我印但有事也帮我担",
+    "印重在时上主子女缘分议题（谨慎关怀表述）；印走枭神配伤官＝家里家外多不安（纠纷与健康双提示）"
+   ],
+   "weakeningConditions": [
+    "官生印护印",
+    "财被通关"
+   ],
+   "imagery": {
+    "core": [
+     "印是靠山，分印是靠山上站了别人"
+    ],
+    "positive": [
+     "印合财者知识变现顺"
+    ],
+    "negative": [
+     "分印之局功劳常记在别人名下"
+    ],
+    "realityChecks": [
+     "核对功劳归属与职位变动年份"
+    ]
+   },
+   "advice": [
+    "答工作变动紧盯印的引动与归属"
+   ],
+   "prohibitions": [
+    "父辈死亡断语禁用（转缘分与健康变故提示）",
+    "神经病字眼转心神议题"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "47-48",
+     "section": "论十神·论印论分印",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-tengods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuit_wealth_usage",
+   "title": "论财：归属与坐支（崔氏）",
+   "category": "ten-god-detail",
+   "domains": [
+    "wealth",
+    "spouse",
+    "family"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 79,
+   "gender": "all",
+   "queryKeywords": [
+    "财",
+    "破财",
+    "财富量"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正财",
+     "偏财"
+    ]
+   },
+   "requires": [
+    "别人的财跑到我家＝人生多是非；年月的财不能硬碰（碰则破财纠纷、涉大额有合规风险），只能合——合到且天干无比劫方为得",
+    "财富量看库、看杀、看官、看食伤、看财的层级",
+    "财格配印为贵命（金融银行管理方向）；财来泄身＝为财发愁为情心乱（男命因异性烦忧）",
+    "财下坐食＝成家添丁同来之象；财上坐官＝对方年长成熟之象（女命配偶如长辈般照顾）",
+    "财被制死＝取财通道被压制（重大风险提示按受限口径）"
+   ],
+   "weakeningConditions": [
+    "身旺担财",
+    "有官护财"
+   ],
+   "imagery": {
+    "core": [
+     "财的归属和位置，决定它是你的钱还是你的麻烦"
+    ],
+    "positive": [
+     "合得年月之财者以人脉资源生财"
+    ],
+    "negative": [
+     "硬碰外财者送上门的也带纠纷"
+    ],
+    "realityChecks": [
+     "核对大额进出年份与纠纷"
+    ]
+   },
+   "advice": [
+    "答财运先分归属：我的、别人的、国家的"
+   ],
+   "prohibitions": [
+    "牢狱夭亡字眼禁用（转合规与安全提示）"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "49",
+     "section": "论十神·论财",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-tengods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuit_shishang_usage",
+   "title": "论食伤：归属与做工（崔氏）",
+   "category": "ten-god-detail",
+   "domains": [
+    "career",
+    "wealth",
+    "children"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "食伤",
+    "食神",
+    "伤官",
+    "技术"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "食神",
+     "伤官"
+    ]
+   },
+   "requires": [
+    "先看食伤是谁的：年月的食伤多代表别人的（找根定归属）；食伤无根基而在我家里算我的",
+    "我的食伤合外边的官＝皇粮技术方向；我的食神生外边的财＝皇粮候选",
+    "凡家中有食伤又有印＝早晚单干",
+    "食伤生财：有比劫先生比劫；身弱者印到发财、根到发财",
+    "伤官重者手术疤痕方向健康提示（应期伤官来之年注意体检）；伤官见官在年月＝家境多是非议题",
+    "食伤生财遇枭印制之：花钱装修扩店、员工出岔、换领导换专业（学生角度）等主题；父辈健康与缘分重大变故候选（枭来应期，关怀口径）"
+   ],
+   "weakeningConditions": [
+    "印食平衡",
+    "财通关"
+   ],
+   "imagery": {
+    "core": [
+     "食伤是产出的手，手是谁的、产给谁，决定饭碗性质"
+    ],
+    "positive": [
+     "食伤归属清晰者技术立身"
+    ],
+    "negative": [
+     "被枭印卡住的食伤有劲使不出"
+    ],
+    "realityChecks": [
+     "核对收入通道受阻年份"
+    ]
+   },
+   "advice": [
+    "答事业先定食伤归属与生财链完整性"
+   ],
+   "prohibitions": [
+    "父亲去世类断语禁用（转缘分变故关怀提示）"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "50",
+     "section": "论十神·论食伤",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-tengods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuit_jiecai_ownership",
+   "title": "论劫财：归属与借根（崔氏）",
+   "category": "ten-god-detail",
+   "domains": [
+    "wealth",
+    "self",
+    "siblings"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "劫财",
+    "借根",
+    "被骗"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "比肩",
+     "劫财"
+    ]
+   },
+   "requires": [
+    "我的劫财从来不劫我财：劫财来了主投资、招自己人打工置物；别人的劫财力量比我大＝抢走我的财（破财、被欠、感情散、兄弟借钱不还）",
+    "借根关系：我自己没根借外面的根＝别人富贵我沾光、我有灾别人帮扛、有贷款借贷主题；别人借我的根＝一生不安宁、我的东西给别人",
+    "劫财与我都没根同借年月之根：见根之年破财；都借我的根则我先得劫后得",
+    "劫财生伤官＝冲动好斗议题（行为风险提示）；比劫多为企业之像；比劫不耗我印者论贵人",
+    "财是国家的而劫是我的：涉大额有重大合规风险（受限口径）；财在年上财到纠纷到",
+    "时上劫财一柱＝重大合规风险结构提示（受限口径）"
+   ],
+   "weakeningConditions": [
+    "官星管劫",
+    "食伤通关"
+   ],
+   "imagery": {
+    "core": [
+     "劫财是谁的手，决定它帮你搬钱还是搬走你的钱"
+    ],
+    "positive": [
+     "我的劫财是免费劳动力"
+    ],
+    "negative": [
+     "别人的劫财是上门的分钱人"
+    ],
+    "realityChecks": [
+     "核对合伙与借贷纠纷年份"
+    ]
+   },
+   "advice": [
+    "答破财先跑劫财归属与借根关系"
+   ],
+   "prohibitions": [
+    "牢狱字眼转合规风险",
+    "不指认具体人"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "51-52",
+     "section": "论十神·论劫财",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-tengods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuit_lu_details",
+   "title": "论禄：四禄与禄的做工（崔氏）",
+   "category": "ten-god-detail",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 79,
+   "gender": "all",
+   "queryKeywords": [
+    "禄",
+    "建禄",
+    "归禄",
+    "专禄"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "禄"
+    ]
+   },
+   "requires": [
+    "四禄：年为岁禄、月为建禄、日为专禄、时为归禄；建禄者命多自筹自算六亲助力少；归禄为好命富贵方向；专禄不能被穿刑克破（受损为重大健康关注，受限口径）",
+    "禄见财辛苦、禄合财奔波劳碌（体力）；禄头财有人赠房车（看五行）；印生禄发财（印来发财禄来发财）",
+    "禄不允许有别人的份：有则纠纷官司方向；在哪都有我的份才是我的",
+    "禄被合＝当官方向；禄在年与家里发生相合关系＝有工作；禄合国家的财＝皇粮；我的禄跑外＝股份制单位方向",
+    "干头禄（旁柱同干坐禄）与干头刃（同出未土类）：习武、纪律部队方向候选",
+    "原局有坏禄之神怕岁运再见禄；原局财官到之年不喜见禄；女命禄外露且天干财官并见者，多主社交应酬重、感情边界需自律（原文职业断语禁用）"
+   ],
+   "weakeningConditions": [
+    "禄有护有生",
+    "坏禄之神被制"
+   ],
+   "imagery": {
+    "core": [
+     "禄是自己的身体和饭碗，谁碰禄就是碰饭碗"
+    ],
+    "positive": [
+     "印禄相随者名利双收"
+    ],
+    "negative": [
+     "禄被分被穿者辛苦而难留成果"
+    ],
+    "realityChecks": [
+     "核对身体状态与收入的同步波动"
+    ]
+   },
+   "advice": [
+    "答健康与饭碗问题先查禄的完整性"
+   ],
+   "prohibitions": [
+    "禄到寿到、早死类断语禁用",
+    "对女命禄露不作人格与职业污名断语"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "54-56",
+     "section": "论十神·论禄",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-tengods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuit_blade_usage",
+   "title": "论刃：必制合化（崔氏）",
+   "category": "ten-god-detail",
+   "domains": [
+    "self",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 77,
+   "gender": "all",
+   "queryKeywords": [
+    "羊刃",
+    "刃合杀",
+    "当兵"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "羊刃"
+    ]
+   },
+   "requires": [
+    "日主的劫财就是羊刃（甲卯丙午庚酉辛申壬子）；所有的刃必须化、合、制其一",
+    "刃被制＝纪律部队军警方向候选；羊刃合杀＝威武边疆之象，要求身旺方能得到（应期互见之年）",
+    "羊刃无制无化＝行为与安全风险提示（原文断语转译），职业多体力刀兵类方向",
+    "干头刃（甲乙同出未土类）：武术散打柔道方向（火制金柔道、木合金武术）",
+    "月中藏禄藏刃者命多自立：不靠爹娘自己江山自己打"
+   ],
+   "weakeningConditions": [
+    "刃有合有制",
+    "杀刃力量匹配"
+   ],
+   "imagery": {
+    "core": [
+     "刃是出鞘的刀，配上鞘（制合化）才是兵器"
+    ],
+    "positive": [
+     "刃合杀者胆识过人堪当大任"
+    ],
+    "negative": [
+     "无鞘之刃先伤自己人"
+    ],
+    "realityChecks": [
+     "核对职业属性与冲突事件"
+    ]
+   },
+   "advice": [
+    "有刃之盘先看鞘在哪，再谈方向"
+   ],
+   "prohibitions": [
+    "偷抢类断语禁用（转行为风险提示）",
+    "一刀制罪类原文禁用"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "57",
+     "section": "论十神·论刃",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-tengods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuit_personality",
+   "title": "性格论：十神轻重与配置（崔氏）",
+   "category": "personality",
+   "domains": [
+    "self"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "tendency",
+   "priority": 72,
+   "gender": "all",
+   "queryKeywords": [
+    "性格",
+    "脾气",
+    "人品"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "性格",
+     "月令"
+    ]
+   },
+   "requires": [
+    "性格重点看月令和时令：印重善良随和但偏懒多思；比重自我要面子；伤重有才华爱自由多幻想；食重三分钟热度样样通样样松；食伤混杂两面派变得快",
+    "官杀重有谋略上进心强眼里不容沙；官杀无制无化者多虑胆小爱逃避；财多心思多计较敏感优柔；劫重固执；土多真实不计较",
+    "缺失面：无官少追求、无印缺安全感、无财不善理财、无食伤有勇少谋、无比劫难信任人朋友少（以上皆为倾向非定论）",
+    "配置面：化官生印者有能力有规划善良完美主义；食神制杀有勇有谋略刻板；枭夺食者常有亏欠心理委屈自己；自合者亲力亲为有安排；正偏印混者想法游走善变；分印分禄者常吃哑巴亏",
+    "劫财见财结构在合作信用上需现实验证（不作人格定性）；财坏印结构注意名声经营（不作道德指控）"
+   ],
+   "weakeningConditions": [
+    "后天修养与环境可显著改变表现"
+   ],
+   "imagery": {
+    "core": [
+     "十神配比是性格的出厂设置，人生是不断打补丁"
+    ],
+    "positive": [
+     "认清设置扬长避短"
+    ],
+    "negative": [
+     "设置被说死会变成标签伤人"
+    ],
+    "realityChecks": [
+     "与本人自评和他评对照"
+    ]
+   },
+   "advice": [
+    "性格描述给倾向+成长建议，永不贴死标签"
+   ],
+   "prohibitions": [
+    "背信弃义、道德败坏、自虐等贬损断语禁用原文（转为需留意的倾向）"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "58-61",
+     "section": "论十神·论性格与十神配置",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-tengods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  }
+ ]
+}

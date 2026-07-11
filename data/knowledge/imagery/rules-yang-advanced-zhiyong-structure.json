@@ -1,0 +1,555 @@
+{
+ "version": "yang-advanced-zhiyong-structure-v1",
+ "module": "yang-advanced-zhiyong-structure",
+ "rules": [
+  {
+   "id": "yga_zhiyong_general",
+   "title": "制用总纲：制是手段特长、用是财官名利，制用相连一方出问题则不利（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 79,
+   "gender": "all",
+   "queryKeywords": [
+    "制用",
+    "制",
+    "用",
+    "制用结构",
+    "做功"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "制用",
+     "制",
+     "用",
+     "做功"
+    ]
+   },
+   "requires": [
+    "制是我的手段、想法、特长；用是我想得到的财官、名利；制和用紧密相连",
+    "在大运的作用下，制或用任何一方出了问题，人生都有不好的一面",
+    "宾主、体用、制用，加上基础的十神/阴阳/五行/宫位/干支配置/虚实/墓库，以及刑冲合生泄穿破晦耗暗合三合六合，形成预测的整个核心体系",
+    "八字信息提取始终贯穿制用这条主线"
+   ],
+   "weakeningConditions": [
+    "制虚（无手段）或用虚（无目标）时结构不成",
+    "岁运破坏制或用之一方时人生现不利"
+   ],
+   "imagery": {
+    "core": [
+     "手段拿目标：制与用的联动"
+    ],
+    "positive": [
+     "制用俱实且配合则做功成事"
+    ],
+    "negative": [
+     "制或用一方出问题则人生有缺"
+    ],
+    "realityChecks": [
+     "核对命主的手段（制）与所求（用）是否俱备且配合"
+    ]
+   },
+   "advice": [
+    "断做功先找制与用，再看岁运对二者的影响"
+   ],
+   "prohibitions": [
+    "不把单一制或用孤立论吉凶"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "50",
+     "section": "第七章 制用·制用总纲",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-zhiyong-structure",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_shengzi_niu",
+   "title": "绳子和牛：制为绳、用为牛，绳一党要强多实、牛一党要实不虚（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "绳子和牛",
+    "绳子",
+    "牛",
+    "牛虚",
+    "没有方向"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "绳子",
+     "牛",
+     "制用"
+    ]
+   },
+   "requires": [
+    "把制称为绳子、把用称为牛，意为用绳子把想得到的牛拉回来；命局中任何十神都可作绳子、任何十神都可作牛",
+    "代表绳子的一党要强、要多、要实；代表牛的一党不需太多但一定要有、要实（最好地支有）",
+    "代表牛的一党不能虚，虚就是命中没有牛，命主就没有主见和方向（如坤 丙辰 辛卯 乙酉 乙酉：辛酉是绳子、丙是牛，但丙虚代表没有，人生没方向没技术）",
+    "判绳与牛须落到具体十神，并看虚实与地支有无"
+   ],
+   "weakeningConditions": [
+    "牛虚无根时命主缺目标方向",
+    "绳弱少虚时手段不足难成事"
+   ],
+   "imagery": {
+    "core": [
+     "以绳拉牛的做功意象"
+    ],
+    "positive": [
+     "绳强牛实则目标明确、能成事"
+    ],
+    "negative": [
+     "牛虚则无主见方向、无技术"
+    ],
+    "realityChecks": [
+     "核对命主是否目标明确、手段是否扎实落地"
+    ]
+   },
+   "advice": [
+    "断做功把制/用落到具体十神并查虚实与地支根"
+   ],
+   "prohibitions": [
+    "不把牛虚之命简单断为一无是处"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "51",
+     "section": "第七章 制用·绳子和牛",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "73-78",
+     "section": "第八章 预测用语（功神绳牛/内外党/正反制，同底本合并）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-zhiyong-structure",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_neidang_waidang",
+   "title": "内党和外党：内党（认识/合伙的人）为制，外党（想得到的财官名利）为用（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "career",
+    "wealth",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "内党",
+    "外党",
+    "合伙",
+    "共同做事业"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "内党",
+     "外党",
+     "制用"
+    ]
+   },
+   "requires": [
+    "社会中有成就的人多是共同做事业的群体：共同投资、策划创业、出谋略思路、共同去得财官名利",
+    "把我们认识的人、有关系的人、一起做事业的人称为内党，也是制用中的‘制’",
+    "把我们想得到的财官、名利称为外党，也是制用中的‘用’",
+    "内党要强要实（合作力量），外党要有要实（目标可及）"
+   ],
+   "weakeningConditions": [
+    "内党虚弱则合作助力不足",
+    "外党虚而无根则目标落空"
+   ],
+   "imagery": {
+    "core": [
+     "合伙群体（内党）去取目标（外党）"
+    ],
+    "positive": [
+     "内党强则善借合作之力成事"
+    ],
+    "negative": [
+     "内党弱或外党虚则难成"
+    ],
+    "realityChecks": [
+     "核对是否借合伙/人脉共同谋事、目标是否可及"
+    ]
+   },
+   "advice": [
+    "把合作方与目标分别落到制与用来判"
+   ],
+   "prohibitions": [
+    "不以内外党强弱作单一吉凶断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "51",
+     "section": "第七章 制用·内党和外党",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "73-78",
+     "section": "第八章 预测用语（功神绳牛/内外党/正反制，同底本合并）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-zhiyong-structure",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_zhiyong_structure_zuogong",
+   "title": "制用结构做功：通过体用宾主之间‘制’的关系得所用，最常见结构（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 77,
+   "gender": "all",
+   "queryKeywords": [
+    "制用结构",
+    "制用做功",
+    "印制财",
+    "体制用"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "制用",
+     "制"
+    ]
+   },
+   "requires": [
+    "制用结构做功：八字通过体用与宾主之间‘制’的关系，得到命主所用的东西",
+    "此结构非常常见，占八字的大多数（如印制财、比劫制财、食伤制官、官制身等各类以制取用）",
+    "制用分位：主位的体制宾位的用、主位的用制宾位的体（分有制和无制）；宾位的体制主位的用、宾位的用制主位的体（分内拉和倒拉）",
+    "判制用结构须先定主位与宾位，再看制的方向与是否有制"
+   ],
+   "weakeningConditions": [
+    "制的一方被合被夺时结构瓦解",
+    "用星在宾位且无制关系时得不到"
+   ],
+   "imagery": {
+    "core": [
+     "以制取用的常态做功"
+    ],
+    "positive": [
+     "制用配合得当则以专长/资源取财官"
+    ],
+    "negative": [
+     "制被破或无制则求而不得"
+    ],
+    "realityChecks": [
+     "核对命主是以何制取何用、方向是否成立"
+    ]
+   },
+   "advice": [
+    "制用结构先分主宾定制的方向（内拉/倒拉/有制/无制）"
+   ],
+   "prohibitions": [
+    "不把无制关系的用星断为已得"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "52",
+     "section": "第七章 制用·一 制用结构做功",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-zhiyong-structure",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_huayong",
+   "title": "化用结构做功：印化官杀转凶为用，杀印格官印格多主当官（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "career",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 75,
+   "gender": "all",
+   "queryKeywords": [
+    "化用结构",
+    "印化官杀",
+    "杀印格",
+    "官印格",
+    "杀生印印生身"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正印",
+     "偏印",
+     "正官",
+     "偏官"
+    ],
+    "featuresAny": [
+     "化用"
+    ]
+   },
+   "requires": [
+    "化用结构：有些八字官杀较重，八字又有印星化官杀，形成杀生印、印生身，把官杀凶的力量转化为自己所用",
+    "此结构比较少，杀印格、官印格等都在此列，此种结构多为当官的",
+    "化用成立须印星有力、能通关化杀生身；官杀无制而印不能化时不作化用",
+    "行运破印或官杀再旺失衡时，当官之象受影响"
+   ],
+   "weakeningConditions": [
+    "印被冲克破坏、无力化杀时化用不成",
+    "官杀过旺超出印之化力时减分"
+   ],
+   "imagery": {
+    "core": [
+     "以印通关，转官杀之凶为我用"
+    ],
+    "positive": [
+     "杀印/官印相生则宜从政、掌权当官"
+    ],
+    "negative": [
+     "印破杀旺失化则压力转为负担"
+    ],
+    "realityChecks": [
+     "核对是否有掌权、任职、体制内发展之事"
+    ]
+   },
+   "advice": [
+    "化用先确认印能化杀生身，再论当官层次"
+   ],
+   "prohibitions": [
+    "不把官杀重直接断凶，须看印能否化"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "52",
+     "section": "第七章 制用·二 化用结构做功",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-zhiyong-structure",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_shengyong_xieyong",
+   "title": "生用泄用结构（内食神结构）：伤食生财或泄秀，财不透为内食格（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "wealth",
+    "career",
+    "self",
+    "learning"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "生用结构",
+    "泄用结构",
+    "内食神",
+    "伤食生财",
+    "泄秀"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "食神",
+     "伤官"
+    ],
+    "featuresAny": [
+     "生用",
+     "泄用"
+    ]
+   },
+   "requires": [
+    "生用/泄用结构（也叫内食神结构）有两种形式：一种是伤食生财，一种是用伤食泄秀；此结构比例不多",
+    "内食神格：天干成气势无杂质（如天干一片壬癸水、地支寅卯木），食中藏着财星、财不透，叫内食格，多为做企业的",
+    "内食格运行得好者，大运喜见财；若食伤入库、库中为官则可当企业之官（如丁未柱官上带财，大型企业董事长）",
+    "判生泄用须看食伤是生财还是纯泄秀，及财是否透藏"
+   ],
+   "weakeningConditions": [
+    "食伤受制受克则生泄之力受损",
+    "财星被夺或库闭时得财受阻"
+   ],
+   "imagery": {
+    "core": [
+     "以才华输出转化为财或名（食伤生财/泄秀）"
+    ],
+    "positive": [
+     "内食格气纯运顺则宜实业、企业发展"
+    ],
+    "negative": [
+     "食伤受克则输出与财路受阻"
+    ],
+    "realityChecks": [
+     "核对是否以才艺/产品输出转化为财、是否经营实业"
+    ]
+   },
+   "advice": [
+    "生泄用先看食伤生财还是泄秀、财透还是内藏"
+   ],
+   "prohibitions": [
+    "不把内食格财不透误判为无财"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "53",
+     "section": "第七章 制用·三 生用泄用结构",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-zhiyong-structure",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_heyong",
+   "title": "合用结构做功：日主或日支为体，合住宾位的用（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "wealth",
+    "spouse",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "合用结构",
+    "日主合",
+    "日支六合",
+    "合财合官"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "合用",
+     "六合"
+    ]
+   },
+   "requires": [
+    "合用结构：以日主或日支为‘体’，合住宾位的‘用’，这类即合用结构",
+    "日主合：要么合财、要么合官；日支逢六合：可合财、合官",
+    "合用成立须合到的正是想得到的用（财或官），且合而能为我所用",
+    "合被搅动或合坏功神时，合用之利受损"
+   ],
+   "weakeningConditions": [
+    "合被冲散或搅合星干扰时合用不成",
+    "合到忌神时反受其扰"
+   ],
+   "imagery": {
+    "core": [
+     "以己身之合牵取宾位之用"
+    ],
+    "positive": [
+     "合到财官为我用则得偶助、得财得位"
+    ],
+    "negative": [
+     "合坏或合忌则耗损"
+    ],
+    "realityChecks": [
+     "核对是否借配偶/合作/缔约得财得位"
+    ]
+   },
+   "advice": [
+    "合用先看日主日支合到的是否为所需之用"
+   ],
+   "prohibitions": [
+    "不把合而未成为我用断为已得"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "54",
+     "section": "第七章 制用·四 合用结构做功",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-zhiyong-structure",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  }
+ ]
+}

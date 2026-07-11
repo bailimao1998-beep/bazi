@@ -2,7 +2,6 @@ import { readAiSettings } from "../services/ai/client/aiSettingsClient.js?v=2026
 import { buildLuckAiPrompt } from "../services/ai/transit/buildLuckAiPrompt.js";
 import { buildMonthAiPrompt } from "../services/ai/transit/buildMonthAiPrompt.js";
 import { buildNatalAiPrompt } from "../services/ai/natal/buildNatalAiPrompt.js";
-import { buildYearAiPrompt } from "../services/ai/transit/buildYearAiPrompt.js";
 import { generateWithDeepSeek } from "../services/ai/client/deepseekClient.js?v=20260613b";
 import { generateStageAiReport } from "../services/ai/transit/stageAiReportService.js";
 import { repairTruncatedJson } from "../services/ai/contracts/stageAiReportContract.js";
@@ -19,6 +18,8 @@ const AI_TIER_MESSAGE = "当前档位为基础版，不包含 AI 解读功能；
 
 export function createAiActions({ store, renderBaseOnly }) {
   async function generateNatalAiNarrative() {
+    // 防重闸门：已有请求在跑时拒绝再发，杜绝重复计费与状态互踩
+    if (store.natalAiState?.loading) return;
     if (!canUseAi()) {
       store.natalAiState = { loading: false, text: "", error: AI_TIER_MESSAGE };
       renderBaseOnly();
@@ -168,6 +169,7 @@ export function createAiActions({ store, renderBaseOnly }) {
   }
 
 async function generateLuckAiNarrative() {
+    if (store.luckAiState?.loading) return;
     if (!canUseAi()) {
       store.luckAiState = { loading: false, text: "", error: AI_TIER_MESSAGE };
       renderBaseOnly();
@@ -223,119 +225,48 @@ async function generateLuckAiNarrative() {
     renderBaseOnly();
   }
 
-  async function generateYearAiNarrative() {
-    if (!canUseAi()) {
-      store.yearAiState = { loading: false, text: "", error: AI_TIER_MESSAGE };
-      renderBaseOnly();
-      return;
-    }
-    const generationId = ++store.yearAiGenerationId;
-    const targetYear = store.state?.yearImageReport?.yearItem?.year;
-    store.yearAiState = { loading: true, text: "", error: "", warnings: [] };
-    renderBaseOnly();
-    try {
-      const settings = readAiSettings({ includeSecret: true });
-      const prompt = buildYearAiPrompt({
-        baseBaziViewModel: store.state.baseBaziViewModel,
-        natalImageReport: store.state.natalImageReport,
-        luckImageReport: store.state.luckImageReport,
-        yearImageReport: store.state.yearImageReport,
-      });
-      const outcome = await generateStageAiReport({
-        settings,
-        prompt,
-        stage: "year",
-        generate: generateWithDeepSeek,
-      });
-      if (generationId !== store.yearAiGenerationId || targetYear !== store.state?.yearImageReport?.yearItem?.year) return;
-      globalThis.__lastStageAiDebug = {
-        stage: "year",
-        fallbackUsed: outcome.fallbackUsed,
-        attempts: outcome.attempts,
-        rawFactPack: prompt.rawFactPack,
-        candidatePack: prompt.candidatePack,
-      };
-      store.yearAiState = { loading: false, text: outcome.text, error: "", structured: outcome.structured ?? null, warnings: outcome.warnings || [] };
-    } catch (error) {
-      if (generationId !== store.yearAiGenerationId || targetYear !== store.state?.yearImageReport?.yearItem?.year) return;
-      store.yearAiState = { loading: false, text: "", error: error.message };
-    }
-    renderBaseOnly();
+  /*
+   * 命盘指纹：预解读去重的依据——同一张盘（出生信息+性别+地点+校正）
+   * 已经生成过的报告不因重复点击"开始排盘"而重复请求。
+   */
+  function chartFingerprint() {
+    const input = store.currentInput ?? {};
+    return JSON.stringify([
+      input.birthDate, input.birthTime, input.gender,
+      input.calendarType, input.province, input.city, input.trueSolarTime,
+    ]);
   }
 
   function maybeGeneratePreInterpretAi() {
     const scheduledState = store.state;
+    const fingerprint = chartFingerprint();
     const shouldGenerateNatal = Boolean(
       store.currentInput.preInterpretNatalAi,
     );
-    const shouldGenerateYear = Boolean(
-      store.currentInput.preInterpretYearAi ??
-      store.currentInput.preInterpretAi,
-    );
-
-    if (!shouldGenerateNatal && !shouldGenerateYear) return;
+    if (!shouldGenerateNatal) return;
 
     queueMicrotask(async () => {
       if (store.state !== scheduledState) return;
+
+      // 指纹去重：同一张盘已有原局报告（或正在生成）时不重发
+      const natalAlreadyDone =
+        store.natalPreFingerprint === fingerprint &&
+        (store.natalAiState?.structured || store.natalAiState?.loading);
 
       if (
         shouldGenerateNatal &&
-        store.currentInput.preInterpretNatalAi
+        store.currentInput.preInterpretNatalAi &&
+        !natalAlreadyDone
       ) {
+        store.natalPreFingerprint = fingerprint;
         await generateNatalAiNarrative();
       }
 
-      if (store.state !== scheduledState) return;
-
-      if (
-        shouldGenerateYear &&
-        Boolean(
-          store.currentInput.preInterpretYearAi ??
-          store.currentInput.preInterpretAi,
-        ) &&
-        store.state?.yearImageReport?.yearItem
-      ) {
-        await generateYearAiNarrative();
-      }
-    });
-  }
-
-  function maybeGeneratePreInterpretYearAi() {
-    maybeGeneratePreInterpretAi();
-  }
-
-  /*
-   * 切换大运/流年后的预解读联动：
-   * 大运变化（或尚无大运解读）时先补大运AI，随后自动解读流年，
-   * 不需要用户手动先点大运AI报告。
-   */
-  function maybeGenerateTransitPreInterpret({ luckChanged = false } = {}) {
-    const scheduledState = store.state;
-    const shouldGenerateYear = Boolean(
-      store.currentInput.preInterpretYearAi ??
-      store.currentInput.preInterpretAi,
-    );
-    if (!shouldGenerateYear) return;
-
-    queueMicrotask(async () => {
-      if (store.state !== scheduledState) return;
-
-      const luckMissing =
-        !store.luckAiState?.text &&
-        !store.luckAiState?.loading;
-
-      if (luckChanged || luckMissing) {
-        await generateLuckAiNarrative();
-        if (store.state !== scheduledState) return;
-      }
-
-      if (store.state?.yearImageReport?.yearItem) {
-        await generateYearAiNarrative();
-      }
     });
   }
 
   async function generateMonthAiNarrative() {
+    if (store.monthAiState?.loading) return;
     if (!canUseAi()) {
       store.monthAiState = { loading: false, text: "", error: AI_TIER_MESSAGE };
       renderBaseOnly();
@@ -375,10 +306,7 @@ async function generateLuckAiNarrative() {
   return {
     generateNatalAiNarrative,
     generateLuckAiNarrative,
-    generateYearAiNarrative,
     maybeGeneratePreInterpretAi,
-    maybeGeneratePreInterpretYearAi,
-    maybeGenerateTransitPreInterpret,
     generateMonthAiNarrative,
   };
 }

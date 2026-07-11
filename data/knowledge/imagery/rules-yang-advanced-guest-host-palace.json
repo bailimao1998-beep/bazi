@@ -1,0 +1,237 @@
+{
+ "version": "yang-advanced-guest-host-palace-v1",
+ "module": "yang-advanced-guest-host-palace",
+ "rules": [
+  {
+   "id": "yga_binzhu",
+   "title": "宾主概念：日柱为绝对主位，财官须流到自己才算得到（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "wealth",
+    "career",
+    "general"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "宾主",
+    "宾位",
+    "主位",
+    "日柱主位",
+    "别人的财"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "宾主",
+     "宾位",
+     "主位"
+    ]
+   },
+   "requires": [
+    "‘宾’指别人或属于别人的东西，‘主’指自己或属于自己的东西，用来区分命局中什么是自己的、什么是别人的",
+    "只有和日柱有关的财和官才是自己能得到的：日柱是绝对主位、日柱干支为绝对核心；财官能量要通过各种关系流到自己身上，或通过自己的动作（能量消耗）拿到",
+    "宾主可相对化：日元为主其他为宾；日时为主年月为宾；命局为主大运为宾；大运为主流年为宾",
+    "无论如何，只有和自己有关系、或被自己拿到的财官才是有用的"
+   ],
+   "weakeningConditions": [
+    "财官在宾位且与主位无作用关系时视同得不到",
+    "被他支截合夺去时得而复失"
+   ],
+   "imagery": {
+    "core": [
+     "自己与外部世界的归属边界"
+    ],
+    "positive": [
+     "财官流向主位、被自己拿到则真得"
+    ],
+    "negative": [
+     "财官滞留宾位则是别人的（如银行里的钱）"
+    ],
+    "realityChecks": [
+     "核对命主实际能支配、能落袋的财官"
+    ]
+   },
+   "advice": [
+    "判财官先看是否落到主位、能否被命主拿到"
+   ],
+   "prohibitions": [
+    "不把宾位不动的财官断为命主已得"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "44",
+     "section": "第六章 宾主理论·宾主概念",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-guest-host-palace",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_tiyong",
+   "title": "体用概念：印禄比劫为体、财官为用，不同体做功含义不同（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 77,
+   "gender": "all",
+   "queryKeywords": [
+    "体用",
+    "体",
+    "用",
+    "印制财",
+    "比劫做功"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "体用",
+     "体",
+     "用"
+    ]
+   },
+   "requires": [
+    "体用从十神角度划分‘自我主体’与‘外物客体’：印、禄、比劫属‘体’（自己及自己使用操纵的工具）；财、官属‘用’（人人追求想得到的目标）",
+    "此处的‘用’与传统‘用神’不同，也与后文‘制用’不是同一含义",
+    "不同的体做功含义不同：印制财=凭借单位、学业等手段取财；禄做功层次不高，多为体力劳动；比劫做功含炒作义",
+    "八字中的体和用，既能作为制，也能作为用"
+   ],
+   "weakeningConditions": [
+    "体被合化夺用或严重受制时做功受阻",
+    "用星虚而无根时目标难落地"
+   ],
+   "imagery": {
+    "core": [
+     "工具（体）与目标（用）的分工"
+    ],
+    "positive": [
+     "体作制得力则以专长/单位/学业取财官"
+    ],
+    "negative": [
+     "体做功失当则辛苦或破耗"
+    ],
+    "realityChecks": [
+     "核对命主凭何种手段（印/禄/比劫）去取财官"
+    ]
+   },
+   "advice": [
+    "判做功先分体用，再看以何体去制何用"
+   ],
+   "prohibitions": [
+    "不把此处‘用’与传统用神混为一谈"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "45",
+     "section": "第六章 体用·体与用的概念",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-guest-host-palace",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_gongwei_comprehensive",
+   "title": "宫位综合含义：六亲/时序/空间/人物/身体/表里，且宫位作用大于十神（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "family",
+    "spouse",
+    "children",
+    "parents",
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 80,
+   "gender": "all",
+   "queryKeywords": [
+    "宫位",
+    "宫位含义",
+    "年柱月柱日支时柱",
+    "宫位大于十神"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "宫位"
+    ]
+   },
+   "requires": [
+    "六亲：年柱代表祖上/父母/长辈，月柱代表父母/兄弟，日支为配偶宫，时柱为子女宫",
+    "时序：年柱1-18岁、月柱18-35岁、日支35-55岁、时柱55岁后；多次婚姻从年到时依次排",
+    "空间：年柱远方、月柱祖籍、日支现居、时柱门户",
+    "人物：年柱外人长辈老人、月柱同学同事领导、日支非常亲近之人、时柱晚辈学生朋友下属",
+    "身体：年柱腿足四肢、月柱躯干脊肩背、日支五脏六腑心脑髓、时柱与外相通器官（头面手眼嘴耳鼻生殖排泄）；天干为表象、地支为内在",
+    "关键：八字预测中宫位的作用大于十神——宫位的人和事是固定的，十神含义是灵活运用的；只盯十神星而不看宫位是学不会预测的大毛病"
+   ],
+   "weakeningConditions": [
+    "宫位逢冲合刑穿时其人事随之变动",
+    "吉神被冲克则该宫所主之人事好而不久"
+   ],
+   "imagery": {
+    "core": [
+     "固定的人事坐标系"
+    ],
+    "positive": [
+     "吉神得力之宫其对应六亲/领域得助"
+    ],
+    "negative": [
+     "宫位受冲克则对应人事受损"
+    ],
+    "realityChecks": [
+     "核对某宫状态与对应六亲、年龄段、身体部位的实际情况"
+    ]
+   },
+   "advice": [
+    "断事先落宫位再配十神，宫位优先"
+   ],
+   "prohibitions": [
+    "不脱离宫位只凭十神星定六亲吉凶"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "46",
+     "section": "第六章 宫位的含义",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-guest-host-palace",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  }
+ ]
+}

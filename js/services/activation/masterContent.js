@@ -104,10 +104,14 @@ function computeMasterMatchContext({ chart, natalImageReport } = {}) {
     if (!short) continue;
 
     features.add(short);
+    // 具体关系对令牌（如"辰戌冲""子未穿"）：供需要精确支对的受限规则使用
+    const members = Array.isArray(relation?.members) ? relation.members : [];
+    if (members.length >= 2) {
+      features.add(`${[...members].sort().join("")}${short}`);
+    }
     for (const pillarName of relation?.pillars ?? []) {
       if (PILLAR_TOKEN[pillarName]) features.add(PILLAR_TOKEN[pillarName]);
     }
-    const members = Array.isArray(relation?.members) ? relation.members : [];
     if (luBranch && members.includes(luBranch)) {
       if (short === "穿") features.add("禄被穿");
       if (short === "冲") features.add("禄被冲");

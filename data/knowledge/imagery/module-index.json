@@ -1,177 +1,270 @@
 {
-  "version": "imagery-module-index-v1",
-  "activeRuleFiles": [
-    "rules-core.json",
-    "rules-ten-gods.json",
-    "rules-elements.json",
-    "rules-stems-branches.json",
-    "rules-relations.json",
-    "rules-palaces.json",
-    "rules-guest-host-body-use.json",
-    "rules-work-methods.json",
-    "rules-tomb-storage.json",
-    "rules-relationship.json",
-    "rules-family.json",
-    "rules-career.json",
-    "rules-wealth.json",
-    "rules-health-state.json",
-    "rules-transit.json",
-    "rules-boundaries.json",
-    "rules-qingjuan-basic.json",
-    "rules-qingjuan-method.json",
-    "rules-qingjuan-ten-gods.json",
-    "rules-qingjuan-domains.json",
-    "rules-qingjuan-imagery-stems.json",
-    "rules-qingjuan-imagery-branches.json",
-    "rules-qingjuan-ten-gods-meanings.json",
-    "rules-qingjuan-foundation.json"
-  ],
-  "modules": [
-    {
-      "id": "core",
-      "label": "首批核心规则",
-      "file": "rules-core.json",
-      "activeRuleCount": 51
-    },
-    {
-      "id": "ten-gods",
-      "label": "ten-gods",
-      "file": "rules-ten-gods.json",
-      "activeRuleCount": 60
-    },
-    {
-      "id": "elements",
-      "label": "elements",
-      "file": "rules-elements.json",
-      "activeRuleCount": 25
-    },
-    {
-      "id": "stems-branches",
-      "label": "stems-branches",
-      "file": "rules-stems-branches.json",
-      "activeRuleCount": 22
-    },
-    {
-      "id": "relations",
-      "label": "relations",
-      "file": "rules-relations.json",
-      "activeRuleCount": 30
-    },
-    {
-      "id": "palaces",
-      "label": "palaces",
-      "file": "rules-palaces.json",
-      "activeRuleCount": 12
-    },
-    {
-      "id": "guest-host-body-use",
-      "label": "guest-host-body-use",
-      "file": "rules-guest-host-body-use.json",
-      "activeRuleCount": 15
-    },
-    {
-      "id": "work-methods",
-      "label": "work-methods",
-      "file": "rules-work-methods.json",
-      "activeRuleCount": 20
-    },
-    {
-      "id": "tomb-storage",
-      "label": "tomb-storage",
-      "file": "rules-tomb-storage.json",
-      "activeRuleCount": 15
-    },
-    {
-      "id": "relationship",
-      "label": "relationship",
-      "file": "rules-relationship.json",
-      "activeRuleCount": 22
-    },
-    {
-      "id": "family",
-      "label": "family",
-      "file": "rules-family.json",
-      "activeRuleCount": 15
-    },
-    {
-      "id": "career",
-      "label": "career",
-      "file": "rules-career.json",
-      "activeRuleCount": 20
-    },
-    {
-      "id": "wealth",
-      "label": "wealth",
-      "file": "rules-wealth.json",
-      "activeRuleCount": 14
-    },
-    {
-      "id": "health-state",
-      "label": "health-state",
-      "file": "rules-health-state.json",
-      "activeRuleCount": 10
-    },
-    {
-      "id": "transit",
-      "label": "transit",
-      "file": "rules-transit.json",
-      "activeRuleCount": 20
-    },
-    {
-      "id": "boundaries",
-      "label": "boundaries",
-      "file": "rules-boundaries.json",
-      "activeRuleCount": 14
-    },
-    {
-      "id": "qingjuan-basic",
-      "label": "清娟命理基础（杨清娟体系）",
-      "file": "rules-qingjuan-basic.json",
-      "activeRuleCount": 22
-    },
-    {
-      "id": "qingjuan-method",
-      "label": "清娟体系·方法论与旺衰",
-      "file": "rules-qingjuan-method.json",
-      "activeRuleCount": 20
-    },
-    {
-      "id": "qingjuan-ten-gods",
-      "label": "清娟体系·十神细解",
-      "file": "rules-qingjuan-ten-gods.json",
-      "activeRuleCount": 10
-    },
-    {
-      "id": "qingjuan-domains",
-      "label": "清娟体系·领域断法",
-      "file": "rules-qingjuan-domains.json",
-      "activeRuleCount": 13
-    },
-    {
-      "id": "qingjuan-imagery-stems",
-      "label": "清娟体系·十天干类象",
-      "file": "rules-qingjuan-imagery-stems.json",
-      "activeRuleCount": 11
-    },
-    {
-      "id": "qingjuan-imagery-branches",
-      "label": "清娟体系·地支类象与六合物象",
-      "file": "rules-qingjuan-imagery-branches.json",
-      "activeRuleCount": 20
-    },
-    {
-      "id": "qingjuan-ten-gods-meanings",
-      "label": "清娟体系·十神含义与关系",
-      "file": "rules-qingjuan-ten-gods-meanings.json",
-      "activeRuleCount": 11
-    },
-    {
-      "id": "qingjuan-foundation",
-      "label": "清娟体系·算命基础与寻根基",
-      "file": "rules-qingjuan-foundation.json",
-      "activeRuleCount": 4
-    }
-  ],
-  "totalActiveRules": 365,
-  "methodologyCount": 34
+ "version": "imagery-module-index-v1",
+ "activeRuleFiles": [
+  "rules-core.json",
+  "rules-ten-gods.json",
+  "rules-elements.json",
+  "rules-stems-branches.json",
+  "rules-relations.json",
+  "rules-palaces.json",
+  "rules-guest-host-body-use.json",
+  "rules-work-methods.json",
+  "rules-tomb-storage.json",
+  "rules-relationship.json",
+  "rules-family.json",
+  "rules-career.json",
+  "rules-wealth.json",
+  "rules-health-state.json",
+  "rules-transit.json",
+  "rules-boundaries.json",
+  "rules-qingjuan-basic.json",
+  "rules-qingjuan-method.json",
+  "rules-qingjuan-ten-gods.json",
+  "rules-qingjuan-domains.json",
+  "rules-qingjuan-imagery-stems.json",
+  "rules-qingjuan-imagery-branches.json",
+  "rules-qingjuan-ten-gods-meanings.json",
+  "rules-qingjuan-foundation.json",
+  "rules-qingjuan-marriage.json",
+  "rules-cui-marriage.json",
+  "rules-cui-branches.json",
+  "rules-cui-method-transit.json",
+  "rules-cui-tengods.json",
+  "rules-cui-work.json",
+  "rules-cui-xiangfa.json",
+  "rules-cui-career-imagery.json",
+  "rules-cui-huangliang-conditions.json",
+  "rules-cui-five-elements-full.json",
+  "rules-yang-advanced-ten-gods-imagery.json",
+  "rules-yang-advanced-branch-methods.json",
+  "rules-yang-advanced-liuhe.json",
+  "rules-yang-advanced-tomb-storage.json",
+  "rules-yang-advanced-ganzhi-config.json",
+  "rules-yang-advanced-guest-host-palace.json",
+  "rules-yang-advanced-zhiyong-structure.json",
+  "rules-yang-advanced-zhiyong-detail.json",
+  "rules-cui-advanced-conditions.json"
+ ],
+ "modules": [
+  {
+   "id": "core",
+   "label": "首批核心规则",
+   "file": "rules-core.json",
+   "activeRuleCount": 51
+  },
+  {
+   "id": "ten-gods",
+   "label": "ten-gods",
+   "file": "rules-ten-gods.json",
+   "activeRuleCount": 60
+  },
+  {
+   "id": "elements",
+   "label": "elements",
+   "file": "rules-elements.json",
+   "activeRuleCount": 25
+  },
+  {
+   "id": "stems-branches",
+   "label": "stems-branches",
+   "file": "rules-stems-branches.json",
+   "activeRuleCount": 22
+  },
+  {
+   "id": "relations",
+   "label": "relations",
+   "file": "rules-relations.json",
+   "activeRuleCount": 30
+  },
+  {
+   "id": "palaces",
+   "label": "palaces",
+   "file": "rules-palaces.json",
+   "activeRuleCount": 12
+  },
+  {
+   "id": "guest-host-body-use",
+   "label": "guest-host-body-use",
+   "file": "rules-guest-host-body-use.json",
+   "activeRuleCount": 15
+  },
+  {
+   "id": "work-methods",
+   "label": "work-methods",
+   "file": "rules-work-methods.json",
+   "activeRuleCount": 20
+  },
+  {
+   "id": "tomb-storage",
+   "label": "tomb-storage",
+   "file": "rules-tomb-storage.json",
+   "activeRuleCount": 15
+  },
+  {
+   "id": "relationship",
+   "label": "relationship",
+   "file": "rules-relationship.json",
+   "activeRuleCount": 22
+  },
+  {
+   "id": "family",
+   "label": "family",
+   "file": "rules-family.json",
+   "activeRuleCount": 15
+  },
+  {
+   "id": "career",
+   "label": "career",
+   "file": "rules-career.json",
+   "activeRuleCount": 20
+  },
+  {
+   "id": "wealth",
+   "label": "wealth",
+   "file": "rules-wealth.json",
+   "activeRuleCount": 14
+  },
+  {
+   "id": "health-state",
+   "label": "health-state",
+   "file": "rules-health-state.json",
+   "activeRuleCount": 10
+  },
+  {
+   "id": "transit",
+   "label": "transit",
+   "file": "rules-transit.json",
+   "activeRuleCount": 20
+  },
+  {
+   "id": "boundaries",
+   "label": "boundaries",
+   "file": "rules-boundaries.json",
+   "activeRuleCount": 14
+  },
+  {
+   "id": "qingjuan-basic",
+   "label": "清娟命理基础（杨清娟体系）",
+   "file": "rules-qingjuan-basic.json",
+   "activeRuleCount": 22
+  },
+  {
+   "id": "qingjuan-method",
+   "label": "清娟体系·方法论与旺衰",
+   "file": "rules-qingjuan-method.json",
+   "activeRuleCount": 20
+  },
+  {
+   "id": "qingjuan-ten-gods",
+   "label": "清娟体系·十神细解",
+   "file": "rules-qingjuan-ten-gods.json",
+   "activeRuleCount": 10
+  },
+  {
+   "id": "qingjuan-domains",
+   "label": "清娟体系·领域断法",
+   "file": "rules-qingjuan-domains.json",
+   "activeRuleCount": 13
+  },
+  {
+   "id": "qingjuan-imagery-stems",
+   "label": "清娟体系·十天干类象",
+   "file": "rules-qingjuan-imagery-stems.json",
+   "activeRuleCount": 11
+  },
+  {
+   "id": "qingjuan-imagery-branches",
+   "label": "清娟体系·地支类象与六合物象",
+   "file": "rules-qingjuan-imagery-branches.json",
+   "activeRuleCount": 20
+  },
+  {
+   "id": "qingjuan-ten-gods-meanings",
+   "label": "清娟体系·十神含义与关系",
+   "file": "rules-qingjuan-ten-gods-meanings.json",
+   "activeRuleCount": 11
+  },
+  {
+   "id": "qingjuan-foundation",
+   "label": "清娟体系·算命基础与寻根基",
+   "file": "rules-qingjuan-foundation.json",
+   "activeRuleCount": 4
+  },
+  "qingjuan-marriage",
+  "cui-marriage",
+  "cui-branches",
+  "cui-method-transit",
+  "cui-tengods",
+  "cui-work",
+  "cui-xiangfa",
+  "cui-career-imagery",
+  {
+   "id": "cui-huangliang-conditions",
+   "label": "崔精进班·皇粮命组合及条件（官命/食制杀/制印得权/印禄相随/发财命/富贵定位）",
+   "file": "rules-cui-huangliang-conditions.json",
+   "activeRuleCount": 6
+  },
+  {
+   "id": "cui-five-elements-full",
+   "label": "崔文举五行篇·OCR核读规则",
+   "file": "rules-cui-five-elements-full.json",
+   "activeRuleCount": 14
+  },
+  {
+   "id": "yang-advanced-ten-gods-imagery",
+   "label": "杨高级班·十神类象",
+   "file": "rules-yang-advanced-ten-gods-imagery.json",
+   "activeRuleCount": 5
+  },
+  {
+   "id": "yang-advanced-branch-methods",
+   "label": "杨高级班·地支作用法（脆/破/穿/刑/晦/暗合）",
+   "file": "rules-yang-advanced-branch-methods.json",
+   "activeRuleCount": 6
+  },
+  {
+   "id": "yang-advanced-liuhe",
+   "label": "杨高级班·地支六合能量与效益",
+   "file": "rules-yang-advanced-liuhe.json",
+   "activeRuleCount": 6
+  },
+  {
+   "id": "yang-advanced-tomb-storage",
+   "label": "杨高级班·墓库高级运用",
+   "file": "rules-yang-advanced-tomb-storage.json",
+   "activeRuleCount": 6
+  },
+  {
+   "id": "yang-advanced-ganzhi-config",
+   "label": "杨高级班·干支组合配置与虚实",
+   "file": "rules-yang-advanced-ganzhi-config.json",
+   "activeRuleCount": 9
+  },
+  {
+   "id": "yang-advanced-guest-host-palace",
+   "label": "杨高级班·宾主体用与宫位",
+   "file": "rules-yang-advanced-guest-host-palace.json",
+   "activeRuleCount": 3
+  },
+  {
+   "id": "yang-advanced-zhiyong-structure",
+   "label": "杨高级班·制用结构做功",
+   "file": "rules-yang-advanced-zhiyong-structure.json",
+   "activeRuleCount": 7
+  },
+  {
+   "id": "yang-advanced-zhiyong-detail",
+   "label": "杨高级班·制用详解（墓用/复合/坐下官杀/正反制/顺倒拉/内外党相制）",
+   "file": "rules-yang-advanced-zhiyong-detail.json",
+   "activeRuleCount": 7
+  },
+  {
+   "id": "cui-advanced-conditions",
+   "label": "崔氏精进班·条件与应期",
+   "file": "rules-cui-advanced-conditions.json",
+   "activeRuleCount": 15
+  }
+ ],
+ "totalActiveRules": 658,
+ "methodologyCount": 34
 }

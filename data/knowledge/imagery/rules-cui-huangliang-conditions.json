@@ -1,0 +1,530 @@
+{
+ "version": "cui-huangliang-conditions-v1",
+ "module": "cui-huangliang-conditions",
+ "rules": [
+  {
+   "id": "cuia_huangliang_conditions",
+   "title": "皇粮命组合及条件：吃皇粮（体制/公职命）的十来种成立组合总checklist（崔氏精进班）",
+   "category": "career",
+   "domains": [
+    "career",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 80,
+   "gender": "all",
+   "queryKeywords": [
+    "皇粮命",
+    "吃皇粮",
+    "体制内",
+    "公职",
+    "当官命",
+    "官命条件"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正官",
+     "偏官",
+     "正印",
+     "偏印",
+     "食神",
+     "伤官"
+    ],
+    "featuresAny": [
+     "皇粮",
+     "吃皇粮",
+     "体制",
+     "公职",
+     "当官"
+    ]
+   },
+   "requires": [
+    "吃皇粮（体制内/公职）的命，关键在于命局有一份与‘国家/单位’挂钩、一份属于‘我个人’的东西相配，二者缺一则多为老板/私企命；崔氏归纳约十来种成立组合",
+    "组合一 官生印印生身：官不可被伤官近制（官须完整），印不可坏、不可被财制；官印相生且印生身而成体制之贵",
+    "组合二 杀生枭：杀旁不可有食伤（一举两用则有灾）；官/杀/印须一方属我、一方与国家挂钩，方吃皇粮",
+    "组合三 食伤制官杀：食伤是我的、官杀是国家的（食神制杀、伤官制官）即吃皇粮，另见食制杀三条件",
+    "组合四 食神生财：食神是我的、财是国家的（食神从我家流向外面生财，财代表国家）即吃皇粮",
+    "组合五 制印得权：印代表国家、财来制印且是我的食伤所生之财，主在企业/单位做管理",
+    "组合六 印禄相随：印是国家、禄是我家吃皇粮，须原局不过旺、阴阳平衡（另见印禄相随条件）",
+    "组合七 日干合官：日主合官为当官命，前提所合之官须与外面有关系（在年月有土根：巳午未戌丑辰）；无关系则为老板命",
+    "补充组合：年上食伤与家里无关而被我制（食伤当财看得皇粮）、日主合财而财与根皆在年月与我不搭边、开官杀库天干透印、九个自合合到官等，均属吃皇粮之列",
+    "判皇粮命须逐条比对：先找与国家挂钩之字与属我之字，再看格是否被破",
+    "补充（精进班续讲）·合官发财三式细分：财生官合官发财；财生的官官生的印当官；财生的官合财当官——月上官若无财生我合到＝当官命，若有财生我合到＝发财命（一马双跨：一人做两件事）",
+    "补充·官生印皇粮命三条件：官来生印且官不被破坏；官须真官不碰伤官；印不能碰到财；若财生官但破了印＝印上差事（履历不足/学历不足/花钱补）",
+    "补充·食伤制官格：食伤是国家的制辰中杀＝皇粮；食伤合辰制官＝制官当官命；缺根则患得患失（见根变动）；库打开二法（冲开／库中之物流出如自合流出）",
+    "补充·食伤生财与印禄相随并见时的取舍（包子馒头优先级）：印旺则提升被重视、印弱被边缘化（重视不重用）；既印禄相随又食伤生财＝管技术的官（质量/技术/总工）；只食伤生财无印禄＝技术活吃皇粮",
+    "补充·归禄格：时上之禄为归禄，甲木生午火印禄相随，印属社会者得社会性质工作（国企/企业，非事业编公务员）"
+   ],
+   "weakeningConditions": [
+    "官被伤官近制、印被财破、食制遇枭夺食等格被破坏时，皇粮不成、转以财看",
+    "所合官财与外面无根无关系时，转为老板/私企命而非公职"
+   ],
+   "imagery": {
+    "core": [
+     "国家一份、我一份相配，成体制皇粮命"
+    ],
+    "positive": [
+     "组合成立则宜公职、体制、单位任职，稳定有依托"
+    ],
+    "negative": [
+     "格被破或全属己无国家挂钩，则转老板/自营，非皇粮"
+    ],
+    "realityChecks": [
+     "核对命主是否在体制/公职/单位任职，或属自营创业"
+    ]
+   },
+   "advice": [
+    "断是否吃皇粮先找‘与国家挂钩之字’与‘属我之字’，再逐条比对组合",
+    "格被破时改以发财/老板命路径判断"
+   ],
+   "prohibitions": [
+    "不把格被破坏之官杀仍断为真官命",
+    "不以单一官/印星有无武断判定体制与否"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "121-123",
+     "section": "第六章 皇粮命组合及条件（印刷119-121）",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "125-130,161-163",
+     "section": "皇粮命续讲·官生印/食伤制官/食伤生财/归禄格（印刷125-130,161-163）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-huangliang-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuia_shizhi_sha_conditions",
+   "title": "食神制杀三条件：食力大于杀、食合杀一方属我一方属国、制杀忌碰枭神（崔氏精进班）",
+   "category": "career",
+   "domains": [
+    "career",
+    "self",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "食神制杀",
+    "食伤制官杀",
+    "制杀条件",
+    "枭神夺食",
+    "杀当财"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "食神",
+     "伤官",
+     "偏官"
+    ],
+    "featuresAny": [
+     "食神制杀",
+     "制杀",
+     "食伤制官杀"
+    ]
+   },
+   "requires": [
+    "用食神制杀（食伤制官杀）成体制之用有三个条件",
+    "条件一：食的力量要大于杀的力量；若食神弱于杀，则杀当财看，是发财的路径而非制杀掌权",
+    "条件二：食合杀须一方是我的、一方是国家对等的力量（我的食制国家的杀，或国家的食制我的杀），二者对等且食伤大于杀财方可",
+    "条件三：食神制杀时不要碰到枭神；枭神一出则夺食，食制不住杀反被杀制（转为官非/官灾之象），此点最忌",
+    "判食制杀须同时核力量强弱、归属对等、有无枭神夺食三项"
+   ],
+   "weakeningConditions": [
+    "食弱于杀时制不成，改以杀当财（发财）看",
+    "枭神透出夺食时制杀反局，须提示合规与压力风险"
+   ],
+   "imagery": {
+    "core": [
+     "以食制杀掌事，须力足、对等、无枭夺"
+    ],
+    "positive": [
+     "三条件俱备则以专业才干制约权柄、宜任职掌事"
+    ],
+    "negative": [
+     "食弱转发财、枭夺食则制反局、压力与合规风险上升"
+    ],
+    "realityChecks": [
+     "核对命主是以才干掌事，还是转为经商求财"
+    ]
+   },
+   "advice": [
+    "断食制杀先量食杀力量、再判归属对等、最后查枭神有无"
+   ],
+   "prohibitions": [
+    "不把枭夺食之破局仍断为食神制杀成立",
+    "不把食弱于杀强断为掌权命"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "122",
+     "section": "第六章 皇粮命·食伤制官杀条件（印刷120）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-huangliang-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuia_zhiyin_dequan",
+   "title": "制印得权二条件：印代表国家、须由我的食伤所生之财来制印方为皇粮（崔氏精进班）",
+   "category": "career",
+   "domains": [
+    "career",
+    "self",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "制印得权",
+    "财来制印",
+    "食伤生财制印",
+    "企业管理",
+    "印是国家"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正印",
+     "偏印",
+     "正财",
+     "偏财",
+     "食神",
+     "伤官"
+    ],
+    "featuresAny": [
+     "制印",
+     "财来制印",
+     "制印得权"
+    ]
+   },
+   "requires": [
+    "制印得权：印代表国家/单位皇粮，印是国家的代表就是国家、印是个人的代表私企；制印得权者多在企业/单位做管理",
+    "条件一：印伤害了我的体，而财来制印（去掉伤体之印）即为皇粮",
+    "条件二：我的食伤生财、财来制印，即吃皇粮；印不可轻易制，能制的正当条件只有‘我的食伤所生之财来制印’这一种",
+    "若不是我的食伤所生之财去制印，而是外来无根之财硬制印，则易招重大合规与官非风险，须审慎提示，不作吉断",
+    "判制印得权须确认制印之财来自我的食伤，且分清印属国家还是私企"
+   ],
+   "weakeningConditions": [
+    "制印之财非我食伤所生时，转为合规与官非风险，不作得权吉断",
+    "印过旺或被多方争夺时管理之权不稳"
+   ],
+   "imagery": {
+    "core": [
+     "以我之食伤生财制印，得管理之权"
+    ],
+    "positive": [
+     "正当制印得权则宜在单位/企业任管理、掌资源"
+    ],
+    "negative": [
+     "非正当之财硬制印则转为合规与官非风险，须审慎"
+    ],
+    "realityChecks": [
+     "核对命主是否在单位/企业担任管理职、掌握资源分配"
+    ]
+   },
+   "advice": [
+    "断制印得权先确认制印之财来自我的食伤，再分印之国家/私企属性",
+    "遇非正当制印之象，提示重视法律合规，不作吉凶妄断"
+   ],
+   "prohibitions": [
+    "不使用牢狱、官灾等惊悚断语，改以重大合规与官非风险中性表述",
+    "不把外来硬制印断为得权吉象"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "123",
+     "section": "第六章 皇粮命·制印得权条件（印刷121）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-huangliang-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuia_yinlu_xiangsui",
+   "title": "印禄相随：印是国家、禄是我家吃皇粮，须阴阳平衡方为贵、失衡则辛劳（崔氏精进班）",
+   "category": "career",
+   "domains": [
+    "career",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 72,
+   "gender": "all",
+   "queryKeywords": [
+    "印禄相随",
+    "印是国家",
+    "禄",
+    "阴阳平衡",
+    "皇粮"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正印",
+     "偏印",
+     "比肩",
+     "劫财"
+    ],
+    "featuresAny": [
+     "印禄相随",
+     "禄"
+    ]
+   },
+   "requires": [
+    "印禄相随：印代表国家/单位、禄是我家里吃皇粮的凭据，二者相随可主体制内得食",
+    "关键前提：原局不能太旺，旺反而成灾；须五行平衡、有阴有阳，印禄相随才是贵命",
+    "若阴阳不平衡（如金合水一片、印禄虽全却过旺无制），印禄相随反主辛劳平实、以体力为主，既少学历也少官职",
+    "印禄相随不见得都好，须结合阴阳平衡与旺衰来定层次高低",
+    "判印禄相随先看原局阴阳是否平衡、印禄是否过旺"
+   ],
+   "weakeningConditions": [
+    "原局过旺、阴阳失衡时，印禄相随主辛劳而非贵显",
+    "印或禄被冲克破坏时相随之依托动摇"
+   ],
+   "imagery": {
+    "core": [
+     "印禄相随，平衡则贵、失衡则劳"
+    ],
+    "positive": [
+     "阴阳平衡、印禄相随则体制有依、稳中得贵"
+    ],
+    "negative": [
+     "过旺失衡则辛劳平实、以体力谋生、依托有限"
+    ],
+    "realityChecks": [
+     "核对命主是稳定体制得食，还是偏辛劳务实型发展"
+    ]
+   },
+   "advice": [
+    "断印禄相随先核阴阳平衡与旺衰，再定贵显或辛劳层次"
+   ],
+   "prohibitions": [
+    "不使用穷命等贬义断语，改以辛劳平实、依托有限中性表述",
+    "不把过旺之印禄相随一概断为贵命"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "123",
+     "section": "第六章 皇粮命·印禄相随条件（印刷121）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-huangliang-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuia_facai_ming",
+   "title": "发财命四种：开财库发财、官杀当财、以财当财、禄当财（崔氏精进班）",
+   "category": "wealth",
+   "domains": [
+    "wealth",
+    "career",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "发财命",
+    "开财库",
+    "官杀当财",
+    "以财当财",
+    "禄当财",
+    "旺老板"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正财",
+     "偏财",
+     "正官",
+     "偏官",
+     "比肩",
+     "劫财"
+    ],
+    "featuresAny": [
+     "发财命",
+     "开财库",
+     "当财看"
+    ]
+   },
+   "requires": [
+    "发财命主要有四种成立方式",
+    "一 开财库发财：前提财库是我自己的则我发财；若财富是别人的，我则是旺老板的命——帮别人打开财富、助老板发家，自己单干则不成",
+    "二 官杀当财看：当官杀不是真正的官杀时（格被破，如官旁近伤官使官印相生格坏、或食神制杀遇枭夺食格坏），坏掉的官杀当财看即发财；成格则是真官命，不成格则官杀代表财",
+    "三 以财当财看：如庚金日主合到乙木这份财，乙木旺则我发财、乙木弱则不发财，纯以财星旺衰论得失",
+    "四 禄当财看：原局有禄、匹配印，印来则发财，前提是阴阳平衡",
+    "判发财命先分四类，再看财库归属/格是否成/财星旺衰/阴阳平衡"
+   ],
+   "weakeningConditions": [
+    "财库属别人时为旺老板命，自营难成，须依附平台",
+    "以财当财而财星弱、或禄当财而阴阳失衡时发财力度不足"
+   ],
+   "imagery": {
+    "core": [
+     "开库、破格官杀、财旺、禄配印，皆可成发财路径"
+    ],
+    "positive": [
+     "四类成立则以经营/合作/资源变现得财"
+    ],
+    "negative": [
+     "财库属人则旺人不旺己、财弱失衡则财路有限"
+    ],
+    "realityChecks": [
+     "核对命主得财是自有事业，还是依附平台旺他人"
+    ]
+   },
+   "advice": [
+    "断发财命先归四类，再核财库归属、格之成破、财星旺衰、阴阳平衡"
+   ],
+   "prohibitions": [
+    "不把旺老板命误断为自身自营大发",
+    "不把破格官杀仍当真官命论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "124-125",
+     "section": "第六章 发财命条件（印刷122-123）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-huangliang-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuia_fugui_pinjian_dingwei",
+   "title": "富贵贫贱定位总纲：打开八字先定富/贵/承载不足类别，再定其余（崔氏精进班）",
+   "category": "method",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 77,
+   "gender": "all",
+   "queryKeywords": [
+    "富贵贫贱",
+    "富贵",
+    "定位",
+    "看八字流程",
+    "承载不足"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "富贵贫贱",
+     "富贵",
+     "贫贱",
+     "定位",
+     "层次"
+    ]
+   },
+   "requires": [
+    "打开八字先定三个点，第一点即先判命主的富贵层次类别，再据以定义其余",
+    "富指有无财富、贵指有无社会地位（能否任公职、能否受人敬重）；富贵各自独立，可富而不贵、可贵而不富",
+    "承载不足之命（原书‘贫贱’，一律中性转译）主要有三型：一 身旺体旺而无财官，财官难以落身；二 食神泄秀而所泄之物坏了（如金合水旺极、无木可泄或木朽泡不能泄）；三 财官旺而体弱，承载不起财官",
+    "定位时以富贵/承载不足为先，再定职业、六亲、应期等其余维度",
+    "判富贵先分‘有财否（富）’与‘有社会地位否（贵）’两轴，承载不足者提示务实经营"
+   ],
+   "weakeningConditions": [
+    "岁运补足承载（补财官之根或通关泄秀）时，承载不足之象可缓解",
+    "富贵两轴不可互相替代，判定须分别评估"
+   ],
+   "imagery": {
+    "core": [
+     "先定富贵/承载两轴，再展开其余"
+    ],
+    "positive": [
+     "承载充分则富贵可期、平台稳固"
+    ],
+    "negative": [
+     "身旺无财官、泄秀受阻、体弱担财官者，承载不足、宜务实"
+    ],
+    "realityChecks": [
+     "核对命主财富与社会地位两方面的实际层次"
+    ]
+   },
+   "advice": [
+    "看八字先定富贵/承载类别，再定职业六亲应期",
+    "对承载不足之命，提示以务实、稳健、量力方式积累"
+   ],
+   "prohibitions": [
+    "不使用贫贱、穷命、贱命等贬义断语，改以承载不足、务实平实中性表述",
+    "不以单一维度替代富贵两轴的分别评估"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "125-126",
+     "section": "第六章 贫贱之命条件·富贵贫贱定位（印刷123-124，红线转译）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-huangliang-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  }
+ ]
+}

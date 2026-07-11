@@ -1,0 +1,151 @@
+{
+ "version": "cui-career-imagery-v1",
+ "module": "cui-career-imagery",
+ "rules": [
+  {
+   "id": "cuic_industry_by_use",
+   "title": "职业取像总纲：以用为主、做工定行业（崔氏）",
+   "category": "career",
+   "domains": ["career"],
+   "scopes": ["natal"],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 82,
+   "gender": "all",
+   "queryKeywords": ["职业", "行业", "适合做什么", "工作方向"],
+   "trigger": { "tenGodsAny": ["正官", "七杀", "正财", "偏财", "食神", "伤官", "正印", "偏印"] },
+   "requires": [
+    "看职业以用为主（财官）：财官是什么五行就偏什么行业；体决定用什么方式得到",
+    "做工定行业分层：印做工有格局掌权、没格局开店（印在家开店、印在外上班打工）；食伤做工有层次为技术老师、没层次为中介销售口才；比劫做工有格局老板得财辛苦、没格局体力劳动；官做工的行业即官之五行",
+    "皇粮行业：官是什么五行就是什么行业；食神制杀＝纪检公安执法方向（非皇粮则司机建筑）；印制食伤＝老师方向；化官生印＝按官五行定行业（非皇粮则维修护理）；食神生财＝国家的为质检老师、非国家的为中介销售",
+    "补法口径：缺什么做什么（缺火教育、缺金做金）；克制为财时克什么做什么（印制食伤则食伤是行业、制杀则杀是行业）",
+    "家里有食伤库的人多不愿受雇上班（自由执业倾向强）；找源头定行业根性",
+    "官为毛病时，化解毛病的行业即出路（修理修复类）"
+   ],
+   "weakeningConditions": ["现实教育背景与地域产业限制"],
+   "imagery": {
+    "core": ["行业写在用神的五行里，方式写在体的做工里"],
+    "positive": ["按图索骥换行成功率高"],
+    "negative": ["逆着做工方式择业事倍功半"],
+    "realityChecks": ["核对现职业与做工方式匹配度"]
+   },
+   "advice": ["答职业先定做工方式，再给两到三个五行行业方向"],
+   "prohibitions": ["不作单一职业断言"],
+   "sourceRefs": [{ "sourceId": "cui_wenju_notes", "pdfPage": "271-277", "section": "像法·职业取像", "verificationStatus": "confirmed" }, { "sourceId": "cui_advanced_2025_full", "pdfPage": "13-15", "section": "第一章事业篇·五行看行业与做功定行业", "verificationStatus": "confirmed" }],
+   "module": "cui-career-imagery",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuic_five_element_industry",
+   "title": "五行显贵与组合行业像（崔氏）",
+   "category": "career",
+   "domains": ["career"],
+   "scopes": ["natal"],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": ["行业", "五行", "转行"],
+   "trigger": { "featuresAny": ["财官", "做功", "格局"] },
+   "requires": [
+    "五行显贵方向：金显贵——印在外为公检法司法外贸金融财务医院、印在家为军工机械钢铁银行；火显贵——高层次影视教育传媒文化、低层次餐饮烟草装饰；木显贵服装修剪园林",
+    "组合行业像：金合木＝园林机械设计家具；木土＝土木工程房地产养殖；火金＝司机电子电焊；木火＝网络数据文化艺术教育；土水＝药品水泥；金水＝金融财会；水木＝数据；火土＝装修装饰；土金＝建材",
+    "相生行业：火生土装修、木生火教育、金生水数据",
+    "太旺相克的行业：火克金修车医药、水克火网络传媒销售、金克木大车修车机械、木克土房地产土地工程、土克水药品建材",
+    "全局一个五行太旺者反断：喜什么做什么（如全盘木火喜阴则做金水行业）；全水非皇粮者厨师锅炉电力方向、全火非皇粮者暖通空调方向"
+   ],
+   "weakeningConditions": ["岁运改变喜用则行业窗口随之移动"],
+   "imagery": {
+    "core": ["两个五行碰在一起，就是一张行业清单"],
+    "positive": ["顺组合择业上手快"],
+    "negative": ["一行独旺时顺着旺势选反而错"],
+    "realityChecks": ["核对从业史与组合像"]
+   },
+   "advice": ["给行业清单时标注哪个组合来自命主哪两个字"],
+   "prohibitions": ["不排斥用户现实选择"],
+   "sourceRefs": [{ "sourceId": "cui_wenju_notes", "pdfPage": "261-264", "section": "像法·十神像法与五行显贵", "verificationStatus": "confirmed" }],
+   "module": "cui-career-imagery",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuic_branch_imagery_east_south",
+   "title": "地支像法：寅卯辰巳午未（崔氏）",
+   "category": "stem_branch",
+   "domains": ["career", "health", "general"],
+   "scopes": ["natal", "luck", "year"],
+   "ruleLevel": "C",
+   "certainty": "tendency",
+   "priority": 71,
+   "gender": "all",
+   "queryKeywords": ["地支", "取象", "寅", "卯", "辰", "巳", "午", "未"],
+   "trigger": { "branchesAny": ["寅", "卯", "辰", "巳", "午", "未"] },
+   "requires": [
+    "寅：功曹、政府要员像；寅加金楼宇加工、寅加戌高楼大厦、寅加火文化政府、寅加未木器木材；寅在月令生丙火生身＝政府机构方向",
+    "卯：风、笔、线、网线、刀、床、门窗、毛发、肝、手指、四肢；丁卯为枯草引灯（传媒电视台像）；卯巳并见为罗网之像（网络）",
+    "辰：风（巽）、建筑车辆网络、中药（藏乙木癸水）、湿土冰库池塘、天罗地网；身体应膀胱结石胃股皮肤；禄入辰戌库为高压期提示（详情按受限口径）",
+    "巳：道路驿站十字路、网络媒体文章、香火烟火城镇；年月有巳火者祖上多有供奉香火之传统",
+    "午：行动之神——部队体育场广告口才、体力活、血液精神；朱雀之像多口舌表达",
+    "未：木之库——花园停车场绿化茶叶休闲酒店医药果园菜园；身体应脾腹口腔肌肤；申制未中卯为种植修剪之像",
+    "地支像用于行业场所与身体部位联想，必须与十神落点结合，不单独断吉凶"
+   ],
+   "weakeningConditions": ["支被合冲改变像的呈现"],
+   "imagery": {
+    "core": ["每个地支是一间道具房，十神决定谁来用道具"],
+    "positive": ["取像准则行业场景描述传神"],
+    "negative": ["脱离十神的取像是看图说话"],
+    "realityChecks": ["核对工作场景与支像"]
+   },
+   "advice": ["取像做行业与场景佐证，不做主判据"],
+   "prohibitions": ["车祸夭亡类断语禁用（转出行安全提示）"],
+   "sourceRefs": [{ "sourceId": "cui_wenju_notes", "pdfPage": "266-268", "section": "像法·地支像法上", "verificationStatus": "confirmed" }],
+   "module": "cui-career-imagery",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuic_branch_imagery_west_north",
+   "title": "地支像法：申酉戌亥子丑（崔氏）",
+   "category": "stem_branch",
+   "domains": ["career", "health", "general"],
+   "scopes": ["natal", "luck", "year"],
+   "ruleLevel": "C",
+   "certainty": "tendency",
+   "priority": 71,
+   "gender": "all",
+   "queryKeywords": ["地支", "取象", "申", "酉", "戌", "亥", "子", "丑"],
+   "trigger": { "branchesAny": ["申", "酉", "戌", "亥", "子", "丑"] },
+   "requires": [
+    "申：传送之神——刀具钢铁开矿大路、军队公安法院司法检察、司机修车纺织裁缝；卯申合为金制木服务与手艺像",
+    "酉：互联网文书写作、西方庙宇玄学金融、嗓子手术刀剪刀计算机酒店；丁制酉为歌唱音乐口腔医护像；丙丁制申酉为网络像；身体应牙齿小肠肺",
+    "戌：天门——庙宇学校（为食神时影院）、挖矿枪炮鞭炮加油站、夜间娱乐场所、变压器；戌中藏火为昏暗之光；卯戌拱火电子行业、卯戌合半成品食物、丙辛合酒店像",
+    "亥：天门天河之水、风水（亥阴宅巳阳宅）、网络河流会计运算运输超市贸易酒水文墨；丁壬合有易学风水缘",
+    "子：玄武玄学、海运水运、膀胱；感情流动性强的像（原文断语转译），行事偏低调隐蔽",
+    "丑：湿土——煤矿地下室下水道堤坝沼泽、财库银行、部队纪律场所；羊刃库能量刚烈需正用；身体应腹部",
+    "敏感场所像（偏门风月类）不对用户输出，只作内部行业排除参考"
+   ],
+   "weakeningConditions": ["支被合冲改变像的呈现"],
+   "imagery": {
+    "core": ["西北六支多金水气，像也偏冷硬与暗流"],
+    "positive": ["金水支取像利于技术金融玄学定位"],
+    "negative": ["刚烈之库无正用则能量乱窜"],
+    "realityChecks": ["核对从业场所与支像"]
+   },
+   "advice": ["同上：取像佐证行业与场景，配十神用"],
+   "prohibitions": ["黑社会色情类场所像禁止对用户输出", "偷盗类断语禁用"],
+   "sourceRefs": [{ "sourceId": "cui_wenju_notes", "pdfPage": "269-270", "section": "像法·地支像法下", "verificationStatus": "confirmed" }],
+   "module": "cui-career-imagery",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  }
+ ]
+}

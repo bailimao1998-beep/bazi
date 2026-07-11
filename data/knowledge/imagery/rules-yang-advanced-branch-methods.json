@@ -1,0 +1,476 @@
+{
+ "version": "yang-advanced-branch-methods-v1",
+ "module": "yang-advanced-branch-methods",
+ "rules": [
+  {
+   "id": "yga_zuo_cuijin_weixu",
+   "title": "未戌脆金：燥土带火克金的压力与劳作之象（杨高级班）",
+   "category": "stem_branch",
+   "domains": [
+    "career",
+    "health",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "未戌脆金",
+    "脆金",
+    "燥土脆金",
+    "未脆酉"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "未",
+     "戌"
+    ],
+    "featuresAny": [
+     "脆金"
+    ]
+   },
+   "requires": [
+    "未戌为燥土、内含火成分且大，可理解为带火煤渣、煤炉、熔炉",
+    "燥土脆金：未戌绝对不生金，脆金克水力度很大，是压力、难受、身心疲惫之象",
+    "脆金常对应体力劳动（搬运、装卸）或超强发挥的脑力劳动（作家、程序开发、软件设计、高精密仪器设计）",
+    "看被脆之金在局中是何十神、居何宫位，据此判断承受压力的领域"
+   ],
+   "weakeningConditions": [
+    "若燥土被水润或结构另有制化，脆金压力减轻",
+    "金有强根或得生助时受损减轻"
+   ],
+   "imagery": {
+    "core": [
+     "带火燥土磨压金：高压力、重劳作之象"
+    ],
+    "positive": [
+     "能承高强度劳作，宜精密、硬核技术工种"
+    ],
+    "negative": [
+     "长期高压、身心疲惫，被脆之十神所主领域受损"
+    ],
+    "realityChecks": [
+     "核对是否从事高强度体力或高精密脑力工作、是否长期劳累"
+    ]
+   },
+   "advice": [
+    "以脆金论压力与劳作方向，具体损益结合被脆十神与宫位判断"
+   ],
+   "prohibitions": [
+    "不把未戌脆金直接断为健康重症",
+    "不以脆金类象替代对整体做功的判断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "18",
+     "section": "第三章 二 未戌脆金",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-branch-methods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_po_method",
+   "title": "破的运用：破坏投机不走正道之手段，逢引动增合规风险（杨高级班）",
+   "category": "relation",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "破",
+    "地支破",
+    "子破卯",
+    "午破酉",
+    "破的作用"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "破"
+    ]
+   },
+   "requires": [
+    "破代表破坏、存心使诈、投机取巧、不走正道，是八字做功中偏负面的一种形式",
+    "看所破的支各是何十神：如子破卯（想法破财=不好好赚钱）、卯破午（财或想法破官）等，据组合定所破领域",
+    "破多与投机、走捷径、不循正道的行为倾向相关；大运流年引动被破之支时相关问题应期加重",
+    "破属人生不如意的一面，须结合大运流年配合判断轻重"
+   ],
+   "weakeningConditions": [
+    "被破之支得合会救应或另有制化时，破的负面减轻",
+    "破处非功神所在时影响有限"
+   ],
+   "imagery": {
+    "core": [
+     "撕毁与破坏：走捷径、不循常规之象"
+    ],
+    "positive": [
+     "逆向思维、敢打破常规（用于正当领域时）"
+    ],
+    "negative": [
+     "投机取巧、易生纠纷与重大合规及官非风险"
+    ],
+    "realityChecks": [
+     "核对是否有走捷径、违规、纠纷倾向及其应期"
+    ]
+   },
+   "advice": [
+    "逢破引动之年提示重大合规与官非风险，宜循正道、守法合规经营"
+   ],
+   "prohibitions": [
+    "禁止将破直接断定为必然违法或牢狱结果",
+    "不以破的类象对当事人作指控性断语"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "19",
+     "section": "第三章 三 破的运用",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-branch-methods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_chuan_method",
+   "title": "穿的理解：瞎搞不守约的胡搅蛮缠，也可作制用手段（杨高级班）",
+   "category": "relation",
+   "domains": [
+    "self",
+    "career",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "穿",
+    "相穿",
+    "地支穿",
+    "穿的作用",
+    "两穿"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "穿"
+    ]
+   },
+   "requires": [
+    "穿是瞎搞、不按协议办事、胡搅蛮缠、修理维修之象；穿有时在八字中是制用（制其所忌）的一种手段",
+    "穿的轻重看数量：两个穿一个代表严重，一个穿一个代表轻微",
+    "看穿的双方各是何十神与宫位：穿到夫星、婚姻宫、身体等则对应领域受扰",
+    "穿既可能是破坏，也可能被用来制掉忌神而做功，须先分清功与用"
+   ],
+   "weakeningConditions": [
+    "穿被用作制忌神且结构成立时，转为有效做功",
+    "被穿之支得救应时扰动减轻"
+   ],
+   "imagery": {
+    "core": [
+     "不守约的纠缠与修理：既能捣乱，也能制忌"
+    ],
+    "positive": [
+     "可用于修理、整治、制约忌神的领域"
+    ],
+    "negative": [
+     "纠缠反复、协议难守，穿到之六亲或宫位受扰"
+    ],
+    "realityChecks": [
+     "核对是否有反复纠缠、修整、维权类事项"
+    ]
+   },
+   "advice": [
+    "先判穿是制用还是破坏，再论吉凶；两穿并见提示扰动严重"
+   ],
+   "prohibitions": [
+    "不把穿夫星、穿宫位直接断为亲人重大变故",
+    "不以穿的类象作指控或恐吓性表达"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "20",
+     "section": "第三章 四 穿的理解",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-branch-methods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_xing_yinsi_huoduo_huoshao",
+   "title": "寅巳穿中带刑：火多论刑、火少论生（杨高级班）",
+   "category": "relation",
+   "domains": [
+    "self",
+    "career",
+    "relationship",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 75,
+   "gender": "all",
+   "queryKeywords": [
+    "寅巳刑",
+    "寅巳穿",
+    "寅巳论刑还是论生",
+    "火多论刑"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "寅",
+     "巳"
+    ],
+    "featuresAny": [
+     "穿",
+     "刑"
+    ]
+   },
+   "requires": [
+    "寅巳为穿中带刑，是否论刑取决于八字火势：八字中火多则寅巳论刑，八字中火少则寅巳论生",
+    "火多论刑时寅巳偏冲突、生硬、不谐之象（如讲课环境与人际生硬）",
+    "火少论生时寅木生巳火，可用巳火去做功（如用巳火合酉金之财），大运行南方助火则财运向好",
+    "先定全局火之多寡，再决定寅巳按刑或按生取象，不可一律论刑"
+   ],
+   "weakeningConditions": [
+    "火势介于多少之间时须结合月令与透干精细权衡",
+    "被合被制改变火势时结论随之调整"
+   ],
+   "imagery": {
+    "core": [
+     "同一寅巳，因火势不同而刑生两判"
+    ],
+    "positive": [
+     "火少论生时寅巳成生扶链，利做功求财"
+    ],
+    "negative": [
+     "火多论刑时人际与环境生硬、冲突增多"
+    ],
+    "realityChecks": [
+     "核对全局火势强弱及寅巳实际表现为刑或为生"
+    ]
+   },
+   "advice": [
+    "判寅巳务必先量全局火势，火多按刑、火少按生"
+   ],
+   "prohibitions": [
+    "不在未定火势前就断寅巳为刑",
+    "不以寅巳刑作亲人伤害类断语"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "22",
+     "section": "第三章 五 刑·B 寅巳穿中带刑",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-branch-methods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_hui_only_chou",
+   "title": "晦的运用：晦只针对丑土，丑晦巳午火而辰绝不晦火（杨高级班）",
+   "category": "stem_branch",
+   "domains": [
+    "self",
+    "health",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "晦",
+    "丑晦火",
+    "丑土晦巳午",
+    "辰不晦火",
+    "晦的作用"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "丑"
+    ],
+    "featuresAny": [
+     "晦"
+    ]
+   },
+   "requires": [
+    "晦一般只针对丑土：丑阴冷、寒湿、神秘，一个丑土可晦六个巳午火，力度相当于三个子水冲午火",
+    "辰土绝对不晦巳午火——不可把辰当作晦火之支",
+    "丑晦火时看丑在局中是何十神：若该十神在组合结构中不起好作用，则该十神所代表的痛苦一生伴随命主",
+    "丑与午为穿中带晦，一般代表精神萎靡、不思进取、思想怪异、百般刁难"
+   ],
+   "weakeningConditions": [
+    "丑被合被冲、火有强力护卫或另有制化时，晦火减轻",
+    "丑所代表十神起好作用时负面转弱"
+   ],
+   "imagery": {
+    "core": [
+     "阴湿之丑压熄光明之火：精神受抑之象"
+    ],
+    "positive": [
+     "丑得用时可作沉稳、隐忍、幕后之力"
+    ],
+    "negative": [
+     "火被晦则精神萎靡、不思进取、思想古怪"
+    ],
+    "realityChecks": [
+     "核对是否有长期低落、消极、思路怪异的表现"
+    ]
+   },
+   "advice": [
+    "晦只论丑、不论辰；结合被晦十神与宫位判断影响领域"
+   ],
+   "prohibitions": [
+    "不把丑晦火直接断为精神疾病",
+    "不以晦火类象对当事人作负面人格定论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "22",
+     "section": "第三章 六 晦的运用",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-branch-methods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_anhe_three_groups",
+   "title": "地支暗合三组：寅丑合、午亥合、卯申合，暗中筹谋不知不觉得成（杨高级班）",
+   "category": "relation",
+   "domains": [
+    "self",
+    "career",
+    "wealth",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 72,
+   "gender": "all",
+   "queryKeywords": [
+    "暗合",
+    "地支暗合",
+    "寅丑合",
+    "午亥合",
+    "卯申合"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "暗合"
+    ],
+    "branchesAny": [
+     "寅",
+     "丑",
+     "午",
+     "亥",
+     "卯",
+     "申"
+    ]
+   },
+   "requires": [
+    "地支暗合只有三组：寅丑合、午亥合、卯申合",
+    "暗合代表暗的想法、早就在筹谋、早有准备，一般在不知不觉中，等你发现他已经得到或已经成功",
+    "暗合的能量不小，也是做功方式的一种；看暗合双方各藏何十神以定所谋之事",
+    "暗合得引动（如大运冲动、合动相关支）时事情显化"
+   ],
+   "weakeningConditions": [
+    "暗合被明冲明合搅动或被制时，筹谋难成",
+    "暗合双方藏干受损时能量下降"
+   ],
+   "imagery": {
+    "core": [
+     "幕后布局：早有准备、悄然得成之象"
+    ],
+    "positive": [
+     "善于长线筹划、暗中积累资源"
+    ],
+    "negative": [
+     "谋略偏隐蔽，事成前不显山露水"
+    ],
+    "realityChecks": [
+     "核对是否有长期暗中经营、暗渡陈仓类经历"
+    ]
+   },
+   "advice": [
+    "以暗合论暗中筹谋方向，结合藏干十神与引动之年判断成效"
+   ],
+   "prohibitions": [
+    "不把暗合直接断为阴谋或不正当行为",
+    "不以暗合类象作道德指控"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "24",
+     "section": "第三章 七 地支暗合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-branch-methods",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  }
+ ]
+}

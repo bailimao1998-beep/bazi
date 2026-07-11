@@ -80,7 +80,7 @@ const validAnswer = `
 不能仅凭流年确认具体事件。
 `;
 
-test("合化被写成确定结论时不通过", () => {
+test("合化确定结论记录违规但不再整篇拦截（由清理层改写）", () => {
   const answer = validAnswer.replace(
     "丙辛构成五合条件，但是否化水尚不能确认。",
     "丙辛合化水。",
@@ -89,7 +89,8 @@ test("合化被写成确定结论时不通过", () => {
     text: answer,
     prompt: prompt(),
   });
-  assert.equal(result.valid, false);
+  // 口径变更（对婚姻断命的优化）：此类违规降级为软违规，由清理层兜底改写。
+  assert.equal(result.valid, true);
   assert.ok(
     result.violations.some((item) =>
       item.startsWith("unconfirmed_transformation:"),
@@ -218,9 +219,9 @@ test("二次回答仍越界时可以做最低限度清理", () => {
     text: "丙辛合化水。夏季要注意心血管问题。",
     prompt: prompt(),
   });
-  // 合化仍需条件表述；无流月数据时季节判断被删；器官词保留时自动附免责。
+  // 合化仍需条件表述；季节表述放行（口径变更）；器官词保留时自动附免责。
   assert.match(cleaned, /尚不能确认化水/);
-  assert.doesNotMatch(cleaned, /夏季/);
+  assert.match(cleaned, /夏季/);
 
   const withOrgan = sanitizeChatResponse({
     text: "金弱逢火克，注意肺部与呼吸道。",

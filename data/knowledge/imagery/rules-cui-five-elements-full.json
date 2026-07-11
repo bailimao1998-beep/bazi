@@ -1,0 +1,1254 @@
+{
+ "version": "cui-five-elements-full-v1",
+ "module": "cui-five-elements-full",
+ "rules": [
+  {
+   "id": "cwe_element_material_virtual_boundary",
+   "title": "五行虚实：木土金偏物质，水火偏信息与精神",
+   "category": "element",
+   "domains": [
+    "career",
+    "wealth",
+    "relationship",
+    "self",
+    "general"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "五行",
+    "虚实",
+    "物质",
+    "精神",
+    "取象"
+   ],
+   "trigger": {
+    "stemsAny": [
+     "甲",
+     "乙",
+     "丙",
+     "丁",
+     "戊",
+     "己",
+     "庚",
+     "辛",
+     "壬",
+     "癸"
+    ],
+    "branchesAny": [
+     "寅",
+     "卯",
+     "巳",
+     "午",
+     "辰",
+     "戌",
+     "丑",
+     "未",
+     "申",
+     "酉",
+     "亥",
+     "子"
+    ],
+    "featuresAny": [
+     "五行取象",
+     "虚实",
+     "物质",
+     "信息"
+    ]
+   },
+   "requires": [
+    "木、土、金先按可见可触的现实对象候选来复核，水、火先按信息、名声、情绪、知识、传播等非实体事项候选来复核",
+    "同样是生到日主，金生印可先核对车辆、工具、执法或金属类事项，土生印可先核对房产、建设、土地或稳定平台类事项",
+    "水火相战或水火合化时，优先核验名声、信息、情绪、传播、知识、口舌和非实体收益损耗，不直接落成实物得失",
+    "五行虚实只定取象方向，还要叠加十神、宫位、宾主、原局喜忌与岁运引动"
+   ],
+   "weakeningConditions": [
+    "五行没有根气或没有参与当前问题",
+    "十神和宫位指向的现实对象与五行虚实不一致",
+    "岁运没有引动相关干支或关系"
+   ],
+   "imagery": {
+    "core": [
+     "木土金像可落地的物，水火像看不见却能影响人的气与信息"
+    ],
+    "positive": [
+     "虚实分清后，职业、财物、感情和名声的落点更容易复核"
+    ],
+    "negative": [
+     "把水火当成实物或把木土金只当情绪，容易错位取象"
+    ],
+    "realityChecks": [
+     "核对事件是实物交易、资产变化，还是信息名声、情绪互动和传播曝光"
+    ]
+   },
+   "advice": [
+    "答复时先说明五行虚实只是候选象，再给现实核对项"
+   ],
+   "prohibitions": [
+    "不得只凭五行虚实下结论",
+    "不得把非实体象包装成确定事件"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "7-10",
+     "section": "五行论：物质与精神层次",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-five-elements-full",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cwe_element_spouse_age_tendency",
+   "title": "婚恋取象：五行老少只作年龄差候选",
+   "category": "relationship",
+   "domains": [
+    "spouse",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 66,
+   "gender": "all",
+   "queryKeywords": [
+    "年龄差",
+    "配偶年龄",
+    "五行婚姻",
+    "找对象"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正财",
+     "偏财",
+     "正官",
+     "七杀"
+    ],
+    "stemsAny": [
+     "丙",
+     "丁",
+     "戊",
+     "己",
+     "庚",
+     "辛",
+     "壬",
+     "癸"
+    ],
+    "featuresAny": [
+     "财星",
+     "官杀",
+     "五合",
+     "配偶年龄"
+    ]
+   },
+   "requires": [
+    "以配偶星或被合到的配偶对象为主，不用日主五行单独推配偶年龄差",
+    "土、金、木可作年长或成熟感候选，水、火可作年轻感或精神互动强候选",
+    "戊癸、丁壬等五合可辅助观察年龄差或成熟度差，但必须同时看夫妻宫、配偶星旺衰和现实择偶轨迹",
+    "此规则只给主断倾向，需用已发生恋爱对象、相亲偏好或婚配年龄样本复核"
+   ],
+   "weakeningConditions": [
+    "夫妻宫和配偶星被冲合改写明显",
+    "实际择偶受地域、职业圈层、家庭安排影响更重",
+    "命局只见五行而不见配偶星有效作用"
+   ],
+   "imagery": {
+    "core": [
+     "五行老少像择偶成熟度与年龄差的提示灯"
+    ],
+    "positive": [
+     "可帮助师傅追问对象年龄、成熟度、职业圈层和相处模式"
+    ],
+    "negative": [
+     "脱离夫妻宫与现实样本时，容易把偏好当结论"
+    ],
+    "realityChecks": [
+     "核对过往对象年龄差、相处中谁更成熟、家庭是否介入择偶"
+    ]
+   },
+   "advice": [
+    "对外表达为配偶年龄差或成熟度差的候选倾向，并提示现实样本复核"
+   ],
+   "prohibitions": [
+    "不得直接断定配偶年龄",
+    "不得把单一五合当婚姻结论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "10-12",
+     "section": "五行在婚姻中论断",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-five-elements-full",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cwe_element_industry_chain_imagery",
+   "title": "行业取象：看五行链条与实体/气化属性",
+   "category": "career",
+   "domains": [
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 79,
+   "gender": "all",
+   "queryKeywords": [
+    "行业",
+    "职业",
+    "五行取象",
+    "做什么",
+    "事业"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "职业取象",
+     "行业",
+     "五行链条",
+     "生克链"
+    ],
+    "stemsAny": [
+     "甲",
+     "乙",
+     "丙",
+     "丁",
+     "戊",
+     "己",
+     "庚",
+     "辛",
+     "壬",
+     "癸"
+    ],
+    "branchesAny": [
+     "寅",
+     "卯",
+     "巳",
+     "午",
+     "辰",
+     "戌",
+     "丑",
+     "未",
+     "申",
+     "酉",
+     "亥",
+     "子"
+    ]
+   },
+   "requires": [
+    "职业取象先看局中反复做功的五行链条，不只看单个五行多寡",
+    "金水木链条可先核对皮革、加工、计算、测量、药材、文书等由金水木串联的行业候选",
+    "水火冲合或气化强时，可先核对能源、酒水、影视传媒、信息传播等非单纯实体行业候选",
+    "火生土、土生金等链条要结合火土金大小、阴阳和现实载体，区分地产建设、地皮、金属器具、车饰等不同层级",
+    "行业规则必须与十神角色、宫位内外、宾主归属和现实履历互证"
+   ],
+   "weakeningConditions": [
+    "五行链条不服务财官印食等核心十神",
+    "职业履历与取象完全不贴合",
+    "岁运只是短期引动，不足以代表长期行业"
+   ],
+   "imagery": {
+    "core": [
+     "行业不是一个字，而是一串五行在现实中流成的产业链"
+    ],
+    "positive": [
+     "链条清楚时，能把职业候选从宽泛五行收窄到可核对对象"
+    ],
+    "negative": [
+     "只按五行多寡取行业，容易落入泛泛联想"
+    ],
+    "realityChecks": [
+     "核对工作对象、工具材料、产品形态、客户来源和收入方式"
+    ]
+   },
+   "advice": [
+    "答职业时列出五行链条、十神用途、现实核对点三层证据"
+   ],
+   "prohibitions": [
+    "不得只凭一个五行锁定职业",
+    "不得把行业候选说成不可复核结论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "12-13",
+     "section": "五行在行业的语意和取象",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-five-elements-full",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cwe_relation_event_mode_by_element",
+   "title": "关系应象：冲穿合克先分事件形态",
+   "category": "relation",
+   "domains": [
+    "self",
+    "career",
+    "relationship",
+    "wealth",
+    "general"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "冲",
+    "穿",
+    "打架",
+    "口舌",
+    "阳刃",
+    "关系应象"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "冲",
+     "穿",
+     "暗合"
+    ],
+    "featuresAny": [
+     "阳刃",
+     "七杀",
+     "五行虚实",
+     "事件形态"
+    ]
+   },
+   "requires": [
+    "同样是冲、穿或引动阳刃，要先看参与五行是偏实体还是偏信息，实体五行更偏现实碰撞，水火更偏口舌、名声、情绪和非实体摩擦",
+    "穿比冲更强调双方互相作用与损耗，但仍需判断是否伤到体、宫位或核心十神",
+    "阳刃被引动时，要分清是破财、名声、口角、合规摩擦还是现实碰撞，不能只见阳刃就扩大风险",
+    "七杀、阳刃、冲穿同见时，才把事件形态提高到重点复核层级"
+   ],
+   "weakeningConditions": [
+    "关系没有触及日主、体用或当前问题领域",
+    "参与五行被合化通关",
+    "现实中没有对应摩擦、损耗或合规压力"
+   ],
+   "imagery": {
+    "core": [
+     "同一组冲穿，五行不同，事件的质地也不同"
+    ],
+    "positive": [
+     "先分事件形态，可把风险提示转成可核对问题清单"
+    ],
+    "negative": [
+     "只看关系名称会把口舌、名声、财务、现实碰撞混在一起"
+    ],
+    "realityChecks": [
+     "核对近年是争执、投诉、名声压力、财务损耗、合规接触还是现实冲突"
+    ]
+   },
+   "advice": [
+    "高风险问法只给复核点和现实防范，不输出恐吓式断语"
+   ],
+   "prohibitions": [
+    "不得把阳刃引动直接升级成严重结论",
+    "不得省略成立条件和反证条件"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "14-15",
+     "section": "从八字里面怎么看冲突形态",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-five-elements-full",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cwe_stem_branch_visible_hidden_review",
+   "title": "天干地支：干为表象，支为根源与载体",
+   "category": "stem_branch",
+   "domains": [
+    "self",
+    "career",
+    "health",
+    "general"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 84,
+   "gender": "all",
+   "queryKeywords": [
+    "天干",
+    "地支",
+    "透干",
+    "根",
+    "表象",
+    "载体"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "透干",
+     "藏干",
+     "通根",
+     "根气",
+     "天干地支"
+    ],
+    "stemsAny": [
+     "甲",
+     "乙",
+     "丙",
+     "丁",
+     "戊",
+     "己",
+     "庚",
+     "辛",
+     "壬",
+     "癸"
+    ],
+    "branchesAny": [
+     "寅",
+     "卯",
+     "巳",
+     "午",
+     "辰",
+     "戌",
+     "丑",
+     "未",
+     "申",
+     "酉",
+     "亥",
+     "子"
+    ]
+   },
+   "requires": [
+    "天干代表外显、可见、可表达的层面，地支代表根源、承载、暗线和实际状态",
+    "天干有好结构而地支根源被冲穿破坏时，要把天干表象降级为待复核，不直接作成局结论",
+    "地支作用翻到天干时，外显部位、外显身份或公开表现会被放大，需要核对透出之干与原支藏干是否一致",
+    "判断人物层次、职业路径或健康提示时，先写明天干证据与地支证据是否同向"
+   ],
+   "weakeningConditions": [
+    "地支未被引动，天干只是短期表现",
+    "天干地支被其他合化通关",
+    "系统没有给出藏干、根气或关系证据"
+   ],
+   "imagery": {
+    "core": [
+     "天干像脸上看到的现象，地支像背后的根和载体"
+    ],
+    "positive": [
+     "干支同向时，结构证据更稳定"
+    ],
+    "negative": [
+     "干支相反时，外表顺而内里受牵制"
+    ],
+    "realityChecks": [
+     "核对公开身份、实际资源、长期根基和内在承载是否一致"
+    ]
+   },
+   "advice": [
+    "专业复核卡片中把天干表象与地支根源分两行呈现"
+   ],
+   "prohibitions": [
+    "不得只看天干成象就下结论",
+    "涉及健康时只给检查方向与复核条件"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "16-20",
+     "section": "十天干与地支载体",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-five-elements-full",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cwe_stem_combine_success_conditions",
+   "title": "天干五合：合成需看旺弱、专一与旁干扰动",
+   "category": "relation",
+   "domains": [
+    "career",
+    "wealth",
+    "relationship",
+    "self",
+    "general"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "天干五合",
+    "甲己合",
+    "乙庚合",
+    "合化",
+    "合不成"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "天干五合"
+    ],
+    "featuresAny": [
+     "合化",
+     "争合",
+     "妒合",
+     "旁干扰动"
+    ]
+   },
+   "requires": [
+    "五合先确认双方旺弱、真假、位置远近和是否为命局所需",
+    "一干合多干、多干合一干时，合意会分散，需降级为争合、牵制或多方沟通",
+    "旁边出现能制、冲、扰合局的干支时，要先看扰动是否改变合的结果",
+    "合财、合官、合印等都要回到十神用途，区分想合、能合、合到后是否可用"
+   ],
+   "weakeningConditions": [
+    "合神无根或被岁运冲散",
+    "合到之物为宾方且日主无法承接",
+    "合化结果与原局用神冲突"
+   ],
+   "imagery": {
+    "core": [
+     "五合像两方达成关系，但能不能成事要看力量和环境"
+    ],
+    "positive": [
+     "条件齐备时，可体现合作、取得、吸引、转化"
+    ],
+    "negative": [
+     "争合或旁干扰动时，多表现为拉扯、反复或想做又受阻"
+    ],
+    "realityChecks": [
+     "核对合作对象是否单一、关系是否稳定、资源是否真正到手"
+    ]
+   },
+   "advice": [
+    "对五合类问题先列合成条件，再列合不成的反证"
+   ],
+   "prohibitions": [
+    "不得见合就断得到",
+    "不得忽略争合、妒合和旁干扰动"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "28-33",
+     "section": "天干五合与合不成条件",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-five-elements-full",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cwe_branch_relation_strength_direction",
+   "title": "地支作用：先看力量方向，再定生克合冲",
+   "category": "relation",
+   "domains": [
+    "career",
+    "wealth",
+    "relationship",
+    "family",
+    "general"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 80,
+   "gender": "all",
+   "queryKeywords": [
+    "地支关系",
+    "相生",
+    "相克",
+    "六合",
+    "相穿",
+    "六冲",
+    "力量"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "六合",
+     "冲",
+     "穿",
+     "破",
+     "半合",
+     "三合",
+     "三会",
+     "暗合",
+     "自合"
+    ],
+    "branchesAny": [
+     "寅",
+     "卯",
+     "巳",
+     "午",
+     "辰",
+     "戌",
+     "丑",
+     "未",
+     "申",
+     "酉",
+     "亥",
+     "子"
+    ]
+   },
+   "requires": [
+    "地支作用先判断谁得令、谁有助力、谁被泄耗，再定作用方向",
+    "同一对地支在不同助力下可表现为生、克、泄、耗、固定、开库或闭库，不按关系名称机械定吉凶",
+    "六合要看合出何物、固定何物、伤到何藏干以及是否为日主可用",
+    "冲穿要看被冲穿的藏干是否为体、用、财官印食或相关宫位，才进入具体事项判断"
+   ],
+   "weakeningConditions": [
+    "缺少月令、助力或藏干证据",
+    "关系未触及当前问题的十神与宫位",
+    "岁运只引动一边而另一边无力承接"
+   ],
+   "imagery": {
+    "core": [
+     "地支关系像地下力量的推拉，先分强弱方向，再谈事件"
+    ],
+    "positive": [
+     "力量方向清楚时，可复核谁得益、谁受制、什么被固定或打开"
+    ],
+    "negative": [
+     "只背关系名，容易把生克合冲的实际方向看反"
+    ],
+    "realityChecks": [
+     "核对月令、同党、透干、藏干受伤点和现实应期"
+    ]
+   },
+   "advice": [
+    "证据链中写明作用方向：谁作用谁、作用到哪个藏干、落到哪个十神宫位"
+   ],
+   "prohibitions": [
+    "不得只凭关系名定吉凶",
+    "不得省略力量强弱与作用方向"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "36-63",
+     "section": "地支相生相克与六合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-five-elements-full",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cwe_combo_frame_triad_half_hidden_self",
+   "title": "合局框架：三合、半合、暗合、自合分层复核",
+   "category": "relation",
+   "domains": [
+    "career",
+    "wealth",
+    "relationship",
+    "family",
+    "general"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 77,
+   "gender": "all",
+   "queryKeywords": [
+    "三合",
+    "半合",
+    "暗合",
+    "自合",
+    "三会",
+    "合局"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "三合",
+     "三会",
+     "半合",
+     "暗合",
+     "自合"
+    ],
+    "featuresAny": [
+     "中神",
+     "长生",
+     "墓库",
+     "藏干"
+    ]
+   },
+   "requires": [
+    "三合优先看中神是否得旺、合成之五行是否为体用、财官印食或问题领域",
+    "生地半合偏向增强中神，墓地半合偏向收敛并增强中神，二者不可混作同一力度",
+    "暗合要回到藏干之间的合，适合解释隐性连接、暗线资源、私下互动和不显性的牵制",
+    "自合要看同柱天干地支内部是否能形成自我牵引，适合解释个人内部动机与外在表现之间的互相绑定",
+    "三会在原局中不作主轴时，可作为岁运阶段性环境增强来复核"
+   ],
+   "weakeningConditions": [
+    "中神不旺或被冲破",
+    "暗合藏干不参与当前问题",
+    "半合缺少长生或墓库对中神的有效助力",
+    "三会只是名义齐全但未形成现实环境"
+   ],
+   "imagery": {
+    "core": [
+     "合局不是一个标签，而是中神、藏干和环境力量的分层结构"
+    ],
+    "positive": [
+     "分层后能判断资源是公开合成、半路增强、暗中连接还是自我牵引"
+    ],
+    "negative": [
+     "混用合局会误判力量大小和现实落点"
+    ],
+    "realityChecks": [
+     "核对合局出现时，资源、人际、行业环境或家庭关系是否同步变化"
+    ]
+   },
+   "advice": [
+    "答合局问题时先标注合局类型，再写中神、藏干、宫位和岁运引动"
+   ],
+   "prohibitions": [
+    "不得把三合、半合、暗合、自合混作同一规则",
+    "不得见合局就直接下吉凶结论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "113-123,149-151",
+     "section": "三合三会、暗合自合与半合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-five-elements-full",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cwer_control_use_method",
+   "title": "制用论：制是手段，用是所求；用什么得到什么（崔氏）",
+   "category": "methodology",
+   "domains": [
+    "general",
+    "career",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 77,
+   "gender": "all",
+   "queryKeywords": [
+    "制用",
+    "制是手段",
+    "用是追求",
+    "得到",
+    "拥有"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "印比制财官",
+     "官印制伤官",
+     "伤官制官",
+     "食神制官",
+     "印化官",
+     "制用结构"
+    ]
+   },
+   "requires": [
+    "制＝手段（用来实现目标的方式）；用＝人生真正追求想拥有的东西；命局是'用某物去制某物从而得到某物'的逻辑链",
+    "'制就是得到、拥有的意思'——被制之神若为所求，即代表命主能掌控拥有它",
+    "看结构时先分清哪些字是手段（制方）、哪些是目标（被求方），再连成做功链条",
+    "印化官/印化泄官杀身生＝以文化学术沟通换取官位；伤官/食神制官＝以技术手段博取官位（此为崔氏制用口径）"
+   ],
+   "weakeningConditions": [
+    "制方力量不足或反被制时，手段失效，目标难得"
+   ],
+   "imagery": {
+    "core": [
+     "制＝手段",
+     "用＝目标"
+    ],
+    "positive": [
+     "手段得力则目标可得"
+    ],
+    "negative": [
+     "手段不足则空有目标难落地"
+    ],
+    "realityChecks": [
+     "区分命局哪个字是工具、哪个是果实"
+    ]
+   },
+   "advice": [
+    "认清自己擅长的手段（技术/文化/人脉）与真正想要的目标，把手段用在刀刃上"
+   ],
+   "prohibitions": [
+    "不据此给出确定性的成败或职位结论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "125,137,152",
+     "section": "官运八字分析和破解·制用",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-five-elements-full",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cwer_he_chong_chuan_method",
+   "title": "合冲穿三字诀：合是拉拢、冲是排挤、穿是挑毛病（崔氏做功象）",
+   "category": "relation",
+   "domains": [
+    "general",
+    "relationship",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 79,
+   "gender": "all",
+   "queryKeywords": [
+    "合",
+    "冲",
+    "穿",
+    "拉拢",
+    "排挤",
+    "挑毛病",
+    "做功"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "六合",
+     "合",
+     "冲",
+     "穿"
+    ]
+   },
+   "requires": [
+    "合＝拉拢、友好、结盟、捆绑纽带",
+    "冲＝动、来往、排挤、行动、信息传输（冲亦可为沟通上传下达）",
+    "穿＝挑毛病、找问题的关键点、严格要求、鸡蛋里挑骨头",
+    "同一命主对不同对象采用合/冲/穿不同做功形式，体现其手段灵活与为人圆滑；判事时先据合冲穿定事件形态再论吉凶",
+    "此细化崔氏地支作用口径，与 rules-cui-branches 六合/六冲/六穿逐对细则配合使用"
+   ],
+   "weakeningConditions": [
+    "合冲穿被第三字破坏（如破合、冲中带合）时，作用形态改变，需重判"
+   ],
+   "imagery": {
+    "core": [
+     "合拉拢、冲排挤动荡、穿挑剔审查"
+    ],
+    "positive": [
+     "合＝合作结盟；冲＝主动开拓沟通"
+    ],
+    "negative": [
+     "穿＝挑剔摩擦；冲＝排挤动荡"
+    ],
+    "realityChecks": [
+     "先看是哪种作用，再谈是好是坏"
+    ]
+   },
+   "advice": [
+    "遇合宜借合作、遇冲宜主动来往但防排挤、遇穿宜留意被挑剔或去审核细节"
+   ],
+   "prohibitions": [
+    "不得凭单一作用直接下人生结论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "133,152",
+     "section": "官运八字分析和破解·合冲穿",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-five-elements-full",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cwer_triad_storage_concentration",
+   "title": "三库做功：多字入同一库为集中力量，冲刑穿各有做功之别（崔氏）",
+   "category": "structure",
+   "domains": [
+    "general",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "三库做功",
+    "入库",
+    "集中力量",
+    "冲库",
+    "刑库",
+    "开库",
+    "闭库"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "入辰库",
+     "入未库",
+     "入丑库",
+     "入戌库",
+     "三库",
+     "多库"
+    ],
+    "relationsAny": [
+     "冲",
+     "刑",
+     "穿",
+     "合"
+    ]
+   },
+   "requires": [
+    "多个字同入一库＝集中一切力量，能量骤然放大（师传象：如力量瞬间集中爆发）",
+    "冲库＝行动、释放、结构变动；刑库＝让对方难过、迫使就范；穿库＝破坏对方；合库＝闭库、封存资源",
+    "三库互相冲刑做功者层次高（如丑刑戌、丑入辰库、辰库冲戌连成一气）",
+    "此为崔氏对墓库做功的方法论口径，与 rules-tomb-storage 各细则（冲开/刑冲区分/开闭库）配合，具体开库释放对象仍以 tomb-storage 判"
+   ],
+   "weakeningConditions": [
+    "库无对应所藏对象或空库时，做功象弱化"
+   ],
+   "imagery": {
+    "core": [
+     "库＝力量集中的仓库",
+     "三库连动＝能量层次高"
+    ],
+    "positive": [
+     "集中资源、爆发力强、掌控全局"
+    ],
+    "negative": [
+     "库被合闭则资源封存不得用"
+    ],
+    "realityChecks": [
+     "先看库藏何物、归谁，再论冲刑穿合的效果"
+    ]
+   },
+   "advice": [
+    "库多者宜择岁运开库之期集中发力，闭库之期则宜蓄养"
+   ],
+   "prohibitions": [
+    "不得据库象断寿夭、生死；健康类只给检查方向不给病名"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "126-128,145",
+     "section": "官运八字分析和破解·三库做功",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-five-elements-full",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cwer_virtual_real_swap",
+   "title": "虚实与年时换位：字由虚变实脚踏实地，实变虚则轻易得或对手失能（崔氏）",
+   "category": "methodology",
+   "domains": [
+    "general",
+    "timing"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "虚实",
+    "年时换位",
+    "由虚变实",
+    "实变虚",
+    "透干为虚"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "年时换位",
+     "干为虚支为实",
+     "透出为虚",
+     "通根为实"
+    ]
+   },
+   "requires": [
+    "同一字或同一组合在年干为虚、到时支为实（或反之），构成年时换位；由虚变实＝脚踏实地、辛苦落地得成；由实变虚＝轻易就能得到",
+    "属己方绳子由虚变实＝踏实工作；属对手之牛由实变虚＝对手失去能力、不能与己竞争",
+    "岁运引动使命局之字由虚变实到位＝应期；由实变虚之对手＝退场不构成威胁",
+    "此为崔氏虚实/换位口径，与 rules-cui-branches 藏干力量寻根配合"
+   ],
+   "weakeningConditions": [
+    "虚实关系被其它合冲改变时需重判"
+   ],
+   "imagery": {
+    "core": [
+     "虚＝无力/潜在",
+     "实＝有力/落地"
+    ],
+    "positive": [
+     "己方由虚变实＝踏实成事；对手由实变虚＝威胁解除"
+    ],
+    "negative": [
+     "己方由实变虚＝力量流失"
+    ],
+    "realityChecks": [
+     "先定字的虚实位置，再判是得力还是失力"
+    ]
+   },
+   "advice": [
+    "把握由虚变实的落地之期主动作为，对手失力之期可进取"
+   ],
+   "prohibitions": [
+    "不据此断定具体成败结局"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "124,128",
+     "section": "官运八字分析和破解·虚实年时换位",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-five-elements-full",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cwer_broken_combine_void",
+   "title": "破合不成立：一支被穿冲则其合被破，破合不影响原局做功（崔氏）",
+   "category": "relation",
+   "domains": [
+    "general"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 72,
+   "gender": "all",
+   "queryKeywords": [
+    "破合",
+    "合被破",
+    "穿破合",
+    "冲破合",
+    "不闭库"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "合",
+     "六合",
+     "穿",
+     "冲"
+    ],
+    "featuresAny": [
+     "合被破",
+     "破卯戌合",
+     "辰酉合不闭库"
+    ]
+   },
+   "requires": [
+    "某支若同时被别支穿或冲，则它参与的合会被破坏、合不成立（如两辰穿卯，破卯戌之合，戌库不被闭）",
+    "破合之后原命局该字仍按未合状态做功，此时'破合不影响人生'——即对原有做功结构无碍",
+    "多合并见时先看有无穿冲来破合，再定合是否真正成立",
+    "此为崔氏对'破'（相破）在合局中的作用口径，与 rules-cui-branches 相破细则配合使用"
+   ],
+   "weakeningConditions": [
+    "穿冲之力弱于合力时，合仍部分成立，需衡量力量对比"
+   ],
+   "imagery": {
+    "core": [
+     "破合＝合被外力拆散"
+    ],
+    "positive": [
+     "需要该字继续做功时，破合反是好事（不被合绊住）"
+    ],
+    "negative": [
+     "需要合成事时，破合则合事不成"
+    ],
+    "realityChecks": [
+     "判合是否成立前先查是否被穿冲所破"
+    ]
+   },
+   "advice": [
+    "分析合局吉凶前先确认合是否被破，避免误判闭库或成合"
+   ],
+   "prohibitions": [
+    "不据此单独下人生结论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "145,147",
+     "section": "官运八字分析和破解·破合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-five-elements-full",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cwer_life_limit_over_luck",
+   "title": "大限重于大运：四柱为人生四时段之大限（崔氏）",
+   "category": "timing",
+   "domains": [
+    "general",
+    "timing"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "大限",
+    "大限重于大运",
+    "四柱时间段",
+    "少青中晚"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "大限",
+     "年月日时分段",
+     "少青中晚年"
+    ]
+   },
+   "requires": [
+    "命局年月日时四柱本身代表人生由少年、青年、中年到晚年的四个时间段，此为'大限'",
+    "大限重于大运：先看四柱本身各时段的组合结构定人生主线，再叠加逐步大运做微调",
+    "同一时间段内，大限（命局本柱）与该期大运并看，命局有的组合到位即为应期",
+    "此为崔氏大限口径，作方法论层参考，不替代常规大运流年判断"
+   ],
+   "weakeningConditions": [
+    "大限与大运方向严重冲突时，以命局本柱结构为主、大运为辅"
+   ],
+   "imagery": {
+    "core": [
+     "四柱＝人生四时段的底盘"
+    ],
+    "positive": [
+     "把握本柱时段的天然优势期"
+    ],
+    "negative": [
+     "本柱时段结构不良者，该阶段起伏大"
+    ],
+    "realityChecks": [
+     "先看本柱代表的时段基调，再叠大运"
+    ]
+   },
+   "advice": [
+    "规划人生阶段时以四柱本柱时段为纲，大运为目"
+   ],
+   "prohibitions": [
+    "不得据大限推断寿命、死期或具体年岁存亡"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "130",
+     "section": "官运八字分析和破解·大限重于大运",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-five-elements-full",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  }
+ ]
+}

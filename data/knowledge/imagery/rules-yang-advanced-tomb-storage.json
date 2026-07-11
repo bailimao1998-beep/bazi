@@ -1,0 +1,522 @@
+{
+ "version": "yang-advanced-tomb-storage-v1",
+ "module": "yang-advanced-tomb-storage",
+ "rules": [
+  {
+   "id": "yga_kumu_general",
+   "title": "墓库总纲：墓与库之别，八成八字带墓库（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "general",
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "墓库",
+    "墓和库区别",
+    "什么是墓什么是库",
+    "辰戌丑未"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "辰",
+     "戌",
+     "丑",
+     "未"
+    ],
+    "featuresAny": [
+     "墓库"
+    ]
+   },
+   "requires": [
+    "基本八成的八字是有墓库的，能否分清墓与库是预测的关键要领",
+    "墓的性质：坟、监狱、黑社会、医院性质（阴暗、受困之象）；库的性质：收藏、保存、得到之象",
+    "库开、得到库中之物为吉向；成墓、困于其中为受阻向；判墓判库须看开合冲刑与藏干出没",
+    "辰戌丑未各主一库，取象须结合该库五行归属与所藏十神"
+   ],
+   "weakeningConditions": [
+    "库逢冲被开或藏干透出得用时偏库论",
+    "被合被闭、藏干不出时偏墓论"
+   ],
+   "imagery": {
+    "core": [
+     "收藏与受困并存：一体两面的墓库之象"
+    ],
+    "positive": [
+     "库开得物则收获、积累、成事"
+    ],
+    "negative": [
+     "成墓受困则阻滞、受限、被困之象"
+    ],
+    "realityChecks": [
+     "核对相关支是开库得物还是闭墓受困"
+    ]
+   },
+   "advice": [
+    "先分墓与库，再结合五行归属与藏干十神取象"
+   ],
+   "prohibitions": [
+    "不把墓的‘监狱/医院’性质直接断为牢狱或重病结局",
+    "医病类一律附建议正规医疗检查"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "34",
+     "section": "第五章 墓库的高级运用·总纲",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-tomb-storage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_siku_wuxing",
+   "title": "四库五行归属与性质：辰水墓、戌火墓、丑金墓、未木墓、辰兼万物之墓（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "general",
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 77,
+   "gender": "all",
+   "queryKeywords": [
+    "辰水墓",
+    "戌火墓",
+    "丑金墓",
+    "未木墓",
+    "辰万物之墓",
+    "四库"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "辰",
+     "戌",
+     "丑",
+     "未"
+    ],
+    "featuresAny": [
+     "墓库"
+    ]
+   },
+   "requires": [
+    "辰是水墓（水库）：象池塘、教育部门；辰不晦巳午火",
+    "戌是火墓（火库）：象砖、歌舞厅、庙、窑门、房地产；戌土脆金、克水很厉害",
+    "丑是金墓（金库）：象黑暗、阴湿、煤矿；丑晦巳午火力度很大",
+    "未是木墓（木库）：象禾苗、医药、副食、一切农作物的基础；未脆金克水",
+    "辰又是土墓、是万物之墓：巳午寅卯亥子申丑未皆可入辰库；戌与辰为相冲关系（戌遇辰论冲不论入墓）"
+   ],
+   "weakeningConditions": [
+    "丑未逢冲时丑未不入墓",
+    "戌逢辰为冲，不按入墓论"
+   ],
+   "imagery": {
+    "core": [
+     "四库各有五行归属与物象：水戌火丑金未木、辰纳万物"
+    ],
+    "positive": [
+     "按库性取对应行业与场所之象"
+    ],
+    "negative": [
+     "取错库之五行归属会导致整盘误判"
+    ],
+    "realityChecks": [
+     "核对各库对应五行、行业场所与晦火/脆金特性"
+    ]
+   },
+   "advice": [
+    "记牢辰水戌火丑金未木、辰兼万物之墓，并区分晦火（丑）与不晦火（辰）"
+   ],
+   "prohibitions": [
+    "不把库的行业类象当作固定职业定论",
+    "不用墓库阴暗类象作对当事人的负面定性"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "34",
+     "section": "第五章 墓库·四库五行归属",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-tomb-storage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_rumu_banhe",
+   "title": "入墓与半合的判定：阳支入库、阴支半合的配对规律（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "general",
+    "self",
+    "career",
+    "wealth",
+    "timing"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "入墓",
+    "入库",
+    "半合",
+    "亥入辰墓",
+    "申入丑墓",
+    "巳入戌墓",
+    "寅入未墓"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "辰",
+     "戌",
+     "丑",
+     "未",
+     "亥",
+     "子",
+     "申",
+     "酉",
+     "巳",
+     "午",
+     "寅",
+     "卯"
+    ],
+    "featuresAny": [
+     "墓库",
+     "半合"
+    ]
+   },
+   "requires": [
+    "辰水库：亥入辰墓、子不入辰墓（子辰为半合）；命局有申，申也进辰库",
+    "戌火库：巳入戌墓、午不入戌墓（午戌为半合）；命局有寅，寅木也入戌库",
+    "丑金库：申入丑墓、酉不入丑墓（酉丑为半合）；命局水多时巳火当金看，也入丑库",
+    "未木库：寅入未墓、卯不入未墓（卯未作半合，且卯未合、卯木制未中己土）",
+    "命局有库、大运见与库同类之支者，理解为‘从库里出来的东西’；见对应阴支者论半合"
+   ],
+   "weakeningConditions": [
+    "逢冲开库或库被合闭时入墓关系改变",
+    "丑未逢冲则丑未不入墓"
+   ],
+   "imagery": {
+    "core": [
+     "阳支归墓、阴支半合的配对秩序"
+    ],
+    "positive": [
+     "判准入墓/半合可精确定位得物与受困之年"
+    ],
+    "negative": [
+     "混淆入墓与半合会误判吉凶与应期"
+    ],
+    "realityChecks": [
+     "核对相关支是入墓、半合还是从库出物"
+    ]
+   },
+   "advice": [
+    "按‘阳入墓、阴半合’的配对逐一判定，再结合藏干十神取象"
+   ],
+   "prohibitions": [
+    "不把‘入墓’直接断为亲人或本人重大凶事",
+    "入墓涉健康者附建议正规医疗检查"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "35",
+     "section": "第五章 墓库·入墓与半合判定",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-tomb-storage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_chongkai_ku",
+   "title": "冲开库与库中之物出用：得财得用之向（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "wealth",
+    "career",
+    "self",
+    "timing"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "冲开库",
+    "冲开财库",
+    "戌冲辰",
+    "库中东西要出来",
+    "开库"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "辰",
+     "戌",
+     "丑",
+     "未"
+    ],
+    "featuresAny": [
+     "墓库",
+     "冲"
+    ]
+   },
+   "requires": [
+    "地支冲可以开库：如戌冲辰开辰（财）库，库开得物则相关领域（如财运）大好",
+    "墓库里的东西要出来：库中藏干从库中露出被合被用，则该物为命主所得（如亥自辰库露出被丁火合）",
+    "开库得物的能量取决于库与藏干所系十神；双墓库之物集中于一处被得到者能量很高",
+    "冲开库须是冲而非合，且看开库后所出之物是否为功用之神"
+   ],
+   "weakeningConditions": [
+    "库逢合则闭而不开",
+    "所出之物为忌神时开库未必为吉"
+   ],
+   "imagery": {
+    "core": [
+     "破库取物：封存能量的释放之象"
+    ],
+    "positive": [
+     "冲开财库、得库中之用则收获显著"
+    ],
+    "negative": [
+     "若开出的是忌神则释放的是负面能量"
+    ],
+    "realityChecks": [
+     "核对开库之年与得财得用之事的应期"
+    ]
+   },
+   "advice": [
+    "判开库先看是冲开还是合闭，再看所出之物是功是忌"
+   ],
+   "prohibitions": [
+    "不把开库得物夸大为绝对暴富定论",
+    "不脱离功用谈开库吉凶"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "40",
+     "section": "第五章 墓库·二 冲开库/三 库中物出用",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-tomb-storage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_tiangan_kaibi_ku",
+   "title": "天干冲可开库、天干合可闭库：透干开合墓库（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "career",
+    "wealth",
+    "timing"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "天干开库",
+    "天干冲开库",
+    "天干闭库",
+    "透干开墓库",
+    "丙合辛闭库"
+   ],
+   "trigger": {
+    "stemsAny": [
+     "甲",
+     "乙",
+     "丙",
+     "丁",
+     "戊",
+     "己",
+     "庚",
+     "辛",
+     "壬",
+     "癸"
+    ],
+    "featuresAny": [
+     "墓库"
+    ]
+   },
+   "requires": [
+    "墓库地支不开时，若库中之物透于天干且天干相冲，可由天干开库（如透辛乙相冲则天干开库）",
+    "命局天干闭库：库中之物透干却被合住（如辛为丑中物、在天干被丙合），说明该库不开、物不得用",
+    "天干开库者可得库中之用而起家发展；天干闭库者常层次平平（如丙合辛在宾位则普通工人）",
+    "判天干开合库须确认透出之干正是库中所藏，且看其被冲（开）还是被合（闭）"
+   ],
+   "weakeningConditions": [
+    "透干另被制化时开合效果改变",
+    "透出之干非库中所藏时不据此论开合"
+   ],
+   "imagery": {
+    "core": [
+     "以天干的冲合牵动地支墓库的开与闭"
+    ],
+    "positive": [
+     "天干冲开库则得库中之用、利发展"
+    ],
+    "negative": [
+     "天干合闭库则物被锁、层次受限"
+    ],
+    "realityChecks": [
+     "核对透干与库藏是否对应、被冲或被合"
+    ]
+   },
+   "advice": [
+    "先确认透干即库中之物，再据其冲合判开库或闭库"
+   ],
+   "prohibitions": [
+    "不把天干闭库直接断为一生贫贱定论",
+    "不以宾位普通之象贬低当事人"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "41",
+     "section": "第五章 墓库·四 天干开库/六 天干闭库",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-tomb-storage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_dayun_liunian_kaibi",
+   "title": "大运冲开库、流年与大运合闭库：岁运引动墓库的应期（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "timing",
+    "wealth",
+    "career",
+    "self"
+   ],
+   "scopes": [
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 75,
+   "gender": "all",
+   "queryKeywords": [
+    "大运冲开库",
+    "流年闭库",
+    "大运合闭库",
+    "岁运开库应期",
+    "子运合丑闭库"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "辰",
+     "戌",
+     "丑",
+     "未"
+    ],
+    "scopes": [
+     "luck",
+     "year"
+    ],
+    "featuresAny": [
+     "墓库"
+    ]
+   },
+   "requires": [
+    "大运冲开库：命局有库、财（或用）虚而无形，大运来冲开该库（如丙辰运两戌冲开辰库），则相关运（如财运）大好，为得用应期",
+    "大运或流年合闭库：如子运合丑闭了丑库，库中透干之物（辛金）被关在库中失去生克之权，牵连所生之神失助",
+    "岁运闭库时，原本潜藏之物或藏干显露而生变，须结合当年干支定应期",
+    "岁运开合库是墓库类断法的主要应期抓手：先看命局库虚实，再看岁运是冲开还是合闭"
+   ],
+   "weakeningConditions": [
+    "同一岁运若既冲又被合解则效果相抵",
+    "库中所动之物为忌神时开库未必吉"
+   ],
+   "imagery": {
+    "core": [
+     "岁运之钥：开库得用或闭库失用的时间开关"
+    ],
+    "positive": [
+     "大运冲开命局虚库则对应运程转好"
+    ],
+    "negative": [
+     "岁运合闭库则库中之力被锁、相关领域受抑"
+    ],
+    "realityChecks": [
+     "核对开库/闭库之岁运与实际顺逆的对应年份"
+    ]
+   },
+   "advice": [
+    "以岁运开合库定应期，先判命局库之虚实与功忌"
+   ],
+   "prohibitions": [
+    "不把闭库之年直接断为亲人重大凶事",
+    "涉丧亲、重病等结局仅作关怀与检查提示，按合规口径表达"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "42",
+     "section": "第五章 墓库·五 大运冲开库/七 大运和流年闭库",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-tomb-storage",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  }
+ ]
+}

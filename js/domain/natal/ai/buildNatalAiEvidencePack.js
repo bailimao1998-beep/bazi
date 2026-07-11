@@ -216,6 +216,17 @@ export function buildNatalAiEvidencePack({
         featureVector,
       ),
 
+    /*
+     * 确定性关系摘要：原局全部干支关系的紧凑清单（类型:成员@柱位）。
+     * 规则匹配的关系词（六合/半合/暗合/自合/刑/冲/穿/破/伏吟等）以此为词源，
+     * 保证匹配底文瘦身后关系类规则仍可达。
+     */
+    relationsDigest:
+      (Array.isArray(chart?.relations) ? chart.relations : []).map(
+        (relation) =>
+          `${relation.type}:${(relation.members ?? []).join("")}@${(relation.pillars ?? []).join("")}`,
+      ),
+
     dayMasterSummary:
       buildDayMasterSummary(
         featureVector,

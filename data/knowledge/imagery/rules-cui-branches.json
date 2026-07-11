@@ -1,0 +1,665 @@
+{
+ "version": "cui-branches-v1",
+ "module": "cui-branches",
+ "rules": [
+  {
+   "id": "cuib_wuhe_disturb_and_hua",
+   "title": "五合搅局星与合化成立条件（崔氏）",
+   "category": "relation",
+   "domains": [
+    "general",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "五合",
+    "合化",
+    "搅局"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "天干五合"
+    ]
+   },
+   "requires": [
+    "五合搅局星：甲己合怕遇庚金；乙庚合怕再遇庚辛（争合夺合）；丙辛合怕遇羊刃；戊癸合怕遇甲木——原局大运流年出现搅局星，合的作用被干扰",
+    "合化必须以日主为主论；月干与时干相合，月支须为同一五行才算合化",
+    "日主与月干或时干合：月令为辰戌丑未方可论化，否则论合不论化",
+    "月令非同五行时，年日时地支成三合三会局亦可论化（如乙庚合而地支申酉戌）",
+    "年月相合须年支有根"
+   ],
+   "weakeningConditions": [
+    "搅局星被制被合去"
+   ],
+   "imagery": {
+    "core": [
+     "合是契约，化是履约，搅局星是撕合同的人"
+    ],
+    "positive": [
+     "合化成立之事得而且稳"
+    ],
+    "negative": [
+     "被搅之合多反复变卦"
+    ],
+    "realityChecks": [
+     "核对合作变卦年与搅局星到位年"
+    ]
+   },
+   "advice": [
+    "论五合先查搅局星与化的条件，再谈得失"
+   ],
+   "prohibitions": [
+    "不把未化之合写成已化"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "4",
+     "section": "基础·天干五合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-branches",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuib_kexiehao_micro",
+   "title": "克泄耗微调细则：支与支的真实生克",
+   "category": "relation",
+   "domains": [
+    "general"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "生克",
+    "泄",
+    "支见支"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "辰",
+     "申",
+     "酉",
+     "亥",
+     "午",
+     "未",
+     "丑",
+     "卯",
+     "巳"
+    ]
+   },
+   "requires": [
+    "辰土泄申金而生酉金；戌土生申金但旁有寅木则脆金；丑土生申金旁有寅木则生力变小；未土表面生申酉金，旁有午火则脆金",
+    "申亥见面论穿：申不生亥水（申生子水）；酉金生亥子水",
+    "午火不克酉金：酉为寒金反而晦火；巳丑之间见水则晦火，不见水按半合拱合论",
+    "卯丑之间：见火可生、不见火木难活；卯未半合木加力",
+    "辰巳、辰午：晦火，旁有水时只是表面相生",
+    "申卯：克中带暗合；酉卯：克中带冲；寅辰、寅丑（暗合亦克）、寅未（克且入墓）各按双重关系论"
+   ],
+   "weakeningConditions": [
+    "第三支改变局部环境（如水火的介入）"
+   ],
+   "imagery": {
+    "core": [
+     "支与支的生克不是表格，是带环境条件的化学反应"
+    ],
+    "positive": [
+     "算准微调后力量评估更接近实战"
+    ],
+    "negative": [
+     "按教科书生克硬套会错判旺衰"
+    ],
+    "realityChecks": [
+     "与旺衰引擎打分互相校核"
+    ]
+   },
+   "advice": [
+    "逐对核对邻支环境再定生克方向"
+   ],
+   "prohibitions": [
+    "不脱离旁支环境下生克结论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "6",
+     "section": "基础·克泄耗",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-branches",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuib_liuhe_zichou",
+   "title": "子丑合细则：闭库与缘薄方向",
+   "category": "relation",
+   "domains": [
+    "general",
+    "family",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 77,
+   "gender": "all",
+   "queryKeywords": [
+    "子丑合",
+    "闭库",
+    "金库"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "子",
+     "丑"
+    ]
+   },
+   "requires": [
+    "子丑合化湿土：固定了子水（子为印则印无用、为官则官被化），并闭了金库（丑中金拿不出）",
+    "库中什么被闭什么缘薄：金为印主与母亲缘分淡薄方向；金为财主与父缘薄或父母关系变动方向；金为官主婚缘晚；金为食伤主子女缘偏晚（六亲表述一律留余地）",
+    "原局有子丑且为我的体时：忌逢子年丑年（引动之年多不顺，谨慎行事）"
+   ],
+   "weakeningConditions": [
+    "未戌运刑冲开丑则库开",
+    "合被邻支破坏"
+   ],
+   "imagery": {
+    "core": [
+     "子丑合像给仓库上了锁，钥匙是刑冲开库之神"
+    ],
+    "positive": [
+     "开库之年被锁的缘分与资源释放"
+    ],
+    "negative": [
+     "闭库期相关六亲与钱财主题受抑"
+    ],
+    "realityChecks": [
+     "核对开库年份的现实变化"
+    ]
+   },
+   "advice": [
+    "先判断丑库中藏的是什么，再谈哪方面被锁"
+   ],
+   "prohibitions": [
+    "六亲缘薄禁用死亡断语（早亡类原文一律转译为缘分淡薄）"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "7",
+     "section": "基础·六合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-branches",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuib_liuhe_details",
+   "title": "六合逐对细则：寅亥卯戌午未辰酉巳申",
+   "category": "relation",
+   "domains": [
+    "general",
+    "wealth",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 79,
+   "gender": "all",
+   "queryKeywords": [
+    "六合",
+    "合化",
+    "合绊"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "六合"
+    ]
+   },
+   "requires": [
+    "寅亥合木：加强木力但伤寅中丙火——丙为食伤则收入通道受损，丙为七杀反主大机遇；丙为体不能被制",
+    "卯戌合火：天干透丙丁才论合化成功，不透只论合（卯为湿木反克戌土）；丁日主卯戌合火为禄主福；此合亦有过敏体质之象（健康仅作提示）",
+    "午未合土：午火弱化燥土、午火旺化尘土、见寅木变灰土；午未互相合绊谁也动不了——午被绊后见未年须谨慎",
+    "辰酉合金：闭水库、伤辰中乙木、固定辰中癸水（癸为财=得财、为官=得官）；乙木之根被此合断，翻天也无用；乙为禄被合者取财易破",
+    "巳申合水：克中带合，申中壬水使火克不动、力量均衡则合不住；禄与财相合而合不住者，得财方式受限",
+    "合的三态：合去（离开、失去）、合留（合而留下）、合绊（互相锁死）——先定形态再断吉凶"
+   ],
+   "weakeningConditions": [
+    "第三支冲开或引化",
+    "透干改变化的条件"
+   ],
+   "imagery": {
+    "core": [
+     "每一对六合都有自己的脾气，先认对脾气再断事"
+    ],
+    "positive": [
+     "合而得用者资源被固定在手里"
+    ],
+    "negative": [
+     "合绊之局两头都动弹不得"
+    ],
+    "realityChecks": [
+     "核对合中藏干所代表事项的实际得失"
+    ]
+   },
+   "advice": [
+    "六合分对处理，明确伤了谁、固定了谁、绊住了谁"
+   ],
+   "prohibitions": [
+    "穷命富命类断语转译为取财方式与承载力表述",
+    "六亲相关禁死亡断语"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "7-8",
+     "section": "基础·六合及作用",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-branches",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuib_liuchong_details",
+   "title": "六冲逐对细则与冲的三态",
+   "category": "relation",
+   "domains": [
+    "general",
+    "wealth",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 80,
+   "gender": "all",
+   "queryKeywords": [
+    "六冲",
+    "冲库",
+    "开库"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "冲"
+    ]
+   },
+   "requires": [
+    "冲的三态：力量相等为冲起；一强一弱为冲动；强冲弱为冲坏——先比力量再定性质",
+    "子午冲：子旺灭午中丁火散己土；午旺烤干子中癸水；用我的比劫冲财，冲开后午中之物归我",
+    "丑未冲：丑冲未能开未库（实为丑中金制未中乙木——乙为财官则得财官，乙为体则受伤）；未冲丑须未力量大，未在月令可直接冲开，在年日需午火帮扶；两个未不算帮",
+    "寅申冲效率最高：申为体寅为财，冲财得财，在月令冲为发财结构；寅见子水有生则可反冲申",
+    "辰戌冲：辰能开戌库、戌开不了辰库；寅木见戌土可助冲辰库（开官库财库为大得）",
+    "卯酉冲：冲亦克，卯旺（在月时或见亥水）反克酉；卯为财酉为禄者禄克财，辛苦得财但有财",
+    "巳亥冲：巳旺有卯木则巳中庚金克亥中甲木（甲为财得财、为体受伤）；亥旺有酉金则壬克丙、冲散巳中戊土"
+   ],
+   "weakeningConditions": [
+    "有合解冲",
+    "力量悬殊过大直接论坏"
+   ],
+   "imagery": {
+    "core": [
+     "冲是资源重新分配的动作，谁旺谁分得多"
+    ],
+    "positive": [
+     "冲开库藏之年财官释放"
+    ],
+    "negative": [
+     "体被冲坏之年人先受伤"
+    ],
+    "realityChecks": [
+     "核对开库年与现实进账变动"
+    ]
+   },
+   "advice": [
+    "答冲先比力量、认三态、找库门"
+   ],
+   "prohibitions": [
+    "车祸九死一生类断语禁用（转译为出行安全提示）"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "9-10",
+     "section": "基础·六冲及运用",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-branches",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuib_liuchuan_details",
+   "title": "六穿逐对细则：谁坏谁与得失面",
+   "category": "relation",
+   "domains": [
+    "general",
+    "health",
+    "family",
+    "spouse"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 81,
+   "gender": "all",
+   "queryKeywords": [
+    "六穿",
+    "相穿",
+    "六害"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "穿"
+    ]
+   },
+   "requires": [
+    "穿杀伤力大、两败俱伤，但穿也是一种得到方式：午穿丑得丑中之物（不完全得到）、子穿未得未中之物；未穿子则失去子",
+    "子未穿：水旺穿坏未中己土丁火（丁为印在月令主母亲方向辛苦、为官主工作波动）；土旺穿坏子中癸水；子未同为我的体时逢穿之年多操劳奔波",
+    "丑午穿：丑中癸水灭午中丁火；午旺烤干丑中癸水而辛金受制；力量悬殊时健康议题需重视（具体病名断语不入，转关怀提示）",
+    "卯辰穿：卯力大穿坏辰土但力有限；辰力大穿坏卯根（卯为官主婚姻与事业重大考验、为食神主收入通道受损）",
+    "寅巳穿：坏巳中戊土；火旺穿坏寅中甲木（口腔食道方向健康提示）；穿坏禄主当年财紧与身体消耗；穿坏比劫主朋友不力、四肢注意；穿坏坐下夫妻宫主感情不顺",
+    "酉戌穿：力量相当两伤；戌旁有卯木穿酉力小、旁有寅木穿酉出大事；火旺时寅不穿巳（木生火）；酉旺或三合三会时反穿戌",
+    "申亥穿：申旺穿坏亥中甲木（筋骨颈椎方向提示）；亥旺泄申中庚金（咽喉肠道方向提示）",
+    "月令被穿：感情聚少离多；月令财官被穿：婚姻重大考验候选"
+   ],
+   "weakeningConditions": [
+    "穿神被制",
+    "有通关之神",
+    "力量接近时以摩擦论不以坏论"
+   ],
+   "imagery": {
+    "core": [
+     "穿是拿刀子做交换：拿到东西的同时自己也见血"
+    ],
+    "positive": [
+     "穿而得用者以代价换资源"
+    ],
+    "negative": [
+     "体被穿坏之年健康与关系同损"
+    ],
+    "realityChecks": [
+     "核对穿引动年的健康与关系事件"
+    ]
+   },
+   "advice": [
+    "答穿必讲得失两面与力量对比"
+   ],
+   "prohibitions": [
+    "癌症等具体病名断语禁用（此类映射仅登记待研究）",
+    "婚不死既离类原文禁用"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "11-13",
+     "section": "基础·六穿及作用",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-branches",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuib_po_quick",
+   "title": "相破：快速发生的小伤",
+   "category": "relation",
+   "domains": [
+    "general",
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 68,
+   "gender": "all",
+   "queryKeywords": [
+    "相破",
+    "子卯破",
+    "卯午破"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "破"
+    ]
+   },
+   "requires": [
+    "破代表事情发生快速、幅度小于冲穿",
+    "子卯破：看子卯力量对比定受损方（健康仅作方向提示不给病名）",
+    "卯午破：午力大伤卯、卯力大伤午，按受损五行给身心提示"
+   ],
+   "weakeningConditions": [
+    "有合有生缓冲"
+   ],
+   "imagery": {
+    "core": [
+     "破是快刀小口子，好得快但常反复"
+    ],
+    "positive": [
+     "破的事件来去都快"
+    ],
+    "negative": [
+     "反复的小消耗积累成大疲惫"
+    ],
+    "realityChecks": [
+     "核对小事故小纠纷的爆发速度"
+    ]
+   },
+   "advice": [
+    "破只作快速小波动提示"
+   ],
+   "prohibitions": [
+    "不给具体病名"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "14",
+     "section": "基础·相破相穿",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-branches",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuib_hidden_power_roots",
+   "title": "藏干力量与寻根基（崔氏口径）",
+   "category": "methodology",
+   "domains": [
+    "self",
+    "general"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 80,
+   "gender": "all",
+   "queryKeywords": [
+    "藏干",
+    "根基",
+    "余气"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "藏干",
+     "根基",
+     "通根"
+    ]
+   },
+   "requires": [
+    "藏干力量比例：本气50%、中气30%、余气20%；四正长生位（寅巳申亥）皆藏戊土",
+    "根与基区分：甲乙木根是寅卯、基是辰未；丙丁火在巳午戌未；庚辛金先找丑戌再辰未（未不生庚辛金，未上未旁有水方可作印）；壬癸水在亥子丑辰",
+    "戊己土先找戌未、再辰丑、后午巳；丑旁有火也算根基",
+    "辰旁有火是印、辰旁有水不是印（环境改变属性）",
+    "此为崔氏口径，与杨氏根基表并行，冲突处以现实校验取舍"
+   ],
+   "weakeningConditions": [
+    "根支被冲穿刑合"
+   ],
+   "imagery": {
+    "core": [
+     "根是站的地，基是躺的床，两样都要看环境"
+    ],
+    "positive": [
+     "根基环境判对，透干成色才算得准"
+    ],
+    "negative": [
+     "忽略旁支环境会把假根当真根"
+    ],
+    "realityChecks": [
+     "与旺衰引擎结果互校"
+    ]
+   },
+   "advice": [
+    "寻根基必看旁支的火水环境"
+   ],
+   "prohibitions": [
+    "不以余气充强根"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "15-16",
+     "section": "基础·地支藏干与寻根基",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-branches",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuib_twelve_stage_luck",
+   "title": "十二长生分运：四旺四恶与平淡",
+   "category": "methodology",
+   "domains": [
+    "general",
+    "self"
+   ],
+   "scopes": [
+    "luck"
+   ],
+   "ruleLevel": "C",
+   "certainty": "tendency",
+   "priority": 65,
+   "gender": "all",
+   "queryKeywords": [
+    "长生",
+    "帝旺",
+    "运势好坏"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "长生",
+     "帝旺",
+     "临官"
+    ]
+   },
+   "requires": [
+    "四旺运：长生、冠带、临官、帝旺；四恶运：沐浴（败）、死、墓、绝；平淡运：衰、病、胎、养",
+    "此分类只作大运底色参考，吉凶仍以做工与引动定"
+   ],
+   "weakeningConditions": [
+    "做工层判断与此冲突时以做工为准"
+   ],
+   "imagery": {
+    "core": [
+     "长生十二宫是运的天气预报，不是判决"
+    ],
+    "positive": [
+     "旺地之运借势省力"
+    ],
+    "negative": [
+     "恶地之运收敛蓄力"
+    ],
+    "realityChecks": [
+     "核对大运体感与分类"
+    ]
+   },
+   "advice": [
+    "只作背景色使用"
+   ],
+   "prohibitions": [
+    "不以此单独断吉凶"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "5",
+     "section": "基础·十二长生",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-branches",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  }
+ ]
+}

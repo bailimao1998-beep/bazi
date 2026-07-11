@@ -46,7 +46,8 @@ test("Prompt携带规则库并启用规则优先平衡模式", () => {
 
   const payload = JSON.parse(result.user);
   assert.equal(payload.dataMode, "hybrid_facts_plus_selected_imagery_plus_rule_kb");
-  assert.equal(payload.reasoningMode, "rule_guided_balanced");
+  // 口径变更（对婚姻断命的优化）：推理模式由平衡改为果断
+  assert.equal(payload.reasoningMode, "rule_guided_decisive");
   assert.equal(payload.imageryRulePack.ruleConstraint.mode, "rule_guided");
   assert.match(result.system, /规则优先/);
   assert.doesNotMatch(result.system, /必须附加一段仅供程序校验/);

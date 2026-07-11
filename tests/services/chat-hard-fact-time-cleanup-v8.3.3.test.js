@@ -112,7 +112,7 @@ test("显示清洗会把写反的丁克癸改成癸水克制丁火", () => {
   );
 });
 
-test("没有流月数据时删除无依据月份，保留真实交运月份", () => {
+test("月份表述放行（口径变更），真实交运月份保留", () => {
   const prompt = standardPrompt({
     luckTimelineForTargetYear: {
       isTransitionYear: true,
@@ -152,17 +152,15 @@ test("没有流月数据时删除无依据月份，保留真实交运月份", ()
     prompt,
   });
 
-  assert.equal(
+  assert.ok(
     cleaned.includes(
       "四月机会增加",
     ),
-    false,
   );
-  assert.equal(
+  assert.ok(
     cleaned.includes(
       "辰月和四月",
     ),
-    false,
   );
   assert.ok(
     cleaned.includes(

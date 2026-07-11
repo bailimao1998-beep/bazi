@@ -1,0 +1,1202 @@
+{
+ "version": "cui-advanced-conditions-v1",
+ "module": "cui-advanced-conditions",
+ "rules": [
+  {
+   "id": "cja_original_real_fake",
+   "title": "应期真假铁律：原局有的是真的、没有的是假的（崔氏精进班）",
+   "category": "timing",
+   "domains": [
+    "career",
+    "general"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 84,
+   "gender": "all",
+   "queryKeywords": [
+    "应期",
+    "提升",
+    "答应落空",
+    "什么时候提升",
+    "调动"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "应期",
+     "提升",
+     "变动",
+     "合官",
+     "合财"
+    ]
+   },
+   "requires": [
+    "原局中有的字岁运再来是真应期（如原局用申金，申金来必提升必动）；来的是相似而非原局之字（如用申来酉）则是假象——领导答应的事宣布时落空，属许而不兑",
+    "合到官的年份是提升，合到财的年份是调动，提升与调动是两码事；合到财也主集体荣誉",
+    "金制木应期口诀：逢庚寅、甲申、辛卯、乙酉，金来制木之年必有提升变动（原局有金制木做工者）",
+    "断应期先核对来的字是否原局所有、所用之字，字对则铁口，字似而非则按假象口径提示"
+   ],
+   "weakeningConditions": [
+    "原局之字被岁运合走冲坏时真应期也打折"
+   ],
+   "imagery": {
+    "core": [
+     "命里备过案的字来了才作数，没备案的都是过客"
+    ],
+    "positive": [
+     "原局之字到位则事一锤定音"
+    ],
+    "negative": [
+     "相似之字来最会骗人，许诺满天飞落地一场空"
+    ],
+    "realityChecks": [
+     "核对历年提升调动与原局用字之年"
+    ]
+   },
+   "advice": [
+    "答应期先列原局用字清单，再对照岁运给真假两档"
+   ],
+   "prohibitions": [
+    "不对非原局之字的年份作确定性吉断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "47,49,63",
+     "section": "第三章事业篇·原局真假与合官合财",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-advanced-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cja_shishang_as_wealth_detail",
+   "title": "食伤当财看格细则：制之得财与制之有灾之辨（崔氏精进班）",
+   "category": "pattern",
+   "domains": [
+    "career",
+    "wealth",
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 80,
+   "gender": "all",
+   "queryKeywords": [
+    "食伤当财",
+    "夺食",
+    "食神当财看"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "食神|伤官"
+    ],
+    "featuresAny": [
+     "制",
+     "合",
+     "夺"
+    ]
+   },
+   "requires": [
+    "食伤当财看格：食伤在年月、家里没有任何根与关系时，可夺可制——制之得财；所得之财是国家的则吃皇粮，是个人的则自己当老板",
+    "被制的食伤若与我沾边（贴近日主或从我家出），制之反而有灾且心中难受；灾按五行给安全提示方向：金主交通安全、土主高处安全、水火主烫烧防范、木主意外防范（均为提醒关注，不作凶断）",
+    "月上、年上与我有情之食神不能夺：夺了此生总觉亏欠他人，发财后先贴补兄弟姐妹",
+    "此格是皇粮补充组合（年上食伤与家里无关而被我制）的展开：先分食伤归属，再定得财还是有灾"
+   ],
+   "weakeningConditions": [
+    "食伤有强根有护时制之不动",
+    "财星解救则灾减"
+   ],
+   "imagery": {
+    "core": [
+     "同一个制食伤，隔着归属线一边是钱一边是坑"
+    ],
+    "positive": [
+     "制外来食伤者以事功得财"
+    ],
+    "negative": [
+     "制自家产出管道者伤身伤心"
+    ],
+    "realityChecks": [
+     "核对得财年与安全事件年的分野"
+    ]
+   },
+   "advice": [
+    "先定食伤归属再答；灾提示只给五行安全方向"
+   ],
+   "prohibitions": [
+    "死亡伤残断语禁用，一律转安全关注提示"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "48-50,91",
+     "section": "食伤当财看+月年食神不可夺",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-advanced-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cja_xiexiu_blocked",
+   "title": "泄秀被制＝遭受不公平待遇（崔氏精进班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "不公平",
+    "被骗",
+    "人生低谷",
+    "泄秀"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "食神|伤官"
+    ],
+    "featuresAny": [
+     "泄秀",
+     "制",
+     "旺"
+    ]
+   },
+   "requires": [
+    "身旺体旺喜泄秀之局，泄秀之字被制被穿之年＝遭受不公平待遇：本可拿到的拿不到、本属于你的看得见摸不着、被强加不平等条约",
+    "被制的泄秀之字不是我的＝一段经历（被忽悠被坑、人生低谷但非灾）；是我的＝当年有实灾",
+    "泄秀之字极弱（如满盘金水只辰中一点乙木）＝常年委屈憋屈、成就难显之象",
+    "身旺喜食伤泄秀而食伤被制被穿者，减肥瘦身类目标屡试难成（泄不出去之象）",
+    "凡靠某五行生存（靠木泄、靠金润）则该字不可受伤，受伤之年即人生波澜转折"
+   ],
+   "weakeningConditions": [
+    "泄秀之字得岁运生扶补根则化解",
+    "另有通关之神"
+   ],
+   "imagery": {
+    "core": [
+     "满身力气找不到出口，出口还被人堵住"
+    ],
+    "positive": [
+     "泄秀通畅之年才华变现"
+    ],
+    "negative": [
+     "出口被堵之年干得多得的少"
+    ],
+    "realityChecks": [
+     "核对被骗受屈年份与泄秀之字受制年"
+    ]
+   },
+   "advice": [
+    "此象年份提示避开重大合约与投资，降低预期防坑"
+   ],
+   "prohibitions": [
+    "不作绝望性人生定论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "50,99,104-105",
+     "section": "泄秀被制与不公平待遇",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-advanced-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cja_share_count",
+   "title": "寻根基定份额：一个字代表几个人与国家个人归属（崔氏精进班）",
+   "category": "methodology",
+   "domains": [
+    "wealth",
+    "career",
+    "general"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 82,
+   "gender": "all",
+   "queryKeywords": [
+    "合伙",
+    "份额",
+    "股份",
+    "几个人",
+    "归属"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "合",
+     "根",
+     "透",
+     "库"
+    ]
+   },
+   "requires": [
+    "计人数：一个天干代表几个人＝它的根数加宫位数（年月各占一份、日时各占一份；如庚金坐下一根家里一根＝两个人）；做功之字是几个人，合伙就是几个人、分成就按份额分",
+    "定归属三条：年月为国家（公家/平台），日时为个人；我家里的东西跑到外面去仍是个人的；国家的东西跑到我家来仍算国家的（如公配之物可随时收回）",
+    "第三条铁则：一个字在家在外都没根没气、没人要＝归国家管（无主之物归公）",
+    "官从我家跑出去生了印＝成国家的：印有国家份则吃皇粮、印无国家份则不吃",
+    "泄秀之字为两人＝有铁杆伙伴共同发展、五五分成；印为三人之印＝房产证或权益写三人、事须三人说了算",
+    "用途：断合伙人数、股份分成、房产归属、贵人来源，先数人头再分你我"
+   ],
+   "weakeningConditions": [
+    "根被冲合坏时人数与份额随之减少"
+   ],
+   "imagery": {
+    "core": [
+     "每个字后面站着几个人、站在公家还是我家，账要先算清"
+    ],
+    "positive": [
+     "份额清则合伙分成有据"
+    ],
+    "negative": [
+     "数错人头就断错合伙与官非"
+    ],
+    "realityChecks": [
+     "核对合伙人数与股权比例"
+    ]
+   },
+   "advice": [
+    "涉及合伙股份问题先跑此清单再给结论"
+   ],
+   "prohibitions": [
+    "不作具体投资指令"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "99-101",
+     "section": "寻根基定份额",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-advanced-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cja_fertility_wood_metal",
+   "title": "生育能力看木与金，不看食伤（崔氏精进班）",
+   "category": "kinship",
+   "domains": [
+    "children",
+    "health"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "生孩子",
+    "生育",
+    "怀孕",
+    "备孕",
+    "子女缘"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "木",
+     "金",
+     "太旺",
+     "太弱",
+     "制"
+    ]
+   },
+   "requires": [
+    "看生育第一看木：木主生发（开花结果），木旺则生机足；木不旺则生育能力偏弱之提示，与食伤无关",
+    "第二看金：原局靠金润局者金不可受伤；金被制太过则生育方向须重点检查（转生殖健康检查方向）",
+    "木太寒之局：女命提示妇科方向检查（宫寒、通而不畅一类方向），或需辅助生育手段；均须建议正规医疗检查确认",
+    "原则：靠木生存保护好木、靠金生存保护好金，所靠之字受制即生育议题信号",
+    "火土过旺而金弱受制之局同为生育关注结构，给方向提示不下结论"
+   ],
+   "weakeningConditions": [
+    "岁运补金补木调候到位则改善",
+    "现代医疗手段可解"
+   ],
+   "imagery": {
+    "core": [
+     "木是生机、金是滋润，两样齐了花才结果"
+    ],
+    "positive": [
+     "木旺金安者子女缘顺"
+    ],
+    "negative": [
+     "木寒金伤者备孕路上多一道检查"
+    ],
+    "realityChecks": [
+     "核对备孕经历与检查结论"
+    ]
+   },
+   "advice": [
+    "只给检查方向与调理建议，务必附建议正规医疗检查"
+   ],
+   "prohibitions": [
+    "不作不能生育的绝对断言",
+    "不给医疗诊断与用药建议"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "97",
+     "section": "如何看生孩子",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-advanced-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cja_disaster_body_damage",
+   "title": "灾看体受损总纲：印枭食伤比劫谁坏应谁（崔氏精进班）",
+   "category": "structure",
+   "domains": [
+    "health",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "有什么灾",
+    "身体",
+    "健康",
+    "体受损"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "穿",
+     "冲",
+     "刑",
+     "制",
+     "坏"
+    ]
+   },
+   "requires": [
+    "总纲：灾就是看体（印枭、食伤、比劫、禄）有没有受损，体被坏即灾之所在；财官看事业婚姻能否过关，灾不在财官在体",
+    "印枭被制被穿被坏＝思维学业名誉方向受挫（思想依托被动摇），程度按受损深浅定",
+    "食伤被坏＝表达与技术受阻：轻则说话没重点、技术不过关，重则表达认知发展议题；男性另提示生殖健康检查方向（坏重坏浅定深浅）",
+    "比肩比劫被坏＝手足肢体健康与安全议题（比劫为手脚），提示防磕碰防劳损；亦有身体受限而心智聪慧之象",
+    "断灾流程：先找体中受损之字，再按其十神定方向、按受损轻重定程度，一律作健康与安全关注提示"
+   ],
+   "weakeningConditions": [
+    "受损之体有生扶解救则轻",
+    "岁运解合解冲则缓"
+   ],
+   "imagery": {
+    "core": [
+     "体是身家性命的四根柱子，哪根被凿哪里出事"
+    ],
+    "positive": [
+     "体全无伤者禁得起折腾"
+    ],
+    "negative": [
+     "体伤之年硬扛易出状况"
+    ],
+    "realityChecks": [
+     "核对健康事件与受损之体对应"
+    ]
+   },
+   "advice": [
+    "给方向与程度提示，重者附建议正规医疗检查"
+   ],
+   "prohibitions": [
+    "伤残类定性断语禁用",
+    "隐私敏感取向类断语禁用"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "98",
+     "section": "灾看体受损",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-advanced-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cja_false_promise_chuan",
+   "title": "穿＝假象：答应的不能兑现就是穿（崔氏精进班）",
+   "category": "transit",
+   "domains": [
+    "career",
+    "wealth",
+    "general"
+   ],
+   "scopes": [
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 79,
+   "gender": "all",
+   "queryKeywords": [
+    "答应",
+    "落空",
+    "跳票",
+    "合同",
+    "承诺"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "穿"
+    ],
+    "featuresAny": [
+     "官",
+     "杀",
+     "财"
+    ]
+   },
+   "requires": [
+    "官杀被穿的流年＝假象年：领导拍板的调动提升最后名单没你、签好的合同转给别人、说好的报酬年底缩水——对方当时说的是真话，但变数极高兑现不了",
+    "定义口诀：就是答应的、不能兑现的，就是一种穿；承诺与兑现不成正比即穿象",
+    "逢穿官杀之年得到的财不完整、得到的官也不完整——必须会给你，但给的与答应的打折",
+    "用法：此象年份提示把口头承诺落成书面、预留兑现打折的余地，不宜押上全部预期"
+   ],
+   "weakeningConditions": [
+    "穿被合解、被通关之神化解则兑现改善"
+   ],
+   "imagery": {
+    "core": [
+     "穿是支票与到账之间那道裂缝"
+    ],
+    "positive": [
+     "识破假象则不押错宝"
+    ],
+    "negative": [
+     "信了满口答应就空欢喜一场"
+    ],
+    "realityChecks": [
+     "核对承诺落空年与穿官杀之年"
+    ]
+   },
+   "advice": [
+    "答此类问题给出兑现打折的具体防范动作"
+   ],
+   "prohibitions": [
+    "不指认具体人失信，不挑动对立"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "118-119",
+     "section": "假象与穿",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-advanced-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cja_relation_duration",
+   "title": "缘分年限口诀：字存续几年缘分就几年（崔氏精进班）",
+   "category": "timing",
+   "domains": [
+    "relationship",
+    "spouse",
+    "career",
+    "general"
+   ],
+   "scopes": [
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 80,
+   "gender": "all",
+   "queryKeywords": [
+    "能在一起多久",
+    "缘分多久",
+    "领导",
+    "贵人",
+    "分手时间"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "合",
+     "桃花",
+     "贵人",
+     "官",
+     "财"
+    ]
+   },
+   "requires": [
+    "总口诀：某字所主之人（领导、伴侣、桃花、贵人、合作方）与我缘分几年＝该字在大运流年里存续几年；字走人走，缘尽有数",
+    "算法：从该字出现之年起逐年查流年干支，连续见该五行之年皆在缘内，至流年不再见该字之年即离开（如巳午之火2013-2018连见、2019己亥火尽＝火所主之人跟你七年）",
+    "领导帮扶年限同理：戊土大运来帮五年，流年合出帮两年；大运走后接续之运与前运有合者，余荫尚存但只遮掩小事",
+    "贵人定义：原局中与我不认识（原局没有）反而起好作用之字＝贵人；其所在大运存续期即贵人期，运过贵人离场",
+    "合作缘分：约定合作几年成不成，先查大运里有没有那几年的字，没有则缘分到不了那么久",
+    "此口诀配合确定性时间图谱使用：逐年干支必须查表，禁止心算"
+   ],
+   "weakeningConditions": [
+    "该字被岁运合走冲坏则缘分提前终止"
+   ],
+   "imagery": {
+    "core": [
+     "每段关系都自带保质期，写在字的存续里"
+    ],
+    "positive": [
+     "知年限则聚散都有准备"
+    ],
+    "negative": [
+     "字尽强留，留人留不住心"
+    ],
+    "realityChecks": [
+     "核对关键人物离开年份与字尽之年"
+    ]
+   },
+   "advice": [
+    "答在一起多久类问题按此口诀逐年查表列出"
+   ],
+   "prohibitions": [
+    "不催促分手离婚，只给缘分节律"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "107,116-118",
+     "section": "贵人与缘分年限",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-advanced-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cja_movement_types",
+   "title": "提升、变动、变化三态与花钱办事窗口（崔氏精进班）",
+   "category": "career",
+   "domains": [
+    "career"
+   ],
+   "scopes": [
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 79,
+   "gender": "all",
+   "queryKeywords": [
+    "升职",
+    "调动",
+    "换工作",
+    "花钱办事",
+    "继承"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正官",
+     "七杀",
+     "正财",
+     "偏财",
+     "正印",
+     "偏印"
+    ],
+    "featuresAny": [
+     "合",
+     "变动",
+     "提升"
+    ]
+   },
+   "requires": [
+    "三态区分：提升＝层级上移（科员到科长）；变动＝工种不变部门调整；变化＝工种改换（出纳变会计）；答职场问题先分清问的是哪一态",
+    "谁引动定哪一态：官来＝大环境变动（单位形势非个人所能左右）；印动＝个人想调整想换岗；财生官、官生印链条动＝真提升窗口",
+    "财来生官之提升＝要花钱托关系才动得了（钱不到位事不成）；命有此象直言需破费办事，钱数不论大小都算",
+    "财在原局年月本有＝继承世袭方向（顶职、接班、家里安排的位置）；原局无财则全靠自己等官印引动",
+    "官印相生局遇伤官制官之岁运＝工作变动（单位解体改革离开）；伤官与官之间隔财者，财出现之年花钱摆平风波",
+    "官生印而财印同现有距离（如年支与时支遥隔）＝财破印忽略不计，不坏皇粮格"
+   ],
+   "weakeningConditions": [
+    "体弱担不住时窗口来了也接不住"
+   ],
+   "imagery": {
+    "core": [
+     "升官是爬楼梯，调动是换房间，变化是换职业"
+    ],
+    "positive": [
+     "分清三态则窗口用得准"
+    ],
+    "negative": [
+     "把调动当提升白欢喜"
+    ],
+    "realityChecks": [
+     "核对历次岗位变化的性质与引动之字"
+    ]
+   },
+   "advice": [
+    "答职场变动先定三态再给年份与配套动作"
+   ],
+   "prohibitions": [
+    "不鼓动行贿，花钱办事仅指正当疏通成本提示"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "60-63,116",
+     "section": "化官生印条件+变动区分",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-advanced-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cja_parents_yearmonth",
+   "title": "看父母：年月财官定父、同柱定母、再生父母（崔氏精进班）",
+   "category": "kinship",
+   "domains": [
+    "parents",
+    "family"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 77,
+   "gender": "all",
+   "queryKeywords": [
+    "父母",
+    "爸爸",
+    "妈妈",
+    "父母缘"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "年柱",
+     "月柱",
+     "财",
+     "官",
+     "杀"
+    ]
+   },
+   "requires": [
+    "崔氏看父母第一点看年月的财官：月令上、年上的七杀或财，那个字就代表父亲；与父亲同柱之字为母亲——不拘印为母财为父的通行口径（谁养大你谁是父母）",
+    "再生父母：体特别弱时，制财官的那个字（不论落在何柱）代表父母（再造之恩者）",
+    "代表父母之字生存环境恶劣（如金在火土旺地无生扶）＝父母缘分淡薄、健康须早关注（关怀口径），一先一后各有其期",
+    "再生父母之字受伤之年：一者父母缘分磨损议题，二者我当年有负累（财官反制、拉亏空）；两象并提",
+    "父母之字弱而无根＝祖业难留、出身平实，白手起家论",
+    "此为崔氏口径，与杨氏宫位看父母法并行，以sourceRefs区分"
+   ],
+   "weakeningConditions": [
+    "父母之字有生扶通关则缘厚",
+    "岁运补根则改善"
+   ],
+   "imagery": {
+    "core": [
+     "年月是父母的座位，字的处境就是父母的处境"
+    ],
+    "positive": [
+     "父母之字得地者祖荫可依"
+    ],
+    "negative": [
+     "字处绝地者早年自立"
+    ],
+    "realityChecks": [
+     "核对父母健康状况与家境"
+    ]
+   },
+   "advice": [
+    "涉父母健康一律作关怀提醒，建议多陪伴早体检"
+   ],
+   "prohibitions": [
+    "去世时间预测禁用（寿命铁律）",
+    "克父克母字眼禁用"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "95-96",
+     "section": "看父母与再生父母",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-advanced-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cja_dushengzi",
+   "title": "独生子女结构四式（崔氏精进班）",
+   "category": "kinship",
+   "domains": [
+    "siblings",
+    "family"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "tendency",
+   "priority": 70,
+   "gender": "all",
+   "queryKeywords": [
+    "独生子",
+    "兄弟姐妹",
+    "几个兄弟"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "月令",
+     "比肩",
+     "水大",
+     "火旺"
+    ]
+   },
+   "requires": [
+    "式一：月令上有官、一柱子、我身弱＝独生子女候选",
+    "式二：我自弱而月令有比肩坐于官上＝名义兄弟二人实居一人之象（独生子女候选）",
+    "式三：水大木漂＝独生子女候选",
+    "式四：火旺金浊＝独生子女候选",
+    "断兄弟姐妹数须结合出生年代计划生育背景校准，此四式作倾向参考",
+    "补充（精进班六式版，扩展原四式）·独生子女候选条件：式一八字专旺；式二八字专弱；式三身弱或无根无气且月令有官杀；式四月令官杀一柱（或劫坐官杀之上）且身弱（身旺不见得）；式五三合或三会官杀局；式六五行不平衡（水大木漂、木大木漂等）",
+    "补充·成局折根之象：三合三会官杀局化尽日主之根、辰酉合折断库根者，比劫难立＝独生子女候选（须结合出生年代计划生育背景校准）"
+   ],
+   "weakeningConditions": [
+    "比劫有根有气分立者兄弟数增"
+   ],
+   "imagery": {
+    "core": [
+     "比劫是同根之枝，水泡火焚都留不住第二枝"
+    ],
+    "positive": [
+     "独枝者家庭资源集中"
+    ],
+    "negative": [
+     "同辈助力偏少，凡事多靠自己"
+    ],
+    "realityChecks": [
+     "核对实际兄弟姐妹数"
+    ]
+   },
+   "advice": [
+    "兄弟数只作倾向参考，报数前先问年代背景"
+   ],
+   "prohibitions": [
+    "不作绝对人数断言"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "66",
+     "section": "复习独生子的命",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "158-161",
+     "section": "独生子命例实战·独生子的看法（印刷158-161）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-advanced-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cjag_lost_item_recovery",
+   "title": "失物能否找回与招贼应期（崔氏精进班）",
+   "category": "timing",
+   "domains": [
+    "wealth",
+    "general"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "C",
+   "certainty": "tendency",
+   "priority": 68,
+   "gender": "all",
+   "queryKeywords": [
+    "东西丢了",
+    "失物",
+    "能不能找回",
+    "招贼",
+    "被偷",
+    "丢东西"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正财",
+     "偏财"
+    ],
+    "relationsAny": [
+     "合",
+     "冲"
+    ],
+    "featuresAny": [
+     "劫财",
+     "拱"
+    ]
+   },
+   "requires": [
+    "失物能否找回，先判财的归属：财百分百属我（非我莫属）＝报警或其他方式指定能找回；财不是我的（外来/别人的财放到我家）＝找不回，破了就是人家的",
+    "命中招贼象：家里的财被暗合/暗夺（如面上一星制走、暗中另一同象为暗贼）＝有被偷经历；金性之财引动多丢车、银行卡、金银首饰等硬通货类物件",
+    "招贼应期：财星被劫/被拱合引动之年（如寅戌拱火合家财、庚寅年引动等）为丢物窗口；同象多者可招多次",
+    "此为倾向性推断，仅作提示，实际以报案与找回结果为准"
+   ],
+   "weakeningConditions": [
+    "财得护、归属清晰属我者失而复得概率高",
+    "财早已定属外来者不作找回论"
+   ],
+   "imagery": {
+    "core": [
+     "财是不是你的，决定东西回不回得来"
+    ],
+    "positive": [
+     "属我之财终归我，丢了也能寻回"
+    ],
+    "negative": [
+     "外来之财放家里成隐患，被取走难追"
+    ]
+   },
+   "advice": [
+    "丢物先问物件是否本属命主，再给找回倾向；提示妥善保管贵重硬通货、留存凭证",
+    "被盗涉案一律建议正常报警走法律程序"
+   ],
+   "prohibitions": [
+    "不承诺必定找回",
+    "不指认具体窃贼身份"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "154-155",
+     "section": "第七章 四大格局·劫财见财（印刷154-155）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-advanced-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cjag_zuoxia_shishen_sideline",
+   "title": "座下食神好兼副业（崔氏精进班）",
+   "category": "personality",
+   "domains": [
+    "career",
+    "self"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "tendency",
+   "priority": 66,
+   "gender": "all",
+   "queryKeywords": [
+    "座下食神",
+    "副业",
+    "兼职",
+    "两份事业",
+    "闲不住"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "食神"
+    ],
+    "featuresAny": [
+     "日支",
+     "座下"
+    ]
+   },
+   "requires": [
+    "原局座下（日支）藏或坐食神者，倾向于在本职之外自己另做一份小业务，即便上班也会谈自己的事、兼一份副业",
+    "此类人喜欢一脚踩两只船、忙叨叨的状态，一会儿干这个一会儿干那个",
+    "作性情与经营倾向参考，须结合命局整体成就结构与实际职业校准"
+   ],
+   "weakeningConditions": [
+    "食神被枭夺或被合去者副业倾向减弱",
+    "身弱无力承载者难落地为实业"
+   ],
+   "imagery": {
+    "core": [
+     "座下食神是闲不住的一只脚，总想再踩一条船"
+    ],
+    "positive": [
+     "多线经营、点子多、不甘只吃一份饭"
+    ],
+    "negative": [
+     "精力分散、易两头顾此失彼"
+    ],
+    "realityChecks": [
+     "核对是否确有副业/兼职或多线经营意愿"
+    ]
+   },
+   "advice": [
+    "可提示其发挥多线经营特长，同时提醒聚焦主业避免分散"
+   ],
+   "prohibitions": [
+    "不作必然创业断言"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "163",
+     "section": "第七章 独生子命例实战·案例8展开（印刷163）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-advanced-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cjap_chuan_hidden_work",
+   "title": "穿＝非正常手段·暗中做功：库穿对手主意图不外露（崔氏精进班）",
+   "category": "structure",
+   "domains": [
+    "career",
+    "general",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 70,
+   "gender": "all",
+   "queryKeywords": [
+    "穿是什么意思",
+    "戌穿酉",
+    "暗中做功",
+    "非正常手段",
+    "穿代表"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "穿"
+    ],
+    "featuresAny": [
+     "库穿",
+     "穿做功",
+     "戌穿酉",
+     "火库穿"
+    ]
+   },
+   "requires": [
+    "穿在做功语境中取象为非正常手段、暗中运作、绕开明面规则去达成目的，区别于正制正克的明面手段",
+    "当命主自身之库（如戌火库＝保存/收藏/权利中心）去穿对手/宾位之字时，主命主意图深藏、不轻易外露，做事讲究隐蔽与渗透",
+    "穿把力量渗入对手/敌人内部＝暗线、卧底、情报、内部安插的取象；穿之字落年时泛指任何时候任何地方、覆盖面广",
+    "断穿先分清是谁穿谁：己方之库穿对手＝主动隐蔽制敌；对手穿己方＝己方暗处受损、被人钻空",
+    "此为象法层，须与作用关系（合冲刑）合参，不单以穿字定吉凶"
+   ],
+   "weakeningConditions": [
+    "穿逢合解或库被冲开时，隐蔽做功之象减弱、意图转为公开",
+    "穿坏主位得位之星或坐下宫位时，转为健康/关系损耗提示，不再作做功利面解（健康向以 rules-cui-branches 穿细则为准）"
+   ],
+   "imagery": {
+    "core": [
+     "非正常手段",
+     "暗中运作",
+     "渗透内部",
+     "意图不外露"
+    ],
+    "positive": [
+     "善用隐蔽/迂回手段达成目标、信息与人脉布局深",
+     "适合情报、风控、内审、稽查、幕后统筹类角色"
+    ],
+    "negative": [
+     "行事偏隐蔽、易被看作城府深；被对手穿则暗处受损防不胜防"
+    ],
+    "realityChecks": [
+     "核对命主是否从事需隐蔽性/渗透性的工作或以迂回方式办事",
+     "核对是己方穿人还是被人穿，定利弊方向"
+    ]
+   },
+   "advice": [
+    "把穿解读为做事方式偏隐蔽迂回，可用于风控、情报、稽查、幕后协调类定位",
+    "被人穿的一方提示防范信息外泄与被钻空子，正面沟通留痕"
+   ],
+   "prohibitions": [
+    "不得据穿字直接输出违法犯罪、间谍等指控性或猎奇结论（历史案例仅作教学，不对用户下此断）",
+    "不使用横死、自杀、自残、夭折、丧命、必死等红线词"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "227-228",
+     "section": "事业案例·间谍/特工命（印刷219-220）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-advanced-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cjap_sihuo_chameleon",
+   "title": "巳火变色龙：巳合酉丑忽明忽暗、一会为友一会为敌（崔氏精进班）",
+   "category": "stem_branch",
+   "domains": [
+    "self",
+    "relationship",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "C",
+   "certainty": "tendency",
+   "priority": 66,
+   "gender": "all",
+   "queryKeywords": [
+    "巳火变色龙",
+    "巳合酉",
+    "巳酉丑",
+    "巳一会火一会金",
+    "忽明忽暗"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "巳"
+    ],
+    "relationsAny": [
+     "合",
+     "半合",
+     "三合"
+    ],
+    "featuresAny": [
+     "巳合酉",
+     "巳酉丑",
+     "巳中丙戊庚",
+     "变色龙"
+    ]
+   },
+   "requires": [
+    "巳为火之临官又是火的长生前站，且藏丙戊庚；当巳与酉、丑走到一起（巳酉丑合金局、巳合酉金）时，巳可由火转向从金，出现火与金两性并存",
+    "此象名曰变色龙：巳一会是火一会是金、忽明忽暗、一会为友一会为敌——用于形容命主态度、立场、想法随环境说变就变",
+    "落在个性与德行上：主此人应变力强、灵活善变，但也易被感知为立场不定、晴雨难测",
+    "落在关系上：与合巳之字的亲疏可随利益、场合翻转，宜核对现实中的合作/感情稳定度",
+    "断时须看巳最终从火还是从金（视全局金水火土之势与是否见水晦火而定），从而定其偏向哪一面"
+   ],
+   "weakeningConditions": [
+    "命局火势强旺、巳有丙丁午戌相帮而不见金水引化时，巳守火性，变色象减弱",
+    "无酉丑引巳、巳独立成象时不作变色龙论"
+   ],
+   "imagery": {
+    "core": [
+     "忽明忽暗",
+     "灵活善变",
+     "亦友亦敌",
+     "随势转向"
+    ],
+    "positive": [
+     "应变灵活、能因势而动、擅长在不同阵营间周旋"
+    ],
+    "negative": [
+     "立场想法易变、给人晴雨不定之感、关系稳定度需留心"
+    ],
+    "realityChecks": [
+     "核对命主是否处事灵活多变、态度随场合调整",
+     "核对与合巳对象的关系是否随利益起伏"
+    ]
+   },
+   "advice": [
+    "把变色龙解为应变力强的中性特质，提示在需要稳定承诺处主动明确立场",
+    "关系上提醒双方就期望达成清晰共识，减少因态度多变引起的误会"
+   ],
+   "prohibitions": [
+    "不得据此对命主人品下贬损定论（如反复无常、不可信之类污名）",
+    "不使用横死、自杀、自残、夭折、丧命、必死等红线词"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "227-228",
+     "section": "事业案例·间谍/特工命（印刷219-220，注明巳火变色龙）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-advanced-conditions",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  }
+ ]
+}

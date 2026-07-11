@@ -1,197 +1,446 @@
 {
-  "version": "imagery-sources-v2",
-  "sources": [
+ "version": "imagery-sources-v2",
+ "sources": [
+  {
+   "id": "cui_blind_notes_5000",
+   "title": "催老师催文举崔老师盲派八字笔记（5000元）",
+   "school": [
+    "盲派",
+    "崔文举体系"
+   ],
+   "fileName": "催老师催文举崔老师盲派八字笔记（5000元）.pdf",
+   "type": "course_notes",
+   "pageCount": 297,
+   "ingestionStatus": "core_text_chapters_structured",
+   "verifiedRanges": [
+    "1-277"
+   ],
+   "excludedRanges": [
     {
-      "id": "cui_blind_notes_5000",
-      "title": "催老师催文举崔老师盲派八字笔记（5000元）",
-      "school": [
-        "盲派",
-        "崔文举体系"
-      ],
-      "fileName": "催老师催文举崔老师盲派八字笔记（5000元）.pdf",
-      "type": "course_notes",
-      "pageCount": 297,
-      "ingestionStatus": "core_text_chapters_structured",
-      "verifiedRanges": [
-        "1-277"
-      ],
-      "excludedRanges": [
-        {
-          "pages": "278-297",
-          "reason": "高风险灾病、牢狱、寿命及案例性极强内容不进入自动推理"
-        }
-      ],
-      "ingestedSections": [
-        "干支基础与关系",
-        "十神类象与配置",
-        "体用宾主与来源",
-        "做工与制化结构",
-        "婚姻与应期边界",
-        "大运流年",
-        "五行地支与职业像法"
-      ],
-      "notes": "文本层可用；规则均为条件化转述，未复制长段原文。"
-    },
-    {
-      "id": "yang_advanced_blind_notes",
-      "title": "杨清娟盲派体系八字《盲派八字高级班笔记》",
-      "school": [
-        "盲派",
-        "杨清娟体系"
-      ],
-      "fileName": "杨清娟盲派体系八字《盲派八字高级班笔记》364页.pdf",
-      "type": "advanced_course_notes",
-      "pageCount": 366,
-      "ingestionStatus": "selected_pages_and_outline_structured",
-      "verifiedRanges": [
-        "18-25"
-      ],
-      "outlineVerifiedRanges": [
-        "6-9"
-      ],
-      "ingestedSections": [
-        "十神类象选页",
-        "地支作用关系选页",
-        "墓库、宾主、制用、预测用语目录框架"
-      ],
-      "notes": "扫描资料仅已核读页面进入正式规则；目录只用于模块设计，不作为具体断语依据。"
-    },
-    {
-      "id": "cui_five_elements",
-      "title": "崔文举 盲派八字（五行篇）W",
-      "school": [
-        "盲派",
-        "崔文举体系"
-      ],
-      "fileName": "崔文举 盲派八字（五行篇）W.pdf",
-      "type": "scanned_course_notes",
-      "pageCount": 165,
-      "ingestionStatus": "outline_and_sampled_pages_pending_full_review",
-      "outlineVerifiedRanges": [
-        "5-13"
-      ],
-      "ingestedSections": [
-        "五行、十天干、十二地支、六合、相穿、六冲、三合、三会、暗合、自合、墓库、三刑、半合章节框架"
-      ],
-      "notes": "本版只用已核对目录和样页支持模块框架；未核读正文不进入正式具体断语。"
-    },
-    {
-      "id": "cui_advanced_2025",
-      "title": "崔老师八字精进班320页2025年",
-      "school": [
-        "盲派",
-        "崔文举体系"
-      ],
-      "fileName": "崔老师八字精进班320页2025年.pdf",
-      "type": "scanned_course_notes",
-      "pageCount": 328,
-      "ingestionStatus": "outline_and_sampled_pages_pending_full_review",
-      "outlineVerifiedRanges": [
-        "5-13"
-      ],
-      "ingestedSections": [
-        "事业、官命、格局、婚姻应期、离婚、桃花、父母兄弟子女、案例章节框架"
-      ],
-      "notes": "本版只使用已核对目录作为覆盖清单；未核读案例和具体口诀不进入正式规则。"
-    },
-    {
-      "id": "system_synthesis",
-      "title": "命理数据工程约束与多源归纳",
-      "school": [
-        "system"
-      ],
-      "type": "internal_methodology",
-      "ingestionStatus": "active",
-      "ingestedSections": [
-        "证据分层",
-        "基础公式校验",
-        "安全边界",
-        "规则去重与冲突仲裁",
-        "模块化召回"
-      ],
-      "notes": "用于把课程经验转成可审计、可条件化、低风险的规则。"
-    },
-    {
-      "id": "yang_qingjuan_basic_ebook",
-      "title": "清娟命理（杨清娟盲派命理基础电子书，易山编著）",
-      "school": [
-        "盲派",
-        "杨清娟体系"
-      ],
-      "fileName": "杨清娟命理基础电子书261页.pdf",
-      "type": "course_notes",
-      "pageCount": 260,
-      "ingestionStatus": "selected_chapters_structured",
-      "verifiedRanges": [
-        "111-135",
-        "13-16",
-        "139-153",
-        "158-188",
-        "195-209",
-        "21-32",
-        "215-216",
-        "217-224",
-        "41-46",
-        "48-55",
-        "56-59",
-        "63-65",
-        "71-72",
-        "81",
-        "82",
-        "85-111"
-      ],
-      "excludedRanges": [
-        {
-          "pages": "153(解决方法部分)",
-          "reason": "民俗仪式类内容（替身等）不进入自动推理，只保留结构口径"
-        },
-        {
-          "pages": "189-194",
-          "reason": "伤病灾具体断法高风险，不入自动推理，仅登记待研究"
-        },
-        {
-          "pages": "229-233",
-          "reason": "有灾违法命例高风险，不入自动推理"
-        },
-        {
-          "pages": "112(调理部分)",
-          "reason": "吉祥物调候民俗内容不入自动推理"
-        },
-        {
-          "pages": "154-158",
-          "reason": "算年卦章节为躲星接神类民俗仪式内容，按项目边界不入自动推理"
-        }
-      ],
-      "ingestedSections": [
-        "三合三会与生地墓地半合",
-        "人生三宝与羊刃华盖",
-        "六亲学历官命职业情感",
-        "六合产生的物质现象",
-        "十二地支类象与形态",
-        "十天干根基",
-        "十天干类象",
-        "十神之间的关系",
-        "十神的含义(杨氏口径)",
-        "十神细解系列",
-        "十神虚实真假",
-        "反局悖格",
-        "四中神四隅神四魁罡四青龙玄学宗教星",
-        "地支暗合与天干自合",
-        "官统财财统官与开财库",
-        "宫位距离",
-        "家居物品取象",
-        "家里家外",
-        "层次格局与身体承载",
-        "干头禄刃与人生三宝",
-        "搅局星与三合干扰星",
-        "相破含义",
-        "相穿十神落点",
-        "看命方法与三者关系",
-        "算命的基础",
-        "观动静寻根基",
-        "财富级别"
-      ],
-      "notes": "扫描版逐页人工读取；规则均为条件化转述，未复制长段原文。允许与既有规则同名不同解读，以 sourceRefs 区分口径。"
+     "pages": "278-297",
+     "reason": "高风险灾病、牢狱、寿命及案例性极强内容不进入自动推理"
     }
-  ]
+   ],
+   "ingestedSections": [
+    "干支基础与关系",
+    "十神类象与配置",
+    "体用宾主与来源",
+    "做工与制化结构",
+    "婚姻与应期边界",
+    "大运流年",
+    "五行地支与职业像法"
+   ],
+   "notes": "文本层可用；规则均为条件化转述，未复制长段原文。"
+  },
+  {
+   "id": "yang_advanced_blind_notes",
+   "title": "杨清娟盲派体系八字《盲派八字高级班笔记》",
+   "school": [
+    "盲派",
+    "杨清娟体系"
+   ],
+   "fileName": "杨清娟盲派体系八字《盲派八字高级班笔记》364页.pdf",
+   "type": "advanced_course_notes",
+   "pageCount": 366,
+   "ingestionStatus": "selected_pages_and_outline_structured",
+   "verifiedRanges": [
+    "18-25"
+   ],
+   "outlineVerifiedRanges": [
+    "6-9"
+   ],
+   "ingestedSections": [
+    "十神类象选页",
+    "地支作用关系选页",
+    "墓库、宾主、制用、预测用语目录框架"
+   ],
+   "notes": "扫描资料仅已核读页面进入正式规则；目录只用于模块设计，不作为具体断语依据。"
+  },
+  {
+   "id": "cui_five_elements",
+   "title": "崔文举 盲派八字（五行篇）W",
+   "school": [
+    "盲派",
+    "崔文举体系"
+   ],
+   "fileName": "崔文举 盲派八字（五行篇）W.pdf",
+   "type": "scanned_course_notes",
+   "pageCount": 165,
+   "ingestionStatus": "full_ocr_reviewed_public_rules_structured_with_exclusions",
+   "outlineVerifiedRanges": [
+    "5-13"
+   ],
+   "coveredRanges": [
+    {
+     "pages": "7-15",
+     "chapter": "五行虚实、婚恋年龄差候选、行业取象、事件形态"
+    },
+    {
+     "pages": "16-35",
+     "chapter": "天干地支表里、天干生克冲合与五合成败"
+    },
+    {
+     "pages": "36-63",
+     "chapter": "地支相生相克与六合方法论"
+    },
+    {
+     "pages": "113-123,149-151",
+     "chapter": "三合三会、暗合自合、半合方法论"
+    }
+   ],
+   "pendingRanges": [
+    {
+     "pages": "64-112",
+     "chapter": "相穿与六冲案例",
+     "reason": "含伤病、六亲重大变故和具体应期案例，本轮只提取公开方法论，案例留回测或受限流程"
+    },
+    {
+     "pages": "124-148",
+     "chapter": "禄神、墓库、三刑案例",
+     "reason": "已有墓库模块覆盖通用方法；具体财富层级、六亲与伤病案例不直接公开入库"
+    },
+    {
+     "pages": "152-165",
+     "chapter": "相破、魁罡、禄神、阳刃、干头禄",
+     "reason": "OCR噪声较高且含寿元、伤灾、违法指控类素材，待受限包或回测流程处理"
+    }
+   ],
+   "excludedRanges": [
+    {
+     "pages": "16-26(具体病位细则),64-112(伤病细则),139-148(六亲重大变故),158-165(寿元/违法指控细则)",
+     "reason": "按项目安全边界，不进入公开规则库；仅保留健康检查方向、合规风险复核或回测素材"
+    }
+   ],
+   "ingestedSections": [
+    "五行虚实与行业取象",
+    "婚恋年龄差候选",
+    "冲穿合克事件形态",
+    "天干地支表里复核",
+    "天干五合成败条件",
+    "地支作用力量方向",
+    "三合三会、暗合自合与半合框架"
+   ],
+   "notes": "2026-07-10 已用本地OCR核读全书并写入 docs/cui-five-elements-full-ocr-notes.md；公开规则只取可复核方法论，高风险案例不进入用户侧规则。"
+  },
+  {
+   "id": "cui_advanced_2025",
+   "title": "崔老师八字精进班320页2025年",
+   "school": [
+    "盲派",
+    "崔文举体系"
+   ],
+   "fileName": "崔老师八字精进班320页2025年.pdf",
+   "type": "scanned_course_notes",
+   "pageCount": 328,
+   "ingestionStatus": "batch_01_ocr_reviewed_public_methodology_pending_remaining_batches",
+   "outlineVerifiedRanges": [
+    "5-13",
+    "7-26"
+   ],
+   "ingestedSections": [
+    "事业、官命、格局、婚姻应期、离婚、桃花、父母兄弟子女、案例章节框架",
+    "第一章事业篇 p7-26（职业路径、官印链、五行行业、格局层次）"
+   ],
+   "notes": "目录已核对；2026-07-10 完成第1批 p7-26 OCR 核读并补入既有崔系规则来源链。笔记见 docs/cui-advanced-2025-p07-26-notes.md；敏感案例不进入公开规则。"
+  },
+  {
+   "id": "system_synthesis",
+   "title": "命理数据工程约束与多源归纳",
+   "school": [
+    "system"
+   ],
+   "type": "internal_methodology",
+   "ingestionStatus": "active",
+   "ingestedSections": [
+    "证据分层",
+    "基础公式校验",
+    "安全边界",
+    "规则去重与冲突仲裁",
+    "模块化召回"
+   ],
+   "notes": "用于把课程经验转成可审计、可条件化、低风险的规则。"
+  },
+  {
+   "id": "yang_qingjuan_basic_ebook",
+   "title": "清娟命理（杨清娟盲派命理基础电子书，易山编著）",
+   "school": [
+    "盲派",
+    "杨清娟体系"
+   ],
+   "fileName": "杨清娟命理基础电子书261页.pdf",
+   "type": "course_notes",
+   "pageCount": 260,
+   "ingestionStatus": "selected_chapters_structured",
+   "verifiedRanges": [
+    "111-135",
+    "13-16",
+    "139-153",
+    "158-188",
+    "195-209",
+    "21-32",
+    "215-216",
+    "217-224",
+    "41-46",
+    "48-55",
+    "56-59",
+    "63-65",
+    "71-72",
+    "81",
+    "82",
+    "85-111"
+   ],
+   "excludedRanges": [
+    {
+     "pages": "153(解决方法部分)",
+     "reason": "民俗仪式类内容（替身等）不进入自动推理，只保留结构口径"
+    },
+    {
+     "pages": "189-194",
+     "reason": "伤病灾具体断法高风险，不入自动推理，仅登记待研究"
+    },
+    {
+     "pages": "229-233",
+     "reason": "有灾违法命例高风险，不入自动推理"
+    },
+    {
+     "pages": "112(调理部分)",
+     "reason": "吉祥物调候民俗内容不入自动推理"
+    },
+    {
+     "pages": "154-158",
+     "reason": "算年卦章节为躲星接神类民俗仪式内容，按项目边界不入自动推理"
+    }
+   ],
+   "ingestedSections": [
+    "三合三会与生地墓地半合",
+    "人生三宝与羊刃华盖",
+    "六亲学历官命职业情感",
+    "六合产生的物质现象",
+    "十二地支类象与形态",
+    "十天干根基",
+    "十天干类象",
+    "十神之间的关系",
+    "十神的含义(杨氏口径)",
+    "十神细解系列",
+    "十神虚实真假",
+    "反局悖格",
+    "四中神四隅神四魁罡四青龙玄学宗教星",
+    "地支暗合与天干自合",
+    "官统财财统官与开财库",
+    "宫位距离",
+    "家居物品取象",
+    "家里家外",
+    "层次格局与身体承载",
+    "干头禄刃与人生三宝",
+    "搅局星与三合干扰星",
+    "相破含义",
+    "相穿十神落点",
+    "看命方法与三者关系",
+    "算命的基础",
+    "观动静寻根基",
+    "财富级别"
+   ],
+   "notes": "扫描版逐页人工读取；规则均为条件化转述，未复制长段原文。允许与既有规则同名不同解读，以 sourceRefs 区分口径。",
+   "lineage": "盲派（杨清娟体系）",
+   "lineageNote": "与 yang_advanced_notes_364 同一老师；模块前缀 qingjuan-* 与 yang-advanced-* 均属杨氏，查重按同人处理"
+  },
+  {
+   "id": "cui_wenju_notes",
+   "title": "崔文举盲派八字笔记（癸卯年梳理版，297页文字版）",
+   "type": "course_notes",
+   "lineage": "盲派（崔文举一脉）",
+   "ingestionStatus": "fully_structured_except_examples",
+   "coveredRanges": [
+    {
+     "pages": "3-41(部分)",
+     "chapter": "第一章基础"
+    },
+    {
+     "pages": "42-61",
+     "chapter": "第二章论十神（官杀/印/财/食伤/劫财/禄/刃/性格）"
+    },
+    {
+     "pages": "63-76(部分)",
+     "chapter": "第三章如何看八字"
+    },
+    {
+     "pages": "77-186(核心)",
+     "chapter": "第四章做工：四大局/官印相生/老板发财/承载不足/当兵；牢狱篇转译入受限包"
+    },
+    {
+     "pages": "187-225",
+     "chapter": "第五章婚姻（全章）"
+    },
+    {
+     "pages": "226-235",
+     "chapter": "第六章流年大运"
+    },
+    {
+     "pages": "251-260",
+     "chapter": "第七章像法·五行像法"
+    },
+    {
+     "pages": "278-285(转译)",
+     "chapter": "第八章灾的看法→受限包（病位映射/极端失衡）"
+    },
+    {
+     "pages": "261-277",
+     "chapter": "第七章像法·十神像法/地支像法/职业取像"
+    }
+   ],
+   "pendingRanges": [
+    {
+     "pages": "116-160(例子层)",
+     "chapter": "做工例子精读（框架已入库，例子留作回测）"
+    },
+    {
+     "pages": "236-250",
+     "chapter": "大运流年例子（回测素材）"
+    }
+   ],
+   "excludedRanges": [
+    {
+     "pages": "286",
+     "reason": "看寿命章节按项目红线排除"
+    },
+    {
+     "pages": "185-186",
+     "reason": "同性恋双胞胎章节涉隐私敏感与不可验证断言，不入自动推理"
+    },
+    {
+     "pages": "288-297",
+     "reason": "外病章为童子命口诀/替身/招魂咒/催桃花等民俗仪式内容，按项目边界整章不入自动推理"
+    }
+   ],
+   "notes": "文字版可直接提取；与杨清娟口径并行登记，同名规则不同解读以sourceRefs区分。",
+   "lineageNote": "与 cui_advanced_2025_full、cui_five_elements_full 同一老师；模块前缀 cui-* 均属崔氏"
+  },
+  {
+   "id": "yang_advanced_notes_364",
+   "title": "杨清娟盲派八字高级班笔记364页（扫描版）",
+   "type": "course_notes",
+   "lineage": "盲派（杨清娟体系）",
+   "ingestionStatus": "methodology_ch1_8_ingested",
+   "notes": "已核读并入库第一至八章方法论（PDF9-17/21-89/印刷1-81）：制用总纲/五结构/墓用/复合/坐下官杀制/正反制/顺倒拉/内外党相制均已入库；官场史/风水/水晶整章排除，官运案例留回测，牢狱走受限包。",
+   "coveredRanges": [
+    {
+     "pages": "PDF21-25 / 印刷13-17",
+     "chapter": "第二章 十神类象（正偏财/比劫/食伤/六亲取用）+第三章开篇"
+    },
+    {
+     "pages": "PDF25-33 / 印刷17-25(部分)",
+     "chapter": "第三章 地支作用关系（合冲/未戌脆金/破/穿/寅巳刑/晦/暗合）"
+    },
+    {
+     "pages": "PDF25-33 / 印刷24-33",
+     "chapter": "第四章 地支六合的能量与效益（六合总纲+六组能量+案例）"
+    },
+    {
+     "pages": "PDF34-42 / 印刷34-42",
+     "chapter": "第五章 墓库的高级运用（四库五行归属/入墓半合/冲开库/天干开闭库/岁运开闭库）"
+    },
+    {
+     "pages": "PDF9-17 / 印刷1-9",
+     "chapter": "第一章 干支组合和配置（甲子/生克合/禄刃带帽/通根连体/虚实/干支类象）"
+    },
+    {
+     "pages": "PDF51 / 印刷43",
+     "chapter": "第五章·八 墓库藏干的认定（藏干比重）"
+    },
+    {
+     "pages": "PDF52-57 / 印刷44-49",
+     "chapter": "第六章 宾主理论及宫位（宾主/体用/宫位六维·宫位大于十神）"
+    },
+    {
+     "pages": "PDF58-62 / 印刷50-54",
+     "chapter": "第七章 八字制用的表现形式（制用/绳子牛/内外党/制用·化用·生泄用·合用结构）"
+    },
+    {
+     "pages": "PDF63-89 / 印刷55-81",
+     "chapter": "第七章余（墓用结构/复合结构/坐下官杀必须作为制/制用结构详解五类型）+第八章 预测用语（功神绳牛/内外党相制/正制反制/顺拉倒拉）"
+    },
+    "印刷245-269 丢职处分牢狱章→受限包mr_yga_*4条（转写笔记notes-yga-245-269.md，死刑命例整段排除）"
+   ],
+   "pendingRanges": [
+    {
+     "pages": "PDF21-89 各章案例命例",
+     "chapter": "官运/婚变/牢狱等具体命例结局留作回测，不入规则"
+    }
+   ],
+   "excludedRanges": [
+    {
+     "pages": "各案例中死亡/病名/牢狱结局",
+     "reason": "寿命死亡不预测、病名与牢狱按项目红线转译；具体案例结局留回测不入自动推理"
+    },
+    {
+     "pages": "印刷82-117 官场体制史、印刷270+ 风水、印刷275+ 水晶",
+     "reason": "与断命无关章节，按项目边界整章排除"
+    },
+    {
+     "pages": "印刷122-244 官运案例、印刷245-269 丢职处分牢狱",
+     "reason": "官运案例留回测；丢职牢狱走受限包，均不入开放规则库"
+    }
+   ]
+  },
+  {
+   "id": "cui_advanced_2025_full",
+   "title": "崔老师八字精进班320页2025年（扫描版）",
+   "type": "course_notes",
+   "lineage": "盲派（崔文举一脉）",
+   "ingestionStatus": "batch_02_huangliang_conditions_ingested_pending_remaining_chapters",
+   "coveredRanges": [
+    "7-22",
+    "26（事业方法论部分）",
+    "119-123 第六章 皇粮命组合及条件（官命11组合/食制杀三条件/制印得权/印禄相随）",
+    "122-124 第六章 发财命四种与富贵贫贱定位（红线转译承载不足）",
+    "47-66 事业条件与应期（cja_*新模块+cuiw/cuim合并补强）",
+    "87-126 理法像法体用（p119-126此前已录，其余入cja_*；p90-98案例留回测）",
+    "127-166 四大格局（劫财见财细则→合并cuiw/cuim/受限+新cjag_*2条；皇粮续讲→合并cuia）",
+    "167-206 官运职务案例章（页码偏移，实非婚姻篇；案例留回测，婚姻象法已被cui-marriage覆盖+1合并）",
+    "227-246 事业财富古代案例（穿暗做功/巳火变色龙2条新增，其余留回测）",
+    "67-86 制用结构+预测用语（与杨高级班同底本，仅补sourceRefs无新增）",
+    "247-266 混编：p247-251杨氏有灾违法章（mr_legal已覆盖）+过三关父母关（受限2条mr_cja_*）"
+   ],
+   "excludedRanges": [
+    {
+     "pages": "23-25",
+     "reason": "具体伤灾、亲缘重大变故与责任归属案例，按项目边界不入库"
+    },
+    {
+     "pages": "26（婚姻个案部分）",
+     "reason": "与本批事业主题无关的个案应期细节，留后续主题复核"
+    },
+    {
+     "pages": "27-118 各章事业案例、第八章婚姻案例、第九章过三关(父母应灾/伤灾)",
+     "reason": "案例结局与伤灾/亲缘变故留回测或走受限包，方法论条件已单独提炼"
+    }
+   ],
+   "notes": "2026-07-10 完成第1批 p7-26 OCR 核读；第2批录入第六章皇粮命组合及条件（印刷119-123→规则 cuia_*，见 rules-cui-huangliang-conditions.json）。官非/贫贱语言按红线转译。后续可续录第五章象法流程与第七章格局条件。",
+   "pendingRanges": []
+  },
+  {
+   "id": "cui_five_elements_full",
+   "title": "崔文举盲派八字五行篇165页（扫描版）",
+   "type": "course_notes",
+   "lineage": "盲派（崔文举一脉）",
+   "ingestionStatus": "full_ocr_reviewed_public_rules_structured_with_exclusions",
+   "coveredRanges": [
+    "7-15",
+    "16-35(方法论部分)",
+    "36-63(方法论部分)",
+    "113-123",
+    "149-151",
+    "64-112 实为制用做功尾段+预测用语章（cwec并入ghbu_*；官场体制史p90-112整段排除；案例留回测）",
+    "124-165 实为官运案例章（方法论通则→cwer_*6条+受限mr_cwe_*；官阶对照与案例留回测/排除）"
+   ],
+   "pendingRanges": [],
+   "notes": "2026-07-10 已完成本地OCR核读；新增 rules-cui-five-elements-full.json，笔记见 docs/cui-five-elements-full-ocr-notes.md。",
+   "excludedRanges": [
+    {
+     "pages": "书页82-104官场体制史+官阶对照表",
+     "reason": "与断命无关章节整段排除；涉暗杀段落连受限包亦不收"
+    }
+   ]
+  }
+ ]
 }

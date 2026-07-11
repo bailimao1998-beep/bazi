@@ -10,15 +10,15 @@
     },
     {
       "sourceId": "cui_five_elements",
-      "pages": "14-165",
-      "status": "needs_review",
-      "reason": "扫描正文尚未逐页人工核读；仅目录和样页已核对。"
+      "pages": "64-112,124-148,152-165",
+      "status": "restricted_or_regression_material",
+      "reason": "2026-07-10 已OCR核读；公开规则已提取方法论，具体伤病、六亲重大变故、寿元、违法指控和案例细节仅留回测或受限包流程。"
     },
     {
       "sourceId": "cui_advanced_2025",
-      "pages": "14-328",
+      "pages": "27-328",
       "status": "needs_review",
-      "reason": "扫描正文尚未逐页人工核读；案例断语需拆分条件后才能成为规则。"
+      "reason": "第1批 p7-26 已完成 OCR 核读；剩余正文尚待按20页批次核读，案例材料需拆分条件后才能成为规则。"
     },
     {
       "sourceId": "cui_blind_notes_5000",

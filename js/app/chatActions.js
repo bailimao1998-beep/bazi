@@ -60,6 +60,11 @@ export function createChatActions({
       return;
     }
 
+    // 防重闸门：上一个问题还在生成时不接受新请求
+    if (store.chatState?.loading) {
+      return;
+    }
+
     if (!canUseAi()) {
       store.chatState = {
         ...store.chatState,

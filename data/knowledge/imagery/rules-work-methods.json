@@ -71,6 +71,12 @@
      "pdfPage": "50-72",
      "section": "制用、化用、生泄用、合用、墓用目录框架",
      "verificationStatus": "outline_verified"
+    },
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "78-79",
+     "section": "第八章·四 正制与反制",
+     "verificationStatus": "confirmed"
     }
    ],
    "module": "work-methods",
@@ -149,6 +155,18 @@
      "pdfPage": "50-72",
      "section": "制用、化用、生泄用、合用、墓用目录框架",
      "verificationStatus": "outline_verified"
+    },
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "78-79",
+     "section": "第八章·四 正制与反制",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "80-81",
+     "section": "第八章·五 顺拉与倒拉",
+     "verificationStatus": "confirmed"
     }
    ],
    "module": "work-methods",
@@ -228,6 +246,12 @@
      "pdfPage": "50-72",
      "section": "制用、化用、生泄用、合用、墓用目录框架",
      "verificationStatus": "outline_verified"
+    },
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "80-81",
+     "section": "第八章·五 顺拉与倒拉",
+     "verificationStatus": "confirmed"
     }
    ],
    "module": "work-methods",
@@ -997,6 +1021,12 @@
      "pdfPage": "50-72",
      "section": "制用、化用、生泄用、合用、墓用目录框架",
      "verificationStatus": "outline_verified"
+    },
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "59,63,72",
+     "section": "第七章·七/九 通根连体必须作为制",
+     "verificationStatus": "confirmed"
     }
    ],
    "module": "work-methods",

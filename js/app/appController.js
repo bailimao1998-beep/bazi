@@ -149,7 +149,6 @@ export function createAppController({ roots, initialInput }) {
         monthImageReport,
         monthImageReports,
       };
-      store.yearAiGenerationId += 1;
       resetGeneratedStates(store);
       renderBaseOnly();
       if (roots.status) roots.status.textContent = "基础排盘已完成。";
@@ -173,14 +172,12 @@ export function createAppController({ roots, initialInput }) {
     renderFortuneTransitPanel(roots.fortuneTransitPanel, {
       state: store.state,
       luckAiState: store.luckAiState,
-      yearAiState: store.yearAiState,
       monthAiState: store.monthAiState,
       onSelectLuck:
         selectTargetLuck,
       onSelectYear: selectTargetYear,
       onSelectMonth: selectTargetMonth,
       onGenerateLuckAi: aiActions.generateLuckAiNarrative,
-      onGenerateYearAi: aiActions.generateYearAiNarrative,
       onGenerateMonthAi: aiActions.generateMonthAiNarrative,
     });
     renderStageAnalysisPanel(roots.luckStageAnalysis, {
@@ -196,10 +193,6 @@ export function createAppController({ roots, initialInput }) {
       title: "流年分析",
       description: "围绕当前选中的流年展开取象与 AI 分析。",
       stage: "year",
-      aiState: store.yearAiState,
-      aiTitle: "AI 流年分析",
-      aiButton: "生成流年 AI 分析",
-      onGenerateAi: aiActions.generateYearAiNarrative,
     });
     renderStageAnalysisPanel(roots.monthStageAnalysis, {
       title: "流月分析",
@@ -287,14 +280,12 @@ export function createAppController({ roots, initialInput }) {
     renderFortuneTransitPanel(roots.fortuneTransitPanel, {
       state: store.state,
       luckAiState: store.luckAiState,
-      yearAiState: store.yearAiState,
       monthAiState: store.monthAiState,
       onSelectLuck:
         selectTargetLuck,
       onSelectYear: selectTargetYear,
       onSelectMonth: selectTargetMonth,
       onGenerateLuckAi: aiActions.generateLuckAiNarrative,
-      onGenerateYearAi: aiActions.generateYearAiNarrative,
       onGenerateMonthAi: aiActions.generateMonthAiNarrative,
     });
     renderStageAnalysisPanel(roots.luckStageAnalysis, {
@@ -319,10 +310,6 @@ export function createAppController({ roots, initialInput }) {
       selector: buildYearStageSelector(store.state),
       evidenceContext: buildStageEvidenceContext(),
       masterHits: buildMasterStageHits("year"),
-      aiState: store.yearAiState,
-      aiTitle: "AI 流年分析",
-      aiButton: "生成流年 AI 分析",
-      onGenerateAi: aiActions.generateYearAiNarrative,
       onSelectStageValue: selectTargetYearFromSelector,
     });
     renderStageAnalysisPanel(roots.monthStageAnalysis, {
@@ -529,12 +516,6 @@ export function createAppController({ roots, initialInput }) {
         `已切换至 ${nextInput.targetYear} 年第 ${nextInput.selectedMonth} 流月。`;
     }
 
-    // 切换年份/大运后自动串起大运→流年预解读，无需先手动生成大运AI报告。
-    if (resetScope !== "month") {
-      aiActions.maybeGenerateTransitPreInterpret({
-        luckChanged: resetScope === "all",
-      });
-    }
   }
 
   function renderTransitOnly() {
@@ -546,8 +527,7 @@ export function createAppController({ roots, initialInput }) {
       {
         state: store.state,
         luckAiState: store.luckAiState,
-        yearAiState: store.yearAiState,
-        monthAiState: store.monthAiState,
+          monthAiState: store.monthAiState,
 
         onSelectLuck: selectTargetLuck,
         onSelectYear: selectTargetYear,
@@ -555,9 +535,6 @@ export function createAppController({ roots, initialInput }) {
 
         onGenerateLuckAi:
           aiActions.generateLuckAiNarrative,
-
-        onGenerateYearAi:
-          aiActions.generateYearAiNarrative,
 
         onGenerateMonthAi:
           aiActions.generateMonthAiNarrative,
@@ -603,13 +580,6 @@ export function createAppController({ roots, initialInput }) {
 
         evidenceContext: buildStageEvidenceContext(),
         masterHits: buildMasterStageHits("year"),
-
-        aiState: store.yearAiState,
-        aiTitle: "AI 流年分析",
-        aiButton: "生成流年 AI 分析",
-
-        onGenerateAi:
-          aiActions.generateYearAiNarrative,
 
         onSelectStageValue:
           selectTargetYearFromSelector,
@@ -658,17 +628,8 @@ export function createAppController({ roots, initialInput }) {
       error: "",
     });
 
-    store.yearAiGenerationId += 1;
-
     if (scope === "all") {
       store.luckAiState = emptyState();
-    }
-
-    if (
-      scope === "all" ||
-      scope === "year"
-    ) {
-      store.yearAiState = emptyState();
     }
 
     store.monthAiState = emptyState();

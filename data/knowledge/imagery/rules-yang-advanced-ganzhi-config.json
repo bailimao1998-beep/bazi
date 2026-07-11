@@ -1,0 +1,674 @@
+{
+ "version": "yang-advanced-ganzhi-config-v1",
+ "module": "yang-advanced-ganzhi-config",
+ "rules": [
+  {
+   "id": "yga_tiandi_he_zihe",
+   "title": "天地相合与自合的成立条件（杨高级班）",
+   "category": "stem_branch",
+   "domains": [
+    "general",
+    "self",
+    "relationship"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "天地合",
+    "自合",
+    "天地相合",
+    "壬戌自合",
+    "丙戌自合"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "天地合",
+     "自合"
+    ]
+   },
+   "requires": [
+    "天地相合的干支：丁亥、戊子、己亥、辛巳、壬午、癸巳、甲午——干支阴阳与五行皆相合",
+    "壬戌、丙戌这两个干支需地支逢丑未来冲、来刑，才能成立自合",
+    "自合是命主暗中自我作用、自我谋取之象，须结合功用判断是得是失"
+   ],
+   "weakeningConditions": [
+    "缺乏引动（冲/刑）时壬戌丙戌不作自合",
+    "被搅合星干扰时合力受损"
+   ],
+   "imagery": {
+    "core": [
+     "干支自身阴阳五行的缔合"
+    ],
+    "positive": [
+     "合到功用时可暗中成事"
+    ],
+    "negative": [
+     "合坏功用时暗耗"
+    ],
+    "realityChecks": [
+     "核对是否有暗中自我运作、缔约类事项"
+    ]
+   },
+   "advice": [
+    "先判天地合/自合成立条件，再结合功用论吉凶"
+   ],
+   "prohibitions": [
+    "不把自合一律断为吉",
+    "壬戌丙戌未见冲刑不得径论自合"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "3",
+     "section": "第一章 干支组合·天地相合/自合",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-ganzhi-config",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_gan_ke_zhi_direction",
+   "title": "干克支成立、地支不能克天干（杨高级班）",
+   "category": "stem_branch",
+   "domains": [
+    "general",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 72,
+   "gender": "all",
+   "queryKeywords": [
+    "干克支",
+    "地支不能克天干",
+    "丁酉",
+    "甲辰"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "干克支"
+    ]
+   },
+   "requires": [
+    "干克支的组合：丁酉、丙申、庚寅、辛卯、甲辰、甲戌、乙丑、乙未等，天干可克本柱地支",
+    "重要原则：地支不能克天干——作用方向是自上而下，地支不可反克本柱天干",
+    "判干支柱内生克须遵循此方向性，避免把地支当作能反制天干"
+   ],
+   "weakeningConditions": [
+    "合化改变本柱五行时生克关系随之调整"
+   ],
+   "imagery": {
+    "core": [
+     "柱内自上而下的克制方向"
+    ],
+    "positive": [
+     "干克支得用可作制忌之力"
+    ],
+    "negative": [
+     "方向取反会导致误判"
+    ],
+    "realityChecks": [
+     "核对柱内是否为干克支且方向正确"
+    ]
+   },
+   "advice": [
+    "判柱内生克牢记地支不克天干"
+   ],
+   "prohibitions": [
+    "不允许把地支反克天干写入断语"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "2",
+     "section": "第一章 干支组合·干克支",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-ganzhi-config",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_tonggen_lianti_zhi",
+   "title": "通根连体18组日主必须作为制（手段）来用（杨高级班）",
+   "category": "stem_branch",
+   "domains": [
+    "self",
+    "career",
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "通根连体",
+    "连体",
+    "日主通根连体",
+    "作为制"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "通根连体"
+    ]
+   },
+   "requires": [
+    "通根连体共18组：甲寅、甲辰、乙卯、乙亥、乙未、丙午、丙戌、丁巳、丁未、戊寅、戊戌、庚申、辛酉、辛丑、壬子、壬辰、癸亥、癸丑",
+    "当命主日主为这些通根连体干支时，日主必须作为制（手段/特长）来用，即作为绳子去拿牛",
+    "乙亥局中水少一定要用亥水；局中水多最好天干见丙丁火，否则乙木烂根",
+    "连体若坏（受严重冲克或制反）则命主身体与人生层次不佳"
+   ],
+   "weakeningConditions": [
+    "连体被合化或严重受制时作用改变",
+    "局中配置不当（如乙亥水多无火）时减分"
+   ],
+   "imagery": {
+    "core": [
+     "连体日主是天生的手段与本钱"
+    ],
+    "positive": [
+     "连体作制得力则有专长、能成事"
+    ],
+    "negative": [
+     "连体坏则辛苦、身体人生欠佳"
+    ],
+    "realityChecks": [
+     "核对日主是否为连体、是否以手段/专长立身"
+    ]
+   },
+   "advice": [
+    "日主为连体者优先作制（手段）理解"
+   ],
+   "prohibitions": [
+    "不把连体日主简单当身弱身旺论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "3",
+     "section": "第一章 干支组合·通根连体",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-ganzhi-config",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_lu_yin_youfu",
+   "title": "禄做功层次与‘禄逢印主有福’（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 73,
+   "gender": "all",
+   "queryKeywords": [
+    "禄做功",
+    "禄逢印主有福",
+    "禄代表身体",
+    "体力劳动"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "禄"
+    ]
+   },
+   "requires": [
+    "禄代表日主自己、也代表身体；单以禄（或比劫）做功层次不高，一般断从事以肉体气力为主的辛苦职业",
+    "比劫做功兼有炒作之义，做功效率高者亦可得大财（如炒股大家）",
+    "‘禄逢印主有福’：如辛丑日主月支见酉为禄、年支见卯、酉冲卯为禄做功，但日主坐丑（印）不主辛苦，印禄相随则为有福，不主辛苦求财"
+   ],
+   "weakeningConditions": [
+    "禄做功而无印相随时偏辛苦",
+    "比劫做功效率低时易破耗"
+   ],
+   "imagery": {
+    "core": [
+     "以身体气力做功；印随则转福"
+    ],
+    "positive": [
+     "禄逢印主有福，减辛苦"
+    ],
+    "negative": [
+     "纯禄比做功层次偏低、偏劳"
+    ],
+    "realityChecks": [
+     "核对是否以体力/气力谋生、是否印禄相随"
+    ]
+   },
+   "advice": [
+    "见禄做功先看有无印相随，再定辛苦或有福"
+   ],
+   "prohibitions": [
+    "不把禄做功一律断为低命"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "45",
+     "section": "第六章 体用·禄做功与禄逢印主有福",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-ganzhi-config",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_yangren",
+   "title": "羊刃：阳干有刃，分天干刃与地支刃，伤官伏刃当羊刃（杨高级班）",
+   "category": "stem_branch",
+   "domains": [
+    "self",
+    "career",
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 72,
+   "gender": "all",
+   "queryKeywords": [
+    "羊刃",
+    "天干刃",
+    "地支刃",
+    "伤官伏刃"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "羊刃"
+    ]
+   },
+   "requires": [
+    "阳天干才有刃，阴天干没有羊刃；羊刃分天干之刃与地支之刃，另以伤官伏刃当羊刃",
+    "天干刃：甲见乙、丙见丁、戊见己、庚见辛、壬见癸",
+    "地支刃：甲见卯、丙见午、戊见未、庚见酉、壬见子",
+    "伤官伏刃（须通根连体）：乙见丙午、丁见戊戌、己见庚申、辛见壬子、癸见甲寅",
+    "羊刃是刚烈、锋锐、强力之象，做功得用为魄力、执行力，失控则伤害争斗"
+   ],
+   "weakeningConditions": [
+    "羊刃被合被制得当时转为有用之力",
+    "阴干无刃不可强安羊刃"
+   ],
+   "imagery": {
+    "core": [
+     "锋刃之力：刚烈而双刃"
+    ],
+    "positive": [
+     "羊刃得制得用则有魄力、执行力强"
+    ],
+    "negative": [
+     "羊刃失控则冲动、争斗、易受损"
+    ],
+    "realityChecks": [
+     "核对是否有刚烈果决、锋芒外露的表现"
+    ]
+   },
+   "advice": [
+    "定羊刃先分阳干天干刃/地支刃/伤官伏刃"
+   ],
+   "prohibitions": [
+    "不给阴干强安羊刃",
+    "不把羊刃直接断为伤灾结论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "2",
+     "section": "第一章 干支组合·羊刃",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-ganzhi-config",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_daimao",
+   "title": "带帽取象：官带财帽、印带官帽（杨高级班）",
+   "category": "stem_branch",
+   "domains": [
+    "career",
+    "self",
+    "general"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "C",
+   "certainty": "tendency",
+   "priority": 68,
+   "gender": "all",
+   "queryKeywords": [
+    "带帽",
+    "官帽",
+    "带帽干支",
+    "官带财帽"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "带帽"
+    ]
+   },
+   "requires": [
+    "带帽用于取象，一看便知命主头上有官帽等：乙巳、甲午、癸卯、戊申、己酉、壬寅、丁未、丁丑、丙戌、丙辰、庚子、辛亥",
+    "带帽可分为官带财帽、印带官帽等；带帽的干支多为其他宫位的，与命主发生作用",
+    "带帽是取象辅助，须结合宾主宫位与功用判断实际得失"
+   ],
+   "weakeningConditions": [
+    "带帽之支受严重冲克或闭库时象减",
+    "非命主可得之宫位时仅作旁象"
+   ],
+   "imagery": {
+    "core": [
+     "头顶之象：官帽/财帽的直观取象"
+    ],
+    "positive": [
+     "带帽得用可对应名位、身份之象"
+    ],
+    "negative": [
+     "带帽不得用则徒有其表"
+    ],
+    "realityChecks": [
+     "核对是否有名位、头衔、身份相关之事"
+    ]
+   },
+   "advice": [
+    "带帽仅作取象辅助，落实仍看宾主功用"
+   ],
+   "prohibitions": [
+    "不以带帽直接断定官职级别"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "3",
+     "section": "第一章 干支组合·带帽",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-ganzhi-config",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_ganzhi_xushi",
+   "title": "干支虚实原理：虚实是一种象，不代表好坏，重在功神（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "self",
+    "career",
+    "wealth",
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "干支虚实",
+    "虚实",
+    "命局虚大运实",
+    "虚实原理"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "虚实"
+    ]
+   },
+   "requires": [
+    "干支虚实的原理与旺弱不同，和周围五行、十神生克没有任何关系；实和虚本身就是一种象",
+    "八字中有命主虚实、其他五行虚实、十神虚实；大运流年虚实分为命局虚大运实、命局实大运虚等情况",
+    "虚实本身不代表好坏，一定要分清制和用的关系；在大运流年要密切注意功神与命主虚实对事业、情感、身体的微妙变化",
+    "虚常表‘没有、未现’，实常表‘到位、显现’；虚神逢岁运引实往往是应期"
+   ],
+   "weakeningConditions": [
+    "脱离制用与功神单谈虚实易误判",
+    "被合被冲改变显隐时虚实随之变化"
+   ],
+   "imagery": {
+    "core": [
+     "同一字因虚实不同而显隐两判"
+    ],
+    "positive": [
+     "虚神逢引实到位可成事应期"
+    ],
+    "negative": [
+     "把虚实当旺弱看会误判"
+    ],
+    "realityChecks": [
+     "核对虚神引实之年与事项应期"
+    ]
+   },
+   "advice": [
+    "判虚实须结合制用与功神，勿等同旺弱"
+   ],
+   "prohibitions": [
+    "不把虚实直接等同身强身弱"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "4",
+     "section": "第一章 干支组合·干支虚实原理",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-ganzhi-config",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_fenlu",
+   "title": "分禄与干支互通：日主地支分禄争财争妻，忌配置失衡（杨高级班）",
+   "category": "stem_branch",
+   "domains": [
+    "self",
+    "siblings",
+    "wealth",
+    "spouse"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 70,
+   "gender": "all",
+   "queryKeywords": [
+    "分禄",
+    "干支互通",
+    "甲日主寅卯",
+    "争财争妻"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "分禄",
+     "干支互通"
+    ]
+   },
+   "requires": [
+    "干支互通指干与地支不在同一柱而气相通（甲寅、乙卯、丙巳、丁午、戊巳、己午、庚申、辛酉、壬亥、癸子）",
+    "分禄：如甲日主地支见寅卯为分禄，多主福气受分薄、兄弟多而争财争妻之象",
+    "配置失衡的提示（转译口径）：如辛巳日主女命八字水过多、过寒，易见婚缘偏弱、孤独、伴侣缘分淡薄，须岁运强力引动方转",
+    "分禄与互通均须结合宾主功用判断，不作单一吉凶"
+   ],
+   "weakeningConditions": [
+    "分禄之支得合会调停或另有制化时争夺减轻",
+    "配置得中（水不过多、火来暖局）时婚缘转好"
+   ],
+   "imagery": {
+    "core": [
+     "禄气被分、根气外通之象"
+    ],
+    "positive": [
+     "互通得用可作根气相接之力"
+    ],
+    "negative": [
+     "分禄则争夺、福气受分；配置失衡则六亲缘薄"
+    ],
+    "realityChecks": [
+     "核对是否有兄弟争产、伴侣缘分反复等情况"
+    ]
+   },
+   "advice": [
+    "见分禄结合宫位判争夺领域；婚缘偏弱者建议以岁运与经营改善缘分"
+   ],
+   "prohibitions": [
+    "禁止使用‘丧命/必死’等字样，不把配置失衡断为亲人死亡",
+    "不以分禄直接断定必然争斗或离异"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "4",
+     "section": "第一章 干支组合·分禄与干支互通",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-ganzhi-config",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_muku_cangqian_ratio",
+   "title": "墓库藏干的比重认定与开闭库成倍效应（杨高级班）",
+   "category": "structure",
+   "domains": [
+    "general",
+    "self",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "structurally_supported",
+   "priority": 75,
+   "gender": "all",
+   "queryKeywords": [
+    "墓库藏干",
+    "辰藏癸乙戊",
+    "丑藏辛癸己",
+    "未藏乙丁己",
+    "藏干比重"
+   ],
+   "trigger": {
+    "branchesAny": [
+     "辰",
+     "戌",
+     "丑",
+     "未"
+    ],
+    "featuresAny": [
+     "墓库"
+    ]
+   },
+   "requires": [
+    "墓库藏干比重认定：辰中癸水60分、乙木30分、戊土10分",
+    "戌中丁火60分、戊土30分、辛金10分",
+    "丑中辛金60分、癸水30分、己土10分",
+    "未中乙木60分、丁火40分、己土40分（丁己一家）",
+    "墓库蕴藏无尽能量，一旦开库所得成倍增长；若闭库则再多东西也非自己所得（自己不能得到之意）"
+   ],
+   "weakeningConditions": [
+    "闭库、被合关闭时库中之物不得用",
+    "藏干被严重克破时比重打折"
+   ],
+   "imagery": {
+    "core": [
+     "库藏能量的权重与开闭得失"
+    ],
+    "positive": [
+     "开库得物成倍增益"
+    ],
+    "negative": [
+     "闭库则库中之物与己无关"
+    ],
+    "realityChecks": [
+     "核对库开/库闭与实际得失、增益的对应"
+    ]
+   },
+   "advice": [
+    "按四库藏干比重判库中主气，再看开闭定得失"
+   ],
+   "prohibitions": [
+    "不把闭库直接断为一无所有的绝对结论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "43",
+     "section": "第五章 墓库·八 墓库藏干的认定",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-ganzhi-config",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  }
+ ]
+}

@@ -43,7 +43,6 @@ const requiredPaths = [
   "js/services/ai/transit/buildLuckAiPrompt.js",
   "js/services/ai/transit/buildMonthAiPrompt.js",
   "js/services/ai/natal/buildNatalAiPrompt.js",
-  "js/services/ai/transit/buildYearAiPrompt.js",
   "js/domain/bazi/calculateBazi.js",
   "js/domain/bazi/buildBaseBaziViewModel.js",
   "js/domain/natal/reports/buildNatalImageReport.js",
@@ -904,7 +903,7 @@ test("stage analysis panels render calculated report data without breaking refre
   });
   const root = createRenderRoot();
 
-  assert.doesNotThrow(() => renderStageAnalysisPanel(root, { report: luckImageReport, stage: "luck" }));
+  assert.doesNotThrow(() => renderStageAnalysisPanel(root, { report: luckImageReport, stage: "luck", onGenerateAi: () => {} }));
   assert.match(root.innerHTML, /阶段速断/);
   assert.match(root.innerHTML, /stage-quick-summary/);
   assert.match(root.innerHTML, /stage-evidence-details/);
@@ -914,9 +913,9 @@ test("stage analysis panels render calculated report data without breaking refre
   assert.doesNotThrow(() => renderStageAnalysisPanel(root, { report: yearImageReport, stage: "year" }));
   assert.match(root.innerHTML, /阶段速断/);
   assert.match(root.innerHTML, /stage-evidence-details/);
-  assert.match(root.innerHTML, /<section class="stage-ai-collapse stage-ai-primary"[\s\S]*<section class="stage-image-content">/);
-  assert.doesNotMatch(headerHtml(root.innerHTML), /stage-ai-collapse|ai-collapse-card|data-stage-ai-generate/);
-  assert.doesNotThrow(() => renderStageAnalysisPanel(root, { report: monthImageReport, stage: "month" }));
+  // 流年AI解读已下线（年份问题走AI问答）：不传onGenerateAi时不得渲染AI区
+  assert.doesNotMatch(root.innerHTML, /stage-ai-collapse|data-stage-ai-generate/);
+  assert.doesNotThrow(() => renderStageAnalysisPanel(root, { report: monthImageReport, stage: "month", onGenerateAi: () => {} }));
   assert.match(root.innerHTML, /阶段速断/);
   assert.match(root.innerHTML, /stage-evidence-details/);
   assert.match(root.innerHTML, /<section class="stage-ai-collapse stage-ai-primary"[\s\S]*<section class="stage-image-content">/);

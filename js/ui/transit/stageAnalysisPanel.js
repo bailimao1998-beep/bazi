@@ -39,7 +39,7 @@ export function renderStageAnalysisPanel(root, {
       </div>
       ${selectorHtml ? `<div class="stage-analysis-tools">${selectorHtml}</div>` : ""}
     </div>
-    <section class="stage-ai-collapse stage-ai-primary" aria-label="${escapeHtml(title || "阶段分析")} AI 解读">
+    ${typeof onGenerateAi === "function" ? `<section class="stage-ai-collapse stage-ai-primary" aria-label="${escapeHtml(title || "阶段分析")} AI 解读">
       ${renderAiCollapse({
         stage,
         title: aiTitle,
@@ -47,7 +47,7 @@ export function renderStageAnalysisPanel(root, {
         state: aiState,
         hasReport,
       })}
-    </section>
+    </section>` : ""}
     <section class="stage-image-content">
       ${hasReport ? renderStageImageCards(report, item, stage, evidenceContext, masterHits) : `<p class="muted">等待基础排盘后生成取象内容。</p>`}
     </section>

@@ -1,0 +1,389 @@
+{
+ "version": "yang-advanced-ten-gods-imagery-v1",
+ "module": "yang-advanced-ten-gods-imagery",
+ "rules": [
+  {
+   "id": "yga_zhengcai_imagery",
+   "title": "正财类象：受我支配可享用之正当财物与专一情感（杨高级班）",
+   "category": "ten-god-detail",
+   "domains": [
+    "wealth",
+    "spouse",
+    "career",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "C",
+   "certainty": "tendency",
+   "priority": 70,
+   "gender": "all",
+   "queryKeywords": [
+    "正财",
+    "正财类象",
+    "正财是什么",
+    "正财职业"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正财"
+    ]
+   },
+   "requires": [
+    "正财为日主异性所克，含义为我肉身所控制或限制、又与我关系亲密、能为我享用且珍爱之物或人",
+    "凡名正言顺受我支配的金钱、财物、人以正财定位；正财有专一性，男命妻子以正财定位",
+    "正财心性偏正：正常不思非份、自足、正当、节俭、保守、重情感、专一、执着、才气、沟通能力",
+    "正财类象物：金钱、财物、房产、家业、一切值钱之物；人物为下属、仆人、父亲、妻子（男命）",
+    "正财有用可从事工薪阶层、教师等偏稳定职业"
+   ],
+   "weakeningConditions": [
+    "正财太重则转负面：患得患失、吝啬、不思进取、好逸恶劳、不爱学习",
+    "被劫夺或入墓闭库时正财享用受阻"
+   ],
+   "imagery": {
+    "core": [
+     "名正言顺、可长久享用的正当财与专一之情"
+    ],
+    "positive": [
+     "财源稳定、重情专一、善持家"
+    ],
+    "negative": [
+     "太重则守财而不思进取"
+    ],
+    "realityChecks": [
+     "核对是否以工薪、稳定收入为主，感情是否偏专一"
+    ]
+   },
+   "advice": [
+    "以正财论稳定财与专一情感取向，具体旺衰仍须结合功用与宫位"
+   ],
+   "prohibitions": [
+    "不把正财类象直接当作财富多寡的结论",
+    "不以类象替代对做功结构的判断"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "13",
+     "section": "第二章 十神类象·正财",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-ten-gods-imagery",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_piancai_imagery",
+   "title": "偏财类象：不执着的流动之财与交际手段（杨高级班）",
+   "category": "ten-god-detail",
+   "domains": [
+    "wealth",
+    "career",
+    "relationship",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "C",
+   "certainty": "tendency",
+   "priority": 70,
+   "gender": "all",
+   "queryKeywords": [
+    "偏财",
+    "偏财类象",
+    "偏财职业",
+    "偏财桃花"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "偏财"
+    ]
+   },
+   "requires": [
+    "偏财为日主同性所克，含义为我能控制的任何具体之物或事件，却不执着其上",
+    "偏财之财为一切非工薪所得：股票、礼金、赠予、博彩、投机、借贷、中介、生意、谋营等",
+    "偏财心性：意外、投机、多情、浪漫、欲望、风流、桃花、慷慨、大方、轻财、交际、手段、技艺、伪装",
+    "偏财有用可从事生意人、企业家、服务业、证券业、咨询业、律师、演说家等",
+    "正偏财共俱类象：金钱财物、房产、欲望、情欲、享受、本事；于人体为分泌排泄物、饮食、血液、呼吸"
+   ],
+   "weakeningConditions": [
+    "偏财无制或结构失衡时，投机与风流之性易致破耗",
+    "入墓闭库时流动之财受阻"
+   ],
+   "imagery": {
+    "core": [
+     "流动、不执着、可运作的财与广泛交际手段"
+    ],
+    "positive": [
+     "善交际、手腕灵活、财路多元"
+    ],
+    "negative": [
+     "投机重、感情边界易松动"
+    ],
+    "realityChecks": [
+     "核对收入是否偏非工薪、交际应酬是否较重"
+    ]
+   },
+   "advice": [
+    "以偏财论流动财与交际取向；桃花风流之说仅作倾向参考，需岁运引动方论"
+   ],
+   "prohibitions": [
+    "不以偏财桃花直接断定感情越界事实",
+    "不将非法之财类象写成对当事人的指控"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "13",
+     "section": "第二章 十神类象·偏财",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-ten-gods-imagery",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_bijian_jiecai_imagery",
+   "title": "比肩劫财类象：合作竞争之力与得财或破财的两面（杨高级班）",
+   "category": "ten-god-detail",
+   "domains": [
+    "self",
+    "siblings",
+    "wealth",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "C",
+   "certainty": "tendency",
+   "priority": 70,
+   "gender": "all",
+   "queryKeywords": [
+    "比肩",
+    "劫财",
+    "比劫",
+    "比劫类象"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "比肩",
+     "劫财"
+    ]
+   },
+   "requires": [
+    "比肩为与日主相同者，代表我去行使权力，也表示合作者；心性为自尊自信、独立果断、协同合作",
+    "劫财为与日主异性相同者，助我但有代价，以争夺分财为目标；心性为胆量强悍、冒险争胜、投机冲动",
+    "劫财为凶神：有功用可助我得财，无功用反致破财",
+    "比劫共俱类象：合作、竞争、作为、机械、竞技、运动；人物为兄弟姐妹朋友同伙对手；于人体为手足四肢",
+    "比肩有用宜运动员、教练、体力劳动、中介、生意、司机；劫财有用宜运动员、军人、券商、股民、资本运营"
+   ],
+   "weakeningConditions": [
+    "比肩过旺转固执刚愎、任性傲慢",
+    "劫财无制则争夺破耗加重"
+   ],
+   "imagery": {
+    "core": [
+     "同类之力：既是合作助力，也是争夺分财的对手"
+    ],
+    "positive": [
+     "合作得力、行动力强、敢闯敢拼"
+    ],
+    "negative": [
+     "比劫无制时易破财、争执、冲动"
+    ],
+    "realityChecks": [
+     "核对是否有合伙、竞争、兄弟朋友介入财务之事"
+    ]
+   },
+   "advice": [
+    "先分清比劫在局中有无功用，再论助财还是破财"
+   ],
+   "prohibitions": [
+    "不把劫财直接断为必然破财",
+    "不以比劫类象给六亲贴负面标签"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "14",
+     "section": "第二章 十神类象·比肩劫财",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-ten-gods-imagery",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_shishen_shangguan_imagery",
+   "title": "食神伤官类象：精神付出之食与放任表现之伤（杨高级班）",
+   "category": "ten-god-detail",
+   "domains": [
+    "self",
+    "learning",
+    "career",
+    "children"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "C",
+   "certainty": "tendency",
+   "priority": 71,
+   "gender": "all",
+   "queryKeywords": [
+    "食神",
+    "伤官",
+    "食伤",
+    "伤官类象",
+    "食神职业"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "食神",
+     "伤官"
+    ]
+   },
+   "requires": [
+    "食神为日主同性生者、生而有情，是我的付出与精神世界，表现温和平淡；心性善良温和、才华口才、乐观奉献",
+    "伤官为日主异性相生、生而无情，是自我的放任与娇纵、过分着执自我表现；心性想象表现、反叛创意、好胜多变",
+    "食伤区别：伤偏食正——伤想象丰富、不受约束、对感情不专一；食专一专注用情、为付出型",
+    "食神吉神一般有用、不怕过旺只怕受克；伤官太旺或起坏作用则走极端",
+    "食神有用宜学者、老师、医生、咨询、作家、演艺；伤官有用宜艺术家、设计师、演员、手艺人、导游"
+   ],
+   "weakeningConditions": [
+    "伤官太旺无制则放荡尖刻、投机取巧、不守规矩",
+    "食神受克则付出与才华受阻"
+   ],
+   "imagery": {
+    "core": [
+     "精神与才华的输出：食温和专一，伤张扬多变"
+    ],
+    "positive": [
+     "有才华、有口才、善表达与创作"
+    ],
+    "negative": [
+     "伤官过旺则违规逾矩、感情不专"
+    ],
+    "realityChecks": [
+     "核对是否以才艺、表达、创作类工作或表现为主"
+    ]
+   },
+   "advice": [
+    "以食伤论才华表达取向；伤官违规倾向须结合制化与岁运，不作定论"
+   ],
+   "prohibitions": [
+    "不因伤官类象直接断定当事人违法或败德",
+    "不将食伤类象等同于具体行为结论"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "15",
+     "section": "第二章 十神类象·食神伤官",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-ten-gods-imagery",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "yga_shensha_liuqin_children",
+   "title": "六亲取用基本原则：男命官杀为子女、女命食伤为子女（杨高级班）",
+   "category": "ten-god-detail",
+   "domains": [
+    "children",
+    "family",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 68,
+   "gender": "all",
+   "queryKeywords": [
+    "子女星",
+    "男命看儿女",
+    "女命看儿女",
+    "六亲取用"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正官",
+     "偏官",
+     "食神",
+     "伤官"
+    ]
+   },
+   "requires": [
+    "六亲取用基本原则：男命以杀为儿、官为女；女命以伤为儿、食为女",
+    "此为基本原则，实际须随八字组合变通，不可机械套用",
+    "取子女星须结合宫位（时柱）与该星在局中的功用状态一并判断"
+   ],
+   "weakeningConditions": [
+    "组合特殊或宫位受制时，子女星取用需变通",
+    "岁运引动前不宜以静态星位下定论"
+   ],
+   "imagery": {
+    "core": [
+     "以官杀或食伤定位子女，是基本坐标而非最终结论"
+    ],
+    "positive": [
+     "子女星有力有用则子女缘与助力较佳"
+    ],
+    "negative": [
+     "子女星受制受克则相关缘分或助力偏弱"
+    ],
+    "realityChecks": [
+     "核对时柱与子女星状态是否一致"
+    ]
+   },
+   "advice": [
+    "取子女星后仍须看功用与宫位，避免只凭星名定断"
+   ],
+   "prohibitions": [
+    "不以子女星单一状态断定子女数量或吉凶",
+    "不做违背项目边界的六亲极端断语"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "yang_advanced_notes_364",
+     "pdfPage": "16",
+     "section": "第二章 十神类象·六亲取用",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "yang-advanced-ten-gods-imagery",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  }
+ ]
+}

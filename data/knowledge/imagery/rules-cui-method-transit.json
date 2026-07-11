@@ -1,0 +1,755 @@
+{
+ "version": "cui-method-transit-v1",
+ "module": "cui-method-transit",
+ "rules": [
+  {
+   "id": "cuimt_body_use_ratio",
+   "title": "体用比例论：体大于用与平台论",
+   "category": "methodology",
+   "domains": [
+    "self",
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 84,
+   "gender": "all",
+   "queryKeywords": [
+    "体用",
+    "承载",
+    "平台"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "体",
+     "做功",
+     "财官"
+    ]
+   },
+   "requires": [
+    "体指印禄食伤比，用指财官；体约50%用约49%为最佳配比",
+    "体大于用：得到且成就大；体小于用：能得到但难成气候、易好高骛远",
+    "体旺而财官弱：能力强但没平台，能力展现不出来——此时找平台（官印）比找钱更重要",
+    "我家的东西跑外边去仍代表自己的；国家的东西跑我家属于国家；没根没气没生者属于国家",
+    "看根先从库中出、再寻根基、最后看相生"
+   ],
+   "weakeningConditions": [
+    "岁运改变体用力量对比"
+   ],
+   "imagery": {
+    "core": [
+     "体是本钱，用是生意，本钱略大于生意最稳"
+    ],
+    "positive": [
+     "体用相称者步步能落地"
+    ],
+    "negative": [
+     "用大体小者常接得住机会接不住后果"
+    ],
+    "realityChecks": [
+     "核对能力与平台的现实匹配度"
+    ]
+   },
+   "advice": [
+    "先评体用比例再谈发展策略"
+   ],
+   "prohibitions": [
+    "不以体弱直接断无成"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "64",
+     "section": "如何看八字·命局基本论",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "112-113",
+     "section": "第六章 官命的条件·体用配比（同口径合并）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-method-transit",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuimt_he_ownership",
+   "title": "合财合官的归属判别：老板命与皇粮命",
+   "category": "career",
+   "domains": [
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 82,
+   "gender": "all",
+   "queryKeywords": [
+    "合官",
+    "合财",
+    "皇粮",
+    "老板",
+    "打工"
+   ],
+   "trigger": {
+    "relationsAny": [
+     "天干五合",
+     "六合",
+     "暗合"
+    ]
+   },
+   "requires": [
+    "合家里的财和官＝老板命方向；合国家（外边）的财官＝打工命方向",
+    "我的官跑外边去再合回来＝皇粮候选；外边的官合到我家＝皇粮候选",
+    "合官得官须身旺；官是财生的时合官当得财看",
+    "合官而官坐劫财＝个人企业方向",
+    "没有天干五合时，用体去得财官的方式依次为：三合、六合、穿、生、克",
+    "化官生印大于天干五合（化是最好的得到方式，其次是合）"
+   ],
+   "weakeningConditions": [
+    "合被搅局星干扰",
+    "官星虚透无根"
+   ],
+   "imagery": {
+    "core": [
+     "合的是谁家的东西，决定你给谁打工"
+    ],
+    "positive": [
+     "合自家财官者自主性强"
+    ],
+    "negative": [
+     "合国家财官者受体制约束但稳定"
+    ],
+    "realityChecks": [
+     "核对现实雇佣关系与归属判断"
+    ]
+   },
+   "advice": [
+    "职业定位先分财官归属再谈体制内外"
+   ],
+   "prohibitions": [
+    "不作绝对职业断言"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "65-75",
+     "section": "如何看八字·看命顺序与合的做工",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "7-8,20-22",
+     "section": "第一章事业篇·财官归属与职业路径",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-method-transit",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuimt_level_ladder",
+   "title": "八字层次高低顺序（崔氏九查）",
+   "category": "structure",
+   "domains": [
+    "career",
+    "wealth",
+    "self"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 81,
+   "gender": "all",
+   "queryKeywords": [
+    "层次",
+    "格局高低",
+    "富贵"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "格局",
+     "做功",
+     "财官",
+     "库"
+    ]
+   },
+   "requires": [
+    "层次高低顺序：1化官生印 2开官杀库 3开财库 4看杀 5看官 6看食伤 7看财",
+    "得官方式：化官生印、食神制杀、伤官制官、制印得权、九自合皇粮候选、食伤生国家的财、开官杀库",
+    "得财方式：食伤生财、禄做工、开财库为大财、比劫做工、暗合拱合、食神泄秀、一官制群比",
+    "查不好的组合：财破印、枭夺食、伤官见官、劫财见财（四大破格）",
+    "还须查：禄是否完整、支衡点不能伤、自身是否承载财官（身旺承载、身弱不承载而多靠父母印禄给予）",
+    "格与局分开核验：格看可用结构，局看官印强弱、位置与连通，做功看资源取得方式；三者不能互相替代",
+    "四喜神：印禄官食神；四凶神：羊刃杀枭伤官（凶神有制反主大用）"
+   ],
+   "weakeningConditions": [
+    "高层次做工被反局悖格破坏"
+   ],
+   "imagery": {
+    "core": [
+     "层次看的是取财官的手段有多高级"
+    ],
+    "positive": [
+     "化官生印开官库者平台档次高"
+    ],
+    "negative": [
+     "只有低阶做工者辛苦分多"
+    ],
+    "realityChecks": [
+     "以现实成就校准层次判断"
+    ]
+   },
+   "advice": [
+    "断层次按九查排序逐项打分"
+   ],
+   "prohibitions": [
+    "不以层次断语打击用户"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "67-69",
+     "section": "如何看八字·八字层次",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "16-19",
+     "section": "第一章事业篇·格局、做功与层次复核",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-method-transit",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuimt_no_wealth_officer",
+   "title": "无财官八字的断法",
+   "category": "structure",
+   "domains": [
+    "career",
+    "wealth",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 76,
+   "gender": "all",
+   "queryKeywords": [
+    "无财官",
+    "没有财星",
+    "没有官星"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "食伤",
+     "印",
+     "比劫"
+    ]
+   },
+   "requires": [
+    "原局没财官：以食神当财看；同时出现多个候选时先选杀、官、财、食神、库的顺序",
+    "原局食神逢大运七杀来合（食神合杀）＝好运大贵候选",
+    "印生身之时多为单位上班或有稳定工作",
+    "原局有一个体需要我支撑时绝不可坏掉：印或食神被坏应精神与四肢方向之伤（关怀口径）；比劫被坏应身体方向（提示体检）",
+    "身弱用印制食伤较好；身旺只可印合食伤、不可克（克则有灾提示）",
+    "暗制暗引也是无财官盘的做工通道"
+   ],
+   "weakeningConditions": [
+    "岁运送来真财官则改按有财官论"
+   ],
+   "imagery": {
+    "core": [
+     "无财官的盘，食神就是饭碗，体就是命根"
+    ],
+    "positive": [
+     "食神合杀之运翻身最快"
+    ],
+    "negative": [
+     "体被坏之年凡事收手"
+    ],
+    "realityChecks": [
+     "核对食神引动年的收入变化"
+    ]
+   },
+   "advice": [
+    "无财官盘紧盯食神与体的安危给建议"
+   ],
+   "prohibitions": [
+    "不断苦命穷命",
+    "健康仅作提示"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "71",
+     "section": "如何看八字·无财官的断法",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-method-transit",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuimt_luck_basics",
+   "title": "大运基本论：定事与字的出处",
+   "category": "transit",
+   "domains": [
+    "general"
+   ],
+   "scopes": [
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "A",
+   "certainty": "structurally_supported",
+   "priority": 83,
+   "gender": "all",
+   "queryKeywords": [
+    "大运",
+    "流年",
+    "犯太岁",
+    "交运"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "大运",
+     "流年"
+    ]
+   },
+   "requires": [
+    "大运定事、流年定应期；大运决定事件大小与吉凶底色，坏运遇好流年只算机遇不算真好",
+    "字的力量：大运之字原局有无都出来最大；流年之字原局力量大则出来大、力量小则出来小；流年出现原局没有的字＝大于大运大于原局（外来新事件）",
+    "凡原局有的字都是认识的人事，原局没有的都是外来的",
+    "犯太岁分真假：本命年让原局变坏叫真犯、变好叫假犯",
+    "天干地支一样（庚申辛酉壬子癸亥类）统看；不一样则分段单看（前后分管），字在原局先出现为进气即先应事；上下异性五行不能通看",
+    "男怕交运、女怕脱运：交脱运前后变数大，重大决定放缓",
+    "限运口径：一个字管九年（配合宫限看阶段主题）"
+   ],
+   "weakeningConditions": [
+    "流年与大运作用关系改变单字力量"
+   ],
+   "imagery": {
+    "core": [
+     "大运是舞台，流年是上台的演员"
+    ],
+    "positive": [
+     "认清字的出处，事件性质一目了然"
+    ],
+    "negative": [
+     "外来之字的事件最难提前防"
+    ],
+    "realityChecks": [
+     "核对新出现干支年份与新人新事"
+    ]
+   },
+   "advice": [
+    "答岁运先定字的出处与力量，再谈吉凶"
+   ],
+   "prohibitions": [
+    "不以犯太岁恐吓"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "228-230",
+     "section": "流年大运·大运基本论",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-method-transit",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuimt_luck_jiecai",
+   "title": "劫财比劫大运主题",
+   "category": "transit",
+   "domains": [
+    "wealth",
+    "relationship",
+    "self"
+   ],
+   "scopes": [
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "劫财运",
+    "比劫运",
+    "破财"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "比肩",
+     "劫财"
+    ]
+   },
+   "requires": [
+    "劫财大运主题：竞争、是非多、说不清道不明；破财倾向（不论原局有无财、不论身旺弱）",
+    "诱惑力大之运：他人引资、投资邀约多，被骗被坑被忽悠风险升高",
+    "婚姻感情动荡不安的大运（配合婚姻规则判断）",
+    "原局有食伤：有朋友帮忙、合伙挣钱但也分财；原局有印：犯小人方向"
+   ],
+   "weakeningConditions": [
+    "官星有力管劫",
+    "食伤通关成链"
+   ],
+   "imagery": {
+    "core": [
+     "劫财运是人多手杂的十年"
+    ],
+    "positive": [
+     "借人多之势合伙做事（先小人后君子）"
+    ],
+    "negative": [
+     "大额出借与担保是此运大忌"
+    ],
+    "realityChecks": [
+     "核对此运内的破财与纠纷事件"
+    ]
+   },
+   "advice": [
+    "此运建议：合同意识、账目清晰、拒绝冲动投资"
+   ],
+   "prohibitions": [
+    "不指认具体骗子小人"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "231",
+     "section": "流年大运·劫财运",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-method-transit",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuimt_luck_shishang",
+   "title": "食伤大运主题：自由与投资",
+   "category": "transit",
+   "domains": [
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "食伤运",
+    "投资",
+    "单干",
+    "辞职"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "食神",
+     "伤官"
+    ]
+   },
+   "requires": [
+    "食伤运为自由之运：想投资、想单干，上班者也易搞副业投资",
+    "原局有官：此运别硬碰规则——犯小人、遭举报、有纠纷方向（伤官生财也是纠纷运）",
+    "原局有印：投资多破财、走投无路感（食伤被印夺）；原局无伤官而运来伤官、原局有印制之反为好运",
+    "家里或坐下有印者：早晚单干",
+    "食伤生财结构怕印运（变行业）；官生印结构怕伤官运（改行）"
+   ],
+   "weakeningConditions": [
+    "印食力量均衡时两运都需谨慎"
+   ],
+   "imagery": {
+    "core": [
+     "食伤运是心野的十年，关键是野得有没有本钱"
+    ],
+    "positive": [
+     "有财通道者此运输出变现"
+    ],
+    "negative": [
+     "有官无护者此运祸从口出"
+    ],
+    "realityChecks": [
+     "核对此运内的辞职创业冲动与结果"
+    ]
+   },
+   "advice": [
+    "此运给'输出变现路径+合规红线'双建议"
+   ],
+   "prohibitions": [
+    "牢狱字眼转译为重大合规风险提示"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "232",
+     "section": "流年大运·食伤运",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-method-transit",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuimt_luck_seal",
+   "title": "印运主题：环境变动与财印关系",
+   "category": "transit",
+   "domains": [
+    "career",
+    "family",
+    "self"
+   ],
+   "scopes": [
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "印运",
+    "搬家",
+    "换工作",
+    "升职"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正印",
+     "偏印"
+    ]
+   },
+   "requires": [
+    "印运主题：搬家换房换车、单位扩大缩小、换环境；二次学历；有官者升职",
+    "母亲健康关注期（关怀口径）",
+    "原局食伤重：此运纠纷；印重再来食伤运：重大合规风险提示；印食力量相等则来哪个运都需谨慎",
+    "印旺者来财运反好；财坏印引动之年：名誉受损、遇不良客户、画饼充饥不顺利、母亲方向关注（重大合规风险提示按受限口径）",
+    "原局有财：此运财印相抗、引资不易"
+   ],
+   "weakeningConditions": [
+    "官通关财印",
+    "印有根不惧财"
+   ],
+   "imagery": {
+    "core": [
+     "印运是换壳的十年：换房、换单位、换身份"
+    ],
+    "positive": [
+     "借印运补证书学历最顺"
+    ],
+    "negative": [
+     "财印相战之年名与利难两全"
+    ],
+    "realityChecks": [
+     "核对此运内的搬迁与职位变化"
+    ]
+   },
+   "advice": [
+    "此运建议主动规划环境升级，避开财印相战年做大决定"
+   ],
+   "prohibitions": [
+    "母亲议题仅作关怀提示",
+    "牢狱字眼转译"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "233",
+     "section": "流年大运·印运",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-method-transit",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuimt_luck_officer",
+   "title": "官杀大运主题：动力与压力并至",
+   "category": "transit",
+   "domains": [
+    "career",
+    "self"
+   ],
+   "scopes": [
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "官运",
+    "杀运",
+    "升职",
+    "压力"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正官",
+     "七杀"
+    ]
+   },
+   "requires": [
+    "官杀运是积极有动力的大运，也是压力的大运：追求的东西出现了",
+    "来官运原局有印＝提升候选；走官运最怕原局有伤官（是非与合规风险）",
+    "原局用官者不要来杀运（官杀混杂做事杂乱没方向）",
+    "官制比的官运：比劫只有一个时重大合规风险提示；家里的官制比为纠纷、外面的官制比风险更高；叠加伤官制官时风险最高（一律转译为重大合规与官非风险提示）",
+    "是非、三角债方向随压力同来"
+   ],
+   "weakeningConditions": [
+    "印化杀通关",
+    "食神有力制杀"
+   ],
+   "imagery": {
+    "core": [
+     "官杀运是被推着往上走的十年，台阶和坑同时出现"
+    ],
+    "positive": [
+     "有印化杀者此运升得稳"
+    ],
+    "negative": [
+     "伤官顶官者此运祸从纸面文书出"
+    ],
+    "realityChecks": [
+     "核对此运内的晋升与是非事件"
+    ]
+   },
+   "advice": [
+    "此运建议抓晋升窗口、文书合同过目再签"
+   ],
+   "prohibitions": [
+    "牢狱字眼转译为重大合规风险",
+    "不作官非断言"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "234",
+     "section": "流年大运·官杀运",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-method-transit",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuimt_luck_wealth",
+   "title": "财运主题：得失同至与情财同振",
+   "category": "transit",
+   "domains": [
+    "wealth",
+    "relationship"
+   ],
+   "scopes": [
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 78,
+   "gender": "all",
+   "queryKeywords": [
+    "财运",
+    "求财",
+    "破财"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "正财",
+     "偏财"
+    ]
+   },
+   "requires": [
+    "财运主题：表露自己、求财得收入但不得名利；得财亦易失财（得失同至）",
+    "男命此运容易动情、身边多异性；男女此运都易有桃花动情（情财同振）",
+    "原局有食伤：此运必想投资；原局有劫财：破财方向；原局有一个印：财坏印重大风险提示（转译口径）",
+    "财旺者不要来印运（做事不成）、来食伤运好；财合印者无碍；原局本有财破印而不引动则无事",
+    "子卯破类破官结构之年事业受阻：帮你的人同时给你泼冷水之象"
+   ],
+   "weakeningConditions": [
+    "身旺担财则得多失少",
+    "有官护财"
+   ],
+   "imagery": {
+    "core": [
+     "财运是水涨的十年，会游泳的得鱼，不会的呛水"
+    ],
+    "positive": [
+     "身旺有食伤链者此运变现最快"
+    ],
+    "negative": [
+     "身弱逢财多为幻得幻失"
+    ],
+    "realityChecks": [
+     "核对此运收入与感情事件的同步性"
+    ]
+   },
+   "advice": [
+    "此运建议现金流管理与感情边界双提醒"
+   ],
+   "prohibitions": [
+    "不作投资指令",
+    "桃花不作道德评判"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "235",
+     "section": "流年大运·财运",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-method-transit",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  }
+ ]
+}

@@ -188,6 +188,8 @@ function buildRuleContext({
    */
   const raw = JSON.stringify({
     chartSummary: pack?.chartSummary,
+    relationsDigest: pack?.relationsDigest,
+    repetitions: pack?.repetitions,
     facts: pack?.facts,
     natalSummary: natalImageReport?.summary,
     structureSynopsis: natalImageReport?.structureSynopsis ?? natalImageReport?.natalStructureSynopsis,
@@ -206,7 +208,14 @@ function buildRuleContext({
   });
 
   const gender = String(pack?.chartSummary?.gender ?? "");
-  const text = `${String(question ?? "")}\n${raw}`;
+  /*
+   * 词表别名桥接：排盘引擎用"六害"，盲派规则用"穿"——两套词都补进底文，
+   * 避免关系类规则因术语差异而失配。
+   */
+  const aliasTokens = [];
+  if (raw.includes("六害") || raw.includes("相害")) aliasTokens.push("穿");
+  if (raw.includes("穿") && !raw.includes("害")) aliasTokens.push("害");
+  const text = `${String(question ?? "")}\n${raw}${aliasTokens.length ? `\n[别名:${aliasTokens.join("、")}]` : ""}`;
 
   return {
     question: String(question ?? ""),

@@ -816,7 +816,10 @@
    },
    "requires": [
     "必须排除表面同党实际争夺或反制",
-    "同时核对宫位、根气、十神和作用方向"
+    "同时核对宫位、根气、十神和作用方向",
+    "补充（五行篇同题合并）：做功的功神与己方党羽在内（月日坐支等内位）去制外部之字＝内制外结构：团结内部、拉拢可用之人，对外一致，压力越大反弹越大（弹簧象）",
+    "补充（五行篇同题合并）：对手/牛在外、己方须打入其中周旋者＝外党相制：需身入其中了解对方虚实（阴暗之字如辰酉主隐蔽工作）",
+    "补充（五行篇同题合并）：内制外结构层次较高，主命主内部凝聚、抗压强、遇强更强"
    ],
    "weakeningConditions": [
     "宾主中心未定义",
@@ -854,6 +857,18 @@
      "pdfPage": "44-49,73-81",
      "section": "宾主理论与预测用语目录框架",
      "verificationStatus": "outline_verified"
+    },
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "133-135,156",
+     "section": "官运八字分析和破解·内制外/外党相制",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "74-76",
+     "section": "第八章·二 内党和外党 宾位和主位的区别",
+     "verificationStatus": "confirmed"
     }
    ],
    "module": "guest-host-body-use",
@@ -894,7 +909,10 @@
    },
    "requires": [
     "结合宾主和来源判断",
-    "同时核对宫位、根气、十神和作用方向"
+    "同时核对宫位、根气、十神和作用方向",
+    "补充（五行篇同题合并）：内党=命主一侧(功和用的己方组合)的矛盾，属家里/自身/产品/机器层面；外党=目标或环境一侧的矛盾，属产品销售、资金回收、政策与外部形势层面。",
+    "补充（五行篇同题合并）：内党外党、宾主两者关系不能混杂判断，但可联系起来看整体人生态势。",
+    "补充（五行篇同题合并）：当岁运使原本牵制命主功神(绳子)的‘牛一党/对手一党’之间彼此合动、内部相制时，对手无暇对付命主的功神，等于给命主功神喘息与发挥机会。"
    ],
    "weakeningConditions": [
     "宾主中心未定义",
@@ -932,6 +950,18 @@
      "pdfPage": "44-49,73-81",
      "section": "宾主理论与预测用语目录框架",
      "verificationStatus": "outline_verified"
+    },
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "75-76",
+     "section": "第八章·二 内党和外党 宾位和主位的区别",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "74-76",
+     "section": "第八章·二 内党和外党 宾位和主位的区别",
+     "verificationStatus": "confirmed"
     }
    ],
    "module": "guest-host-body-use",
@@ -972,7 +1002,13 @@
    },
    "requires": [
     "需有明确制、合、穿、冲等作用链",
-    "同时核对宫位、根气、十神和作用方向"
+    "同时核对宫位、根气、十神和作用方向",
+    "补充（五行篇同题合并）：命局分两党：一党有势去制另一党，制方作'绳子'＝命主自己的力量、党羽、势力；被制或想得到的一党作'牛'＝对手、敌人、想追求的东西",
+    "补充（五行篇同题合并）：绳子粗长、牛细＝命主力量足自主性强；绳子短细、牛粗胖＝对手强大，需岁运走成全绳子的五行方能得到牛",
+    "补充（五行篇同题合并）：少数格局绳子与牛可两看（如辛丑癸酉一党与乙未己巳一党可互换主客），属做功层次高的组合",
+    "补充（五行篇同题合并）：任何十神都可作绳子(功神/我的手段)，任何十神都可作牛(我要得到的财官名利)，不按固定标签分派。",
+    "补充（五行篇同题合并）：代表绳子的一党要强、要多、要实；代表牛的一党不需太多但一定要有、要实。",
+    "补充（五行篇同题合并）：所谓‘要实’重在地支要有：尤其代表牛的一党不能虚(地支无根即为虚)，牛虚等于命中无牛。"
    ],
    "weakeningConditions": [
     "宾主中心未定义",
@@ -1010,6 +1046,24 @@
      "pdfPage": "44-49,73-81",
      "section": "宾主理论与预测用语目录框架",
      "verificationStatus": "outline_verified"
+    },
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "128-157",
+     "section": "官运八字分析和破解·绳子与牛",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "77-78",
+     "section": "第八章·三 绳子和牛在人生的事项",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_five_elements_full",
+     "pdfPage": "73-74,77",
+     "section": "第八章·一 功神和用 绳子和牛",
+     "verificationStatus": "confirmed"
     }
    ],
    "module": "guest-host-body-use",

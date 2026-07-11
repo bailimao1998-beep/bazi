@@ -1,0 +1,489 @@
+/*
+ * 命盘设置区·国风装裱版（纯覆盖层，不改结构不改布局尺寸）。
+ * 设计语言：宣纸纹理 + 装裱双框 + 朱砂角线 + 青玉深牌 + 鎏金细节 + 问猫朱印。
+ */
+
+/* ---- 卡片容器：宣纸纹理 + 装裱画框 + 四角朱砂角线 ---- */
+#birthForm {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid #cfc9ba;
+  background:
+    /* 宣纸细颗粒 */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+    /* 青玉与赭石晕染 */
+    radial-gradient(1100px 320px at 12% -12%, rgba(47, 111, 115, 0.05), transparent 62%),
+    radial-gradient(900px 280px at 96% 112%, rgba(185, 93, 59, 0.04), transparent 58%),
+    linear-gradient(180deg, #fcfbf8 0%, #f3f1ea 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 14px 34px rgba(74, 62, 44, 0.1);
+  overflow: hidden;
+}
+
+/* 鎏金顶线：中点金、两端青，如卷轴天头 */
+#birthForm::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%, #2f6f73 16%, #6fae9f 36%,
+    #c9a24b 50%, #6fae9f 64%, #2f6f73 84%, transparent 100%);
+  opacity: 0.9;
+}
+
+/* 问猫朱印：竖排小方印落在卷尾右下 */
+#birthForm::after {
+  content: "問貓";
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  writing-mode: vertical-rl;
+  font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  line-height: 1;
+  padding: 7px 4px;
+  color: #fdf6ec;
+  background: linear-gradient(160deg, #c4472b, #a63a22);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px rgba(253, 246, 236, 0.55),
+    inset 0 0 6px rgba(120, 30, 12, 0.6),
+    0 2px 6px rgba(166, 58, 34, 0.35);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+/* ---- 方案B分栏布局：左栏出生信息三行，右栏解读设置+压轴按钮 ---- */
+#birthForm .birth-form-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 0 20px;
+  align-items: stretch;
+}
+
+#birthForm .birth-split-left {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+  padding: 8px 20px 8px 4px;
+  border-right: 1px dashed rgba(150, 135, 105, 0.35);
+}
+
+/* 每行固定网格列，杜绝基座宽度规则导致的换行与撑满 */
+#birthForm .birth-flex-row {
+  display: grid;
+  gap: 10px;
+  align-items: end;
+}
+
+#birthForm .birth-flex-row > * { min-width: 0; }
+
+#birthForm .birth-row-identity {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+}
+
+#birthForm .birth-row-date {
+  grid-template-columns: minmax(0, 2.3fr) minmax(230px, 1.6fr);
+}
+
+#birthForm .birth-row-place {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
+}
+
+/* 历法：滑动开关——白玉滑块在槽内滑动切换 */
+#birthForm .field-calendar-type .calendar-tabs {
+  position: relative;
+  display: flex;
+  width: 172px;
+}
+
+#birthForm .field-calendar-type .calendar-tabs::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  background: linear-gradient(180deg, #ffffff, #eaf4f0);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px rgba(47, 111, 115, 0.5),
+    0 2px 6px rgba(39, 93, 97, 0.18);
+  transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+}
+
+#birthForm .field-calendar-type .calendar-tabs:has(input[value="lunar"]:checked)::before {
+  transform: translateX(100%);
+}
+
+#birthForm .field-calendar-type .calendar-tabs label {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#birthForm .field-true-solar .compact-switch-row {
+  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#birthForm .birth-split-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 4px;
+}
+
+#birthForm .birth-split-right .birth-control-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 右栏预解读：整宽选项卡而非小药丸 */
+#birthForm .birth-pre-ai-options .compact-switch-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 14px;
+}
+
+#birthForm .birth-split-right .field-submit.is-start-chart {
+  margin-top: auto;
+  width: 100%;
+  min-height: 58px;
+  font-size: 16px;
+}
+
+#birthForm .birth-form-split .birth-toolbar-tips {
+  grid-column: 1 / -1;
+  margin-top: 14px;
+}
+
+@media (max-width: 960px) {
+  #birthForm .birth-form-split { grid-template-columns: 1fr; }
+  #birthForm .birth-split-left { border-right: none; padding-right: 4px; }
+  #birthForm .birth-split-right { flex-direction: row; align-items: flex-end; }
+  #birthForm .birth-split-right .field-submit.is-start-chart { margin-top: 0; }
+}
+
+/* ---- 眉标：淡青玉牌 + 金缘（降重） ---- */
+#birthForm .birth-form-heading .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(47, 111, 115, 0.45);
+  background: linear-gradient(175deg, #eef6f2 0%, #dfece7 100%);
+  color: #23666a;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 75, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 6px rgba(47, 111, 115, 0.12);
+}
+
+#birthForm .birth-form-heading .eyebrow::before {
+  content: "❖";
+  font-size: 11px;
+  color: #e5c06b;
+}
+
+/* ---- 字段标签：朱砂方点导引（只作用于字段标题行，不渗入选项内部） ---- */
+#birthForm .birth-flex-row > label > span,
+#birthForm .birth-field-date label > span,
+#birthForm .birth-control-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #43524f;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+}
+
+#birthForm .birth-flex-row > label > span::before,
+#birthForm .birth-field-date label > span::before,
+#birthForm .birth-control-label::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #c4472b, #a63a22);
+  box-shadow: 0 0 0 1.5px rgba(196, 71, 43, 0.18);
+}
+
+/* ---- 输入与下拉：玉面 + 青玉聚焦环 + 金内线 ---- */
+#birthForm .birth-form input:not([type="checkbox"]),
+#birthForm .birth-form select {
+  border: 1px solid #d7d2c4;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffffff 0%, #faf9f4 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(74, 62, 44, 0.07),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+#birthForm .birth-form input:not([type="checkbox"]):hover,
+#birthForm .birth-form select:hover {
+  border-color: #a8bfb9;
+}
+
+#birthForm .birth-form input:not([type="checkbox"]):focus,
+#birthForm .birth-form select:focus {
+  outline: none;
+  border-color: #2f6f73;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 3px rgba(47, 111, 115, 0.16),
+    inset 0 0 0 1px rgba(201, 162, 75, 0.35),
+    inset 0 1px 2px rgba(74, 62, 44, 0.04);
+}
+
+/* ---- 出生时间：一体化玉面托盘（内部选择器去边框，杜绝双重框线） ---- */
+#birthForm .birth-time-control {
+  border: 1px solid #d7d2c4;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffffff 0%, #faf9f4 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(74, 62, 44, 0.06),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+#birthForm .birth-time-control:hover {
+  border-color: #a8bfb9;
+  background: linear-gradient(180deg, #ffffff 0%, #faf9f4 100%);
+}
+
+#birthForm .birth-time-control:focus-within {
+  border-color: #2f6f73;
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(47, 111, 115, 0.16),
+    inset 0 0 0 1px rgba(201, 162, 75, 0.3);
+}
+
+#birthForm .birth-time-control select,
+#birthForm .birth-time-control select:hover,
+#birthForm .birth-time-control select:focus {
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+#birthForm .birth-time-control select:hover {
+  background: rgba(47, 111, 115, 0.06);
+  border-radius: 6px;
+}
+
+/* ---- 历法切换：分段玉牌 ---- */
+#birthForm .calendar-tabs {
+  padding: 3px;
+  border: 1px solid #d3cdbe;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f0eee6, #e7e4da);
+  box-shadow: inset 0 1px 4px rgba(74, 62, 44, 0.12);
+}
+
+#birthForm .calendar-tabs label {
+  border-radius: 8px;
+  transition: all 150ms ease;
+}
+
+#birthForm .calendar-tabs label {
+  border: none;
+  background: transparent;
+  color: #6a7470;
+}
+
+#birthForm .calendar-tabs label:hover:not(.is-active) {
+  background: rgba(47, 111, 115, 0.09);
+}
+
+/* 滑块负责高亮，激活项自身保持透明 */
+#birthForm .calendar-tabs label.is-active {
+  background: transparent;
+  box-shadow: none;
+}
+
+#birthForm .calendar-tabs label.is-active span {
+  color: #1f5a5e;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* ---- 时辰徽章：鎏金小牌 ---- */
+#birthForm .time-hour-label {
+  padding: 2px 10px;
+  border: 1px solid rgba(166, 122, 39, 0.55);
+  border-radius: 7px;
+  background: linear-gradient(180deg, #faf4e3, #f2ecd8);
+  color: #7c5e18;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 1px 3px rgba(166, 122, 39, 0.18);
+}
+
+/* ---- 勾选项：玉签，点亮后青玉描金 ---- */
+#birthForm .compact-switch-row {
+  padding: 6px 13px;
+  border: 1px solid #d7d2c4;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #fffefb, #f7f5ee);
+  cursor: pointer;
+  transition: all 150ms ease;
+  user-select: none;
+}
+
+#birthForm .compact-switch-row:hover {
+  border-color: #8fb5ad;
+  box-shadow: 0 2px 9px rgba(47, 111, 115, 0.13);
+  transform: translateY(-1px);
+}
+
+#birthForm .compact-switch-row input[type="checkbox"] {
+  accent-color: #2f6f73;
+}
+
+#birthForm .compact-switch-row:has(input:checked) {
+  border-color: rgba(47, 111, 115, 0.55);
+  background: linear-gradient(180deg, #f3faf6, #e4f0ea);
+  color: #1f5a5e;
+  font-weight: 650;
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 75, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 7px rgba(40, 94, 98, 0.14);
+}
+
+#birthForm .compact-switch-row:has(input:checked) span {
+  color: #1f5a5e;
+}
+
+/* ---- 开始排盘：玉玺印钮 ---- */
+/* 全卡唯一重色：周围都是浅字段，深青在此就是主次 */
+#birthForm .field-submit.is-start-chart {
+  position: relative;
+  border: 1px solid #1c4f53;
+  border-radius: 8px;
+  background: linear-gradient(168deg, #38797d 0%, #2f6f73 55%, #26595d 100%);
+  color: #f2ecda;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.14),
+    0 6px 16px rgba(31, 83, 87, 0.3);
+  overflow: hidden;
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+#birthForm .field-submit.is-start-chart::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-20deg);
+  transition: left 460ms ease;
+}
+
+#birthForm .field-submit.is-start-chart:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.14),
+    0 9px 22px rgba(31, 83, 87, 0.38);
+}
+
+#birthForm .field-submit.is-start-chart:hover::after {
+  left: 120%;
+}
+
+#birthForm .field-submit.is-start-chart:active {
+  transform: translateY(0);
+  filter: brightness(0.96);
+}
+
+/* ---- 底部信息：竹简纸签（左侧色胆条） ---- */
+#birthForm .calendar-preview,
+#birthForm .location-preview {
+  position: relative;
+  padding: 10px 14px 10px 36px;
+  border: 1px solid #e2ded1;
+  border-radius: 6px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #fffefb, #f8f6f0);
+  color: #5b5346;
+  line-height: 1.7;
+}
+
+#birthForm .calendar-preview {
+  box-shadow: inset 3px 0 0 #b95d3b, inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+#birthForm .location-preview {
+  box-shadow: inset 3px 0 0 #2f6f73, inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+#birthForm .calendar-preview::before,
+#birthForm .location-preview::before {
+  position: absolute;
+  left: 13px;
+  top: 9px;
+  font-size: 13px;
+}
+
+#birthForm .calendar-preview::before {
+  content: "☾";
+  color: #b95d3b;
+}
+
+#birthForm .location-preview::before {
+  content: "❖";
+  color: #2f6f73;
+}
+
+/* ---- 底部细则：卷尾题跋 ---- */
+#birthForm .fine-print {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(109, 103, 93, 0.28);
+  color: #8b8272;
+  letter-spacing: 0.02em;
+}
+
+#birthForm .fine-print::before {
+  content: "◦ ";
+  color: #c9a24b;
+}

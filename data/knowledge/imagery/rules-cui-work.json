@@ -1,0 +1,630 @@
+{
+ "version": "cui-work-v1",
+ "module": "cui-work",
+ "rules": [
+  {
+   "id": "cuiw_caipoyin",
+   "title": "财破印做工全解：归属分档与类像（崔氏）",
+   "category": "pattern",
+   "domains": [
+    "career",
+    "wealth",
+    "family",
+    "learning"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 82,
+   "gender": "all",
+   "queryKeywords": [
+    "财破印",
+    "财坏印",
+    "四大局"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "正财|偏财",
+     "正印|偏印"
+    ]
+   },
+   "requires": [
+    "归属分档：国家的财坏我的印＝遭举报被查勒令整改方向；个人的财坏个人的印＝竞争举报不公平待遇；我的财破国家的印＝擦边球风险求财（重大合规风险按受限口径）；财和印都是国家的相战＝与我无碍",
+    "应期：原局有财坏印者财到或印到；原局只有其一者财印同现之年",
+    "五行类像：印为土＝买房搬家（木土见面搬家买房）；火金＝换车；水克火＝名声（红黑名声之辨）；水火＝诽谤沉迷；水土土水＝伤病提示",
+    "事件类像：学历下降、所学用不上、下海经商、购房手续不全、领导离开、花钱买工作、远行异地创业、家道起落",
+    "印来合财不是坏印＝脑子和技术赚钱；官命遇财破印：财来印来应期辞职单干",
+    "亲缘面：财印天干宫位并现主父母不合议题；财来坏印之年家宅多变动（亲缘死亡断语禁用）",
+    "身弱用印而印被坏之年：身体与名声双提示；官印相生局遇财破印为悖格引动（结合反局规则）"
+   ],
+   "weakeningConditions": [
+    "官通关财印",
+    "印有强根",
+    "印合财转化"
+   ],
+   "imagery": {
+    "core": [
+     "财破印是欲望撞了靠山，撞的是谁的山定性质"
+    ],
+    "positive": [
+     "印合财者化冲突为变现"
+    ],
+    "negative": [
+     "坏唯一之印者失名失据"
+    ],
+    "realityChecks": [
+     "核对搬家换车名誉事件年份"
+    ]
+   },
+   "advice": [
+    "先分财印归属定档，再给应期年与避险动作"
+   ],
+   "prohibitions": [
+    "牢狱死亡断语禁用（受限口径处理）",
+    "不作人品定性"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "81-85",
+     "section": "做工·财破印",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-work",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuiw_xiaoduoshi",
+   "title": "枭夺食做工全解：条件、类像与化解（崔氏）",
+   "category": "pattern",
+   "domains": [
+    "career",
+    "wealth",
+    "children",
+    "health"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 82,
+   "gender": "all",
+   "queryKeywords": [
+    "枭夺食",
+    "枭神",
+    "四大局"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "偏印",
+     "食神|伤官"
+    ]
+   },
+   "requires": [
+    "食伤为我的被夺＝我有事（不管枭在哪里）；食伤为六亲在外被制＝得财但六亲有变故（关怀口径）；食制杀或生财时被夺＝财与事业受阻",
+    "应期：原局有枭夺食者，大运来食来枭皆应期；枭大运食神流年为典型；原局有印库怕命中有食，开印库时为应期",
+    "力量定级：枭力量大事大、枭力量小事不大（悬殊之局为受限口径的重大风险）",
+    "事件类像：投资破财、要不回款、员工出事、决策失误、转行倒闭、许愿未还、口舌是非；心理面为担心害怕方向（情绪危机按心理关怀口径处理）",
+    "身体类像按五行给方向提示：金木磕碰、木土摔跌、水火烫伤、火金骨伤（仅作安全提示）；年月枭夺食有抱养寄养家庭议题（谨慎）",
+    "化解三路：用财制枭（坏事可花钱解决）、用印生比比来生食、民俗认亲之说仅作文化参考不作建议",
+    "枭夺食无情、合食则有情：合制可用、克制有灾；身弱可印制食神（伤官配印格）"
+   ],
+   "weakeningConditions": [
+    "财星贴身解救",
+    "食神有根有护"
+   ],
+   "imagery": {
+    "core": [
+     "枭夺食是产出管道被人掐住，先看管道是谁的"
+    ],
+    "positive": [
+     "有财解救者花钱消灾路径明确"
+    ],
+    "negative": [
+     "无财之局连解决问题的门都难找"
+    ],
+    "realityChecks": [
+     "核对投资失利与要账难的年份"
+    ]
+   },
+   "advice": [
+    "遇此局先定食的归属与力量比，再给化解路径"
+   ],
+   "prohibitions": [
+    "死亡自杀断语禁用（心理危机按关怀流程）",
+    "打胎议题仅在被问及且成年时谨慎提示"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "86-92",
+     "section": "做工·枭神夺食",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-work",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuiw_jiecaijiancai",
+   "title": "劫财见财做工全解：四象限与引动（崔氏）",
+   "category": "pattern",
+   "domains": [
+    "wealth",
+    "spouse",
+    "self"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 82,
+   "gender": "all",
+   "queryKeywords": [
+    "劫财见财",
+    "破财",
+    "四大局"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "比肩|劫财",
+     "正财|偏财"
+    ]
+   },
+   "requires": [
+    "成立判定：劫与财一干一支不算；同柱（含自合之柱）算；劫坐财库算；日主算比劫、天干有财星也算（日主根在外来劫财即破财）",
+    "四象限：财国家劫我的＝大额有重大合规风险（受限口径），力量比定轻重；财国家劫也国家＝别人抢别人的，我看源头；财我的劫我的＝发财但留不住（投资开店雇人方向），劫财旺为应期；财我的劫别人的＝比旺破财被拿走、比弱可合伙",
+    "引动三式：官杀引动＝第三方诱导我破；劫来引动＝被引诱破；财来引动＝我自愿破",
+    "应期口径：劫财同来破大财，单来其一也引动；有根怕旺、无根怕扎根",
+    "原局没比劫不往官司上断；外财力量大而无比劫者，逢比劫见财之年破大财；原局有劫财不见财者偏好博彩类（风险提示）",
+    "婚姻联动：劫财见财兼看婚姻规则（我有印未必散、家里的财跑外者感情多波折）",
+    "补充（精进班细则）·劫财见财共约三十种用法，讲解其七；总断语含：破财、官司、牢狱、离婚、投资失败、失恋、纠纷、口舌",
+    "补充·净身出户细则：劫财见财离婚都要破财——劫财力量大＝净身出户；劫财力量小＝还能留一部分（五行属土留房产、属金留现金）；破财+破产+离婚常三占",
+    "补充·四象限追加象：财我的比我的＝良性投资（开连锁/买设备/雇亲信，破财为喜钱）；财我的比别人＝雇员取钱（付十万创造百万之破财）；比劫同字看旺弱定谁给谁打工（根是我者人家给我打工，根非我者被骗本金）",
+    "补充·招贼与失物：家里财被暗合暗夺＝命中招贼、丢金性硬通货（车/银行卡/金银首饰）；失物能否找回看财是否属我（属我能找回、不属我找不回）"
+   ],
+   "weakeningConditions": [
+    "官星管劫",
+    "印使我说了算",
+    "食伤通关"
+   ],
+   "imagery": {
+    "core": [
+     "同一对劫与财，坐标不同结局全反"
+    ],
+    "positive": [
+     "财劫皆我者人多力量大"
+    ],
+    "negative": [
+     "劫别人财者赚的是风险钱"
+    ],
+    "realityChecks": [
+     "核对破财方式与引动三式对应"
+    ]
+   },
+   "advice": [
+    "先落四象限再给应期与防损动作"
+   ],
+   "prohibitions": [
+    "牢狱贪污断语禁用（受限口径）",
+    "不作投资指令"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "93-101",
+     "section": "做工·劫财见财",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "132-155",
+     "section": "第七章 四大格局·劫财见财（印刷132-155）",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-work",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuiw_shangguanzhiguan",
+   "title": "伤官制官做工：制死与当财看（崔氏）",
+   "category": "pattern",
+   "domains": [
+    "career",
+    "wealth"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 80,
+   "gender": "all",
+   "queryKeywords": [
+    "伤官制官",
+    "伤官见官",
+    "四大局"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "伤官",
+     "正官|七杀"
+    ]
+   },
+   "requires": [
+    "伤官制官要制就制彻底：制到即得官；没制住时食伤来引动为重大合规风险（受限口径）；制住后印来制伤官反成反局引动",
+    "官当财看的条件：官是财生的、官被穿坏、官无根无气——此时制官得财",
+    "官是国家的制了＝官司纠纷方向；官是我的被制＝纠纷；一官制群比之官被制＝重大风险（受限口径）",
+    "合官须身旺，身弱合官不得官且有风险；财生的官合官＝老板命",
+    "伤官在年月为国家的＝宜用印合伤官；官上坐财、官杀上坐印＝皇粮方向"
+   ],
+   "weakeningConditions": [
+    "有财通关转伤官生财",
+    "印看住伤官"
+   ],
+   "imagery": {
+    "core": [
+     "伤官制官是掀桌子抢权，要么掀翻要么被压"
+    ],
+    "positive": [
+     "制得彻底者以能力夺位"
+    ],
+    "negative": [
+     "制一半最凶险"
+    ],
+    "realityChecks": [
+     "核对与规则体制冲突的年份"
+    ]
+   },
+   "advice": [
+    "此局先判官的真假与制的彻底度"
+   ],
+   "prohibitions": [
+    "牢狱断语禁用（受限口径）"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "102-104",
+     "section": "做工·伤官制官",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-work",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuiw_guanyin_xiangsheng",
+   "title": "官印相生做工：皇粮判别与单干时机（崔氏）",
+   "category": "pattern",
+   "domains": [
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck",
+    "year"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 82,
+   "gender": "all",
+   "queryKeywords": [
+    "官印相生",
+    "皇粮",
+    "体制内",
+    "辞职"
+   ],
+   "trigger": {
+    "tenGodsAll": [
+     "正官|七杀",
+     "正印|偏印"
+    ]
+   },
+   "requires": [
+    "成格条件：官印必须有一方是国家的；官旁不能有伤官（力量小尚可，或用合）、印旁不能有财、官不可化尽（印八官二则贵气全无）；杀生枭则杀旁不能有食伤",
+    "皇粮判别：官在月上或官上坐印；官杀在家用国家的印（或印在家官杀在国家）；年月官印相生；官制劫财；财生的官配官制劫财",
+    "层次：官立得住有财生则提升层次；官印两层皮（月柱官时柱印不相连）不是皇粮；印有两个根者多两处单位或来路多元",
+    "官被财生且立得住当官看、立不住当财看（发财的）；有官无印非真官、给人打工",
+    "单干时机四式：官生印而印夺食＝下岗单干；伤官来制官＝单位解体改革不干；财来破印＝下海经商；家里有财库或印逢开库",
+    "引动：来制印大运失业变动（如合走印星）；来助官大运提升发财；官到印到＝上班就职",
+    "开官杀库补充：库上坐印当官、坐比劫打工、坐食伤合伙、非印则发财；空亡之库打开没用；库最好冲开、刑易坏；辰为总库",
+    "补强（精进班案例章）：印过旺把官化尽者贵气全无且多无学历、出身平实；备用干部之象＝官从我家库中透出而根在春土（潜力股口径）"
+   ],
+   "weakeningConditions": [
+    "食伤过旺",
+    "财星坏印无官解"
+   ],
+   "imagery": {
+    "core": [
+     "官印相生是权力的输送带，断在哪一节就停在哪一级"
+    ],
+    "positive": [
+     "链条完整者体制内步步高"
+    ],
+    "negative": [
+     "两层皮的官印看着像贵实则打工"
+    ],
+    "realityChecks": [
+     "核对单位性质与晋升年份"
+    ]
+   },
+   "advice": [
+    "体制内问题按此局跑完判别清单再答"
+   ],
+   "prohibitions": [
+    "不作辞职指令，只给时机窗口"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "105-115",
+     "section": "做工·官印相生",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "9-12,16-20",
+     "section": "第一章事业篇·官印链条件与案例复核",
+     "verificationStatus": "confirmed"
+    },
+    {
+     "sourceId": "cui_advanced_2025_full",
+     "pdfPage": "51-63",
+     "section": "第三章事业篇·案例6-10官印路径复核",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-work",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuiw_boss_structures",
+   "title": "老板命与发财命结构（崔氏）",
+   "category": "pattern",
+   "domains": [
+    "wealth",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 81,
+   "gender": "all",
+   "queryKeywords": [
+    "老板命",
+    "发财",
+    "创业",
+    "单干"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "财",
+     "库",
+     "食伤"
+    ]
+   },
+   "requires": [
+    "老板命结构：食伤生财无印（不显贵但成事，日干旺我发财、日干弱换得换失）；家里有官有印有食伤者一定单干；财生的官合到官＝得财老板命；戊癸合而官是假的＝老板命；我合财我身旺＝单干（应期在帮身之运）",
+    "制财发财：家里的财一制就得；制外边的财需要力量",
+    "开库定位：财库在家＝老板命、在外＝合伙打工；开财库时在家我发财、在外坐比劫打工坐食伤投资",
+    "发财命清单：官有印化杀遇食神位高权重；开自己的财库（别人的财库短暂运过即无）；食伤生财身旺（财大发大财）；官杀当财看（官不真、旁有伤官、无根）；禄当财看喜印来（前提阴阳平衡）；八字无财以官当财＝财过河富贵",
+    "八字做功太多者一生多变（多技多迁）"
+   ],
+   "weakeningConditions": [
+    "四大局病未解则先治病再谈发财"
+   ],
+   "imagery": {
+    "core": [
+     "老板命的关键是财的产权证写着谁的名字"
+    ],
+    "positive": [
+     "库在家且开得动者财富上台阶"
+    ],
+    "negative": [
+     "开别人的库是替人数钱"
+    ],
+    "realityChecks": [
+     "核对创业年份与开库引动"
+    ]
+   },
+   "advice": [
+    "答创业先验老板命结构与开库归属"
+   ],
+   "prohibitions": [
+    "不承诺发财额度"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "179-182",
+     "section": "做工·老板命发财命",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-work",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  },
+  {
+   "id": "cuiw_poor_structures",
+   "title": "承载不足结构（贫贱命转译）与自由职业",
+   "category": "pattern",
+   "domains": [
+    "wealth",
+    "self",
+    "career"
+   ],
+   "scopes": [
+    "natal",
+    "luck"
+   ],
+   "ruleLevel": "B",
+   "certainty": "conditional",
+   "priority": 74,
+   "gender": "all",
+   "queryKeywords": [
+    "穷",
+    "赚不到钱",
+    "自由职业"
+   ],
+   "trigger": {
+    "featuresAny": [
+     "食伤",
+     "禄",
+     "库"
+    ]
+   },
+   "requires": [
+    "取财受限结构（原文贫贱命转译）：伤官生财而财弱；身旺体旺而无财官（有力没处使）；体弱而财官旺（担不住）；泄秀工具（食伤）被坏；禄在库被穿（多波折）；劫财见财见财就破；枭夺食反复受挫；无赚钱工具者为背禄之象",
+    "贫与贱之辨：贫是钱紧、贱是缺社会位置（转译：收入议题与身份议题分开断）",
+    "自由职业结构：家中有印（国家的印跑我家也算）；家中有财官库；家有食伤或食伤库；家有我要用的神——四有其一即具备自雇底盘",
+    "所有承载不足结构都给补法：帮身运窗口、通关五行、开库时机"
+   ],
+   "weakeningConditions": [
+    "岁运长期补齐短板",
+    "现实技能训练弥补"
+   ],
+   "imagery": {
+    "core": [
+     "赚不到钱多半不是没财，是工具坏了或库门锁了"
+    ],
+    "positive": [
+     "找到坏掉的工具修好它，路就通了"
+    ],
+    "negative": [
+     "结构未解时硬冲多做无用功"
+    ],
+    "realityChecks": [
+     "核对收入瓶颈与结构对应"
+    ]
+   },
+   "advice": [
+    "答财困必附补法与窗口年"
+   ],
+   "prohibitions": [
+    "贫贱穷命断语禁用原文",
+    "生不如死类表述禁用"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "183-184",
+     "section": "做工·贫贱命与自由职业",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-work",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "caution"
+  },
+  {
+   "id": "cuiw_soldier",
+   "title": "军警纪律部队结构（当兵命）",
+   "category": "career",
+   "domains": [
+    "career"
+   ],
+   "scopes": [
+    "natal"
+   ],
+   "ruleLevel": "C",
+   "certainty": "conditional",
+   "priority": 72,
+   "gender": "all",
+   "queryKeywords": [
+    "当兵",
+    "参军",
+    "军警"
+   ],
+   "trigger": {
+    "tenGodsAny": [
+     "七杀"
+    ],
+    "featuresAny": [
+     "羊刃",
+     "比劫",
+     "戌"
+    ]
+   },
+   "requires": [
+    "基本条件：必须有官杀+有劫财或羊刃；典型式：劫财坐杀一柱、比或刃合杀（配申酉戌更验）、羊刃被制、羊刃合住官杀库、伤官合杀而食神来制、官生印而印是金",
+    "枪象佐证：申、甲戌（戌为火药库）、丙火枪火、庚寅马上带剑、时上庚辛申酉、寅在时上配戌",
+    "食神制杀而比劫透天生食＝军旅方向；比劫旺而取财＝运动员方向；伤官制官官弱伤旺亦可",
+    "劫财七杀配戌之局能量刚烈：走纪律部队是最佳出口（原文'要么当兵要么反面'之意转译为需要纪律容器）"
+   ],
+   "weakeningConditions": [
+    "杀刃无合无制则只作性格刚烈论"
+   ],
+   "imagery": {
+    "core": [
+     "杀刃俱全的盘是把好刀，军警是最好的刀鞘"
+    ],
+    "positive": [
+     "进纪律容器者能量成就功名"
+    ],
+    "negative": [
+     "无容器则冲突消耗于日常"
+    ],
+    "realityChecks": [
+     "核对从军从警意愿与经历"
+    ]
+   },
+   "advice": [
+    "此结构给纪律部队/竞技体育方向建议"
+   ],
+   "prohibitions": [
+    "牢狱对照断语禁用"
+   ],
+   "sourceRefs": [
+    {
+     "sourceId": "cui_wenju_notes",
+     "pdfPage": "176-178",
+     "section": "做工·当兵命",
+     "verificationStatus": "confirmed"
+    }
+   ],
+   "module": "cui-work",
+   "verificationStatus": "confirmed",
+   "researchOnly": false,
+   "allowInUserAnswer": true,
+   "riskTier": "safe"
+  }
+ ]
+}

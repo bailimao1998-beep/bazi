@@ -29,14 +29,10 @@ export function renderBirthForm(root, { initialValue = {}, onSubmit, locationCat
     gender: initialValue.gender ?? "male",
     birthProvince: initialValue.birthProvince ?? "北京市",
     birthplace: initialValue.birthplace ?? "北京",
-    targetYear: initialValue.targetYear ?? 2026,
+    targetYear: initialValue.targetYear ?? new Date().getFullYear(),
     selectedMonth: initialValue.selectedMonth ?? 1,
     trueSolarTime: Boolean(initialValue.trueSolarTime),
     preInterpretNatalAi: Boolean(initialValue.preInterpretNatalAi),
-    preInterpretYearAi: Boolean(
-      initialValue.preInterpretYearAi ??
-      initialValue.preInterpretAi
-    ),
     error: "",
   };
 
@@ -92,13 +88,9 @@ export function renderBirthForm(root, { initialValue = {}, onSubmit, locationCat
       updateFromLunarParts(formState);
       update({ submit: true });
     });
-    ["gender", "targetYear"].forEach((name) => {
-      container.querySelector(`[name='${name}']`)?.addEventListener("change", (event) => {
-        formState[name] = ["targetYear"].includes(name)
-          ? Number(event.currentTarget.value)
-          : event.currentTarget.value;
-        update({ submit: true });
-      });
+    container.querySelector("[name='gender']")?.addEventListener("change", (event) => {
+      formState.gender = event.currentTarget.value;
+      update({ submit: true });
     });
 
     ["birthHour", "birthMinute"].forEach((name) => {
@@ -125,7 +117,7 @@ export function renderBirthForm(root, { initialValue = {}, onSubmit, locationCat
       formState.trueSolarTime = event.currentTarget.checked;
       update({ submit: true });
     });
-    ["preInterpretNatalAi", "preInterpretYearAi"].forEach((name) => {
+    ["preInterpretNatalAi"].forEach((name) => {
       container.querySelector(`[name='${name}']`)?.addEventListener("change", (event) => {
         formState[name] = event.currentTarget.checked;
         update({ submit: false });
@@ -157,70 +149,74 @@ function renderForm(state, locationCatalog) {
     <div class="birth-form-heading">
       <p class="eyebrow">命盘设置</p>
 </div>
-    <form class="birth-form birth-form-compact birth-form-main-grid">
-      <div class="birth-toolbar-row birth-toolbar-main">
-        <label class="field-name birth-field-name"><span>姓名</span><input name="name" value="${escapeHtml(state.name)}" /></label>
-        <label class="field-gender birth-field-gender">
-          <span>性别</span>
-          <select name="gender">
-            <option value="female" ${state.gender === "female" ? "selected" : ""}>女命</option>
-            <option value="male" ${state.gender === "male" ? "selected" : ""}>男命</option>
-            <option value="unknown" ${state.gender === "unknown" ? "selected" : ""}>不指定</option>
-          </select>
-        </label>
-        <div class="birth-control-field field-calendar-type birth-field-calendar">
-          <span class="birth-control-label">历法</span>
-          <div class="calendar-tabs" role="radiogroup" aria-label="选择日期历法">
-            ${renderCalendarTab("solar", "公历", state.calendarType)}
-            ${renderCalendarTab("lunar", "农历", state.calendarType)}
+    <form class="birth-form birth-form-compact birth-form-main-grid birth-form-split">
+      <div class="birth-split-left">
+        <div class="birth-flex-row birth-row-identity">
+          <label class="field-name birth-field-name"><span>姓名</span><input name="name" value="${escapeHtml(state.name)}" /></label>
+          <label class="field-gender birth-field-gender">
+            <span>性别</span>
+            <select name="gender">
+              <option value="female" ${state.gender === "female" ? "selected" : ""}>女命</option>
+              <option value="male" ${state.gender === "male" ? "selected" : ""}>男命</option>
+              <option value="unknown" ${state.gender === "unknown" ? "selected" : ""}>不指定</option>
+            </select>
+          </label>
+          <div class="birth-control-field field-calendar-type birth-field-calendar">
+            <span class="birth-control-label">历法</span>
+            <div class="calendar-tabs" role="radiogroup" aria-label="选择日期历法">
+              ${renderCalendarTab("solar", "公历", state.calendarType)}
+              ${renderCalendarTab("lunar", "农历", state.calendarType)}
+            </div>
           </div>
         </div>
-        ${state.calendarType === "lunar" ? renderLunarControls(state, lunarMonths, lunarDays) : renderSolarControls(solar, solarDays)}
-        <label class="field-time birth-field-time">
-          <span>出生时间</span>
-          <div class="birth-time-control time-inline-fields">
-            <select name="birthHour" aria-label="出生小时">${rangeTimeOptions(23, birthTime.hour, "时")}</select>
-            <select name="birthMinute" aria-label="出生分钟">${rangeTimeOptions(59, birthTime.minute, "分")}</select>
-            <small class="time-hour-label">${escapeHtml(getChineseHourLabel(state.birthTime))}</small>
+        <div class="birth-flex-row birth-row-date">
+          ${state.calendarType === "lunar" ? renderLunarControls(state, lunarMonths, lunarDays) : renderSolarControls(solar, solarDays)}
+          <label class="field-time birth-field-time">
+            <span>出生时间</span>
+            <div class="birth-time-control time-inline-fields">
+              <select name="birthHour" aria-label="出生小时">${rangeTimeOptions(23, birthTime.hour, "时")}</select>
+              <select name="birthMinute" aria-label="出生分钟">${rangeTimeOptions(59, birthTime.minute, "分")}</select>
+              <small class="time-hour-label">${escapeHtml(getChineseHourLabel(state.birthTime))}</small>
+            </div>
+          </label>
+        </div>
+        <div class="birth-flex-row birth-row-place">
+          <label class="field-province birth-field-province">
+            <span>出生省份</span>
+            <select name="birthProvince">
+              ${provinceOptions.map((province) => `
+                <option value="${escapeHtml(province)}" ${province === state.birthProvince ? "selected" : ""}>
+                  ${escapeHtml(province)}
+                </option>
+              `).join("")}
+            </select>
+          </label>
+          <label class="field-city birth-field-city">
+            <span>出生城市 / 区县</span>
+            <select name="birthplace">
+              ${cities.map((item) => `
+                <option value="${escapeHtml(item.name)}" ${item.name === state.birthplace ? "selected" : ""}>
+                  ${escapeHtml(item.displayName || item.fullName || item.name)}
+                </option>
+              `).join("")}
+            </select>
+          </label>
+          <div class="birth-control-field birth-option-field field-true-solar">
+            <span class="birth-control-label">时间校正</span>
+            <label class="compact-switch-row"><input name="trueSolarTime" type="checkbox" ${state.trueSolarTime ? "checked" : ""} /> <span>真太阳时</span></label>
           </div>
-        </label>
-        <div class="birth-control-field birth-option-field field-true-solar">
-          <span class="birth-control-label">时间校正</span>
-          <label class="compact-switch-row"><input name="trueSolarTime" type="checkbox" ${state.trueSolarTime ? "checked" : ""} /> <span>真太阳时</span></label>
         </div>
       </div>
 
-      <div class="birth-toolbar-row birth-toolbar-secondary">
-        <label class="field-province birth-field-province">
-          <span>出生省份</span>
-          <select name="birthProvince">
-            ${provinceOptions.map((province) => `
-              <option value="${escapeHtml(province)}" ${province === state.birthProvince ? "selected" : ""}>
-                ${escapeHtml(province)}
-              </option>
-            `).join("")}
-          </select>
-        </label>
-        <label class="field-city birth-field-city">
-          <span>出生城市 / 区县</span>
-          <select name="birthplace">
-            ${cities.map((item) => `
-              <option value="${escapeHtml(item.name)}" ${item.name === state.birthplace ? "selected" : ""}>
-                ${escapeHtml(item.displayName || item.fullName || item.name)}
-              </option>
-            `).join("")}
-          </select>
-        </label>
-        <label class="field-target-year birth-field-year"><span>解读年份</span><input name="targetYear" type="number" value="${state.targetYear}" /></label>
+      <aside class="birth-split-right">
         <div class="birth-control-field field-pre-ai birth-pre-ai-field">
           <span class="birth-control-label">AI预解读</span>
           <div class="birth-pre-ai-options">
             <label class="compact-switch-row"><input name="preInterpretNatalAi" type="checkbox" ${state.preInterpretNatalAi ? "checked" : ""} /> <span>原局预解读</span></label>
-            <label class="compact-switch-row"><input name="preInterpretYearAi" type="checkbox" ${state.preInterpretYearAi ? "checked" : ""} /> <span>流年预解读</span></label>
           </div>
         </div>
         <button type="submit" class="field-submit is-start-chart">开始排盘</button>
-      </div>
+      </aside>
 
       <div class="birth-toolbar-row birth-toolbar-tips birth-form-hint-row">
         <p class="calendar-preview birth-form-inline-row">${escapeHtml(`公历 ${state.birthDate} · ${formatLunarDate({
@@ -422,9 +418,7 @@ function toPayload(state, locationCatalog) {
     selectedMonth: Number(state.selectedMonth),
     trueSolarTime: Boolean(state.trueSolarTime),
     preInterpretNatalAi: Boolean(state.preInterpretNatalAi),
-    preInterpretYearAi: Boolean(state.preInterpretYearAi),
     // 保留旧字段作为流年预解读兼容别名。
-    preInterpretAi: Boolean(state.preInterpretYearAi),
   };
 }
 

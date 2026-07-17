@@ -23,11 +23,15 @@ export function renderAiChatPanel(root, payload = {}, actions = {}) {
   const starterQuestions = buildStarterQuestions(chartContext, 8);
   const primaryStarterQuestions = starterQuestions.slice(0, 4);
   const moreStarterQuestions = starterQuestions.slice(4);
-  const followUpQuestions = buildFollowUpQuestions({
-    messages: allMessages,
-    chartContext,
-    limit: 4,
-  });
+  /* 追问优先取 AI 回答尾部的「追问：」区块；无则回退本地启发式 */
+  const aiFollowUps = extractAiFollowUps(messages.at(-1)?.answer ?? "");
+  const followUpQuestions = aiFollowUps.length
+    ? aiFollowUps.slice(0, 4)
+    : buildFollowUpQuestions({
+        messages: allMessages,
+        chartContext,
+        limit: 4,
+      });
   const contextLabel = buildChatContextLabel(chartContext);
 
   // 流式重渲前记录历史区滚动位置：贴底则继续跟随，否则原位不动
@@ -414,7 +418,7 @@ function renderMessage(message = {}, index = 0) {
               <button type="button" data-ai-reuse-question="${index}">修改问题</button>
             </div>
           </div>
-          ${renderAiText(message.answer || "", { className: "ai-chat-answer-output", promoteSummary: true })}
+          ${renderAiText(stripAiFollowUps(message.answer || ""), { className: "ai-chat-answer-output", promoteSummary: true })}
         </div>
       </div>
     </article>
@@ -503,4 +507,27 @@ function escapeHtml(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
+}
+
+
+/* AI 追问区块解析：匹配行首「追问：」提取问题；stripAiFollowUps 把这些行从正文剥离 */
+const AI_FOLLOW_UP_RE = /^\s*追问[:：]\s*(.+?)\s*$/gm;
+
+function extractAiFollowUps(answer = "") {
+  const questions = [];
+  const text = String(answer);
+  let match;
+  AI_FOLLOW_UP_RE.lastIndex = 0;
+  while ((match = AI_FOLLOW_UP_RE.exec(text)) !== null) {
+    const question = match[1].trim();
+    if (question && !questions.includes(question)) questions.push(question);
+  }
+  return questions;
+}
+
+function stripAiFollowUps(answer = "") {
+  return String(answer)
+    .replace(AI_FOLLOW_UP_RE, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }

@@ -33,10 +33,60 @@ const INTENT_PATTERNS = [
   },
 ];
 
+/*
+ * 断语驱动推荐：盘上命中什么结构，就推荐问什么——
+ * 从原局领域断语与本年岁运断语提取，通用年龄清单只作兜底补位。
+ */
+const NATAL_VERDICT_QUESTIONS = [
+  { re: /夫妻宫.*(两头所|同被)|婚上有反复/, q: "我的感情为什么容易反复？什么时候能稳定下来？" },
+  { re: /配偶星?.*(不现于原局|藏于.*支不透)/, q: "我的正缘大概什么时候出现？会是什么样的人？" },
+  { re: /(配偶星入.*库|库被合闭.*缘分)/, q: "我的婚缘为什么来得慢？哪年容易开？" },
+  { re: /暗合——姻缘有暗线/, q: "我感情里的暗线是怎么回事？" },
+  { re: /财与比劫并透|财怕分夺/, q: "我适合跟人合伙吗？钱财上要防什么？" },
+  { re: /(财星.*库|库中.*财)/, q: "我的财库什么时候开？" },
+  { re: /官星藏于.*不透|名分晚显|其根又被/, q: "我的事业名分什么时候能落定？" },
+  { re: /印禄相随|官印(紧贴|相连)/, q: "我更适合走体制平台，还是自己干？" },
+  { re: /日主与年干相合|与家里牵连深/, q: "家里对我的影响是助力还是牵绊？" },
+  { re: /受(冲|破|穿|刑)?.*所伤.*保养/, q: "我身体上最该注意哪方面？" },
+  { re: /子女(宫|星)/, q: "我的子女缘怎么样？大概什么时候有孩子？" },
+  { re: /原局自带驿马/, q: "我是不是适合去外地发展？" },
+];
+
+const YEAR_VERDICT_QUESTIONS = [
+  { re: /夫妻宫(被|同被)冲/, q: "今年感情婚姻会有什么变动？" },
+  { re: /桃花/, q: "今年的桃花是不是正缘？" },
+  { re: /驿马/, q: "今年适合搬家、换环境或出远门吗？" },
+  { re: /财星坐公家位|分夺之期/, q: "今年钱财上最要防什么？" },
+  { re: /夺食|被原局.*所克|受上层压制/, q: "今年想做的事为什么推进得难？怎么破？" },
+  { re: /得根/, q: "今年适合主动出击做大事吗？" },
+  { re: /冲开.*库/, q: "今年开库，什么事情会集中兑现？" },
+  { re: /(官|杀)临年干|名分.*当头/, q: "今年工作上的名分位置有戏吗？" },
+];
+
+function collectVerdictQuestions(chartContext = {}) {
+  const questions = [];
+  const yearVerdicts = (chartContext.yearImageReport?.yearItem?.structureVerdicts ?? [])
+    .map((entry) => String(entry?.text ?? ""));
+  for (const rule of YEAR_VERDICT_QUESTIONS) {
+    if (yearVerdicts.some((text) => rule.re.test(text))) questions.push(rule.q);
+  }
+  const domains = Array.isArray(chartContext.natalImageReport?.twelveDomains)
+    ? chartContext.natalImageReport.twelveDomains
+    : [];
+  const natalVerdicts = domains.flatMap((domain) =>
+    (domain.structureVerdicts ?? []).map((entry) => String(entry?.text ?? "")));
+  for (const rule of NATAL_VERDICT_QUESTIONS) {
+    if (natalVerdicts.some((text) => rule.re.test(text))) questions.push(rule.q);
+  }
+  return questions;
+}
+
 export function buildStarterQuestions(chartContext = {}, limit = 8) {
   const targetYear = resolveTargetYear(chartContext);
   const age = resolveAge(chartContext, targetYear);
   const yearLabel = Number.isFinite(targetYear) ? `${targetYear}年` : "今年";
+
+  const verdictQuestions = collectVerdictQuestions(chartContext);
 
   let questions;
   if (Number.isFinite(age) && age <= 23) {
@@ -85,7 +135,8 @@ export function buildStarterQuestions(chartContext = {}, limit = 8) {
     ];
   }
 
-  return uniqueQuestions(questions).slice(0, Math.max(1, Number(limit) || 8));
+  return uniqueQuestions([...verdictQuestions, ...questions])
+    .slice(0, Math.max(1, Number(limit) || 8));
 }
 
 export function buildFollowUpQuestions({ messages = [], chartContext = {}, limit = 4 } = {}) {

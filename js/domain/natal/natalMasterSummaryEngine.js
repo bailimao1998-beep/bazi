@@ -1497,104 +1497,69 @@ function buildContractNatalMasterSummary({
     });
 
   const opening =
-    compositionOpening
-      ? prependNarrativeLead(
-          "在上述原局基础上",
-          compositionOpening,
-        )
-      : structureOpening;
+    joinSentences([
+      compositionOpening
+        ? prependNarrativeLead(
+            "在上述原局基础上",
+            compositionOpening,
+          )
+        : structureOpening,
+    ]);
 
   const characterLine =
-    buildDomainNarrativeLine({
-      domains,
-
-      keys: [
-        "self",
-        "fortune",
-      ],
-
-      fields: [
-        "manifestation",
-        "strength",
-        "pressure",
-      ],
-
-      limit: 3,
-    });
+    joinDistinctSentences([
+      domainVerdictLead(domains, ["self"], 1),
+      buildDomainNarrativeLine({
+        domains,
+        keys: ["self", "fortune"],
+        fields: ["manifestation", "strength", "pressure"],
+        limit: 3,
+      }),
+    ]);
 
   const careerWealthLine =
-    buildDomainNarrativeLine({
-      domains,
-
-      keys: [
-        "career",
-        "wealth",
-      ],
-
-      fields: [
-        "judgement",
-        "manifestation",
-        "strength",
-        "pressure",
-      ],
-
-      limit: 4,
-    });
+    joinDistinctSentences([
+      domainVerdictLead(domains, ["career", "wealth"], 2),
+      buildDomainNarrativeLine({
+        domains,
+        keys: ["career", "wealth"],
+        fields: ["judgement", "manifestation", "strength", "pressure"],
+        limit: 4,
+      }),
+    ]);
 
   const relationshipLine =
-    buildDomainNarrativeLine({
-      domains,
-
-      keys: [
-        "spouse",
-        "friends",
-      ],
-
-      fields: [
-        "manifestation",
-        "strength",
-        "pressure",
-      ],
-
-      limit: 3,
-    });
+    joinDistinctSentences([
+      domainVerdictLead(domains, ["spouse"], 2),
+      buildDomainNarrativeLine({
+        domains,
+        keys: ["spouse", "friends"],
+        fields: ["manifestation", "strength", "pressure"],
+        limit: 3,
+      }),
+    ]);
 
   const familyLine =
-    buildDomainNarrativeLine({
-      domains,
-
-      keys: [
-        "parents",
-        "children",
-        "siblings",
-      ],
-
-      fields: [
-        "judgement",
-        "manifestation",
-        "strength",
-        "pressure",
-      ],
-
-      limit: 3,
-    });
+    joinDistinctSentences([
+      domainVerdictLead(domains, ["parents", "children"], 2),
+      buildDomainNarrativeLine({
+        domains,
+        keys: ["parents", "children", "siblings"],
+        fields: ["judgement", "manifestation", "strength", "pressure"],
+        limit: 3,
+      }),
+    ]);
 
   const healthLine =
-    buildDomainNarrativeLine({
-      domains,
-
-      keys: [
-        "health",
-        "fortune",
-      ],
-
-      fields: [
-        "manifestation",
-        "pressure",
-      ],
-
-      limit: 3,
-    });
+    joinDistinctSentences([
+      domainVerdictLead(domains, ["health"], 1),
+      buildDomainNarrativeLine({
+        domains,
+        keys: ["health", "fortune"],
+        fields: ["manifestation", "pressure"],
+        limit: 3,
+      }),
+    ]);
 
   const strengthRows =
     hitRows.filter(
@@ -1738,6 +1703,11 @@ function buildContractNatalMasterSummary({
       ],
     });
 
+  const verdictLine =
+    buildVerdictLine(
+      structureSynopsis,
+    );
+
   const evidenceFactIds =
     uniqueText([
       ...images.flatMap(
@@ -1791,6 +1761,8 @@ function buildContractNatalMasterSummary({
 
     title:
       "命理总批（原局）",
+
+    verdictLine,
 
     opening,
 
@@ -2117,13 +2089,6 @@ function buildLifePatternLine({
     ] ||
     "整体发展更适合走能够持续积累、反复验证和逐步放大优势的现实路径。";
 
-  const balanceLine =
-    cleanSentence(
-      structureSynopsis
-        .balance
-        ?.text,
-    );
-
   const domainLine =
     buildDomainNarrativeLine({
       domains,
@@ -2140,9 +2105,12 @@ function buildLifePatternLine({
       limit: 1,
     });
 
+  /*
+   * 平衡方向句不再进卷七：
+   * 原局总纲已有专门的平衡方向块，重复即噪音。
+   */
   return joinDistinctSentences([
     ruleLine,
-    balanceLine,
     domainLine,
   ]);
 }
@@ -2247,10 +2215,18 @@ function buildProfessionalSections({
     const candidate of
     candidates
   ) {
+    /*
+     * 卷文封顶三句：总批只说定性结论，
+     * 论据密度留给十二领域详解查阅层。
+     */
     const text =
-      filterNovelSentences(
-        candidate.text,
-        usedSentences,
+      joinSentences(
+        splitNarrativeSentences(
+          filterNovelSentences(
+            candidate.text,
+            usedSentences,
+          ),
+        ).slice(0, 3),
       );
 
     if (!text) {
@@ -2438,12 +2414,20 @@ function buildProfessionalConclusion({
     );
   }
 
+  /*
+   * 总评封顶：候选按优先级排队后，
+   * 只留前两句新信息，杜绝车轱辘话。
+   */
   const conclusion =
-    filterNovelSentences(
-      joinSentences(
-        candidates,
-      ),
-      usedSentences,
+    joinSentences(
+      splitNarrativeSentences(
+        filterNovelSentences(
+          joinSentences(
+            candidates,
+          ),
+          usedSentences,
+        ),
+      ).slice(0, 2),
     );
 
   return (
@@ -2893,4 +2877,138 @@ function joinSentences(items) {
           : `${item}。`,
     )
     .join("");
+}
+
+/*
+ * 定盘一句话：结构+做工+归属拼成产品级断语，
+ * 全部来自确定性初判，尾缀（初判）守口径。
+ */
+function buildVerdictLine(
+  structureSynopsis = {},
+) {
+  const dayMaster =
+    structureSynopsis.dayMaster ?? {};
+  const stem = cleanSentence(dayMaster.stem);
+  const element = cleanSentence(dayMaster.element);
+  const monthBranch = cleanSentence(
+    structureSynopsis.monthCommand?.branch,
+  );
+  const gongfang =
+    structureSynopsis.gongfang ?? {};
+
+  const groupLabels = {
+    peer: "比劫",
+    resource: "印星",
+    output: "食伤",
+    wealth: "财星",
+    officer: "官杀",
+  };
+
+  const dominant = (
+    Array.isArray(
+      structureSynopsis.tenGods?.dominantGroups,
+    )
+      ? structureSynopsis.tenGods.dominantGroups
+      : []
+  )
+    .slice(0, 2)
+    .map((key) => groupLabels[key])
+    .filter(Boolean)
+    .join("、");
+
+  const strengthLabels = {
+    strong: "日主偏强",
+    weak: "日主偏弱",
+    balanced: "日主中和",
+  };
+  const strengthText =
+    strengthLabels[dayMaster.strengthState] ?? "";
+
+  const mottoMap = {
+    食伤生财: "以才艺产出立身之命",
+    官印相生: "以名分与平台立身之命",
+    食伤制官: "以能力驭权成事之命",
+    比劫见财: "竞争之中取财之命",
+    印比承载: "先积累后输出之命",
+    日主任财: "亲力担财之命",
+    财官双美: "富贵双全之命",
+    杀刃驾权: "以魄力掌权担纲之命",
+    从格候选: "顺势相从之命",
+  };
+
+  const workLabel = cleanSentence(
+    gongfang.workLabel,
+  );
+  const ownershipLabel = cleanSentence(
+    gongfang.ownershipLabel,
+  );
+  const motto = mottoMap[workLabel] ?? "";
+
+  const head = [
+    stem || element
+      ? `${stem}${element}日主${monthBranch ? `生于${monthBranch}月` : ""}`
+      : "",
+    dominant ? `${dominant}成势` : "",
+    strengthText,
+  ]
+    .filter(Boolean)
+    .join("，");
+
+  const work =
+    workLabel && workLabel !== "做工待引动"
+      ? `以「${workLabel}」为做工主线${
+          ownershipLabel &&
+          ownershipLabel !== "归属待引动"
+            ? `，${ownershipLabel}`
+            : ""
+        }`
+      : "";
+
+  const tail =
+    motto ||
+    (workLabel === "做工待引动"
+      ? "静待岁运引动之局"
+      : "");
+
+  const body = [head, work]
+    .filter(Boolean)
+    .join("；");
+
+  if (!body) {
+    return "";
+  }
+
+  return `${body}${tail ? `——${tail}` : ""}（初判）`;
+}
+
+
+/*
+ * 七卷断语引头：各卷先落本域结构断语（关系×宫位×星位的事实性断语），
+ * 档位叙事退居其后——总批与领域卡同源同声，卷卷有"断"。
+ */
+function domainVerdictLead(
+  domains = [],
+  keys = [],
+  limit = 1,
+) {
+  const list = Array.isArray(domains) ? domains : [];
+  const texts = [];
+
+  for (const key of keys) {
+    const domain = list.find((item) => item?.key === key);
+    const verdicts = Array.isArray(domain?.structureVerdicts)
+      ? domain.structureVerdicts
+      : [];
+
+    for (const item of verdicts) {
+      const text = cleanSentence(item?.text);
+      if (text && !texts.includes(text)) {
+        texts.push(text);
+      }
+      if (texts.length >= limit) break;
+    }
+    if (texts.length >= limit) break;
+  }
+
+  return joinSentences(texts);
 }

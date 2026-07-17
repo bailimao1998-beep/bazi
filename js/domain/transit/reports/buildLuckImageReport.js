@@ -1,4 +1,9 @@
 import { branchMainStem, getTenGod } from "../../bazi/tenGods.js";
+
+import {
+  buildStageStructureVerdicts,
+} from "../buildStageStructureVerdicts.js";
+
 import { buildTransitStructureAnalysis } from "../transitStructureAnalyzer.js";
 import { buildTransitTriggeredImages } from "../transitImageComposer.js";
 import { formatLuckDateRange } from "../stageSemanticModel.js";
@@ -130,6 +135,18 @@ export function buildLuckImageReport({
   const luckItems = luckPillars.map((pillar, index) =>
     buildLuckItem(pillar, index, context),
   );
+
+  /* 岁运结构断语：无AI时的确定性断命层 */
+  const luckDayMaster = natalImageReport?.structureSynopsis?.dayMaster ?? {};
+  for (const item of luckItems) {
+    item.structureVerdicts = buildStageStructureVerdicts({
+      stage: "luck",
+      item,
+      dayMaster: luckDayMaster,
+      strengthState: luckDayMaster.strengthState ?? "",
+      natalPillars: natalImageReport?.featureVector?.pillars ?? {},
+    });
+  }
 
   return {
     summary: buildSummary(luckItems, context),

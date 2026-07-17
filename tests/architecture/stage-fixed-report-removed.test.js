@@ -19,6 +19,7 @@ test("stage image builders no longer create fixed reports", () => {
 test("stage AI prompts do not calculate or expose fixed report models", () => {
   for (const path of [
     "js/services/ai/transit/buildLuckAiPrompt.js",
+    "js/services/ai/transit/buildYearAiPrompt.js",
     "js/services/ai/transit/buildMonthAiPrompt.js",
   ]) {
     const source = read(path);

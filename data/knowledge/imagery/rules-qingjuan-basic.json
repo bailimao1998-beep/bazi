@@ -28,11 +28,11 @@
     "七杀"
    ],
    "trigger": {
+    "tenGodsAll": [
+     "七杀"
+    ],
     "relationsAny": [
      "天干五合"
-    ],
-    "tenGodsAny": [
-     "七杀"
     ]
    },
    "requires": [

@@ -80,12 +80,35 @@ export function renderAiKeyPanel({
     });
   }
 
+  function positionPanel() {
+    // 面板锚定在胶囊正下方（fixed坐标按胶囊实时位置计算，右缘对齐）
+    const rect = chip.getBoundingClientRect();
+    panel.style.top = `${Math.round(rect.bottom + 8)}px`;
+    panel.style.right = `${Math.max(12, Math.round(window.innerWidth - rect.right))}px`;
+  }
+
   chip.addEventListener("click", () => {
     panel.hidden = !panel.hidden;
-    if (!panel.hidden) refresh();
+    if (!panel.hidden) {
+      refresh();
+      positionPanel();
+    }
+  });
+
+  // 点外部或按ESC关闭，与其余弹层交互一致
+  documentRef.addEventListener("pointerdown", (event) => {
+    if (panel.hidden) return;
+    if (panel.contains(event.target) || chip.contains(event.target)) return;
+    panel.hidden = true;
+  });
+
+  documentRef.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !panel.hidden) panel.hidden = true;
   });
 
   refresh();
-  documentRef.body.appendChild(chip);
-  documentRef.body.appendChild(panel);
+  // 收进"问猫"标题卡右上角，不再全程悬浮遮挡内容
+  const heroHost = documentRef.querySelector(".hero") ?? documentRef.body;
+  heroHost.appendChild(chip);
+  heroHost.appendChild(panel);
 }

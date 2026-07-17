@@ -1,4 +1,9 @@
 import { createMonthPillar } from "../../bazi/pillarMath.js";
+
+import {
+  buildStageStructureVerdicts,
+} from "../buildStageStructureVerdicts.js";
+
 import { branchMainStem, getTenGod } from "../../bazi/tenGods.js";
 import { buildTransitStructureAnalysis } from "../transitStructureAnalyzer.js";
 import { buildTransitTriggeredImages } from "../transitImageComposer.js";
@@ -84,6 +89,20 @@ export function buildMonthImageReport({
     selectedMonth,
   });
   const monthItem = buildMonthItem(context);
+
+  /* 岁运结构断语：无AI时的确定性断命层 */
+  const monthDayMaster = natalImageReport?.structureSynopsis?.dayMaster ?? {};
+  monthItem.structureVerdicts = buildStageStructureVerdicts({
+    stage: "month",
+    item: monthItem,
+    dayMaster: monthDayMaster,
+    strengthState: monthDayMaster.strengthState ?? "",
+    natalPillars: natalImageReport?.featureVector?.pillars ?? {},
+    upperLayers: [
+      { label: "流年", item: yearImageReport?.yearItem ?? null },
+      { label: "大运", item: luckImageReport?.luckItems?.find((entry) => entry.isCurrent) ?? null },
+    ].filter((layer) => layer.item),
+  });
 
   return {
     summary: buildSummary(monthItem),

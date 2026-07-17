@@ -208,13 +208,40 @@ function buildRuleContext({
   });
 
   const gender = String(pack?.chartSummary?.gender ?? "");
+
+  /*
+   * 零假命中关键：十神、关系、干支 token 只从结构化盘面字段判定，
+   * 绝不对叙事文本做子串匹配。此前"迁移看驿马、冲动…"中的"冲动"
+   * 会让"冲"假命中，事实元数据 primaryTenGods 按组登记的"七杀"
+   * 会让无杀之盘命中杀星规则——两类污染由此根治。
+   * featuresAny 仍在全文匹配（软召回），结论支撑由 triggerEvidence 把关。
+   */
+  const structuredSource = JSON.stringify({
+    pillars: pack?.chartSummary?.pillars,
+    dayMaster: pack?.chartSummary?.dayMaster,
+    relationsDigest: pack?.relationsDigest,
+    repetitions: pack?.repetitions,
+    luckItem: compactContextStageItem(
+      luckImageReport?.luckItems?.find((item) => item?.isCurrent) ?? luckImageReport?.luckItems?.[0],
+    ),
+    yearItem: compactContextStageItem(yearImageReport?.yearItem),
+    monthItem: compactContextStageItem(monthImageReport?.monthItem),
+    monthItems: Array.isArray(monthImageReports)
+      ? monthImageReports.map((entry) => compactContextStageItem(entry?.monthItem))
+      : undefined,
+    requestedYears: Array.isArray(requestedYearReports)
+      ? requestedYearReports.map((entry) => compactContextStageItem(entry?.yearItem))
+      : undefined,
+  });
+
   /*
    * 词表别名桥接：排盘引擎用"六害"，盲派规则用"穿"——两套词都补进底文，
    * 避免关系类规则因术语差异而失配。
    */
   const aliasTokens = [];
-  if (raw.includes("六害") || raw.includes("相害")) aliasTokens.push("穿");
-  if (raw.includes("穿") && !raw.includes("害")) aliasTokens.push("害");
+  if (structuredSource.includes("六害") || structuredSource.includes("相害")) aliasTokens.push("穿");
+  if (structuredSource.includes("穿") && !structuredSource.includes("害")) aliasTokens.push("害");
+  const tokenText = `${structuredSource}${aliasTokens.length ? `\n[别名:${aliasTokens.join("、")}]` : ""}`;
   const text = `${String(question ?? "")}\n${raw}${aliasTokens.length ? `\n[别名:${aliasTokens.join("、")}]` : ""}`;
 
   return {
@@ -223,10 +250,10 @@ function buildRuleContext({
     gender,
     timeScope: SCOPE_MAP[plan?.timeScope] ?? "natal",
     domains: new Set(Array.isArray(plan?.domainKeys) ? plan.domainKeys : ["general"]),
-    tenGods: new Set(TEN_GODS.filter((item) => text.includes(item))),
-    relations: new Set(RELATIONS.filter((item) => text.includes(item))),
-    stems: new Set(STEMS.filter((item) => text.includes(item))),
-    branches: new Set(BRANCHES.filter((item) => text.includes(item))),
+    tenGods: new Set(TEN_GODS.filter((item) => tokenText.includes(item))),
+    relations: new Set(RELATIONS.filter((item) => tokenText.includes(item))),
+    stems: new Set(STEMS.filter((item) => tokenText.includes(item))),
+    branches: new Set(BRANCHES.filter((item) => tokenText.includes(item))),
     featureText: text,
   };
 }

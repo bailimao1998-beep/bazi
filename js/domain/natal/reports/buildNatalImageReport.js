@@ -32,6 +32,10 @@ import {
 } from "../domains/domainPortraitEngineV2.js";
 
 import {
+  buildDomainStructureVerdicts,
+} from "../domains/buildDomainStructureVerdicts.js";
+
+import {
   buildNatalAiEvidencePack,
 } from "../ai/buildNatalAiEvidencePack.js";
 
@@ -220,6 +224,28 @@ const domainResult =
 
   const twelveDomains =
     domainResult.twelveDomains;
+
+  /*
+   * 结构断语层：把关系×宫位×星位翻译成事实性断语挂到各领域，
+   * 领域卡正文由此获得"断命感"（档位模板降为兜底）。
+   */
+  const structureVerdicts =
+    buildDomainStructureVerdicts({
+      pillars: featureVector.pillars,
+      relations: featureVector.relations,
+      dayMaster: featureVector.dayMaster,
+      gender: featureVector.meta?.gender,
+      strengthState:
+        structureSynopsis?.dayMaster?.strengthState,
+    });
+
+  for (const domain of twelveDomains) {
+    const entry = structureVerdicts[domain.key];
+    if (entry) {
+      domain.structureVerdicts = entry.verdicts;
+      domain.checkPoints = entry.checks;
+    }
+  }
 
   /*
    * 第五层：

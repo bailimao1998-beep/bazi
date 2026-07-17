@@ -225,8 +225,8 @@ function renderChartTopline(viewModel = {}) {
   const visible = viewModel.fiveElements?.visible?.counts ?? viewModel.fiveElements?.visible ?? {};
   return `
     <div class="chart-topline core-chart-topline">
-      <article class="chart-topline-item chart-topline-primary"><span>日主</span><strong>${escapeHtml(`${day.stem || "待查"}${elementLabels[dayElement] || ""}`)}</strong></article>
-      <article class="chart-topline-item"><span>月令</span><strong>${escapeHtml(`${month.branch || "待查"}${elementLabels[monthElement] || ""}`)}</strong></article>
+      <article class="chart-topline-item chart-topline-primary"><span>日主</span><strong class="topline-key-value element-${escapeHtml(dayElement || "none")}">${escapeHtml(`${day.stem || "待查"}${elementLabels[dayElement] || ""}`)}</strong></article>
+      <article class="chart-topline-item chart-topline-monthkey"><span>月令</span><strong class="topline-key-value element-${escapeHtml(monthElement || "none")}">${escapeHtml(`${month.branch || "待查"}${elementLabels[monthElement] || ""}`)}</strong></article>
       <article class="chart-topline-item element-mini"><span>五行</span>${renderElementBars(visible)}</article>
     </div>
   `;

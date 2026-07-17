@@ -103,6 +103,8 @@ export function buildSpouseEvidence({
   // 3) 应期候选：流年为配偶星五行或印星五行（印是家，家到人到）
   const startYear = Number.isFinite(Number(fromYear)) ? Math.trunc(Number(fromYear)) : new Date().getFullYear();
   const cycles = chart.luckCycles?.cycles ?? [];
+  const dayElement = STEM_ELEMENT[dayStem];
+  const palaceBranchForTiming = pillars.day?.branch ?? "";
   const timing = [];
   for (let offset = 0; offset < horizon; offset += 1) {
     const year = startYear + offset;
@@ -110,17 +112,37 @@ export function buildSpouseEvidence({
     const stemGod = getTenGod(dayStem, stem);
     const branchGod = getTenGod(dayStem, branchMainStem(branch));
     const hits = [];
-    if (stars.includes(stemGod)) hits.push(`流年天干${stem}为${stemGod}（配偶星到）`);
-    if (stars.includes(branchGod)) hits.push(`流年地支${branch}主气为${branchGod}（配偶星到）`);
+    let starTransparent = false;
+    let palaceMoved = false;
+    if (stars.includes(stemGod)) { hits.push(`流年天干${stem}为${stemGod}（配偶星明透）`); starTransparent = true; }
+    if (stars.includes(branchGod)) hits.push(`流年地支${branch}主气为${branchGod}（配偶星支到）`);
     if (SEAL_GODS.includes(stemGod)) hits.push(`流年天干${stem}为${stemGod}（印到=家到）`);
     if (SEAL_GODS.includes(branchGod)) hits.push(`流年地支${branch}主气为${branchGod}（印到=家到）`);
+    // 根承：流年支主气与日主同五行=日主得根，身弱者此年方有底气承接感情落地（禄刃到同理）
+    if (STEM_ELEMENT[branchMainStem(branch)] === dayElement) {
+      hits.push(`流年地支${branch}为日主之根（根承：自身能承接，身弱者感情多在此类年落地）`);
+    }
+    // 宫动：流年支合/冲夫妻宫（合=缘聚且可暗至，冲=关系变动）
+    if (palaceBranchForTiming && BRANCH_COMBINE[branch] === palaceBranchForTiming) {
+      hits.push(`流年支${branch}合夫妻宫${palaceBranchForTiming}（宫动缘聚；若星不透干则偏暗至——对方或已出现而未必公开、命主未必察觉）`);
+      palaceMoved = true;
+    }
+    if (palaceBranchForTiming && BRANCH_CLASH[branch] === palaceBranchForTiming) {
+      hits.push(`流年支${branch}冲夫妻宫${palaceBranchForTiming}（宫动变动方向）`);
+      palaceMoved = true;
+    }
     if (!hits.length) continue;
 
     const cycle = cycles.find((entry) => year >= entry.startYear && year <= entry.endYear);
     const luckContext = cycle
       ? `大运${cycle.label}（天干${getTenGod(dayStem, cycle.stem)}/支主气${getTenGod(dayStem, branchMainStem(cycle.branch))}）`
       : "";
-    timing.push({ year, ganZhi: label, hits, luckContext });
+    const grade = starTransparent
+      ? "明透（关系可公开可见）"
+      : palaceMoved
+        ? "暗至（宫动星藏：可能有人已至而命主未察觉或未公开）"
+        : "候选（支藏/根承/家到）";
+    timing.push({ year, ganZhi: label, hits, luckContext, grade });
   }
 
   return {
@@ -170,6 +192,7 @@ export function buildSpouseEvidence({
     method: [
       "找配偶星顺序：1夫妻宫里找 2家里（日时）找 3都没有找体所合之字 4以与日主相反五行定",
       "应期口诀：配偶星或印星到的前后一年，两年内其一为婚恋应期候选；流年印星与配偶星同来为最强候选",
+      "候选分级：明透=关系公开可见；暗至（宫动星藏）=对方或已出现而命主未必察觉/未公开；根承=身弱者自身能承接、感情多在此类年落地——身弱之命尤其重视根承年（日主得根之年常胜过官星虚透之年）",
       "以上为确定性计算结果，AI必须以此为准，不得自行另推配偶星或应期年份",
     ],
   };

@@ -353,19 +353,19 @@ const domainRuleDetailOverrides =
         day_pillar_repetition:
           createDomainDetail({
             manifestation:
-              "亲密关系中容易反复面对相似的沟通议题，旧问题不容易自然翻篇。",
+              "感情里的坎多是旧坎，同一件事翻来覆去地磨，不说透就不翻篇。",
 
             caution:
-              "需要避免在同一个问题上反复确认、冷战或相互消耗。",
+              "忌在一个问题上反复拉扯：憋着冷战，最耗这盘的和气。",
           }),
 
         spouse_palace_relation_tension:
           createDomainDetail({
             manifestation:
-              "关系中的压力多落在责任分配、沟通节奏和外部事务介入。",
+              "感情的压力多落在两处：家务责任怎么分，外面的事掺进来多少。",
 
             caution:
-              "边界不清或双方节奏失衡时，关系容易出现牵扯和摩擦。",
+              "边界不清、节奏不合，关系就起牵扯。",
           }),
 
         day_branch_combined:
@@ -461,19 +461,19 @@ const domainRuleDetailOverrides =
         element_bias_visible:
           createDomainDetail({
             manifestation:
-              "体质状态容易呈现较明显偏性，并随环境和生活节奏发生变化。",
+              "体质有明显的偏性，环境和作息一变，身子先知道。",
 
             strength:
-              "偏性明确，反而较容易通过稳定环境和生活方式进行针对性调整。",
+              "偏得明白，反而好调理——环境和生活方式对准了就见效。",
 
             caution:
-              "结构偏性不等同于疾病结论，具体问题仍应以医学检查为准。",
+              "偏性不是病断，具体问题以医学检查为准。",
           }),
 
         metal_water_fire_weak:
           createDomainDetail({
             manifestation:
-              "整体容易偏冷、慢热或动力启动不足，状态较依赖温暖环境和明确目标。",
+              "底子偏寒、慢热，发动机启动慢；暖的环境、明确的目标最养人。",
 
             strength:
               "冷静和恢复节奏较稳定时，适合长期持续投入。",
@@ -768,6 +768,13 @@ const primary =
         ],
     );
 
+  const baselineDetail =
+    structureSynopsis
+      .domainBaselineDetails
+      ?.[
+        normalizedDomainKey
+      ] || {};
+
   const primaryOverview =
     primary
       ? qualifyConditionalText(
@@ -866,12 +873,31 @@ const primary =
         )
       : "";
 
+  // 喜忌敏感领域（比劫/财/官杀/印系）：身强弱兜底文案优先，避免专业格局的身强口径盖过身弱盘
+  const strengthWeightedDomains = new Set([
+    "siblings",
+    "friends",
+    "wealth",
+    "spouse",
+    "career",
+    "parents",
+    "children",
+  ]);
+
   const strength =
-    pickDistinctText(
-      overview,
-      positiveStrength,
-      genericStrength,
-    );
+    strengthWeightedDomains.has(normalizedDomainKey)
+      ? pickDistinctText(
+          overview,
+          normalizeText(baselineDetail.strength),
+          positiveStrength,
+          genericStrength,
+        )
+      : pickDistinctText(
+          overview,
+          positiveStrength,
+          genericStrength,
+          normalizeText(baselineDetail.strength),
+        );
 
   const cautionSource =
     tension ||
@@ -895,11 +921,19 @@ const primary =
       : "";
 
   const caution =
-    pickDistinctText(
-      overview,
-      domainCaution,
-      genericCaution,
-    );
+    strengthWeightedDomains.has(normalizedDomainKey)
+      ? pickDistinctText(
+          overview,
+          normalizeText(baselineDetail.caution),
+          domainCaution,
+          genericCaution,
+        )
+      : pickDistinctText(
+          overview,
+          domainCaution,
+          genericCaution,
+          normalizeText(baselineDetail.caution),
+        );
 
   return {
     version:

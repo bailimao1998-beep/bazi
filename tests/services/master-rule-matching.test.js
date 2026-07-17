@@ -32,19 +32,32 @@ test("干净结构不命中任何高风险卡", () => {
     features: ["印", "比劫", "财"],
     branches: ["寅", "午", "戌", "卯"],
   }));
-  // 仅比劫+财的违法风险卡属于十神组合硬条件，允许命中；其余不得出现
-  assert.ok(matched.every((rule) => rule.id === "mr_legal_risk_structures"));
+  // 收紧后：官非卡需劫财（比肩不入），干净盘不得命中任何高风险卡
+  assert.equal(matched.length, 0);
 });
 
-test("日支受制才出配偶宫与健康总纲卡", () => {
+test("日支被穿/重制才出配偶宫与健康总纲卡：单一轻破不入", () => {
   setActiveLicense({ tier: "master", name: "测试" });
-  const without = matchMasterRules(RULES, contextOf({ features: ["月支受制", "冲"] }));
-  assert.equal(without.some((r) => r.id === "mr_spouse_severe_structure"), false);
-  assert.equal(without.some((r) => r.id === "mr_body_linked_god_damaged"), false);
+  // 单一轻受制（如一处六破）：重症级内参一律不亮
+  const lightHarm = matchMasterRules(RULES, contextOf({ features: ["日支受制", "破", "日支被破"] }));
+  assert.equal(lightHarm.some((r) => r.id === "mr_spouse_severe_structure"), false);
+  assert.equal(lightHarm.some((r) => r.id === "mr_body_linked_god_damaged"), false);
+  assert.equal(lightHarm.some((r) => r.id === "mr_balance_point_destroyed"), false);
 
-  const withDamage = matchMasterRules(RULES, contextOf({ features: ["日支受制"] }));
-  assert.ok(withDamage.some((r) => r.id === "mr_spouse_severe_structure"));
-  assert.ok(withDamage.some((r) => r.id === "mr_body_linked_god_damaged"));
+  // 日支被穿：婚姻宫穿克与连体之神卡命中
+  const pierced = matchMasterRules(RULES, contextOf({ features: ["日支受制", "穿", "日支被穿"] }));
+  assert.ok(pierced.some((r) => r.id === "mr_spouse_severe_structure"));
+  assert.ok(pierced.some((r) => r.id === "mr_body_linked_god_damaged"));
+
+  // 重制（≥2处受制）：制衡点卡命中
+  const doubled = matchMasterRules(RULES, contextOf({ features: ["日支受制", "日支重制", "破"] }));
+  assert.ok(doubled.some((r) => r.id === "mr_balance_point_destroyed"));
+
+  // 官非卡：比肩+财不入，劫财+财才入
+  const bijian = matchMasterRules(RULES, contextOf({ tenGods: ["比肩", "正财"] }));
+  assert.equal(bijian.some((r) => r.id === "mr_legal_risk_structures"), false);
+  const jiecai = matchMasterRules(RULES, contextOf({ tenGods: ["劫财", "正财"] }));
+  assert.ok(jiecai.some((r) => r.id === "mr_legal_risk_structures"));
 });
 
 test("禄被穿才出禄穿卡", () => {

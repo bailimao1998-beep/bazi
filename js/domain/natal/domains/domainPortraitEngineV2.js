@@ -1416,7 +1416,7 @@ function resolveFrontManifestation({
     return manifestation;
   }
 
-  return "现实里容易表现为主见、判断方式、边界感和自己的做事节奏。";
+  return "主见立得住：判断方式、做事节奏、边界感，都按自己的来。";
 }
 
 function uniqueSortedStrings(items) {

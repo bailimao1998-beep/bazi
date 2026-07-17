@@ -33,10 +33,10 @@ const quickSource =
 test(
   "阶段页继续渲染详细证据",
   () => {
-    // 允许携带 rulePack 第三参：知识库规则依据并入详细证据区
+    // 证据区携带 rulePack 与 masterHits：知识库依据与高风险内参并入详细证据区
     assert.match(
       source,
-      /\$\{\s*renderStageEvidenceDetails\(\s*model\s*,\s*evidencePack\s*(?:,\s*rulePack\s*)?\)\s*\}/,
+      /renderStageEvidenceDetails\(model, evidencePack, rulePack, masterHits, stage\)/,
     );
 
     assert.match(
@@ -77,7 +77,7 @@ test(
 );
 
 test(
-  "阶段速断顶部与四栏摘要仍保留",
+  "阶段速断只留头部+断语：四栏摘要已删，黑话句被过滤",
   () => {
     assert.match(
       quickSource,
@@ -86,22 +86,17 @@ test(
 
     assert.match(
       quickSource,
-      /外显主线/,
+      /stage-verdict-list/,
+    );
+
+    assert.doesNotMatch(
+      quickSource,
+      /外显主线|现实承接|主要结构|现实落点|stage-compact-digest/,
     );
 
     assert.match(
-      quickSource,
-      /现实承接/,
-    );
-
-    assert.match(
-      quickSource,
-      /主要结构/,
-    );
-
-    assert.match(
-      quickSource,
-      /现实落点/,
+      source,
+      /stripHierarchyJargon/,
     );
   },
 );

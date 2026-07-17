@@ -26,12 +26,12 @@ export function renderBirthForm(root, { initialValue = {}, onSubmit, locationCat
     lunarDay: initialValue.lunarDay ?? lunar.day,
     lunarLeapMonth: initialValue.lunarLeapMonth ?? lunar.isLeapMonth,
     birthTime: initialValue.birthTime ?? "00:00",
-    gender: initialValue.gender ?? "male",
+    gender: initialValue.gender === "female" ? "female" : "male",
     birthProvince: initialValue.birthProvince ?? "北京市",
     birthplace: initialValue.birthplace ?? "北京",
     targetYear: initialValue.targetYear ?? new Date().getFullYear(),
     selectedMonth: initialValue.selectedMonth ?? 1,
-    trueSolarTime: Boolean(initialValue.trueSolarTime),
+    trueSolarTime: initialValue.trueSolarTime !== false,
     preInterpretNatalAi: Boolean(initialValue.preInterpretNatalAi),
     error: "",
   };
@@ -49,7 +49,8 @@ export function renderBirthForm(root, { initialValue = {}, onSubmit, locationCat
       control.addEventListener("change", (event) => {
         formState.calendarType = event.currentTarget.value;
         formState.error = "";
-        update({ submit: true });
+        // 先让滑动开关的动画播完，再整体重渲（重渲会重建DOM打断过渡）
+        setTimeout(() => update({ submit: true }), 230);
       });
     });
     container.querySelector("[name='name']")?.addEventListener("change", (event) => {
@@ -88,9 +89,12 @@ export function renderBirthForm(root, { initialValue = {}, onSubmit, locationCat
       updateFromLunarParts(formState);
       update({ submit: true });
     });
-    container.querySelector("[name='gender']")?.addEventListener("change", (event) => {
-      formState.gender = event.currentTarget.value;
-      update({ submit: true });
+    container.querySelectorAll("input[name='gender']").forEach((control) => {
+      control.addEventListener("change", (event) => {
+        formState.gender = event.currentTarget.value;
+        // 与历法一致：先播完滑块动画再重渲
+        setTimeout(() => update({ submit: true }), 230);
+      });
     });
 
     ["birthHour", "birthMinute"].forEach((name) => {
@@ -153,14 +157,13 @@ function renderForm(state, locationCatalog) {
       <div class="birth-split-left">
         <div class="birth-flex-row birth-row-identity">
           <label class="field-name birth-field-name"><span>姓名</span><input name="name" value="${escapeHtml(state.name)}" /></label>
-          <label class="field-gender birth-field-gender">
-            <span>性别</span>
-            <select name="gender">
-              <option value="female" ${state.gender === "female" ? "selected" : ""}>女命</option>
-              <option value="male" ${state.gender === "male" ? "selected" : ""}>男命</option>
-              <option value="unknown" ${state.gender === "unknown" ? "selected" : ""}>不指定</option>
-            </select>
-          </label>
+          <div class="birth-control-field field-gender-type birth-field-gender">
+            <span class="birth-control-label">性别</span>
+            <div class="calendar-tabs gender-tabs" role="radiogroup" aria-label="选择性别">
+              <label class="${state.gender !== "female" ? "is-active" : ""}"><input type="radio" name="gender" value="male" ${state.gender !== "female" ? "checked" : ""} /> <span>男命</span></label>
+              <label class="${state.gender === "female" ? "is-active" : ""}"><input type="radio" name="gender" value="female" ${state.gender === "female" ? "checked" : ""} /> <span>女命</span></label>
+            </div>
+          </div>
           <div class="birth-control-field field-calendar-type birth-field-calendar">
             <span class="birth-control-label">历法</span>
             <div class="calendar-tabs" role="radiogroup" aria-label="选择日期历法">

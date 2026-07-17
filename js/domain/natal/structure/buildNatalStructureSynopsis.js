@@ -1,5 +1,5 @@
 export const NATAL_STRUCTURE_SYNOPSIS_VERSION =
-  "natal-structure-synopsis-v2";
+  "natal-structure-synopsis-v3";
 
 
 const branchElementKeys = {
@@ -281,6 +281,13 @@ export function buildNatalStructureSynopsis(
       dominantGroups,
     });
 
+  const gongfang =
+    buildGongfangProfile({
+      pillars,
+      groupProfiles,
+      strengthState,
+    });
+
   const keyPoints =
     uniqueText([
         dayMasterLine,
@@ -289,6 +296,8 @@ export function buildNatalStructureSynopsis(
         visibilityLine,
         repetitionLine,
         climateLine,
+        gongfang.workLine,
+        gongfang.ownershipLine,
     ]).filter(Boolean);
 
   const summary =
@@ -307,6 +316,12 @@ export function buildNatalStructureSynopsis(
       gender,
       elementCounts,
       repetitionLine,
+    });
+
+  const domainBaselineDetails =
+    buildDomainBaselineDetails({
+      strengthState,
+      gender,
     });
 
   const warnings = [];
@@ -481,7 +496,11 @@ export function buildNatalStructureSynopsis(
 
     balance,
 
+    gongfang,
+
     domainBaselines,
+
+    domainBaselineDetails,
 
     confidence:
       calculateConfidence({
@@ -492,7 +511,7 @@ export function buildNatalStructureSynopsis(
       }),
 
     boundary:
-      "本总纲只根据出生原局的月令、根气、强弱、五行和十神分布建立全局基准；平衡方向属于候选，不等同于脱离全局直接确定最终用神。",
+      "本总纲只根据出生原局的月令、根气、强弱、五行和十神分布建立全局基准；平衡方向、做工方式与财官归属均属初判候选，须结合岁运引动与实际经历核实，不等同于脱离全局直接确定最终用神。",
 
     warnings,
   };
@@ -1120,6 +1139,124 @@ function buildBalanceProfile({
   };
 }
 
+// 领域"有利一面/需要留意"的身强/身弱兜底——补齐空档并纠正喜忌方向。
+function buildDomainBaselineDetails({ strengthState, gender } = {}) {
+  const strong = strengthState === "strong";
+  const weak = strengthState === "weak";
+  const by = (s, w, m) => (strong ? s : weak ? w : m);
+  const male = gender === "male";
+  return {
+    self: {
+      strength: by(
+        "主见足、自主性强，认准方向能自己扛起来",
+        "肯学、会借力，善于承接资源与贵人扶持",
+        "刚柔有度，既有主见也肯纳言",
+      ),
+      caution: by(
+        "太自我、太较劲时不易听劝，容易钻牛角尖",
+        "底气不足时易犹豫、依赖，先把根基养住再谈冲",
+        "状态起伏时，节奏和分寸要自己稳住",
+      ),
+    },
+    parents: {
+      strength: "早年根基扎实、学得进，家世与长辈人脉是一辈子的底本",
+      caution: by(
+        "印重则偏保守、恋旧，行动容易慢半拍",
+        "凡事等长辈点头、照旧例走，自己反而迈不开步",
+        "现实与长辈尺度有分歧时，别一味否定已有资源",
+      ),
+    },
+    siblings: {
+      strength: by(
+        "牵头担事立得住，同辈里说话有分量",
+        "遇事有人搭手、并肩能成事，团队里靠得住",
+        "该合作能合作、该独立能独立",
+      ),
+      caution: "账目、责任与利益划不清时，最容易伤了和气",
+    },
+    spouse: {
+      strength: "念旧、肯投入、重经营，感情走的是长线",
+      caution: by(
+        "太强势、什么都要拿主意时，给对方留点空间",
+        "别在同一问题上反复拉扯、憋着冷战较劲",
+        "同一件事翻来覆去磨，说透了才好翻篇",
+      ),
+    },
+    children: {
+      strength: male
+        ? by(
+            "子女缘分与教养都拿得住，责任担得起",
+            "子女之事重在后天承接，肯为孩子铺路",
+            "对子女有责任感，教养讲规矩",
+          )
+        : "食伤为子女与作品，肯投入、出品用心",
+      caution: male
+        ? "对子女要求高、管得严时，别把期待全压自己身上"
+        : "样样求好时，先顾住自己的精力与出口",
+    },
+    wealth: {
+      strength: by(
+        "担得起财、掌控力强，敢拿也拿得稳",
+        "求财靠专业与稳扎稳打，账算得清、守得住",
+        "既能进取也懂守成，收支拎得清",
+      ),
+      caution: by(
+        "贪多贪快时，也怕根气与精力跟不上",
+        "财多身弱，摊子铺太大易担不起、耗身伤本",
+        "该止盈止损时别恋战，长短线要分开",
+      ),
+    },
+    health: {
+      strength: "底子清楚、自我调节意识强，肯养生就恢复得住",
+      caution: "偏性重、作息一乱，对应部位先有反应，别硬扛",
+    },
+    movement: {
+      strength: "换环境、走异地反而能开局，适应力不算差",
+      caution: "环境不稳、频繁挪动时，节奏与状态容易乱",
+    },
+    friends: {
+      strength: by(
+        "牵头组局立得住，圈子里有分量",
+        "朋友、圈层多是助力，肯合作、聚得起人",
+        "交友讲对等，圈子经营得稳",
+      ),
+      caution: by(
+        "争强、分利时易生嫌隙，边界要守住",
+        "利益边界不清时，易因合作伤了交情",
+        "掺进利益时，账目和分寸要拎清",
+      ),
+    },
+    career: {
+      strength: by(
+        "扛得起责任、镇得住场面，担纲有底气",
+        "有印化则压力转承接，走专业、平台路更稳",
+        "责任与能力平衡，位置靠积累立得住",
+      ),
+      caution: by(
+        "规则约束多时易顶撞，锋芒收一收",
+        "官杀克身，硬扛高压易透支，节奏要留余地",
+        "岗位不清、方向反复时最耗劲",
+      ),
+    },
+    property: {
+      strength: "重稳定、在意居住与沉淀，资产偏长线承载",
+      caution: "田宅高阶结构不足时，别据此硬断房产得失",
+    },
+    fortune: {
+      strength: by(
+        "心气足、拎得清，自我消化能力强",
+        "肯学、会调节，靠方法与秩序把心稳住",
+        "内在有秩序感，遇事能自我安顿",
+      ),
+      caution: by(
+        "想太多、绷太紧时，先松一松",
+        "环境不匹配、节奏乱时，偏性与内耗更明显",
+        "长期紧绷时，情绪与精力要留出口",
+      ),
+    },
+  };
+}
+
 function buildDomainBaselines({
   dayMaster,
   strengthState,
@@ -1153,6 +1290,9 @@ function buildDomainBaselines({
         ? officer
         : null;
 
+  const bodyWeak = strengthState === "weak";
+  const bodyStrong = strengthState === "strong";
+
   const dayMasterName =
     `${normalizeText(
       dayMaster.stem,
@@ -1166,23 +1306,23 @@ function buildDomainBaselines({
         dayMasterName
           ? `${dayMasterName}日主整体${strengthStateLabel(
               strengthState,
-            )}，个人标准、主见和承载意识较明显`
+            )}，性格里有主见、脾气也直，做事有自己的节奏、边界感分明，遇硬事扛得住，底气强弱得看印比托不托得住`
           : "",
 
         groupNarrative(
           resource,
           {
             strong:
-              "印星力量集中，学习吸收、规则意识和内在安全需求较强",
+              "印星力量集中，学得快、吃得透，判断方式先讲章法与出处，心里要有个准头才安稳，遇事宁可慢半拍也不凭一时冲动拍板",
 
             visible:
-              "印星有明显透出，重视学习、依据、规则和确定性",
+              "印星透干，重学习、讲依据，判断方式偏理性、讲章法，凡事要个准头，宁可想透了再落手，也不爱跟着感觉走",
 
             hidden:
-              "印星藏于地支，遇到重要问题时习惯先理解和消化",
+              "印星藏支，面上不张扬，遇大事习惯先自己把道理吃透，做事节奏偏稳，不逼到跟前不轻易表态",
 
             weak:
-              "印星力量不算明显，安全感更多需要从现实经验中建立",
+              "印星不显，安全感多半得从阅历里挣，判断方式偏靠自己摸索，做事节奏容易跟着现实压力走",
           },
         ),
 
@@ -1190,16 +1330,16 @@ function buildDomainBaselines({
           peer,
           {
             strong:
-              "比劫力量集中，自我标准较强，也容易在同辈关系中出现比较和竞争",
+              "比劫成势，自我标准硬、边界感重，脾气里带股不服输的劲，同辈之间难免比较争胜，认准的事九头牛都拉不回",
 
             visible:
-              "比劫有明显透出，主见、边界感和同辈意识较强",
+              "比劫透干，主见和边界感都摆在明处，做事讲对等、不爱受人拿捏，性子直、脾气也藏不住",
 
             hidden:
-              "比劫主要藏于地支，外表未必强势，但内在有自己的尺度",
+              "比劫藏支，面上随和好说话，心里自有一把尺，边界感不外露却守得牢，做事节奏张弛看人看事",
 
             weak:
-              "比劫力量偏弱，个人主见和竞争意识通常不会过度外显",
+              "比劫偏弱，争胜心和脾气都不外露，做事节奏偏稳、边界感也松，靠自己硬顶的少、借力承接的多",
           },
         ),
 
@@ -1208,20 +1348,26 @@ function buildDomainBaselines({
 
     parents:
       joinSentences([
+        bodyWeak
+          ? "身弱喜印，长辈、师门多为实打实的靠山，得荫护、有承接"
+          : bodyStrong
+            ? "身强不全靠印，长辈之荫是背景多过决定，路更多要自己走"
+            : "",
+
         groupNarrative(
           resource,
           {
             strong:
-              "印星力量集中，家庭教育、长辈经验和早年规则对命主影响较深，获得支持的同时也容易承受期待",
+              "印星力量集中，家教深、长辈恩重，得扶持也背期待",
 
             visible:
-              "印星有明显透出，家庭教育、长辈意见和规则要求对个人选择影响较深",
+              "印星透干，家教和长辈的话在命主心里有分量",
 
             hidden:
-              "印星主要藏于地支，长辈影响往往通过生活经验、实际照顾或潜在观念体现",
+              "印星藏支，长辈的影响藏在日常照拂和观念里",
 
             weak:
-              "印星力量偏弱，父母家庭方面不宜只凭印星作过多判断",
+              "印星偏弱，父母家庭不宜只凭印星多断",
           },
         ),
 
@@ -1232,127 +1378,205 @@ function buildDomainBaselines({
       ]),
 
     siblings:
-      groupNarrative(
-        peer,
-        {
-          strong:
-            "比劫力量集中，亲缘同辈、熟人同龄和长期相处关系中，容易同时出现支持、比较、竞争与资源边界问题",
+      joinSentences([
+        bodyWeak
+          ? "身弱之命，比劫帮身，兄弟同辈多是助力，扶持常多过争夺"
+          : bodyStrong
+            ? "身强之命，比劫易分夺，同辈之间扶持与争竞并存，边界是常年功课"
+            : "",
 
-          visible:
-            "比劫有明显透出，在兄弟姐妹、熟人同辈和长期同龄关系中，个人立场与彼此比较较为直接",
+        groupNarrative(
+          peer,
+          {
+            strong:
+              "比劫成势，同辈之间往来密、分量重",
 
-          hidden:
-            "比劫主要藏于地支，亲缘同辈之间表面未必激烈，但距离、责任和利益仍会影响长期相处",
-            
-          weak:
-            "比劫力量偏弱，兄弟同辈方面缺少足够强的原局主象",
-        }
-      ),
+            visible:
+              "比劫透干，兄弟同辈之间立场直来直去",
+
+            hidden:
+              "比劫藏支，同辈面上平和，远近亲疏看责任和利益",
+
+            weak:
+              "比劫偏弱，兄弟同辈缺少集中的原局主象",
+          }
+        ),
+      ]),
 
     spouse:
       spouseGroup
-        ? groupNarrative(
-            spouseGroup,
-            {
-              strong:
-                "配偶星力量较集中，感情和现实责任容易成为人生中的重要议题",
+        ? joinSentences([
+            bodyWeak
+              ? gender === "male"
+                ? "身弱而财为妻星，配偶星旺则易被牵动、担之吃力，感情里先稳住自己"
+                : "身弱而官杀为夫星，夫星克身，感情里迁就与压力偏多，宜借印比自强"
+              : bodyStrong
+                ? gender === "male"
+                  ? "身强能任财，配偶星得用，感情里较有主动与担当"
+                  : "身强能任官，夫星得用，感情里能与对方并肩、担得起"
+                : "",
 
-              visible:
-                "配偶星有明显透出，感情态度和择偶标准较容易直接表现",
+            groupNarrative(
+              spouseGroup,
+              {
+                strong:
+                  "配偶星力量集中，感情和成家是人生的重头戏",
 
-              hidden:
-                "配偶星主要藏于地支，感情表达和现实投入通常偏谨慎，往往需要经过观察确认后才容易稳定投入",
+                visible:
+                  "配偶星透干，感情态度和择偶的尺度摆在明处",
 
-              weak:
-                "配偶星力量偏弱或不显，感情发展通常不宜操之过急，需要结合夫妻宫和现实关系进一步判断",
-            },
-          )
+                hidden:
+                  "配偶星藏支，感情上偏谨慎，看准了才肯投入",
+
+                weak:
+                  "配偶星弱而不显，感情急不得，还要合看夫妻宫和现实相处",
+              },
+            ),
+          ])
         : "配偶星需要结合性别映射，目前主要观察夫妻宫、关系结构和现实互动。",
 
     children:
-      groupNarrative(
-        output,
-        {
-          strong:
-            "食伤力量集中，子女、作品、表达和项目成果是较明显的人生出口",
+      gender === "male"
+        ? joinSentences([
+            // 男命子女星取官杀
+            groupNarrative(
+              officer,
+              {
+                strong:
+                  "男命子女看官杀，官杀有力，子女缘分与现实责任偏重，教养上讲规矩、重承接",
 
-          visible:
-            "食伤有明显透出，表达、创作和成果展示较容易直接体现",
+                visible:
+                  "男命子女看官杀，官杀透干，子女之事看得见，亲子间也带责任感与名分",
 
-          hidden:
-            "食伤主要藏于地支，表达和成果并非没有出口，但通常需要环境推动和持续训练",
+                hidden:
+                  "男命子女看官杀，官杀藏支，子女缘分含蓄，多在责任照拂里体现",
 
-          weak:
-            "食伤力量偏弱，容易出现准备较多、表达偏慢或成果显化不足的情况",
-        },
-      ),
+                weak:
+                  "男命子女看官杀，官杀不显，子女一项不宜只凭星多断，重在后续承接",
+              },
+            ),
+
+            // 食伤另作作品、成果与表达出口看
+            groupNarrative(
+              output,
+              {
+                strong:
+                  "食伤成势，作品、项目和表达成果是明摆着的出口",
+
+                visible:
+                  "食伤透干，表达输出和成果都亮得出来",
+
+                hidden:
+                  "食伤藏支，成果的出口要环境推、要自己练",
+
+                weak:
+                  "食伤偏弱，作品成果备得多、亮得慢，显化要下笨功夫",
+              },
+            ),
+          ])
+        : groupNarrative(
+            output,
+            {
+              strong:
+                "女命子女看食伤，食伤力量集中，子女、作品和项目成果都是明摆着的出口",
+
+              visible:
+                "女命子女看食伤，食伤透干，子女与表达输出都亮得出来",
+
+              hidden:
+                "女命子女看食伤，食伤藏支，出口是有的，要环境推、要自己练",
+
+              weak:
+                "女命子女看食伤，食伤偏弱，备得多、亮得慢，成果显化要下笨功夫",
+            },
+          ),
 
     wealth:
-      groupNarrative(
-        wealth,
-        {
-          strong:
-            "财星力量集中，现实资源、收益和财富安排在命局中较为重要",
+      joinSentences([
+        bodyWeak
+          ? "身弱之命，财旺则身难任，得财偏吃力、容易耗身，求财宜稳不宜贪"
+          : bodyStrong
+            ? "身强之命，任得起财，求财与掌财都较有底气"
+            : "",
 
-          visible:
-            "财星有明显透出，对收益、资源和现实结果的关注较直接",
+        groupNarrative(
+          wealth,
+          {
+            strong:
+              "财星力量集中，钱财和资源在这盘里分量很重，财务安排是正事",
 
-          hidden:
-            "财星主要藏于地支，财富机会并非没有，但更依赖长期积累、现实条件和稳定承接",
+            visible:
+              "财星透干，对收益和现实结果的心思很直接，收入方式看得清",
 
-          weak:
-            "财星力量偏弱或不显，财富更适合依靠专业能力、长期积累和清楚的资源边界取得",
-        },
-      ),
+            hidden:
+              "财星藏支，财不是没有，要靠长年积累、稳稳承接，收入方式偏厚积薄发",
+
+            weak:
+              "财星弱而不显，求财靠专业本事，财务的账要算清",
+          },
+        ),
+      ]),
 
     health:
       joinSentences([
-        elementLine
-          ? `${elementLine}，身体状态更容易受到作息、压力和生活环境影响`
+        climateLine
+          ? `${climateLine}，寒暖燥湿要当回事，恢复得给足时间`
           : "",
 
-        climateLine
-          ? `${climateLine}，需要重视寒暖燥湿和长期恢复节奏`
-          : "",
+        "身子的状态跟着作息和压力走",
       ]),
 
     movement:
-      "",
+      "迁移看驿马、冲动与年时二柱：地支逢冲则环境易动、驿马引则出行远行有缘；居住、圈层与异地机会随生活节奏起落，不据宾位单断异地。",
 
     friends:
-      groupNarrative(
-        peer,
-        {
-          strong:
-            "比劫力量集中，外部圈层、项目合作和社会资源交换对现实发展影响较明显",
+      joinSentences([
+        bodyWeak
+          ? "身弱得比劫帮身，朋友、圈层多是助力，肯合作、聚得起人"
+          : bodyStrong
+            ? "身强比劫易分利，圈子里争胜与合作并存，边界要守住"
+            : "",
 
-          visible:
-            "比劫有明显透出，在朋友合作、项目分工和外部人脉中重视平等、边界与实际投入",
+        groupNarrative(
+          peer,
+          {
+            strong:
+              "比劫成势，圈子、合伙和资源往来牵动现实成败",
 
-          hidden:
-            "比劫主要藏于地支，外部社交表面平和，但合作利益和资源交换仍会影响关系远近",
+            visible:
+              "比劫透干，交朋友重对等，账目边界分得清",
 
-          weak:
-            "比劫力量偏弱，交友人脉方面缺少特别集中的原局主象",
-        },
-      ),
+            hidden:
+              "比劫藏支，社交面上平和，利益仍定远近",
+
+            weak:
+              "比劫偏弱，交友人脉缺少集中的原局主象",
+          },
+        ),
+      ]),
 
     career:
       joinSentences([
+        bodyWeak
+          ? "身弱而官杀为压，责任、考核容易吃力，最好有印化把压力转成承接"
+          : bodyStrong
+            ? "身强能任官杀，扛得起责任、镇得住场面，名分与位置担得住"
+            : "",
+
         groupNarrative(
           officer,
           {
             strong:
-              "官杀力量集中，岗位责任、规则压力和社会角色是事业发展的重要主轴",
+              "官杀力量集中，责任、规矩和名分是事业的主轴",
 
             visible:
-              "官杀有明显透出，容易直接面对岗位要求、责任和评价体系",
+              "官杀透干，直面岗位要求和考核评价",
 
             hidden:
-              "官杀主要藏于地支，事业责任和社会位置需要通过现实经历逐步显现",
+              "官杀藏支，名分和位置要靠经历慢慢显出来",
 
             weak:
-              "官杀力量偏弱或不显，职业发展更需要依靠专业积累、实际成果和后天平台建立位置",
+              "官星弱而不显，位置不靠人给，靠专业和实绩一步步挣出来",
           },
         ),
 
@@ -1360,24 +1584,24 @@ function buildDomainBaselines({
           output,
           {
             strong:
-              "食伤力量集中，职业成果、表达和交付能力较容易形成现实价值",
+              "食伤力量集中，出活的本事直接换成事业价值",
 
             visible:
-              "食伤有明显透出，职业中的表达、展示和成果输出较直接",
+              "食伤透干，成果和表达在职场上亮得出来",
 
             hidden:
-              "食伤藏于地支但仍有出口，职业成果需要持续训练和现实推动",
+              "食伤藏支，出口在，要练、要推，成果不会自己长出来",
 
             weak:
-              "食伤力量偏弱，事业上容易学习准备较多，而成果表达、展示和及时交付偏慢",
+              "食伤偏弱，学得多交得慢，出活的节奏要自己立",
           },
         ),
       ]),
 
     property:
       elementCounts.earth > 0
-        ? "原局可见土气和资源承载线索，只能说明命主重视稳定、沉淀和居住安排；目前缺少足够直接的田宅专属高阶结构，不据此判断房产数量、得失或具体购置结果。"
-        : "原局缺少足够直接的田宅资产高阶信号，本领域只保留家庭背景、财星承接和居住稳定度作为辅助参考，不判断具体房产结果。",
+        ? "原局土气有承载，命主重稳定、重沉淀、在意居住安排；田宅高阶结构不足，不据此断房产数量与得失。"
+        : "原局田宅信号不足，只留家庭背景、财星承接和居住稳定度作辅助参考，不断具体房产结果。",
 
     fortune:
       joinSentences([
@@ -1385,16 +1609,16 @@ function buildDomainBaselines({
           resource,
           {
             strong:
-              "印星力量集中，内在安全感较依赖学习、理解、规则和可控感",
+              "印星力量集中，心安靠学、靠懂、靠拿得准",
 
             visible:
-              "印星有明显透出，习惯通过学习、理解和掌握方法稳定内心",
+              "印星透干，靠学习和掌握方法把心稳住",
 
             hidden:
-              "印星主要藏于地支，很多想法会先在内部消化，不一定马上表达",
+              "印星藏支，心事多半自己消化，不急着说",
 
             weak:
-              "印星力量偏弱，精神安全感更需要从现实经验和外部支持中建立",
+              "印星偏弱，心安要从阅历和身边人身上取",
           },
         ),
 
@@ -1402,21 +1626,21 @@ function buildDomainBaselines({
           output,
           {
             strong:
-              "食伤力量集中，情绪、思想和表达具有较顺畅的现实出口",
+              "食伤力量集中，情绪和想法有顺畅的出口",
 
             visible:
-              "食伤有明显透出，思想和情绪较容易通过表达、创作或行动释放",
+              "食伤透干，心里的东西能靠表达、创作和做事放出去",
 
             hidden:
-              "食伤藏于地支但仍有出口，表达通常需要合适环境和现实推动",
+              "食伤藏支但有出口，表达要靠合适的场合来引",
 
             weak:
-              "食伤力量偏弱，容易想得多、表达得少，内部消化时间偏长",
+              "食伤偏弱，想得多说得少，心事消化得慢",
           },
         ),
 
         climateLine
-          ? `${climateLine}，环境和生活节奏会明显影响精神状态`
+          ? `${climateLine}，精神状态跟着环境和生活节奏走`
           : "",
 
         balance.text,
@@ -1439,7 +1663,7 @@ function buildFamilyResourceWealthLine({
     return "";
   }
 
-  return "财星与印星同时有落点，现实收益、个人选择与家庭教育或长辈尺度之间可能存在取舍；这只表示价值排序容易不同，不直接等同于家庭关系不好。";
+  return "财星印星同盘，现实收益与长辈尺度之间常要作取舍；这是价值排序不同，不是家庭关系不好。";
 }
 
 function isActiveGroupProfile(
@@ -1957,4 +2181,321 @@ function normalizeText(
       "",
     )
     .trim();
+}
+
+/* ==== 做工方式与财官归属初判（盲派口径，均为候选） ==== */
+
+const tenGodGroupByName = (() => {
+  const map = {};
+
+  for (const [groupKey, names] of Object.entries(tenGodGroupMembers)) {
+    for (const name of names) {
+      map[name] = groupKey;
+    }
+  }
+
+  return map;
+})();
+
+const stemPositionLabels = {
+  year: "年干",
+  month: "月干",
+  hour: "时干",
+};
+
+const branchPositionLabels = {
+  year: "年支",
+  month: "月支",
+  day: "日支",
+  hour: "时支",
+};
+
+function buildGongfangProfile({
+  pillars = {},
+  groupProfiles = {},
+  strengthState = "unknown",
+} = {}) {
+  const profileOf = (key) => groupProfiles[key] ?? {};
+  const present = (key) => {
+    const status = profileOf(key).status;
+    return status === "strong" || status === "visible" || status === "hidden";
+  };
+  const shown = (key) => {
+    const status = profileOf(key).status;
+    return status === "strong" || status === "visible";
+  };
+  const count = (key) => finite(profileOf(key).totalCount);
+
+  const candidates = [];
+
+  // 回测修正（2026-07）：补财官双美做工型——财官两旺、日主不弱担得起，
+  // 富贵双全路数；归属随之落公家平台（见 WORK_OWNERSHIP_LEAN）。
+  if (
+    present("officer") &&
+    present("wealth") &&
+    strengthState === "strong" &&
+    count("officer") >= 1.3 &&
+    count("wealth") >= 1.3
+  ) {
+    candidates.push({
+      label: "财官双美",
+      note: "财官两旺各归其位、日主担得起，求富贵双全",
+      score: count("officer") + count("wealth") + 2,
+    });
+  }
+
+  if (present("output") && present("wealth")) {
+    candidates.push({
+      label: "食伤生财",
+      note: "以产出、技艺与经营换财，财从做事中来",
+      // 回测修正（2026-07）：食伤透干吐秀是做功主线的决定性信号，
+      // 显著加权，避免被身强命的帮身之比劫用裸计数盖过。
+      score:
+        count("output") +
+        count("wealth") +
+        (shown("output") ? 1.8 : 0) +
+        (shown("wealth") ? 0.4 : 0),
+    });
+  }
+
+  if (present("officer") && present("resource")) {
+    candidates.push({
+      label: "官印相生",
+      note: "以印化官为用，偏名分、体制与平台路径",
+      score: count("officer") + count("resource") + (shown("officer") && shown("resource") ? 1 : 0),
+    });
+  }
+
+  if (present("output") && present("officer")) {
+    candidates.push({
+      label: "食伤制官",
+      note: "以能力驭权、在压力与规则中成事",
+      score: count("output") + count("officer") - 0.5,
+    });
+  }
+
+  if (shown("peer") && present("wealth")) {
+    candidates.push({
+      label: "比劫见财",
+      // 回测修正（2026-07）：帮身之比劫 ≠ 做功之比劫。
+      // 食伤透干见财时，比劫退居兼看（重罚）；
+      // 唯身弱财旺、需比劫帮身担财时，比劫见财才升主线（加权）。
+      note:
+        strengthState === "weak"
+          ? "身弱财旺、赖比劫帮身担财，合伙与分财须细看"
+          : "竞争分夺中求财，合伙与分财须细看",
+      score:
+        count("peer") +
+        count("wealth") -
+        0.5 -
+        (shown("output") && present("wealth") ? 2 : 0) +
+        (strengthState === "weak" ? 1 : 0),
+    });
+  }
+
+  if (
+    present("resource") &&
+    present("peer") &&
+    !present("wealth") &&
+    !present("officer")
+  ) {
+    candidates.push({
+      label: "印比承载",
+      note: "以承接资源与庇荫为主，做功待食伤财官引动",
+      score: count("resource") + count("peer"),
+    });
+  }
+
+  if (
+    present("wealth") &&
+    !present("output") &&
+    !shown("peer")
+  ) {
+    candidates.push({
+      label: "日主任财",
+      note: strengthState === "weak"
+        ? "亲力亲为担财，身弱须先看能否担得住"
+        : "亲力亲为担财，得财多寡看根气",
+      score: count("wealth"),
+    });
+  }
+
+  candidates.sort((left, right) => right.score - left.score);
+
+  const top = candidates[0] ?? null;
+  const second = candidates[1] ?? null;
+
+  const workLabel = top ? top.label : "做工待引动";
+  const workLine = top
+    ? `做工方式初判：主线候选「${top.label}」——${top.note}${second ? `；兼看「${second.label}」` : ""}（初判口径，须结合岁运引动核实）`
+    : "做工方式初判：财官食伤皆藏而不显，做工方式待岁运引动后再核实（初判不定档）";
+
+  const ownership = buildOwnershipVerdict({
+    pillars,
+    resourcePresent: present("resource"),
+    workLabel,
+  });
+
+  return {
+    version: "gongfang-v1",
+    certainty: "preliminary",
+    workLabel,
+    workNote: top ? top.note : "",
+    workCandidates: candidates.slice(0, 3).map((item) => item.label),
+    workLine,
+    ownershipLabel: ownership.label,
+    ownershipLine: ownership.line,
+    ownershipPositions: ownership.positions,
+  };
+}
+
+// 回测修正（2026-07）：公私归属主要由做工型决定，而非财官落在哪一柱。
+// 盲派宾主理论——日柱为绝对主位，凡靠做工（食伤/比劫/自身担财）得来的财官都归己家；
+// 靠体制名分承接（官印相生/财官双美）的才是公家平台。财官位置只作次级强度参考。
+const WORK_OWNERSHIP_LEAN = {
+  官印相生: "public",
+  财官双美: "public",
+  官印双清: "public",
+  食伤生财: "self",
+  比劫见财: "self",
+  日主任财: "self",
+  食伤制官: "self",
+};
+
+function buildOwnershipVerdict({
+  pillars = {},
+  resourcePresent = false,
+  workLabel = "",
+} = {}) {
+  const hits = [];
+
+  for (const key of pillarKeys) {
+    const pillar = pillars[key] ?? {};
+
+    if (key !== "day") {
+      const group = tenGodGroupByName[normalizeText(pillar.stemTenGod)];
+
+      if (group === "wealth" || group === "officer") {
+        hits.push({
+          pillar: key,
+          level: "visible",
+          weight: 1,
+          text: `${stemPositionLabels[key]}${normalizeText(pillar.stemTenGod)}`,
+        });
+      }
+    }
+
+    const mainGroup = tenGodGroupByName[normalizeText(pillar.branchMainTenGod)];
+
+    if (mainGroup === "wealth" || mainGroup === "officer") {
+      hits.push({
+        pillar: key,
+        level: "mainQi",
+        weight: 0.7,
+        text: `${branchPositionLabels[key]}${normalizeText(pillar.branchMainTenGod)}`,
+      });
+    }
+
+    const hiddenStems = Array.isArray(pillar.hiddenStems) ? pillar.hiddenStems : [];
+
+    for (const hidden of hiddenStems) {
+      const hiddenGod = normalizeText(hidden?.tenGod);
+      const hiddenGroup = tenGodGroupByName[hiddenGod];
+      const isMainQi = /主气|本气/.test(normalizeText(hidden?.role ?? hidden?.qiLevel));
+
+      if (!isMainQi && (hiddenGroup === "wealth" || hiddenGroup === "officer")) {
+        hits.push({
+          pillar: key,
+          level: "hidden",
+          weight: 0.3,
+          text: `${branchPositionLabels[key]}藏${hiddenGod}`,
+        });
+      }
+    }
+  }
+
+  const outerScore = hits
+    .filter((hit) => hit.pillar === "year" || hit.pillar === "month")
+    .reduce((sum, hit) => sum + hit.weight, 0);
+  const innerScore = hits
+    .filter((hit) => hit.pillar === "day" || hit.pillar === "hour")
+    .reduce((sum, hit) => sum + hit.weight, 0);
+
+  const shownHits = hits.filter((hit) => hit.level !== "hidden");
+  const positions = (shownHits.length ? shownHits : hits)
+    .slice(0, 4)
+    .map((hit) => hit.text);
+  const positionText = positions.length ? `财官落点（${positions.join("、")}）：` : "";
+
+  if (!hits.length) {
+    return {
+      label: "归属待引动",
+      line: "财官归属初判：原局财官不显，公私归属待岁运引动后再定（初判不定档）",
+      positions,
+    };
+  }
+
+  // 主信号：做工型（宾主理论——靠做工自取财官=己家，靠体制名分承接=公家）。
+  const lean = WORK_OWNERSHIP_LEAN[normalizeText(workLabel)] ?? null;
+
+  if (lean === "self") {
+    return {
+      label: "偏个人自主",
+      line: `财官归属初判：${positionText}以做工（${workLabel}）自取财官、日柱主位得用——偏个人自主方向（自己做主、自负盈亏）候选`,
+      positions,
+    };
+  }
+
+  if (lean === "public") {
+    if (resourcePresent) {
+      return {
+        label: "偏公家平台",
+        line: `财官归属初判：${positionText}${workLabel}、凭印星承接立于名分平台——偏吃皇粮、体制或平台方向候选`,
+        positions,
+      };
+    }
+
+    return {
+      label: "偏为平台做事",
+      line: `财官归属初判：${positionText}${workLabel}向外求取而家中无印承接——偏为平台做事、向外求取方向候选`,
+      positions,
+    };
+  }
+
+  // 次信号：做工型不明（印比承载/待引动等）→ 退回财官位置主导比。
+  // 一侧权重达另一侧的 DOMINANCE_RATIO 倍即落该档（含另一侧为 0 的情形），
+  // 仅在两侧接近持平时才判宾主两见。
+  const DOMINANCE_RATIO = 2.5;
+  const innerDominant = innerScore > 0 && innerScore >= outerScore * DOMINANCE_RATIO;
+  const outerDominant = outerScore > 0 && outerScore >= innerScore * DOMINANCE_RATIO;
+
+  if (innerDominant) {
+    return {
+      label: "偏个人自主",
+      line: `财官归属初判：${positionText}财官主要落日时我家——偏个人自主方向（自己做主、自负盈亏）候选`,
+      positions,
+    };
+  }
+
+  if (outerDominant) {
+    if (resourcePresent) {
+      return {
+        label: "偏公家平台",
+        line: `财官归属初判：${positionText}财官主要在年月公家而有印星承接——偏吃皇粮、体制或平台方向候选`,
+        positions,
+      };
+    }
+
+    return {
+      label: "偏为平台做事",
+      line: `财官归属初判：${positionText}财官主要在年月公家且家中无承接——偏为平台做事、向外求取方向候选`,
+      positions,
+    };
+  }
+
+  return {
+    label: "宾主两见",
+    line: `财官归属初判：${positionText}财官宾主两见（公家与我家各有落点）——公私兼营，主线随做工所落方向候选`,
+    positions,
+  };
 }

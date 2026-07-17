@@ -7,7 +7,7 @@ export const defaultInput = {
   gender: "male",
   targetYear: new Date().getFullYear(),
   selectedMonth: 1,
-  trueSolarTime: false,
+  trueSolarTime: true,
   preInterpretNatalAi: false,
 };
 
@@ -34,6 +34,8 @@ export function createAppState(initialInput = defaultInput) {
     state: null,
     natalAiState: createEmptyAiState(),
     luckAiState: createEmptyAiState(),
+    yearAiState: createEmptyAiState(),
+    yearAiGenerationId: 0,
     monthAiState: createEmptyAiState(),
     chatState: createEmptyChatState(),
     aiChatOpen: false,
@@ -45,6 +47,8 @@ export function createAppState(initialInput = defaultInput) {
 export function resetGeneratedStates(store) {
   store.natalAiState = createEmptyAiState();
   store.luckAiState = createEmptyAiState();
+  store.yearAiState = createEmptyAiState();
+  store.yearAiGenerationId += 1;
   store.monthAiState = createEmptyAiState();
   store.chatState = createEmptyChatState();
 }

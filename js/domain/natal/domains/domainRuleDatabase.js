@@ -80,7 +80,7 @@ export const domainRules = [
     watchRelations: ["冲", "合", "刑", "害", "破"],
     positiveImages: ["收入意识", "资源调度", "交易能力", "现实收益", "资产承接"],
     pressureImages: ["花费压力", "资源分流", "合伙分利", "钱财不易独聚"],
-    weakEvidenceText: "财帛不是原局最突出的主线，财富方式更多要等大运流年把财星或食伤引出来后再看。",
+    weakEvidenceText: "财帛不是原局最突出的主线，财富方式更多要看财星、食伤在现实里怎么被引出来再定。",
     defaultJudgement: "财帛财富要看财星、食伤转化和日主承载力，不能只看有没有财星。",
   },
   {
@@ -108,7 +108,7 @@ export const domainRules = [
     watchRelations: ["冲", "破", "反吟", "天克地冲"],
     positiveImages: ["搬迁", "出行", "异地", "通勤", "环境变化", "岗位切换"],
     pressureImages: ["环境不稳", "奔波感", "节奏切换", "外部牵动"],
-    weakEvidenceText: "迁移环境不是原局最突出的主线，更多等岁运冲动或现实计划引动后才明显。",
+    weakEvidenceText: "迁移环境不是原局最突出的主线，更多看地支冲动与现实计划引动后才明显。",
     defaultJudgement: "迁移环境看冲动关系、驿马动象和地支流动，重点是空间变化与环境切换。",
   },
   {
@@ -122,7 +122,7 @@ export const domainRules = [
     watchRelations: ["合", "冲", "刑", "害", "破"],
     positiveImages: ["朋友圈", "人脉", "合作", "合伙", "资源交换"],
     pressureImages: ["竞争", "资源边界", "人情牵连", "合伙分利"],
-    weakEvidenceText: "交友人脉不是原局最突出的主线，外部圈层更多要看后天环境和岁运牵动。",
+    weakEvidenceText: "交友人脉不是原局最突出的主线，外部圈层更多要看后天环境和现实往来。",
     defaultJudgement: "交友人脉看比劫、合象和合作资源，重点是外部朋友、人情往来与资源边界。",
   },
   {
@@ -136,7 +136,7 @@ export const domainRules = [
     watchRelations: ["冲", "合", "刑", "害", "破"],
     positiveImages: ["职业方向", "岗位身份", "规则压力", "技术输出", "管理", "考核"],
     pressureImages: ["职责压力", "考核压力", "规则冲突", "输出受制"],
-    weakEvidenceText: "官禄事业不是原局最突出的主线，事业落点更多要看后天行业和岁运承接。",
+    weakEvidenceText: "官禄事业不是原局最突出的主线，事业落点更多要看后天行业和现实承接。",
     defaultJudgement: "官禄事业看官杀、食伤、印星、月柱月令，重点是职业方向和岗位承压方式。",
   },
   {

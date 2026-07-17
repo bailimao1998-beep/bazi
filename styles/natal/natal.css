@@ -1226,6 +1226,73 @@
   background: rgba(255, 253, 248, 0.72);
 }
 
+/* 查看依据 · 书证取象（命书出处的取象，国风） */
+.natal-book-evidence .natal-book-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.natal-book-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 9px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: #fffdf8;
+  border: 1px solid #f0e7d8;
+  border-left: 3px solid #a4794a;
+}
+
+.natal-book-row.is-clear {
+  border-left-color: #b23a2e;
+}
+
+.natal-book-row.is-reference {
+  border-left-color: #c7b998;
+}
+
+.natal-book-tier {
+  flex: none;
+  min-width: 32px;
+  text-align: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  color: #fffdf8;
+  background: #2f6f73;
+}
+
+.natal-book-row.is-clear .natal-book-tier {
+  background: #b23a2e;
+}
+
+.natal-book-row.is-reference .natal-book-tier {
+  background: #c7b998;
+}
+
+.natal-book-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #3a3126;
+}
+
+.natal-book-basis {
+  flex: 1 1 220px;
+  font-size: 12px;
+  color: #6f6350;
+}
+
+.natal-book-source {
+  font-size: 11px;
+  font-style: normal;
+  color: #a4794a;
+}
+
 .natal-hit-summary-chips {
   display: flex;
   flex-wrap: wrap;
@@ -2442,6 +2509,229 @@
 .natal-evidence-block.is-boundary {
   background:
     rgba(255, 248, 239, 0.88);
+}
+
+/* ========== 查看依据弹层·视觉升级（国风：宣纸+青玉+朱砂+鎏金） ========== */
+.natal-evidence-popup {
+  border-color: rgba(196, 178, 150, 0.9);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(47, 111, 115, 0.05), transparent 240px),
+    radial-gradient(circle at 100% 100%, rgba(164, 121, 74, 0.045), transparent 260px),
+    linear-gradient(180deg, #fffefb, #fdf6ea);
+}
+
+.natal-evidence-popup-head {
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.98), rgba(253, 246, 234, 0.96));
+}
+
+.natal-evidence-popup-head .eyebrow::before {
+  content: "◆ ";
+  color: #a4794a;
+  font-size: 10px;
+  vertical-align: 1px;
+}
+
+.natal-evidence-popup-head h3 {
+  letter-spacing: 0.5px;
+}
+
+.natal-evidence-popup .natal-evidence-detail {
+  gap: 10px;
+}
+
+/* 区块标题：青玉短竖条 + 内联小注（连接上下文） */
+.natal-evidence-popup .natal-evidence-block > h4 {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 14px;
+  padding-left: 13px;
+  color: #2f6f73;
+  font-size: 16.5px;
+  font-weight: 950;
+  letter-spacing: 1px;
+}
+
+.natal-evidence-popup .natal-evidence-block > h4::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #2f6f73, #4f979b);
+}
+
+.natal-ev-subnote {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #a1927a;
+}
+
+/* 上下两段之间的"据此取象"连接子（把命盘依据 → 命中组合 串起来） */
+.natal-ev-connector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 4px 4px;
+  color: #a4794a;
+}
+
+.natal-ev-connector::before,
+.natal-ev-connector::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(164, 121, 74, 0.4), transparent);
+}
+
+.natal-ev-connector span {
+  flex: 0 0 auto;
+  padding: 3px 14px;
+  border: 1px solid rgba(164, 121, 74, 0.4);
+  border-radius: 999px;
+  background: rgba(164, 121, 74, 0.08);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.natal-ev-connector span::after {
+  content: " ↓";
+  font-weight: 400;
+}
+
+/* 两段做成"一冷一暖"的成对卡片，视觉上属于同一份分析 */
+.natal-evidence-popup .natal-evidence-block {
+  padding: 15px 18px;
+  border: 1px solid rgba(196, 178, 150, 0.55);
+  border-radius: 14px;
+}
+
+.natal-evidence-popup .natal-evidence-primary {
+  border-color: rgba(47, 111, 115, 0.28);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(47, 111, 115, 0.05), transparent 200px),
+    rgba(47, 111, 115, 0.03);
+}
+
+.natal-evidence-popup .natal-book-evidence {
+  border-color: rgba(164, 121, 74, 0.3);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(164, 121, 74, 0.05), transparent 200px),
+    rgba(164, 121, 74, 0.035);
+}
+
+/* 命盘依据：双列紧凑清单（填满宽度、去掉间延，避免右侧大片空白） */
+.natal-evidence-popup .natal-evidence-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 36px;
+}
+
+.natal-evidence-popup .natal-evidence-list p {
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 11px;
+  align-items: baseline;
+  padding: 11px 3px;
+  border: 0;
+  border-bottom: 1px solid rgba(214, 201, 181, 0.32);
+  border-radius: 0;
+  background: transparent;
+}
+
+.natal-evidence-popup .natal-evidence-list b {
+  width: auto;
+  height: auto;
+  background: transparent;
+  color: #bcae92;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.natal-evidence-popup .natal-evidence-list span {
+  color: #433f37;
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+.natal-evidence-popup .natal-evidence-list .ev-lead {
+  font-style: normal;
+  font-weight: 900;
+  color: #2f6f73;
+  margin-right: 8px;
+}
+
+/* 命中组合：舒展行 + 淡色档位标（不再用重饱和实心胶囊） */
+.natal-book-evidence .natal-book-list {
+  gap: 9px;
+}
+
+.natal-book-row {
+  align-items: baseline;
+  gap: 6px 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #fffefb;
+  border: 1px solid rgba(196, 178, 150, 0.45);
+  border-left-width: 3px;
+  transition: background 0.15s ease;
+}
+
+.natal-book-row:hover {
+  background: #fdf7ec;
+}
+
+.natal-book-name {
+  font-size: 14.5px;
+  font-weight: 850;
+  color: #35302a;
+  line-height: 1.55;
+}
+
+.natal-book-basis {
+  color: #9a8c74;
+  font-size: 12.5px;
+}
+
+/* 档位标：淡底 + 同色字，轻盈不刺眼 */
+.natal-book-tier {
+  min-width: 36px;
+  padding: 2px 9px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  border-radius: 6px;
+  background: rgba(47, 111, 115, 0.12);
+  color: #2f6f73;
+}
+
+.natal-book-row.is-clear {
+  border-left-color: #c0503f;
+}
+
+.natal-book-row.is-clear .natal-book-tier {
+  background: rgba(178, 58, 46, 0.12);
+  color: #b23a2e;
+}
+
+.natal-book-row.is-conditional {
+  border-left-color: #2f6f73;
+}
+
+.natal-book-row.is-reference {
+  border-left-color: #c7b998;
+}
+
+.natal-book-row.is-reference .natal-book-tier {
+  background: rgba(164, 121, 74, 0.14);
+  color: #a4794a;
 }
 
 @media (max-width: 700px) {

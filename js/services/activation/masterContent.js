@@ -94,6 +94,13 @@ function computeMasterMatchContext({ chart, natalImageReport } = {}) {
   if (luBranch && branchList.includes(luBranch)) features.add("禄");
   if (bladeBranch && branchList.includes(bladeBranch)) features.add("羊刃");
 
+  /*
+   * 宫位受制精细令牌：受限规则的书本口径多要求"制过/重制/穿神力大"，
+   * 单一轻微受制（如一处六破）不足以点亮重症级内参。
+   * 令牌分三层：X支受制（任一受制）、X支被穿/冲/刑/破（分类）、
+   * X支重制（≥2处受制，近似"制过"口径）。
+   */
+  const pillarHarms = new Map();
   for (const relation of relations) {
     const type = String(relation?.type ?? "");
     let short = null;
@@ -110,12 +117,22 @@ function computeMasterMatchContext({ chart, natalImageReport } = {}) {
       features.add(`${[...members].sort().join("")}${short}`);
     }
     for (const pillarName of relation?.pillars ?? []) {
-      if (PILLAR_TOKEN[pillarName]) features.add(PILLAR_TOKEN[pillarName]);
+      if (!PILLAR_TOKEN[pillarName]) continue;
+      features.add(PILLAR_TOKEN[pillarName]);
+      const entry = pillarHarms.get(pillarName) ?? { count: 0, kinds: new Set() };
+      entry.count += 1;
+      entry.kinds.add(short);
+      pillarHarms.set(pillarName, entry);
     }
     if (luBranch && members.includes(luBranch)) {
       if (short === "穿") features.add("禄被穿");
       if (short === "冲") features.add("禄被冲");
     }
+  }
+  for (const [pillarName, entry] of pillarHarms) {
+    const base = PILLAR_TOKEN[pillarName].replace("受制", "");
+    for (const kind of entry.kinds) features.add(`${base}被${kind}`);
+    if (entry.count >= 2) features.add(`${base}重制`);
   }
   if (features.has("日支受制")) features.add("坐下受制");
 
@@ -164,19 +181,54 @@ export function getCachedMasterRules() {
  * 确定性结构卡匹配：tenGodsAll 每组为硬条件（组内任一即可），
  * 其余 any 池只要任一令牌精确命中即显示该卡。
  */
+/* 命中令牌→人话：内参卡要能让师傅一眼看懂"本盘凭什么命中" */
+const TOKEN_READABLE = {
+  日支受制: "日支（夫妻宫）受制",
+  日支重制: "日支（夫妻宫）两处以上受制",
+  日支被穿: "日支（夫妻宫）被穿",
+  日支被冲: "日支（夫妻宫）被冲",
+  日支被刑: "日支（夫妻宫）被刑",
+  日支被破: "日支（夫妻宫）被破",
+  月支受制: "月支（门户）受制",
+  月支重制: "月支（门户）两处以上受制",
+  年支受制: "年支（祖辈宫）受制",
+  年支重制: "年支（祖辈宫）两处以上受制",
+  时支受制: "时支（子女宫）受制",
+  时支重制: "时支（子女宫）两处以上受制",
+  坐下受制: "日主坐下受制",
+  禄被穿: "禄神被穿",
+  禄被冲: "禄神被冲",
+  刃被冲: "羊刃被冲",
+  生之过: "旺极（生之过）",
+  泄之过: "弱极（泄之过）",
+};
+
+function readableToken(token) {
+  return TOKEN_READABLE[token] ?? token;
+}
+
 export function matchMasterRules(rules, context) {
   if (!isMaster() || !Array.isArray(rules) || !rules.length) return [];
   const tenGods = context?.tenGods instanceof Set ? context.tenGods : new Set();
   const features = context?.features instanceof Set ? context.features : new Set();
   const branches = context?.branches instanceof Set ? context.branches : new Set();
 
-  return rules.filter((rule) => {
+  const matched = [];
+  for (const rule of rules) {
     const trigger = rule.trigger ?? {};
     const tenGodsAll = Array.isArray(trigger.tenGodsAll) ? trigger.tenGodsAll : [];
     const allGroupsHit = tenGodsAll.every((group) =>
       String(group).split("|").some((item) => tenGods.has(item)),
     );
-    if (!allGroupsHit) return false;
+    if (!allGroupsHit) continue;
+
+    const basis = [];
+    if (tenGodsAll.length) {
+      const groupHits = tenGodsAll
+        .map((group) => String(group).split("|").find((item) => tenGods.has(item)))
+        .filter(Boolean);
+      if (groupHits.length) basis.push(`${groupHits.join("＋")}同局`);
+    }
 
     const anyPools = [
       expandAlternatives(trigger.tenGodsAny).filter((item) => tenGods.has(item)),
@@ -189,9 +241,19 @@ export function matchMasterRules(rules, context) {
       expandAlternatives(trigger.relationsAny).length +
       expandAlternatives(trigger.branchesAny).length +
       expandAlternatives(trigger.featuresAny).length > 0;
-    if (!hasAnyCondition) return tenGodsAll.length > 0;
-    return anyPools.some((pool) => pool.length > 0);
-  });
+
+    if (hasAnyCondition) {
+      if (!anyPools.some((pool) => pool.length > 0)) continue;
+      for (const pool of anyPools) {
+        for (const token of pool) basis.push(readableToken(token));
+      }
+    } else if (!tenGodsAll.length) {
+      continue;
+    }
+
+    matched.push({ ...rule, matchedBasis: [...new Set(basis)].slice(0, 4) });
+  }
+  return matched;
 }
 
 export function clearMasterRuleCache() {

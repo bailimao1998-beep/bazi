@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { buildLuckAiPrompt } from "../../js/services/ai/transit/buildLuckAiPrompt.js";
+import { buildYearAiPrompt } from "../../js/services/ai/transit/buildYearAiPrompt.js";
 import { buildMonthAiPrompt } from "../../js/services/ai/transit/buildMonthAiPrompt.js";
 
 function item(stage) {
@@ -28,14 +29,15 @@ function item(stage) {
   };
 }
 
-test("大运与流月Prompt都携带事实、候选规则和当前输出契约（流年AI已下线，年份问题走AI问答）", () => {
+test("三个Prompt都携带事实、候选规则和当前输出契约", () => {
   const luckItem = item("luck");
   const yearItem = { ...item("year"), currentLuckItem: luckItem };
   const monthItem = { ...item("month"), currentLuckItem: luckItem, yearItem };
   const luck = buildLuckAiPrompt({ luckImageReport: { luckItems: [luckItem] } });
+  const year = buildYearAiPrompt({ luckImageReport: { luckItems: [luckItem] }, yearImageReport: { yearItem } });
   const month = buildMonthAiPrompt({ luckImageReport: { luckItems: [luckItem] }, yearImageReport: { yearItem }, monthImageReport: { monthItem } });
 
-  for (const prompt of [luck, month]) {
+  for (const prompt of [luck, year, month]) {
     assert.ok(prompt.rawFactPack);
     assert.ok(prompt.candidatePack);
     assert.ok(prompt.outputContract);
@@ -49,5 +51,6 @@ test("大运与流月Prompt都携带事实、候选规则和当前输出契约�
     assert.equal("stageRulePack" in payload, false);
   }
   assert.match(luck.system, /八步流程/);
+  assert.match(year.system, /四步组织/);
   assert.match(month.system, /三层叠加/);
 });

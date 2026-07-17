@@ -1,5 +1,6 @@
 import { buildNatalEvidencePack } from "../../domain/shared/evidence/evidencePackBuilder.js";
 import { buildImageryRulePack } from "../../domain/shared/imagery/buildImageryRulePack.js";
+import { buildNatalEvidenceIndex } from "../../domain/natal/reports/buildNatalEvidenceIndex.js";
 import {
   buildNatalMasterSummary as buildLegacyNatalMasterSummary,
 } from "../../domain/natal/summary/masterSummaryEngine.js";
@@ -146,8 +147,7 @@ export function renderNatalImagePanel(
   if (!report) {
     root.innerHTML = `
       <div class="plugin-header">
-        <p class="eyebrow">原局取象</p>
-      </div>
+        </div>
       <p class="muted">
         等待基础排盘完成后生成原局取象。
       </p>
@@ -178,7 +178,6 @@ export function renderNatalImagePanel(
   */
   root.innerHTML = `
     <div class="plugin-header">
-      <p class="eyebrow">原局取象</p>
       ${
         showDebug && report.engineVersion
           ? `
@@ -202,11 +201,6 @@ export function renderNatalImagePanel(
       report,
       context,
       buildNatalKnowledgeRules(report),
-    )}
-
-    ${renderNatalHitListDisplay(
-      report,
-      hitListDisplay,
     )}
 
     ${
@@ -418,13 +412,6 @@ function renderNatalStructureSynopsis(
           <p class="eyebrow">
             原局总纲
           </p>
-
-          <h3>
-            ${display(
-              synopsis.title ||
-              "原局基础总纲",
-            )}
-          </h3>
         </div>
 
         <span
@@ -449,9 +436,38 @@ function renderNatalStructureSynopsis(
                 结构定性
               </b>
 
-              ${display(
-                synopsis.headline,
-              )}
+              <span class="natal-headline-chips">${String(synopsis.headline)
+                .split(/[，,]/)
+                .map((part) => part.trim())
+                .filter(Boolean)
+                .map((part) => `<span class="natal-headline-chip">${display(part)}</span>`)
+                .join("")}</span>
+            </p>
+          `
+          : ""
+      }
+
+      ${
+        synopsis.gongfang?.workLabel
+          ? `
+            <p
+              class="natal-master-structure natal-gongfang-row"
+            >
+              <b>
+                做工初判
+              </b>
+
+              <span class="natal-headline-chips">
+                <span class="natal-headline-chip natal-gongfang-chip">${display(
+                  synopsis.gongfang.workLabel,
+                )}</span>${
+                  synopsis.gongfang.ownershipLabel
+                    ? `<span class="natal-headline-chip natal-gongfang-chip is-ownership">${display(
+                        synopsis.gongfang.ownershipLabel,
+                      )}</span>`
+                    : ""
+                }
+              </span>
             </p>
           `
           : ""
@@ -468,6 +484,28 @@ function renderNatalStructureSynopsis(
                   synopsis.summary,
                 )}
               </p>
+            </article>
+          `
+          : ""
+      }
+
+      ${
+        synopsis.gongfang?.workLine ||
+        synopsis.gongfang?.ownershipLine
+          ? `
+            <article
+              class="natal-master-opening natal-gongfang-lines"
+            >
+              ${
+                synopsis.gongfang.workLine
+                  ? `<p>${display(`${synopsis.gongfang.workLine}。`)}</p>`
+                  : ""
+              }
+              ${
+                synopsis.gongfang.ownershipLine
+                  ? `<p>${display(`${synopsis.gongfang.ownershipLine}。`)}</p>`
+                  : ""
+              }
             </article>
           `
           : ""
@@ -616,6 +654,9 @@ function renderNatalIntegratedReport(
       context.masterHits,
     );
 
+  // 把命书取象（象辞库·书证）按领域接进领域卡「查看依据」
+  attachBookEvidenceToDomains(domains, report);
+
   const summary =
     resolveNatalMasterSummary(
       report,
@@ -633,76 +674,29 @@ function renderNatalIntegratedReport(
     summary.conclusion ||
     "";
 
-  const strengthText =
+  const verdictText =
     cleanCardText(
-      compact(
-        summary.strengths,
-      ).join("；"),
-      1,
+      summary.verdictLine ??
+      "",
+      2,
     );
 
-  const tensionText =
-    cleanCardText(
-      compact(
-        summary.tensions,
-      ).join("；"),
-      1,
+  const scrolls =
+    normalizeMasterSummarySections(
+      summary,
     );
 
-  const conditionText =
-    cleanCardText(
-      compact(
-        summary.conditions,
-      ).join("；"),
-      1,
-    );
-
-  const keyImageryText =
-    cleanCardText(
-      knowledgeRules
-        .slice(0, 3)
-        .map((rule) => rule.title)
-        .filter(Boolean)
-        .join("；"),
-      1,
-    );
-
-  const overviewPoints = [
-    {
-      label:
-        "核心优势",
-
-      text:
-        strengthText,
-    },
-
-    {
-      label:
-        "主要张力",
-
-      text:
-        tensionText,
-    },
-
-    {
-      label:
-        "主线取象",
-
-      text:
-        keyImageryText,
-    },
-
-    {
-      label:
-        "成立条件",
-
-      text:
-        conditionText,
-    },
-  ].filter(
-    (item) =>
-      item.text,
-  );
+  const scrollNumbers = [
+    "卷一",
+    "卷二",
+    "卷三",
+    "卷四",
+    "卷五",
+    "卷六",
+    "卷七",
+    "卷八",
+    "卷九",
+  ];
 
   return `
     <section
@@ -712,31 +706,26 @@ function renderNatalIntegratedReport(
         natal-integrated-report
       "
     >
-      <div
-        class="board-title"
-      >
-        <h3>
-          原局综合报告
-        </h3>
-
-        <span>
-          整体总论
-        </span>
-      </div>
-
       <article
         class="natal-integrated-overview"
       >
         <p class="eyebrow">
-          整体总论
+          命理总批
         </p>
 
-        <h4>
-          ${display(
-            summary.title ||
-            "命局核心判断",
-          )}
-        </h4>
+        ${
+          verdictText
+            ? `
+              <p
+                class="natal-zongpi-verdict"
+              >
+                ${display(
+                  verdictText,
+                )}
+              </p>
+            `
+            : ""
+        }
 
         ${
           openingText
@@ -760,30 +749,26 @@ function renderNatalIntegratedReport(
         }
 
         ${
-          overviewPoints.length
+          scrolls.length
             ? `
               <div
-                class="
-                  natal-integrated-overview-grid
-                "
+                class="natal-zongpi-grid"
               >
-                ${overviewPoints
+                ${scrolls
                   .map(
-                    (item) => `
+                    (scroll, index) => `
                       <section
-                        class="
-                          natal-integrated-point
-                        "
+                        class="natal-zongpi-scroll"
                       >
                         <b>
                           ${display(
-                            item.label,
+                            `${scrollNumbers[index] ?? "又"} · ${scroll.title}`,
                           )}
                         </b>
 
                         <p>
                           ${display(
-                            item.text,
+                            scroll.text,
                           )}
                         </p>
                       </section>
@@ -835,22 +820,27 @@ function renderNatalIntegratedReport(
             : ""
         }
       </article>
+    </section>
 
+    <section
+      class="
+        natal-domain-section
+        natal-integrated-report
+        natal-domain-report
+      "
+    >
       <details
         class="natal-domain-details"
       >
         <summary
           class="natal-domain-subhead"
         >
-          <div>
-            <h4>
-              十二领域详解
-            </h4>
-
-            <p>
-              分领域查看现实表现、
-              有利条件、压力与证据。
-            </p>
+          <div
+            class="board-title"
+          >
+            <h3>
+              原局综合报告
+            </h3>
           </div>
 
           <div
@@ -968,34 +958,80 @@ function renderNatalDomainCard(
   domain = {},
   index = 0,
 ) {
-  const mainText =
+  /*
+   * 三层取材（断命化）：
+   * ① 结构断语层——关系×宫位×星位翻译出的事实性断语，置顶；
+   * ② 书证断语层——本域命中书本规则的象辞原话；
+   * ③ 档位模板层——原判断文字，降为兜底与补充。
+   */
+  const verdictTexts = (
+    Array.isArray(domain.structureVerdicts)
+      ? domain.structureVerdicts
+      : []
+  )
+    .map((item) => cleanCardText(item?.text ?? "", 2))
+    .filter(Boolean)
+    .slice(0, 2);
+
+  const baseJudgement =
     cleanCardText(
       domain.judgement ||
       domain.summary ||
       "当前领域以基础事实为主，尚未形成特别突出的高阶组合。",
-      2,
+      verdictTexts.length ? 2 : 3,
     );
 
-  const manifestationText =
+  const mainText =
     cleanCardText(
-      domain.manifestation ||
-      "",
-      1,
+      [...verdictTexts, baseJudgement]
+        .filter(Boolean)
+        .map((part) => (/[。！？]$/.test(part) ? part : `${part}。`))
+        .filter(
+          (part, index, parts) =>
+            parts.findIndex((other) => textRoughlySame(other, part)) === index,
+        )
+        .join(""),
+      4,
     );
 
-  const strengthText =
+  const checkText = (
+    Array.isArray(domain.checkPoints)
+      ? domain.checkPoints
+      : []
+  )
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("；");
+
+  /*
+   * 现实验证并卷：现实表现+可倚仗+须防范+书证断语，句级去重一段说全，
+   * 末尾落"可核对"问句——断语给得出，客户对得上。
+   */
+  const manifestationParts = [
+    cleanCardText(domain.manifestation || "", 2),
+    cleanCardText(domain.strength || "", 1),
+    cleanCardText(domain.pressure || "", 1),
+  ]
+    .filter(Boolean)
+    .map((part) => (/[。！？]$/.test(part) ? part : `${part}。`))
+    .filter(
+      (part, index, parts) =>
+        parts.findIndex((other) => textRoughlySame(other, part)) === index,
+    )
+    .filter((part) => !textRoughlySame(mainText, part));
+
+  const manifestBody =
     cleanCardText(
-      domain.strength ||
-      "",
-      1,
+      manifestationParts.join(""),
+      4,
     );
 
-  const pressureText =
-    cleanCardText(
-      domain.pressure ||
-      "",
-      1,
-    );
+  const manifestationText = [
+    manifestBody
+      ? (/[。！？]$/.test(manifestBody) ? manifestBody : `${manifestBody}。`)
+      : "",
+    checkText ? `可核对：${checkText}。` : "",
+  ].filter(Boolean).join("");
 
   const showManifestation =
     Boolean(
@@ -1003,36 +1039,6 @@ function renderNatalDomainCard(
       !textRoughlySame(
         mainText,
         manifestationText,
-      ),
-    );
-
-  const showStrength =
-    Boolean(
-      strengthText &&
-      !textRoughlySame(
-        mainText,
-        strengthText,
-      ) &&
-      !textRoughlySame(
-        manifestationText,
-        strengthText,
-      ),
-    );
-
-  const showPressure =
-    Boolean(
-      pressureText &&
-      !textRoughlySame(
-        mainText,
-        pressureText,
-      ) &&
-      !textRoughlySame(
-        manifestationText,
-        pressureText,
-      ) &&
-      !textRoughlySame(
-        strengthText,
-        pressureText,
       ),
     );
 
@@ -1090,7 +1096,7 @@ function renderNatalDomainCard(
                 "
               >
                 <span class="natal-domain-row-label">
-                  现实表现
+                  现实验证
                 </span>
 
                 <p>
@@ -1103,52 +1109,6 @@ function renderNatalDomainCard(
             : ""
         }
 
-        ${
-          showStrength
-            ? `
-              <section
-                class="
-                  natal-domain-info-row
-                  is-strength
-                "
-              >
-                <span class="natal-domain-row-label">
-                  有利一面
-                </span>
-
-                <p>
-                  ${display(
-                    strengthText,
-                  )}
-                </p>
-              </section>
-            `
-            : ""
-        }
-
-        ${
-          showPressure
-            ? `
-              <section
-                class="
-                  natal-domain-info-row
-                  is-pressure
-                "
-              >
-                <span class="natal-domain-row-label">
-                  需要留意
-                </span>
-
-                <p>
-                  ${display(
-                    pressureText,
-                  )}
-                </p>
-              </section>
-            `
-            : ""
-        }
-        ${renderDomainKbHits(domain)}
       </div>
 
       <button
@@ -1286,6 +1246,10 @@ function renderNatalHitListDisplay(
   return renderNatalHitListSection(report);
 }
 
+/*
+ * 无 AI 场景主索引：按十二领域列出「取象 + 依据 + 命书出处 + 确认档」，
+ * 只列象与规矩，不作解释、延伸和建议。齐全口径（象辞库不设上限）。
+ */
 function renderNatalHitListSection(
   report = {},
   options = {},
@@ -3484,13 +3448,177 @@ function renderCardEvidenceDetail(card = {}) {
   `;
 }
 
+/*
+ * 把命书取象（象辞库命中，带崔文举/杨清娟等出处）按领域挂到 domain.bookImages。
+ * 这是把用户整理的书本取象接进原局报告的关键：领域卡「查看依据」据此展示书证。
+ */
+function attachBookEvidenceToDomains(domains = [], report = {}) {
+  let index;
+  try {
+    index = buildNatalEvidenceIndex({
+      report,
+      knowledgeRules: buildNatalKnowledgeRulesFull(report),
+    });
+  } catch {
+    index = { domains: [] };
+  }
+  const byKey = new Map(
+    (index.domains || []).map((d) => [d.key, d.rows || []]),
+  );
+  const chartBasis = buildNatalChartBasisRows(report);
+  const gender = report?.featureVector?.meta?.gender || "";
+  for (const domain of domains) {
+    // 命盘依据按领域筛出相关事实（相关十神/宫位/关系），使依据与十二领域挂钩
+    domain.chartBasis = filterChartBasisForDomain(chartBasis, domain.key, gender).map((r) => r.text);
+    const rows = byKey.get(domain.key) || [];
+    const comboTokens = combinationKeywords(domain);
+    // 只取带命书出处的书证取象；与本域「命中组合」同主题的排前，让命中组合能在书证里找到
+    domain.bookImages = rows
+      .filter((r) => r.source && r.kind === "知识库")
+      .map((r) => ({ ...r, _align: sharedTokenCount(r.name, comboTokens) }))
+      .sort(
+        (a, b) =>
+          b._align - a._align ||
+          (a.tierRank ?? 2) - (b.tierRank ?? 2) ||
+          (b.priority ?? 0) - (a.priority ?? 0),
+      )
+      .slice(0, 8);
+  }
+  return domains;
+}
+
+// 命盘依据：从 featureVector 生成真实结构事实（四柱十神落点 + 日主强弱 + 关系），
+// 取代原来"X柱 柱位信息"占位符与总批散文，保证命盘依据是硬结构。
+const PILLAR_LABEL_CN = { year: "年柱", month: "月柱", day: "日柱", hour: "时柱" };
+const STRENGTH_LABEL_CN = { strong: "偏强", weak: "偏弱", balanced: "中和", mixed: "强弱混杂", none: "待引动" };
+
+function buildNatalChartBasisRows(report = {}) {
+  const fv = report.featureVector || {};
+  const pillars = fv.pillars || {};
+  const rows = [];
+  for (const key of ["year", "month", "day", "hour"]) {
+    const p = pillars[key];
+    if (!p) continue;
+    const gz = `${p.stem ?? ""}${p.branch ?? ""}`;
+    const parts = [];
+    const gods = [];
+    if (p.stemTenGod && p.stemTenGod !== "日主") { parts.push(`${p.stemTenGod}透干`); gods.push(p.stemTenGod); }
+    else if (p.stemTenGod === "日主") parts.push("日主");
+    if (p.branchMainTenGod) { parts.push(`${p.branchMainTenGod}居支`); gods.push(p.branchMainTenGod); }
+    const hidden = Array.isArray(p.hiddenStems)
+      ? p.hiddenStems.filter((h) => h?.role !== "主气" && h?.tenGod).map((h) => h.tenGod)
+      : [];
+    if (hidden.length) { parts.push(`藏${[...new Set(hidden)].join("、")}`); gods.push(...hidden); }
+    rows.push({ kind: "pillar", pillar: PILLAR_LABEL_CN[key], gods, text: `${PILLAR_LABEL_CN[key]}${gz}：${parts.join("、")}` });
+  }
+  const dm = fv.dayMaster || {};
+  if (dm.stem) {
+    const strength = STRENGTH_LABEL_CN[dm.strengthLevel] ?? dm.strengthLevel ?? "";
+    const root = dm.rootLevel === "strong" ? "、根气较旺" : dm.rootLevel === "weak" ? "、根气偏弱" : "";
+    rows.push({ kind: "dayMaster", pillar: "日柱", gods: ["日主"], text: `日主${dm.stem}${dm.element ?? ""}，${strength}${root}${dm.inSeason ? "、月令得气" : ""}` });
+  }
+  const relations = fv.relationMatrix?.relations || fv.relations || [];
+  for (const r of relations.slice(0, 8)) {
+    const type = String(r.type || r.name || "").replace(/^地支|^天干/, "");
+    const pilArr = Array.isArray(r.pillars) ? r.pillars : [];
+    const mem = Array.isArray(r.members) ? r.members.join("") : "";
+    if (type && (pilArr.length || mem)) {
+      rows.push({ kind: "relation", pillar: pilArr.join(""), pillarList: pilArr, gods: [], text: `${pilArr.join("")}见${mem}${type}` });
+    }
+  }
+  return rows;
+}
+
+// 每个领域相关的十神与宫位（命盘依据据此筛出与本域有关的事实）
+const DOMAIN_BASIS_RELEVANCE = {
+  self: { gods: ["日主", "比肩", "劫财"], pillars: ["日柱", "月柱"], dayMaster: true },
+  parents: { gods: ["正印", "偏印", "正财", "偏财"], pillars: ["年柱", "月柱"] },
+  siblings: { gods: ["比肩", "劫财"], pillars: ["月柱"] },
+  spouse: { gods: ["正财", "偏财", "正官", "七杀"], pillars: ["日柱"] },
+  children: { gods: ["食神", "伤官", "正官", "七杀"], pillars: ["时柱"] },
+  wealth: { gods: ["正财", "偏财"], pillars: [] },
+  health: { gods: ["日主"], pillars: ["日柱"], dayMaster: true },
+  career: { gods: ["正官", "七杀", "食神", "伤官"], pillars: ["月柱"] },
+  movement: { gods: [], pillars: ["年柱", "时柱"], relations: true },
+  friends: { gods: ["比肩", "劫财"], pillars: [] },
+  property: { gods: ["正印", "偏印"], pillars: ["时柱"] },
+  fortune: { gods: ["正印", "偏印", "食神", "伤官", "日主"], pillars: [], dayMaster: true },
+};
+
+// 把全盘命盘依据筛成"与本领域相关"的子集：命中相关十神、或落在相关宫位、或关系触及相关柱。
+// 夫妻/子女按性别取用神：男命妻=财、子=官杀；女命夫=官杀、子=食伤。
+function filterChartBasisForDomain(rows = [], domainKey = "", gender = "") {
+  const rel = DOMAIN_BASIS_RELEVANCE[domainKey];
+  if (!rel) return rows;
+  const isMale = /^m|男/i.test(String(gender));
+  let gods = rel.gods;
+  if (domainKey === "spouse") gods = isMale ? ["正财", "偏财"] : ["正官", "七杀"];
+  if (domainKey === "children") gods = isMale ? ["正官", "七杀"] : ["食神", "伤官"];
+  const godSet = new Set(gods);
+  const pillarSet = new Set(rel.pillars);
+  const kept = rows.filter((row) => {
+    if (row.kind === "dayMaster") return Boolean(rel.dayMaster);
+    if (row.kind === "relation") {
+      if (rel.relations) return true;
+      return (row.pillarList || []).some((p) => pillarSet.has(p));
+    }
+    // pillar 行：命中相关十神，或本身是相关宫位
+    if (pillarSet.has(row.pillar)) return true;
+    return (row.gods || []).some((g) => godSet.has(g));
+  });
+  return kept.length ? kept : rows;
+}
+
+// 从领域「命中组合」标签里抽结构关键词（坏/破归一），用于对齐书证取象
+function combinationKeywords(domain = {}) {
+  const labels = (Array.isArray(domain.matchedCombinations) ? domain.matchedCombinations : [])
+    .map((c) => String(c?.label ?? ""))
+    .join(" ")
+    .replace(/坏/g, "破");
+  const tokens = labels.match(/正财|偏财|正官|七杀|正印|偏印|食神|伤官|比肩|劫财|财官|财星|官杀|印星|比劫|食伤|承接|破印|夺财|分财|冲|合|刑|穿|墓/g) || [];
+  return new Set(tokens);
+}
+
+function sharedTokenCount(name = "", tokenSet) {
+  if (!tokenSet || !tokenSet.size) return 0;
+  const text = String(name).replace(/坏/g, "破");
+  let n = 0;
+  for (const tok of tokenSet) {
+    if (text.includes(tok)) n += 1;
+  }
+  return n;
+}
+
+// 命盘依据只保留结构性证据（含干支/十神落点/关系/宫位/五行），
+// 剔除裸十神名与总批式散文句，避免"取象跟命盘匹配不上"的观感。
+const EVIDENCE_STRUCTURAL_TOKEN =
+  /柱|地支|天干|[年月日时][支干]|根|透|藏干|藏|冲|合|刑|穿|破|晦|耗|墓|库|宫|月令|五行|羊刃|禄|通根|落点|入库|成势|连体|旺|弱|党|星/;
+const EVIDENCE_BARE_TENGOD =
+  /^(比肩|劫财|食神|伤官|正财|偏财|正官|七杀|正印|偏印|日主|比劫)$/;
+
+function filterStructuralEvidenceRows(rows = []) {
+  const list = Array.isArray(rows) ? rows : [];
+  const kept = list.filter((row) => {
+    const text = String(row || "").trim();
+    if (!text) return false;
+    if (EVIDENCE_BARE_TENGOD.test(text)) return false;
+    return EVIDENCE_STRUCTURAL_TOKEN.test(text);
+  });
+  return kept.length ? kept : list;
+}
+
 function renderDomainEvidenceDetail(
   domain = {},
 ) {
+  // 命盘依据优先用 featureVector 的真实结构事实；缺失时回退到过滤后的领域证据
   const evidenceRows =
-    normalizeDomainEvidenceRows(
-      domain.evidence,
-    );
+    Array.isArray(domain.chartBasis) && domain.chartBasis.length
+      ? domain.chartBasis
+      : filterStructuralEvidenceRows(
+          normalizeDomainEvidenceRows(
+            domain.evidence,
+          ),
+        );
 
   const combinationRows =
     Array.isArray(
@@ -3500,11 +3628,13 @@ function renderDomainEvidenceDetail(
           .filter(Boolean)
       : [];
 
-  const explanationText =
-    normalizeEvidenceNarrative(
-      domain.bookExplanation ||
-      "",
-    );
+  const bookRows =
+    Array.isArray(domain.bookImages)
+      ? domain.bookImages.filter(Boolean)
+      : [];
+
+  // 查看依据只保留「命盘依据 + 命中组合 + 书证取象」，不再展示资料解释与复核栏
+  const explanationText = "";
 
   const conditionRows =
     normalizeDomainEvidenceRows(
@@ -3544,10 +3674,8 @@ function renderDomainEvidenceDetail(
     combinationRows.length > 0 ||
     Boolean(explanationText);
 
-  const hasReview =
-    conditionRows.length > 0 ||
-    Boolean(realityText) ||
-    counterRows.length > 0;
+  // 复核栏（成立条件/现实对应/反证与边界）不再展示
+  const hasReview = false;
 
   return `
     <div
@@ -3564,68 +3692,13 @@ function renderDomainEvidenceDetail(
       >
         <h4>
           命盘依据
+          <span class="natal-ev-subnote">这一域相关的命盘客观结构 · 十神落点 / 强弱 / 关系</span>
         </h4>
 
         ${renderEvidenceParagraphList(
           evidenceRows,
         )}
       </section>
-
-      ${
-        hasContext
-          ? `
-            <div
-              class="
-                natal-evidence-context-grid
-              "
-            >
-              ${
-                combinationRows.length
-                  ? `
-                    <section
-                      class="
-                        natal-evidence-block
-                        is-combination
-                      "
-                    >
-                      <h4>
-                        命中组合
-                      </h4>
-
-                      ${renderCombinationList(
-                        combinationRows,
-                      )}
-                    </section>
-                  `
-                  : ""
-              }
-
-              ${
-                explanationText
-                  ? `
-                    <section
-                      class="
-                        natal-evidence-block
-                        is-explanation
-                      "
-                    >
-                      <h4>
-                        资料解释
-                      </h4>
-
-                      <p>
-                        ${display(
-                          explanationText,
-                        )}
-                      </p>
-                    </section>
-                  `
-                  : ""
-              }
-            </div>
-          `
-          : ""
-      }
 
       ${
         hasReview
@@ -3703,6 +3776,41 @@ function renderDomainEvidenceDetail(
           `
           : ""
       }
+
+      ${
+        bookRows.length
+          ? `
+            <div class="natal-ev-connector"><span>据此取象</span></div>
+            <section
+              class="
+                natal-evidence-block
+                natal-book-evidence
+              "
+            >
+              <h4>
+                命中组合
+                <span class="natal-ev-subnote">据上列结构命中的书本取象</span>
+              </h4>
+
+              <ul class="natal-book-list">
+                ${bookRows
+                  .map(
+                    (row) => `
+                      <li class="natal-book-row is-${row.tier === "明确" ? "clear" : row.tier === "参考" ? "reference" : "conditional"}">
+                        <span class="natal-book-tier">${display(row.tier)}</span>
+                        <b class="natal-book-name">${display(row.name)}</b>
+                        ${row.trigger ? `<span class="natal-book-basis">${display(row.trigger)}</span>` : ""}
+                      </li>
+                    `,
+                  )
+                  .join("")}
+              </ul>
+            </section>
+          `
+          : ""
+      }
+
+      ${renderDomainKbHits(domain)}
     </div>
   `;
 }
@@ -4130,12 +4238,17 @@ function renderEvidenceParagraphList(items = []) {
   const rows = compact(items);
   return rows.length
     ? `<div class="natal-evidence-list">
-        ${rows.map((item, index) => `
+        ${rows.map((item, index) => {
+          const text = String(item ?? "");
+          const cut = text.indexOf("：");
+          const lead = cut > 0 && cut <= 8 ? text.slice(0, cut) : "";
+          const rest = lead ? text.slice(cut + 1) : text;
+          return `
           <p>
             <b>${safe(index + 1)}</b>
-            <span>${display(item)}</span>
-          </p>
-        `).join("")}
+            <span>${lead ? `<i class="ev-lead">${display(lead)}</i>` : ""}${display(rest)}</span>
+          </p>`;
+        }).join("")}
       </div>`
     : `<p class="muted">暂无明确证据，需结合整体结构复核。</p>`;
 }
@@ -4341,6 +4454,44 @@ function buildNatalKnowledgeRules(report) {
   return rules;
 }
 
+// 无上限版：供领域卡「查看依据·书证取象」用（把命书取象接进原局报告）。
+// 按领域分别检索再合并——一次性检索全部领域会把单域的贴合规则（如财破印）挤掉。
+const natalKnowledgeRulesFullCache = new WeakMap();
+const FULL_QUERY_DOMAINS = [
+  "self", "career", "wealth", "spouse", "children", "parents",
+  "health", "learning", "siblings", "friends", "property", "fortune",
+];
+function buildNatalKnowledgeRulesFull(report) {
+  if (!report || typeof report !== "object") return [];
+  if (natalKnowledgeRulesFullCache.has(report)) return natalKnowledgeRulesFullCache.get(report);
+  const byId = new Map();
+  for (const domainKey of FULL_QUERY_DOMAINS) {
+    try {
+      const pack = buildImageryRulePack({
+        question: "原局综合取象命中",
+        plan: {
+          isBaziQuestion: true,
+          timeScope: "natal",
+          answerDepth: "deep",
+          domainKeys: [domainKey],
+          limits: { imageryRules: 24, methodologyRules: 8 },
+        },
+        natalImageReport: report,
+        selectedImagery: { role: "reference_only", natal: [] },
+      });
+      for (const rule of pack?.matchedRules ?? []) {
+        const id = rule.id || rule.title;
+        if (id && !byId.has(id)) byId.set(id, rule);
+      }
+    } catch {
+      /* skip domain */
+    }
+  }
+  const rules = [...byId.values()];
+  natalKnowledgeRulesFullCache.set(report, rules);
+  return rules;
+}
+
 function kbRuleTwelveKeys(rule) {
   const keys = new Set();
   for (const domain of Array.isArray(rule?.domains) ? rule.domains : []) {
@@ -4392,8 +4543,10 @@ function renderDomainKbHits(domain = {}) {
           ${masterHits.map((rule) => `
             <li>
               <b>${display(rule.title ?? "")}</b>
+              ${Array.isArray(rule.matchedBasis) && rule.matchedBasis.length
+                ? `<p class="master-hit-basis">本盘命中：${display(rule.matchedBasis.join("、"))}</p>` : ""}
               ${Array.isArray(rule.advice) && rule.advice.length
-                ? `<p>${display(rule.advice[0])}</p>` : ""}
+                ? `<p class="master-hit-cap">对客表达上限：${display(rule.advice[0])}</p>` : ""}
             </li>
           `).join("")}
         </ul>

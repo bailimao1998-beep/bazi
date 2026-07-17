@@ -48,7 +48,7 @@ export function renderStageAnalysisPanel(root, {
         hasReport,
       })}
     </section>` : ""}
-    <section class="stage-image-content">
+    <section class="stage-image-content stage-image-content-${stage}">
       ${hasReport ? renderStageImageCards(report, item, stage, evidenceContext, masterHits) : `<p class="muted">等待基础排盘后生成取象内容。</p>`}
     </section>
   `;
@@ -77,15 +77,24 @@ function renderStageMasterHits(masterHits = [], stage = "luck") {
 
   return `
     <section class="stage-master-hits">
-      <p class="master-risk-notice">${escapeHtml(scopeLabel)}引动以下高风险结构（内参，完整卡片见原局主控专区；表达按各卡上限口径）：</p>
+      <p class="master-risk-notice">${escapeHtml(scopeLabel)}引动以下高风险结构（师傅内参，非对客文案；完整卡片见原局主控专区）：</p>
       <ul>
-        ${rules.map((rule) => `
+        ${rules.map((rule) => {
+          const bookLine = Array.isArray(rule.requires) && rule.requires.length
+            ? String(rule.requires[0]).slice(0, 80)
+            : "";
+          return `
           <li>
             <strong>${escapeHtml(rule.title ?? "")}</strong>
+            ${Array.isArray(rule.matchedBasis) && rule.matchedBasis.length
+              ? `<p class="master-hit-basis">本盘命中：${escapeHtml(rule.matchedBasis.join("、"))}</p>` : ""}
+            ${bookLine
+              ? `<p class="master-hit-rule">书本口径：${escapeHtml(bookLine)}${String(rule.requires[0]).length > 80 ? "…" : ""}</p>` : ""}
             ${Array.isArray(rule.advice) && rule.advice.length
-              ? `<span>${escapeHtml(rule.advice[0])}</span>` : ""}
+              ? `<p class="master-hit-cap">对客表达上限：${escapeHtml(rule.advice[0])}</p>` : ""}
           </li>
-        `).join("")}
+        `;
+        }).join("")}
       </ul>
     </section>
   `;
@@ -252,9 +261,8 @@ function renderStageImageCards(report = {}, item = {}, stage = "luck", evidenceC
 
   return `
     <div class="stage-card-grid stage-card-grid-v2">
-      ${renderStageMasterHits(masterHits, stage)}
-      ${renderStageQuickSummary(model)}
-      ${renderStageEvidenceDetails(model, evidencePack, rulePack)}
+      ${renderStageQuickSummary(model, item)}
+      ${renderStageEvidenceDetails(model, evidencePack, rulePack, masterHits, stage)}
     </div>
   `;
 }
@@ -273,13 +281,27 @@ function buildStageKnowledgePack(report, item, stage, evidenceContext = {}) {
 
 function computeStageKnowledgePack(report, item, stage, evidenceContext = {}) {
   try {
+    /*
+     * 层级隔离：本层面板的规则匹配只喂"原局＋本层及以上"的报告。
+     * 否则当前选中的流年/流月干支会串进大运底文——
+     * 丙寅大运面板命中"子午冲"（午来自流年丙午）即此病。
+     */
+    const luckImageReport =
+      evidenceContext.luckImageReport ?? (stage === "luck" ? report : undefined);
+    const yearImageReport = stage === "luck"
+      ? undefined
+      : evidenceContext.yearImageReport ?? (stage === "year" ? report : undefined);
+    const monthImageReport = stage === "month"
+      ? evidenceContext.monthImageReport ?? report
+      : undefined;
+
     return buildStageRulePack({
       stage,
       item,
       natalImageReport: evidenceContext.natalImageReport,
-      luckImageReport: evidenceContext.luckImageReport ?? (stage === "luck" ? report : undefined),
-      yearImageReport: evidenceContext.yearImageReport ?? (stage === "year" ? report : undefined),
-      monthImageReport: evidenceContext.monthImageReport ?? (stage === "month" ? report : undefined),
+      luckImageReport,
+      yearImageReport,
+      monthImageReport,
     });
   } catch {
     return null;
@@ -327,7 +349,7 @@ function dedupeStrings(values) {
   return [...new Set(values.map((value) => String(value ?? "").trim()).filter(Boolean))];
 }
 
-function renderStageQuickSummary(model = {}) {
+function renderStageQuickSummary(model = {}, item = {}) {
   const digest =
     model.pageDigest ?? {};
 
@@ -375,21 +397,9 @@ function renderStageQuickSummary(model = {}) {
 
   return `
     <article class="stage-image-card stage-quick-summary stage-quick-summary-compact">
-      <header class="stage-compact-head">
-        <div>
-          <span>阶段速断</span>
-          <h3>${escapeHtml(
-            model.headline ||
-            "当前阶段结构待复核。",
-          )}</h3>
-        </div>
-
-        <strong>${escapeHtml(targetText)}</strong>
-      </header>
-
       ${contextChain.length
         ? `
-          <div class="stage-compact-context">
+          <div class="stage-compact-context stage-context-top">
             ${contextChain
               .map(
                 (entry) => `
@@ -402,51 +412,52 @@ function renderStageQuickSummary(model = {}) {
               .join("")}
           </div>
         `
-        : ""
+        : `
+          <div class="stage-compact-context stage-context-top">
+            <span><small>${escapeHtml(targetText)}</small></span>
+          </div>
+        `
       }
 
-      <section class="stage-compact-digest">
-        ${stageCompactDigestRow(
-          "外显主线",
-          theme.primary?.tenGod ||
-            theme.primary?.label ||
-            "待复核",
-          theme.primary?.summary ||
-            "",
-        )}
+      <header class="stage-compact-head">
+        <div>
+          <span>阶段速断</span>
+        </div>
+      </header>
 
-        ${stageCompactDigestRow(
-          "现实承接",
-          theme.supporting?.tenGod ||
-            theme.supporting?.label ||
-            "待复核",
-          theme.supporting?.summary ||
-            "",
-        )}
-
-        ${stageCompactDigestRow(
-          "主要结构",
-          structures.length
-            ? structures.join("、")
-            : "暂无强结构",
-          "",
-          { variant: "list" },
-        )}
-
-        ${stageCompactDigestRow(
-          "现实落点",
-          observations.length
-            ? observations
-                .map((entry) => entry.label)
-                .join("、")
-            : "暂无明显集中领域",
-          "",
-          { variant: "list" },
-        )}
-      </section>
+      ${Array.isArray(item.structureVerdicts) && item.structureVerdicts.length
+        ? `
+          <ul class="stage-verdict-list">
+            ${item.structureVerdicts
+              .map(
+                (entry) => `
+                  <li>${escapeHtml(entry.text || "")}</li>
+                `,
+              )
+              .join("")}
+          </ul>
+        `
+        : `
+          <p class="stage-verdict-fallback">${escapeHtml(
+            stripHierarchyJargon(
+              model.headline ||
+              "本阶段与原局暂无强引动，结构平顺，以原局基准为主。",
+            ),
+          )}</p>
+        `
+      }
 
     </article>
   `;
+}
+
+/* 层级黑话过滤：句中带"层级结构/平行观察"类表述的整句剔除 */
+function stripHierarchyJargon(text = "") {
+  return String(text)
+    .split(/(?<=[。！？])/)
+    .filter((sentence) => !/层级结构|平行观察|重复加力/.test(sentence))
+    .join("")
+    .trim() || String(text);
 }
 
 
@@ -553,6 +564,8 @@ function renderStageEvidenceDetails(
   model = {},
   evidencePack = {},
   rulePack = null,
+  masterHits = [],
+  stage = "luck",
 ) {
   const evidence =
     model.pageDigest?.evidence ?? {};
@@ -589,12 +602,20 @@ function renderStageEvidenceDetails(
             十神与基础关系 ${baseRows.length} ·
             层级组合 ${structureRows.length} ·
             知识库规则 ${knowledgeRules.length} ·
-            条件与反证 ${conditions.length + counterEvidence.length}
+            条件与反证 ${conditions.length + counterEvidence.length}${
+              Array.isArray(masterHits) && masterHits.length
+                ? ` · 高风险内参 ${masterHits.length}`
+                : ""
+            }
           </small>
         </span>
       </summary>
 
       <div class="stage-compact-evidence-body">
+        ${Array.isArray(masterHits) && masterHits.length
+          ? renderStageMasterHits(masterHits, stage)
+          : ""}
+
         <section>
           <header>
             <h4>十神与基础关系</h4>
@@ -620,26 +641,11 @@ function renderStageEvidenceDetails(
         ${knowledgeRules.length ? `
         <section>
           <header>
-            <h4>知识库规则依据</h4>
+            <h4>命中规则</h4>
             <span>${knowledgeRules.length}</span>
           </header>
 
-          <div class="stage-knowledge-grid">
-            ${knowledgeRules.map((rule) => `
-              <article class="stage-knowledge-card${rule.riskTier === "caution" ? " is-caution" : ""}">
-                <header>
-                  <strong>${escapeHtml(rule.title ?? "")}</strong>
-                  <span>${escapeHtml(CERTAINTY_LABEL[rule.certainty] ?? "参考")}</span>
-                </header>
-                ${Array.isArray(rule.imagery?.core) && rule.imagery.core.length
-                  ? `<p>${escapeHtml(rule.imagery.core[0])}</p>` : ""}
-                ${Array.isArray(rule.requires) && rule.requires.length
-                  ? `<p class="stage-knowledge-advice">成立条件：${escapeHtml(rule.requires[0])}</p>` : ""}
-                ${Array.isArray(rule.advice) && rule.advice.length
-                  ? `<p class="stage-knowledge-advice">建议：${escapeHtml(rule.advice[0])}</p>` : ""}
-              </article>
-            `).join("")}
-          </div>
+          ${renderGroupedKnowledgeRules(knowledgeRules)}
         </section>` : ""}
 
         <section class="stage-compact-condition-grid">
@@ -1288,4 +1294,69 @@ function stageCompactTextList(
       }
     </div>
   `;
+}
+
+
+/* 命中规则分类标签：库内 category → 客户可读类目 */
+const RULE_CATEGORY_LABELS = {
+  timing: "应期",
+  transit: "岁运引动",
+  relation: "干支关系",
+  relationship: "婚恋感情",
+  palace: "宫位",
+  structure: "格局结构",
+  pattern: "格局结构",
+  work_method: "做工方法",
+  career: "事业官禄",
+  wealth: "财帛",
+  kinship: "六亲",
+  family: "六亲",
+  health_state: "健康",
+  "restricted-health": "健康内参",
+  ten_god: "十神",
+  "ten-god-detail": "十神",
+  "ten-god-state": "十神",
+  element: "五行",
+  stem_branch: "干支",
+  "branch-class": "干支",
+  storage: "墓库",
+  guest_host: "宾主",
+  boundary: "边界口径",
+  methodology: "方法论",
+};
+
+/*
+ * 命中规则分组渲染：按类目归堆，每条只留 标题＋一句解释（象辞或成立条件），
+ * 全文与建议在 AI 引导与问答里使用，此处是给人核对的清单。
+ */
+function renderGroupedKnowledgeRules(rules = []) {
+  const groups = new Map();
+  for (const rule of rules) {
+    const label = RULE_CATEGORY_LABELS[rule.category] ?? "其他";
+    if (!groups.has(label)) groups.set(label, []);
+    groups.get(label).push(rule);
+  }
+
+  return [...groups.entries()]
+    .map(([label, groupRules]) => `
+      <div class="stage-rule-group">
+        <h5>${escapeHtml(label)} <i>${groupRules.length}</i></h5>
+        <ul>
+          ${groupRules.map((rule) => {
+            const explain =
+              (Array.isArray(rule.imagery?.core) && rule.imagery.core[0]) ||
+              (Array.isArray(rule.requires) && rule.requires[0]) ||
+              "";
+            return `
+              <li class="${rule.riskTier === "caution" ? "is-caution" : ""}">
+                <b>${escapeHtml(rule.title ?? "")}</b>
+                <span>${escapeHtml(CERTAINTY_LABEL[rule.certainty] ?? "参考")}</span>
+                ${explain ? `<p>${escapeHtml(explain)}</p>` : ""}
+              </li>
+            `;
+          }).join("")}
+        </ul>
+      </div>
+    `)
+    .join("");
 }

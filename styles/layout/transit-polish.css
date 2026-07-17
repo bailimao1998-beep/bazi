@@ -1,0 +1,1247 @@
+/*
+ * 岁运选择区·国风质感（纯覆盖层，延续命盘设置的宣纸+青玉语言）。
+ * 三行家族色：大运=青玉，流年=赭朱，流月=鎏金；选中卡顶部落对应色带。
+ */
+
+
+/* 眉标：与命盘设置一致的淡青玉牌 */
+.transit-selector-heading .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(47, 111, 115, 0.45);
+  background: linear-gradient(175deg, #eef6f2 0%, #dfece7 100%);
+  color: #23666a;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 75, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 6px rgba(47, 111, 115, 0.12);
+}
+
+.transit-selector-heading .eyebrow::before {
+  content: "❖";
+  font-size: 11px;
+  color: #e5c06b;
+}
+
+/* 顶部一行：眉标 | 说明（左靠、去药丸） | 当前摘要 */
+.transit-selector-header {
+  align-items: center !important;
+  border: none !important;
+  border-bottom: none !important;
+  background: transparent !important;
+  margin: 0 0 6px !important;
+  padding: 2px 0 !important;
+}
+
+.transit-selector-heading {
+  margin: 0 !important;
+}
+
+.transit-selector-heading .eyebrow {
+  margin: 0;
+}
+
+.transit-selector-header .transit-start-tip-wrap {
+  justify-content: flex-start !important;
+  margin-left: 14px;
+}
+
+.transit-start-tip {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: #8b8272 !important;
+  font-size: 12px;
+}
+
+.transit-start-tip::before {
+  content: "◦ ";
+  color: #c9a24b;
+}
+
+/* 当前选择摘要：玉牌描金 */
+.transit-context-pill {
+  border: 1px solid rgba(47, 111, 115, 0.4);
+  border-radius: 7px;
+  background: linear-gradient(180deg, #ffffff, #f1f6f3);
+  color: #23585c;
+  font-weight: 650;
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 75, 0.22),
+    0 1px 4px rgba(47, 111, 115, 0.1);
+}
+
+/* ---- 行头（大运/流年/流月）：宣纸署签+家族色胆条 ---- */
+.transit-selector-row {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.transit-selector-row-header {
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  padding: 8px 10px !important;
+}
+
+.transit-selector-row.is-luck .transit-selector-row-header { background: rgba(47, 111, 115, 0.08) !important; }
+.transit-selector-row.is-year .transit-selector-row-header { background: rgba(185, 93, 59, 0.08) !important; }
+.transit-selector-row.is-month .transit-selector-row-header { background: rgba(166, 122, 39, 0.1) !important; }
+
+.transit-selector-row.is-luck .transit-selector-row-header span { color: #517d78; }
+.transit-selector-row.is-year .transit-selector-row-header span { color: #a8724f; }
+.transit-selector-row.is-month .transit-selector-row-header span { color: #967a3e; }
+
+.transit-selector-row.is-luck .transit-selector-row-header strong,
+.transit-selector-row.is-luck .transit-selector-row-header h3 { color: #23666a; }
+.transit-selector-row.is-year .transit-selector-row-header strong,
+.transit-selector-row.is-year .transit-selector-row-header h3 { color: #a04a27; }
+.transit-selector-row.is-month .transit-selector-row-header strong,
+.transit-selector-row.is-month .transit-selector-row-header h3 { color: #8a6420; }
+
+/* ---- 卡片：玉面签，选中落家族色顶带 ---- */
+.transit-select-card {
+  border: 1px solid #d7d2c4;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffffff 0%, #faf9f4 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 3px rgba(74, 62, 44, 0.06);
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.transit-select-card:hover {
+  transform: translateY(-1px);
+  border-color: #a8bfb9;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 4px 10px rgba(47, 111, 115, 0.14);
+}
+
+.transit-select-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: transparent;
+  transition: background 140ms ease;
+}
+
+.transit-select-card.is-active {
+  border-color: rgba(47, 111, 115, 0.55);
+  background: linear-gradient(180deg, #f4faf7 0%, #e9f2ec 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 75, 0.2),
+    0 3px 10px rgba(47, 111, 115, 0.16);
+}
+
+.is-luck-row .transit-select-card.is-active::before { background: linear-gradient(90deg, #2f6f73, #6fae9f); }
+.is-year-row .transit-select-card.is-active::before { background: linear-gradient(90deg, #b95d3b, #d98a63); }
+.is-month-row .transit-select-card.is-active::before { background: linear-gradient(90deg, #a67a27, #cfa64e); }
+
+/* 当前所处岁运：金点角标而非大改底色 */
+.transit-select-card.is-current:not(.is-active) {
+  border-style: dashed;
+  border-color: rgba(166, 122, 39, 0.55);
+}
+
+/* 卡内文字层级 */
+.transit-select-card .transit-card-title { color: #33413e; }
+.transit-select-card .transit-card-meta { color: #8b8272; }
+.transit-select-card .transit-card-support { color: #5c6a66; }
+
+.transit-select-card .transit-card-signal {
+  font-style: normal;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 1px 8px;
+  border-radius: 5px;
+  background: rgba(47, 111, 115, 0.07);
+  color: #3f6d68;
+  font-size: 11px;
+}
+
+/* 无关系时不再上底色，整屏灰绿横条的噪点就消了 */
+.transit-select-card .transit-card-signal.is-empty {
+  background: transparent;
+  padding-left: 0;
+  color: #b3ab99;
+}
+
+.transit-select-card.is-active .transit-card-title { color: #1f5a5e; }
+
+/* 干支主字随行取家族色 */
+.is-luck-row .transit-select-card .transit-card-primary { color: #2f6f73; }
+.is-year-row .transit-select-card .transit-card-primary { color: #a04a27; }
+.is-month-row .transit-select-card .transit-card-primary { color: #8a6420; }
+
+/* ---- 速断卡顶部溯源条：原局→大运→流年→流月 链路置顶 ---- */
+.stage-compact-context.stage-context-top {
+  order: -1;
+  margin: 0 0 10px;
+  padding: 7px 12px;
+  border: 1px solid #e2ded1;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #ffffff, #faf9f4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.stage-compact-context.stage-context-top span b {
+  color: #23666a;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  margin-right: 6px;
+}
+
+.stage-compact-context.stage-context-top span small {
+  color: #5c6a66;
+  font-size: 12.5px;
+}
+
+/* ---- 原局领域卡·高风险内参行：朱边签，命中依据+表达上限 ---- */
+.natal-domain-info-row.is-master-kb-hits {
+  border-top: 1px dashed #e4c4b5;
+  padding-top: 8px;
+}
+
+.natal-domain-info-row.is-master-kb-hits .natal-domain-row-label {
+  color: #a63a22;
+}
+
+.natal-domain-info-row.is-master-kb-hits .natal-domain-kb-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.natal-domain-info-row.is-master-kb-hits li {
+  padding: 6px 9px;
+  border: 1px solid rgba(166, 58, 34, 0.3);
+  border-radius: 6px;
+  background: rgba(196, 71, 43, 0.05);
+}
+
+.natal-domain-info-row.is-master-kb-hits li b {
+  font-size: 12.5px;
+  color: #7c2d1a;
+}
+
+.natal-domain-info-row.is-master-kb-hits li .master-hit-basis {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #33413e;
+  font-weight: 600;
+}
+
+.natal-domain-info-row.is-master-kb-hits li .master-hit-cap {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #a04a27;
+}
+
+/* ---- 高风险内参三层结构：命中依据（墨）→书本口径（灰）→表达上限（朱） ---- */
+.stage-master-hits .master-hit-basis {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: #33413e;
+  font-weight: 600;
+}
+
+.stage-master-hits .master-hit-rule {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #6b675c;
+}
+
+.stage-master-hits .master-hit-cap {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: #a04a27;
+}
+
+/* ---- 命中规则分组清单：类目签头 + 标题一句解释 ---- */
+.stage-rule-group {
+  margin: 0 0 12px;
+}
+
+.stage-rule-group h5 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: #8a6420;
+}
+
+.stage-rule-group h5::before {
+  content: "❖ ";
+  font-size: 9px;
+  color: #e5c06b;
+}
+
+.stage-rule-group h5 i {
+  font-style: normal;
+  color: #b3ab99;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.stage-rule-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.stage-rule-group li {
+  padding: 7px 10px;
+  border: 1px solid #e2ded1;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.stage-rule-group li.is-caution {
+  border-color: rgba(185, 93, 59, 0.4);
+}
+
+.stage-rule-group li b {
+  font-size: 13px;
+  color: #33413e;
+}
+
+.stage-rule-group li > span {
+  margin-left: 8px;
+  font-size: 11px;
+  color: #517d78;
+}
+
+.stage-rule-group li p {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #5c6a66;
+}
+
+/* 无强引动时的速断回退句 */
+.stage-verdict-fallback {
+  margin: 6px 0 2px;
+  font-size: 13px;
+  color: #5c6a66;
+}
+
+/* ---- 岁运结构断语：速断卡内的朱点断语行 ---- */
+.stage-verdict-list {
+  margin: 8px 0 2px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+}
+
+.stage-verdict-list li {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #33413e;
+  font-weight: 550;
+}
+
+.stage-verdict-list li::before {
+  content: "◆ ";
+  font-size: 10px;
+  color: #b95d3b;
+}
+
+/* ---- 横向滚动条：细青玉 ---- */
+.transit-card-list::-webkit-scrollbar {
+  height: 6px;
+}
+
+.transit-card-list::-webkit-scrollbar-thumb {
+  background: rgba(47, 111, 115, 0.28);
+  border-radius: 3px;
+}
+
+.transit-card-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(47, 111, 115, 0.45);
+}
+
+.transit-card-list::-webkit-scrollbar-track {
+  background: rgba(150, 135, 105, 0.1);
+  border-radius: 3px;
+}
+
+/* ---- 行距收紧：三层排布更紧凑 ---- */
+.transit-selector-board {
+  gap: 10px !important;
+}
+
+.transit-selector-row {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+/* 卡列起始的竖条装饰去除：开头干净起步 */
+.transit-card-list::before {
+  display: none !important;
+}
+
+/* ==== 核心命盘头部：与全站同语言 ==== */
+
+/* 眉标：淡青玉牌 */
+.core-chart-matrix .plugin-header .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(47, 111, 115, 0.45);
+  background: linear-gradient(175deg, #eef6f2 0%, #dfece7 100%);
+  color: #23666a;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 75, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 6px rgba(47, 111, 115, 0.12);
+}
+
+.core-chart-matrix .plugin-header .eyebrow::before {
+  content: "❖";
+  font-size: 11px;
+  color: #e5c06b;
+}
+
+.core-chart-matrix .plugin-header {
+  border: none;
+  border-bottom: none;
+  background: transparent;
+  margin-bottom: 6px;
+}
+
+/* 日主/月令：玉签小卡，日主为主签 */
+.core-chart-topline .chart-topline-item {
+  border: 1px solid #e2ded1;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #ffffff, #faf9f4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.core-chart-topline .chart-topline-item > span {
+  color: #8b8272;
+}
+
+.core-chart-topline .chart-topline-item > strong {
+  color: #4a5a58;
+}
+
+.core-chart-topline .chart-topline-primary {
+  border-color: rgba(47, 111, 115, 0.45);
+  background: linear-gradient(180deg, #f3faf6, #e7f1ec);
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 75, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.core-chart-topline .chart-topline-primary > strong {
+  color: #1f5a5e;
+}
+
+/* 右上辅助开关（神煞/纳音/空亡/长生/历法/关系）：玉签族 */
+.floating-assist-buttons button {
+  border: 1px solid #d7d2c4;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #ffffff, #faf9f4);
+  color: #5c665f;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: all 140ms ease;
+}
+
+.floating-assist-buttons button:hover {
+  border-color: rgba(47, 111, 115, 0.5);
+  color: #23666a;
+  background: linear-gradient(180deg, #f3faf6, #e9f2ec);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 7px rgba(47, 111, 115, 0.14);
+}
+
+/* 矩阵组标签（当前岁运/原局四柱）：青玉与鎏金两族浅签 */
+.core-matrix-grid .matrix-group-label.is-transit {
+  background: rgba(47, 111, 115, 0.08);
+  color: #23666a;
+  border-radius: 6px;
+}
+
+.core-matrix-grid .matrix-group-label.is-natal {
+  background: rgba(166, 122, 39, 0.09);
+  color: #8a6420;
+  border-radius: 6px;
+}
+
+/* 修正：玉签要有内衬；顶线区去上下压线 */
+.core-chart-topline {
+  border-top: none;
+  border-bottom: none;
+  padding: 2px 0 6px;
+}
+
+.core-chart-topline .chart-topline-item {
+  padding: 5px 14px;
+}
+
+.core-chart-topline .element-mini {
+  padding: 5px 12px;
+}
+
+/* ==== 辅助信息下拉面板：接入宣纸语言，与按钮组建立血缘 ==== */
+
+.floating-assist-drawer {
+  border: 1px solid #cfc9ba !important;
+  border-radius: 10px !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #fcfbf8 0%, #f5f3ec 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 12px 30px rgba(74, 62, 44, 0.16) !important;
+}
+
+/* 顶部鎏金线：绝对定位，不占用抽屉的网格轨道（占了会把头部拉成大空块） */
+.floating-assist-drawer {
+  position: relative;
+}
+
+.floating-assist-drawer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 3;
+  background: linear-gradient(90deg,
+    transparent 0%, #2f6f73 20%, #c9a24b 50%, #2f6f73 80%, transparent 100%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* 面板锚定在按钮组正下方：取消窗口级fixed，回到容器内自然垂挂 */
+.core-chart-assist {
+  z-index: 40 !important;
+}
+
+.core-chart-assist .floating-assist-drawer {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: min(560px, calc(100vw - 64px)) !important;
+  max-height: min(70vh, 620px) !important;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.core-chart-assist .floating-assist-drawer.is-open {
+  animation: assist-drop-in 180ms ease;
+}
+
+@keyframes assist-drop-in {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.floating-assist-head {
+  background: linear-gradient(175deg, #eef6f2 0%, #e2eee8 100%) !important;
+  border-bottom: 1px solid rgba(47, 111, 115, 0.22) !important;
+  padding: 10px 14px !important;
+}
+
+.floating-assist-head strong {
+  color: #23666a !important;
+  font-size: 15px !important;
+  letter-spacing: 0.14em;
+}
+
+.floating-assist-head strong::before {
+  content: "❖ ";
+  font-size: 11px;
+  color: #c9a24b;
+}
+
+/* 关闭钮从深青大药丸降为安静的描边小签 */
+.floating-assist-head button {
+  background: transparent !important;
+  border: 1px solid rgba(47, 111, 115, 0.4) !important;
+  color: #23666a !important;
+  font-weight: 650 !important;
+  min-height: 26px !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  font-size: 12px;
+}
+
+.floating-assist-head button:hover {
+  background: rgba(47, 111, 115, 0.08) !important;
+}
+
+/* 内容区分节卡：宣纸上叠白玉 */
+.floating-assist-body .assist-list > div,
+.floating-assist-body section,
+.floating-assist-body .assist-section {
+  border-color: #e2ded1;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* 神煞签：可点击的玉签（有释义），悬停给出明确反馈 */
+.floating-assist-body [data-shensha-name] {
+  border: 1px solid rgba(47, 111, 115, 0.35);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffffff, #f3f8f5);
+  color: #2c6266;
+  cursor: pointer;
+  transition: all 130ms ease;
+}
+
+.floating-assist-body [data-shensha-name]:hover {
+  border-color: rgba(47, 111, 115, 0.65);
+  background: linear-gradient(180deg, #f0f8f4, #e2efe8);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(47, 111, 115, 0.15);
+}
+
+/* 柱位行标题（年柱 己丑）：干支用青玉色，柱位灰字 */
+.floating-assist-body .assist-shensha-row > b,
+.floating-assist-body .assist-shensha-row strong {
+  color: #23585c;
+}
+
+/* 空态说明：安静的纸墨小注 */
+.floating-assist-body .muted {
+  color: #9a9182;
+}
+
+/* 按钮组与面板之间收拢间距，垂挂关系更紧 */
+.floating-assist {
+  gap: 6px !important;
+}
+
+/* ==== 日主/月令主签：全盘之纲，放大并按五行着色 ==== */
+/* 日主/月令：签体与文字同取五行色（浅底+同色边框） */
+.core-chart-topline .topline-key-value {
+  font-weight: 750;
+}
+
+.core-chart-topline .chart-topline-item:has(.element-wood) {
+  border-color: rgba(46, 125, 79, 0.45);
+  background: linear-gradient(180deg, #f0f8f1, #e3f0e6);
+}
+
+.core-chart-topline .chart-topline-item:has(.element-fire) {
+  border-color: rgba(192, 73, 47, 0.4);
+  background: linear-gradient(180deg, #fdf1ed, #f8e5de);
+}
+
+.core-chart-topline .chart-topline-item:has(.element-earth) {
+  border-color: rgba(166, 114, 31, 0.45);
+  background: linear-gradient(180deg, #faf4e5, #f4ebd4);
+}
+
+.core-chart-topline .chart-topline-item:has(.element-metal) {
+  border-color: rgba(109, 111, 102, 0.45);
+  background: linear-gradient(180deg, #f5f5f1, #ebebe5);
+}
+
+.core-chart-topline .chart-topline-item:has(.element-water) {
+  border-color: rgba(43, 108, 168, 0.4);
+  background: linear-gradient(180deg, #eef4fb, #e2edf7);
+}
+
+/* 干支按五行着色 */
+.topline-key-value.element-wood { color: #2e7d4f !important; }
+.topline-key-value.element-fire { color: #c0492f !important; }
+.topline-key-value.element-earth { color: #a6721f !important; }
+.topline-key-value.element-metal { color: #6d6f66 !important; }
+.topline-key-value.element-water { color: #2b6cA8 !important; }
+
+/* ==== 原局总纲卡：宣纸语言+可扫读签牌 ==== */
+
+.natal-master-summary.natal-structure-synopsis {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #cfc9ba;
+  border-radius: 10px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #fcfbf8 0%, #f5f3ec 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 8px 22px rgba(74, 62, 44, 0.08);
+}
+
+.natal-master-summary.natal-structure-synopsis::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%, #2f6f73 20%, #c9a24b 50%, #2f6f73 80%, transparent 100%);
+  opacity: 0.85;
+}
+
+.natal-structure-synopsis .natal-master-head .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 5px;
+  border: 1px solid rgba(47, 111, 115, 0.4);
+  background: linear-gradient(175deg, #eef6f2, #dfece7);
+  color: #23666a;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.natal-structure-synopsis .natal-master-head .eyebrow::before {
+  content: "❖";
+  font-size: 10px;
+  color: #e5c06b;
+}
+
+/* 结构定性：一行玉签，末签（强弱定性）朱色点题 */
+.natal-structure-synopsis .natal-master-structure {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.natal-structure-synopsis .natal-master-structure > b {
+  color: #8a6420;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  flex: 0 0 auto;
+}
+
+.natal-headline-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.natal-headline-chip {
+  padding: 3px 12px;
+  border: 1px solid rgba(47, 111, 115, 0.35);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffffff, #f3f8f5);
+  color: #23585c;
+  font-weight: 650;
+  font-size: 13px;
+}
+
+.natal-headline-chip:last-child {
+  border-color: rgba(185, 93, 59, 0.5);
+  background: linear-gradient(180deg, #fdf3ee, #f8e7de);
+  color: #a04a27;
+}
+
+/* 做工初判签：做工=鎏金签，归属=青玉签（覆盖 last-child 朱色） */
+.natal-headline-chip.natal-gongfang-chip {
+  border-color: rgba(166, 122, 39, 0.5);
+  background: linear-gradient(180deg, #fdf9ef, #f6eed8);
+  color: #8a6420;
+}
+
+.natal-headline-chip.natal-gongfang-chip.is-ownership {
+  border-color: rgba(47, 111, 115, 0.4);
+  background: linear-gradient(180deg, #ffffff, #f3f8f5);
+  color: #23585c;
+}
+
+/* 初判两行：宣纸段基础上字略小、墨色略淡 */
+.natal-gongfang-lines p {
+  font-size: 12.5px;
+  color: #5c6a66;
+  margin: 0 0 4px;
+}
+
+.natal-gongfang-lines p:last-child {
+  margin-bottom: 0;
+}
+
+/* 平衡方向：金点小节标 */
+.natal-structure-synopsis .natal-master-conclusion > b {
+  color: #8a6420;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+
+.natal-structure-synopsis .natal-master-conclusion > b::before {
+  content: "◆ ";
+  font-size: 10px;
+  color: #c9a24b;
+}
+
+/* 方法声明降为卷尾脚注 */
+.natal-structure-synopsis .natal-master-boundary {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(150, 135, 105, 0.3);
+  color: #9a9182;
+  font-size: 12px;
+}
+
+.natal-structure-synopsis .natal-master-boundary::before {
+  content: "◦ ";
+  color: #c9a24b;
+}
+
+/* ==== 角标降噪：置信度签从"又一个标签"降为安静小注 ==== */
+.natal-domain-confidence {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: #9a9182 !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em;
+}
+
+.natal-domain-confidence::before {
+  content: "◦ ";
+  color: #c9a24b;
+}
+
+/* 各板块标题右侧的副题统一收为灰色小字，不再与眉标抢戏 */
+.board-title > span {
+  color: #9a9182;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ==== 原局分析三段式：总纲 / 命理总批 / 综合报告（十二领域详解） ==== */
+
+/* 命理总批与综合报告卡：宣纸底+鎏金顶线 */
+.natal-integrated-report {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 20px !important;
+  border: 1px solid #cfc9ba !important;
+  border-radius: 10px !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #fcfbf8 0%, #f5f3ec 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 8px 22px rgba(74, 62, 44, 0.08) !important;
+}
+
+.natal-integrated-report::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%, #2f6f73 20%, #c9a24b 50%, #2f6f73 80%, transparent 100%);
+  opacity: 0.85;
+  z-index: 1;
+}
+
+/* 内层卡拍平：外层宣纸框已是卡面，内层不再叠框叠底，消除“卡中卡” */
+.natal-integrated-report .natal-integrated-overview {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+
+/* 眉标统一淡青玉牌 */
+.natal-integrated-overview > .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 5px;
+  border: 1px solid rgba(47, 111, 115, 0.4);
+  background: linear-gradient(175deg, #eef6f2, #dfece7);
+  color: #23666a;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.natal-integrated-overview > .eyebrow::before {
+  content: "❖";
+  font-size: 10px;
+  color: #e5c06b;
+}
+
+/* 定盘一句话：墨题朱点，总批的第一眼 */
+.natal-zongpi-verdict {
+  margin: 2px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: #33413e;
+}
+
+.natal-zongpi-verdict::before {
+  content: "◆ ";
+  font-size: 11px;
+  color: #b95d3b;
+}
+
+/* 七段分卷：双列宣纸小卷，末卷落单时横贯全行 */
+.natal-zongpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 4px;
+}
+
+.natal-zongpi-scroll {
+  border: 1px solid #e2ded1;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.65);
+  padding: 10px 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.natal-zongpi-scroll > b {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #8a6420;
+}
+
+.natal-zongpi-scroll > b::before {
+  content: "❖ ";
+  font-size: 10px;
+  color: #e5c06b;
+}
+
+.natal-zongpi-scroll > p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #4c5a56;
+}
+
+.natal-zongpi-scroll:last-child:nth-child(odd) {
+  grid-column: span 2;
+}
+
+@media (max-width: 900px) {
+  .natal-zongpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .natal-zongpi-scroll:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
+/* 总评：青玉衬底重点条 */
+.natal-integrated-conclusion {
+  border: 1px solid rgba(47, 111, 115, 0.3);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f2f8f5, #e9f2ec);
+  padding: 10px 14px;
+}
+
+.natal-integrated-conclusion b {
+  color: #1f5a5e;
+}
+
+/* 综合报告：内层折叠框与开合条全部拍平，外层宣纸卡即卡面（消除框中框） */
+.natal-domain-report .natal-domain-details {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.natal-domain-report .natal-domain-subhead,
+.natal-domain-details .natal-domain-subhead {
+  min-height: 0;
+  padding: 2px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: none;
+}
+
+.natal-domain-report .natal-domain-subhead:hover,
+.natal-domain-details .natal-domain-subhead:hover {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* 展开后正文与开合行之间落一道细分隔线 */
+.natal-domain-report .natal-domain-details-body {
+  margin-top: 12px;
+  padding: 14px 0 0;
+  background: transparent;
+  border-top: 1px dashed #d8d2c2;
+}
+
+/* 折叠头一行式：标题居左、方面数与开合居右，垂直对齐 */
+.natal-domain-report .natal-domain-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.natal-domain-report .natal-domain-subhead .board-title {
+  margin: 0;
+}
+
+
+/* ==== 岁运三面板·国风整装（大运=青玉 流年=赭朱 流月=鎏金） ==== */
+
+/* 面板头：标题配玉牌眉标手感，说明退灰 */
+.stage-analysis-header h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  color: #23585c;
+  letter-spacing: 0.06em;
+}
+
+.stage-analysis-header h2::before {
+  content: "❖";
+  font-size: 13px;
+  color: #e5c06b;
+}
+
+.stage-analysis-header p {
+  color: #8b8272;
+  font-size: 12.5px;
+}
+
+.stage-local-selector span {
+  color: #8b8272;
+  font-size: 12.5px;
+}
+
+/* 速断卡：宣纸底＋噪点＋家族色顶线 */
+.stage-quick-summary-compact {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #cfc9ba !important;
+  border-radius: 10px !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #fcfbf8 0%, #f5f3ec 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 8px 22px rgba(74, 62, 44, 0.08) !important;
+  padding: 18px 20px !important;
+}
+
+.stage-quick-summary-compact::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1;
+}
+
+.stage-image-content-luck .stage-quick-summary-compact::before {
+  background: linear-gradient(90deg, transparent 0%, #2f6f73 30%, #6fae9f 50%, #2f6f73 70%, transparent 100%);
+}
+
+.stage-image-content-year .stage-quick-summary-compact::before {
+  background: linear-gradient(90deg, transparent 0%, #b95d3b 30%, #d98a63 50%, #b95d3b 70%, transparent 100%);
+}
+
+.stage-image-content-month .stage-quick-summary-compact::before {
+  background: linear-gradient(90deg, transparent 0%, #a67a27 30%, #cfa64e 50%, #a67a27 70%, transparent 100%);
+}
+
+/* 眉标"阶段速断"：淡青玉牌，与全站同款 */
+.stage-compact-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 5px;
+  border: 1px solid rgba(47, 111, 115, 0.4);
+  background: linear-gradient(175deg, #eef6f2, #dfece7);
+  color: #23666a;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+
+.stage-compact-head span::before {
+  content: "❖";
+  font-size: 10px;
+  color: #e5c06b;
+}
+
+/* 溯源条：本层节点按家族色点亮 */
+.stage-compact-context.stage-context-top span b {
+  color: #8b8272;
+}
+
+.stage-image-content-luck .stage-context-top span:nth-last-child(1) b { color: #23666a; }
+.stage-image-content-year .stage-context-top span:nth-last-child(1) b { color: #a04a27; }
+.stage-image-content-month .stage-context-top span:nth-last-child(1) b { color: #8a6420; }
+
+.stage-image-content-luck .stage-context-top span:nth-last-child(1) small,
+.stage-image-content-year .stage-context-top span:nth-last-child(1) small,
+.stage-image-content-month .stage-context-top span:nth-last-child(1) small {
+  color: #33413e;
+  font-weight: 650;
+}
+
+/* 断语签条：宣纸批条，条条之间细虚线，首条为纲加重 */
+.stage-verdict-list {
+  margin: 10px 0 2px;
+  gap: 0;
+}
+
+.stage-verdict-list li {
+  padding: 8px 2px;
+  border-bottom: 1px dashed #e2dbc8;
+  font-size: 13.5px;
+}
+
+.stage-verdict-list li:last-child {
+  border-bottom: none;
+}
+
+.stage-verdict-list li:first-child {
+  font-weight: 650;
+  color: #23413e;
+}
+
+.stage-verdict-fallback {
+  padding: 8px 2px;
+}
+
+/* 详细证据与复核：宣纸卡＋鎏金顶线，折叠头一行式 */
+.stage-evidence-details-compact {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #cfc9ba !important;
+  border-radius: 10px !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #fcfbf8 0%, #f5f3ec 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 6px 18px rgba(74, 62, 44, 0.07) !important;
+}
+
+.stage-evidence-details-compact::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%, #2f6f73 20%, #c9a24b 50%, #2f6f73 80%, transparent 100%);
+  opacity: 0.75;
+  z-index: 1;
+}
+
+.stage-evidence-details-compact > summary {
+  cursor: pointer;
+  padding: 14px 20px;
+  list-style: none;
+}
+
+.stage-evidence-details-compact > summary::-webkit-details-marker {
+  display: none;
+}
+
+.stage-evidence-details-compact > summary b {
+  color: #33413e;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+.stage-evidence-details-compact > summary small {
+  display: block;
+  margin-top: 3px;
+  color: #9a9182;
+  font-size: 12px;
+}
+
+.stage-evidence-details-compact .stage-compact-evidence-body {
+  padding: 0 20px 16px;
+  border-top: 1px dashed #d8d2c2;
+  margin: 0 0 0;
+  padding-top: 14px;
+}
+
+/* 证据分节标题：鎏金小签，与总批卷标同款 */
+.stage-compact-evidence-body section > header h4,
+.stage-compact-evidence-body > section > header > h4 {
+  color: #8a6420;
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+}
+
+.stage-compact-evidence-body section > header h4::before {
+  content: "❖ ";
+  font-size: 9px;
+  color: #e5c06b;
+}
+
+.stage-compact-evidence-body section > header span {
+  color: #b3ab99;
+  font-size: 11px;
+}
+
+/* 高风险内参：宣纸朱签（覆盖原大红底） */
+.stage-master-hits {
+  border: 1px solid rgba(166, 58, 34, 0.35) !important;
+  border-radius: 8px !important;
+  background:
+    linear-gradient(180deg, rgba(196, 71, 43, 0.05), rgba(196, 71, 43, 0.02)) !important;
+  box-shadow: inset 3px 0 0 #a63a22 !important;
+  padding: 10px 14px !important;
+}
+
+.stage-master-hits .master-risk-notice {
+  color: #7c2d1a !important;
+  font-size: 12.5px;
+}
+
+.stage-master-hits li strong {
+  color: #7c2d1a;
+}

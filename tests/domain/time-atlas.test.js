@@ -84,3 +84,56 @@ test("感情月级应期：候选月带引动原因与公历区间", async () =>
     assert.ok(m.ganZhi && m.dateRange && m.reasons.length, "月级候选字段完整");
   }
 });
+
+test("窗口外请求年份必须入年表并带虚岁列", async () => {
+  const { calculateBazi } = await import("../../js/domain/bazi/calculateBazi.js");
+  const { buildTimeAtlas } = await import("../../js/domain/transit/buildTimeAtlas.js");
+  const chart = calculateBazi({ birthDate: "1998-08-09", birthTime: "10:30", gender: "male", location: { province: "山东省", city: "济南市" } });
+  const atlas = buildTimeAtlas({ chart, fromYear: 2026, extraYears: [2010, 2055], birthYear: 1998 });
+  const y2010 = atlas.years.find((item) => item.year === 2010);
+  const y2055 = atlas.years.find((item) => item.year === 2055);
+  assert.ok(y2010, "过去请求年份必须入表");
+  assert.equal(y2010.ganZhi, "庚寅");
+  assert.equal(y2010.age, 13);
+  assert.ok(y2010.luck, "过去年份也要有大运归属");
+  assert.ok(y2055, "远期请求年份必须入表");
+  assert.equal(y2055.age, 58);
+});
+
+test("岁数问题解析为年份（虚岁默认，裸岁给双候选）", async () => {
+  const { buildYearSearchPlan } = await import("../../js/app/yearQuestionUtils.js");
+  const plan = buildYearSearchPlan({ question: "我28岁那年发生了什么", baseYear: 2026, birthYear: 1998 });
+  assert.equal(plan.mode, "explicit");
+  assert.ok(plan.years.includes(2025), "虚岁28=2025");
+  assert.ok(plan.years.includes(2026), "裸岁附带周岁候选2026");
+  const plan2 = buildYearSearchPlan({ question: "30周岁运势", baseYear: 2026, birthYear: 1998 });
+  assert.deepEqual(plan2.years, [2028]);
+});
+
+test("月表容量8且请求年份优先不被截断", async () => {
+  const { calculateBazi } = await import("../../js/domain/bazi/calculateBazi.js");
+  const { buildTimeAtlas } = await import("../../js/domain/transit/buildTimeAtlas.js");
+  const chart = calculateBazi({ birthDate: "1998-08-09", birthTime: "10:30", gender: "male", location: { province: "山东省", city: "济南市" } });
+  const atlas = buildTimeAtlas({ chart, fromYear: 2026, monthYears: [2010, 2014, 2018, 2022, 2030, 2034] });
+  for (const year of [2010, 2014, 2018, 2022, 2030, 2034]) {
+    assert.ok(atlas.months[year], `请求年份${year}的月表不得被截断`);
+  }
+  assert.ok(Object.keys(atlas.months).length <= 8);
+});
+
+test("感情应期候选含根承/宫动维度并分级", async () => {
+  const { calculateBazi } = await import("../../js/domain/bazi/calculateBazi.js");
+  const { buildBaseBaziViewModel } = await import("../../js/domain/bazi/buildBaseBaziViewModel.js");
+  const { buildNatalImageReport } = await import("../../js/domain/natal/reports/buildNatalImageReport.js");
+  const { buildSpouseEvidence } = await import("../../js/domain/natal/spouse/buildSpouseEvidence.js");
+  const chart = calculateBazi({ birthDate: "1998-08-09", birthTime: "10:30", gender: "female", location: { province: "山东省", city: "济南市" } });
+  const report = buildNatalImageReport({ chart, baseBaziViewModel: buildBaseBaziViewModel(chart) });
+  const ev = buildSpouseEvidence({ chart, natalImageReport: report, fromYear: 2020, horizon: 16 });
+  assert.ok(ev.timingCandidates.length > 0);
+  for (const candidate of ev.timingCandidates) {
+    assert.ok(candidate.grade, `候选年${candidate.year}必须有分级`);
+  }
+  const hitTypes = ev.timingCandidates.flatMap((c) => c.hits).join("|");
+  assert.ok(/根承|宫动/.test(hitTypes), "候选维度须包含根承或宫动（不再只看星到印到）");
+  assert.ok(ev.method.some((line) => line.includes("候选分级")), "method须解释分级口径");
+});

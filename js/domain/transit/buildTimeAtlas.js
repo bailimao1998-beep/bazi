@@ -43,39 +43,51 @@ export function buildMonthTable(year, dayStem = "") {
   return months;
 }
 
-export function buildTimeAtlas({ chart, fromYear, span = 16, monthYears = [] } = {}) {
+export function buildTimeAtlas({ chart, fromYear, span = 16, monthYears = [], extraYears = [], birthYear } = {}) {
   const start = Number.isFinite(Number(fromYear))
     ? Math.trunc(Number(fromYear)) - 1
     : new Date().getFullYear() - 1;
 
   const cycles = Array.isArray(chart?.luckCycles?.cycles) ? chart.luckCycles.cycles : [];
+  const safeBirthYear = Number.isFinite(Number(birthYear)) ? Math.trunc(Number(birthYear)) : null;
 
-  const years = [];
-  for (let year = start; year < start + span; year += 1) {
+  // 年表 = 默认窗口 ∪ 用户问到的任何年份（过去/远期都必须有精确对照，杜绝窗口外心算）
+  const yearSet = new Set();
+  for (let year = start; year < start + span; year += 1) yearSet.add(year);
+  for (const raw of Array.isArray(extraYears) ? extraYears : []) {
+    const year = Math.trunc(Number(raw));
+    if (Number.isFinite(year) && year >= 1900 && year <= 2100) yearSet.add(year);
+  }
+
+  const years = [...yearSet].sort((a, b) => a - b).map((year) => {
     const cycle = cycles.find((entry) => year >= entry.startYear && year <= entry.endYear);
-    years.push({
+    const entry = {
       year,
       ganZhi: yearGanZhiOf(year),
       luck: cycle ? cycle.label : "",
-    });
-  }
+    };
+    // 虚岁对照：杜绝"X岁那年"的心算换算错误
+    if (safeBirthYear !== null) entry.age = year - safeBirthYear + 1;
+    return entry;
+  });
 
   // 月级图谱：默认覆盖 fromYear 与次年，外加调用方指定的年份（如用户问到的年）
   const dayMaster = chart?.dayMaster;
   const dayStem = (typeof dayMaster === "string" ? dayMaster : dayMaster?.stem)
     ?? chart?.pillars?.day?.stem ?? "";
+  // 请求年份优先入月表，默认年殿后；容量提到8，杜绝多年份提问被静默截断
   const monthYearSet = [...new Set([
+    ...monthYears.map((y) => Math.trunc(Number(y))).filter((y) => Number.isFinite(y) && y >= 1900 && y <= 2100),
     start + 1,
     start + 2,
-    ...monthYears.map((y) => Math.trunc(Number(y))).filter(Number.isFinite),
-  ])].sort();
+  ])];
   const months = {};
-  for (const year of monthYearSet.slice(0, 5)) {
+  for (const year of monthYearSet.slice(0, 8)) {
     months[year] = buildMonthTable(year, dayStem);
   }
 
   return {
-    note: "流年以立春为分界（立春前属上一流年）；流月以节气为分界，月表中的公历日期区间为准，不得按公历自然月对位；本表全部为系统精确计算，禁止另行心算。",
+    note: "流年以立春为分界（立春前属上一流年）；流月以节气为分界，月表中的公历日期区间为准，不得按公历自然月对位；age列为虚岁（虚岁=年份-出生年+1，周岁通常再减一）；本表全部为系统精确计算，禁止另行心算。",
     years,
     months,
     luckCycles: cycles.map((entry) => ({

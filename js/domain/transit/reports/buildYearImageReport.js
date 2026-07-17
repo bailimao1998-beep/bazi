@@ -1,4 +1,9 @@
 import { createPillarFromYear } from "../../bazi/pillarMath.js";
+
+import {
+  buildStageStructureVerdicts,
+} from "../buildStageStructureVerdicts.js";
+
 import { branchMainStem, getTenGod } from "../../bazi/tenGods.js";
 import { buildTransitStructureAnalysis } from "../transitStructureAnalyzer.js";
 import { buildTransitTriggeredImages } from "../transitImageComposer.js";
@@ -80,6 +85,19 @@ export function buildYearImageReport({
     targetYear,
   });
   const yearItem = buildYearItem(context);
+
+  /* 岁运结构断语：无AI时的确定性断命层 */
+  const yearDayMaster = natalImageReport?.structureSynopsis?.dayMaster ?? {};
+  yearItem.structureVerdicts = buildStageStructureVerdicts({
+    stage: "year",
+    item: yearItem,
+    dayMaster: yearDayMaster,
+    strengthState: yearDayMaster.strengthState ?? "",
+    natalPillars: natalImageReport?.featureVector?.pillars ?? {},
+    upperLayers: [
+      { label: "大运", item: luckImageReport?.luckItems?.find((entry) => entry.isCurrent) ?? null },
+    ].filter((layer) => layer.item),
+  });
 
   return {
     summary: buildSummary(yearItem, context),

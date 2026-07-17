@@ -42,6 +42,7 @@ const requiredPaths = [
   "js/services/ai/chat/buildChatPrompt.js",
   "js/services/ai/transit/buildLuckAiPrompt.js",
   "js/services/ai/transit/buildMonthAiPrompt.js",
+  "js/services/ai/transit/buildYearAiPrompt.js",
   "js/services/ai/natal/buildNatalAiPrompt.js",
   "js/domain/bazi/calculateBazi.js",
   "js/domain/bazi/buildBaseBaziViewModel.js",
@@ -908,17 +909,17 @@ test("stage analysis panels render calculated report data without breaking refre
   assert.match(root.innerHTML, /stage-quick-summary/);
   assert.match(root.innerHTML, /stage-evidence-details/);
   assert.match(root.innerHTML, /详细证据与复核/);
-  assert.match(root.innerHTML, /<section class="stage-ai-collapse stage-ai-primary"[\s\S]*<section class="stage-image-content">/);
+  assert.match(root.innerHTML, /<section class="stage-ai-collapse stage-ai-primary"[\s\S]*<section class="stage-image-content stage-image-content-\w+">/);
   assert.doesNotMatch(headerHtml(root.innerHTML), /stage-ai-collapse|ai-collapse-card|data-stage-ai-generate/);
-  assert.doesNotThrow(() => renderStageAnalysisPanel(root, { report: yearImageReport, stage: "year" }));
+  assert.doesNotThrow(() => renderStageAnalysisPanel(root, { report: yearImageReport, stage: "year", onGenerateAi: () => {} }));
   assert.match(root.innerHTML, /阶段速断/);
   assert.match(root.innerHTML, /stage-evidence-details/);
-  // 流年AI解读已下线（年份问题走AI问答）：不传onGenerateAi时不得渲染AI区
-  assert.doesNotMatch(root.innerHTML, /stage-ai-collapse|data-stage-ai-generate/);
+  assert.match(root.innerHTML, /<section class="stage-ai-collapse stage-ai-primary"[\s\S]*<section class="stage-image-content stage-image-content-\w+">/);
+  assert.doesNotMatch(headerHtml(root.innerHTML), /stage-ai-collapse|ai-collapse-card|data-stage-ai-generate/);
   assert.doesNotThrow(() => renderStageAnalysisPanel(root, { report: monthImageReport, stage: "month", onGenerateAi: () => {} }));
   assert.match(root.innerHTML, /阶段速断/);
   assert.match(root.innerHTML, /stage-evidence-details/);
-  assert.match(root.innerHTML, /<section class="stage-ai-collapse stage-ai-primary"[\s\S]*<section class="stage-image-content">/);
+  assert.match(root.innerHTML, /<section class="stage-ai-collapse stage-ai-primary"[\s\S]*<section class="stage-image-content stage-image-content-\w+">/);
   assert.doesNotMatch(headerHtml(root.innerHTML), /stage-ai-collapse|ai-collapse-card|data-stage-ai-generate/);
 
   assert.doesNotThrow(() => renderNatalImagePanel(root, natalImageReport, { chart, baseBaziViewModel }));
@@ -935,21 +936,23 @@ test("stage analysis panels render calculated report data without breaking refre
       ? root.innerHTML.slice(masterSummaryStart)
       : "";
   assert.match(root.innerHTML, /natal-integrated-report/);
-  assert.match(root.innerHTML, /基本象义/);
   assert.match(root.innerHTML, /事业|财务/);
   assert.match(root.innerHTML, /有利一面|需要注意/);
-  assert.match(root.innerHTML, /natal-hit-index/);
   assert.doesNotMatch(masterSummaryHtml, /同时[^。]+现实中容易带出|整体来看，|观察入口|开盘先看|先看|再看|资料取象|命中依据/);
   assert.match(masterSummaryHtml, /现实/);
-  assert.match(root.innerHTML, /十二领域详解/);
-  assert.match(root.innerHTML, /分领域查看/);
+  // 综合报告折叠头一行式契约：标题+方面数+开合，说明文字与角标已删。
+  assert.match(root.innerHTML, /原局综合报告/);
+  assert.match(root.innerHTML, /个方面/);
+  assert.doesNotMatch(root.innerHTML, /十二领域详解|分领域查看/);
   assert.match(root.innerHTML, /natal-domain-section/);
   assert.match(root.innerHTML, /natal-domain-grid/);
   assert.match(root.innerHTML, /natal-domain-card/);
   assert.match(root.innerHTML, /natal-domain-index/);
   assert.match(root.innerHTML, /natal-domain-summary-block/);
   assert.match(root.innerHTML, /is-manifestation/);
-  assert.match(root.innerHTML, /is-pressure/);
+  // 领域卡两段式契约：有利一面/需要留意已并入现实验证，不再单列成行。
+  assert.doesNotMatch(root.innerHTML, /is-pressure|is-strength/);
+  assert.doesNotMatch(root.innerHTML, /有利一面|需要留意/);
   assert.ok(
     natalImageReport.twelveDomains.every(
       (domain) =>
@@ -967,38 +970,19 @@ test("stage analysis panels render calculated report data without breaking refre
   for (const label of natalImageReport.twelveDomains.map((domain) => domain.label)) {
     assert.match(root.innerHTML, new RegExp(label));
   }
-  assert.match(root.innerHTML, /取象索引/);
-  assert.match(root.innerHTML, /系统从四柱、十神、藏干、五行、关系和结构中提取出/);
-  assert.match(root.innerHTML, /natal-hit-index/);
-  assert.match(root.innerHTML, /natal-hit-row/);
-  assert.match(root.innerHTML, /natal-hit-detail/);
-  assert.match(root.innerHTML, /natal-hit-details/);
-  assert.match(root.innerHTML, /展开全部/);
-  assert.doesNotMatch(root.innerHTML, /<details class="natal-hit-details" open/);
-  assert.doesNotMatch(root.innerHTML, /重点取象|查看更多取象|natal-hit-more/);
-  assert.match(root.innerHTML, /natal-hit-domains/);
-  assert.match(root.innerHTML, /依据/);
-  assert.match(root.innerHTML, /natal-hit-evidence-button/);
-  assert.doesNotMatch(root.innerHTML, /查看更多取象 <span>0 个<\/span>/);
-  assert.equal((root.innerHTML.match(/<details class="natal-hit-details">/g) || []).length, 0);
+  // 取象索引已从原局页删除，取象改由领域卡「查看依据」承载
+  assert.doesNotMatch(root.innerHTML, /取象索引|natal-hit-index/);
   assert.doesNotMatch(root.innerHTML, /对应方面/);
   assert.match(root.innerHTML, /命盘依据/);
   assert.match(root.innerHTML, /命中组合/);
-  assert.match(root.innerHTML, /成立条件/);
-  assert.match(root.innerHTML, /资料解释/);
-  assert.match(root.innerHTML, /现实对应/);
-  assert.match(root.innerHTML, /反证与边界/);
+  // 查看依据已收敛为「命盘依据 + 命中组合」，不再渲染资料解释/复核栏
+  assert.doesNotMatch(root.innerHTML, /natal-evidence-block is-explanation/);
   assert.ok(root.innerHTML.indexOf("natal-master-summary") < root.innerHTML.indexOf("natal-domain-section"));
-  assert.ok(root.innerHTML.indexOf("natal-domain-section") < root.innerHTML.indexOf("natal-hit-index"));
   const domainSectionHtml = root.innerHTML.slice(
     root.innerHTML.indexOf("natal-domain-section"),
-    root.innerHTML.indexOf("natal-hit-index"),
   );
   assert.ok(domainSectionHtml.includes("命盘依据"));
-  assert.ok(domainSectionHtml.includes("资料解释"));
-  assert.ok(domainSectionHtml.includes("成立条件"));
-  assert.ok(domainSectionHtml.includes("现实对应"));
-  assert.ok(domainSectionHtml.includes("反证与边界"));
+  assert.ok(domainSectionHtml.includes("命中组合"));
   assert.doesNotMatch(root.innerHTML, /专业复核资料|natal-professional-review|专业推理链|完整取象依据|原局九项取象明细|natal-evidence-sequence-card|natal-image-evidence-card|natal-image-card-evidence-grid|重点提醒|natal-focus-summary|<details class="natal-full-evidence"|原局总论|关键取象摘要|natal-overview-hero|natal-keyword-section/);
 });
 

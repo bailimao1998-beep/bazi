@@ -1202,10 +1202,225 @@ function evaluateProfessionalRule(
         context,
       );
 
+    case "professional_wealth_officer_double_beauty":
+      return evaluateWealthOfficerDoubleBeauty(
+        rule,
+        context,
+      );
+
+    case "professional_kill_blade_authority":
+      return evaluateKillBladeAuthority(
+        rule,
+        context,
+      );
+
+    case "professional_follow_pattern_candidate":
+      return evaluateFollowPatternCandidate(
+        rule,
+        context,
+      );
+
     default:
       return null;
   }
 }
+
+// 回测修正（2026-07）：补充高频格局，填补总批主线覆盖缺口。
+// 财官双美——财官两旺有根、日主担得起，富贵双全路数。
+function evaluateWealthOfficerDoubleBeauty(rule, context) {
+  const wealth = context.groups.wealth;
+  const officer = context.groups.officer;
+  const peer = context.groups.peer;
+  const resource = context.groups.resource;
+  const thresholds = rule.thresholds ?? {};
+
+  if (
+    officer.total < finite(thresholds.officerMin) ||
+    wealth.total < finite(thresholds.wealthMin)
+  ) {
+    return null;
+  }
+
+  // 财官须有根，否则虚花不作双美。
+  if (!officer.hasRoot || !wealth.hasRoot) {
+    return null;
+  }
+
+  const blockingEvidence = uniqueText([
+    context.strengthState === "weak"
+      ? "日主偏弱、担不起财官，双美之象不成立"
+      : "",
+  ]);
+
+  const supportingEvidence = uniqueText([
+    `财星加权约${wealth.total}`,
+    `官杀加权约${officer.total}`,
+    officer.hasRoot ? "官星有根" : "",
+    wealth.hasRoot ? "财星有根" : "",
+    context.strengthState === "strong" ? "日主有力、担得起财官" : "",
+    peer.total >= 1 || resource.total >= 1 ? "身有帮扶、承载有底" : "",
+  ]);
+
+  const weakeningEvidence = uniqueText([
+    context.groups.output.total >= 1.5
+      ? "食伤偏重，或分薄财官纯度"
+      : "",
+    officer.total >= 1 &&
+    context.tenGods?.["正官"]?.weightedCount >= 0.8 &&
+    context.tenGods?.["七杀"]?.weightedCount >= 0.8
+      ? "正官七杀并见，须防官杀混杂"
+      : "",
+  ]);
+
+  const confirmed =
+    (context.strengthState === "strong" ||
+      context.strengthState === "balanced") &&
+    officer.total >= finite(thresholds.confirmedOfficerMin) &&
+    wealth.total >= finite(thresholds.confirmedWealthMin);
+
+  return {
+    status: confirmed ? "confirmed" : "conditional",
+    confidence: confirmed ? "high" : "medium",
+    evidence: [...wealth.evidence, ...officer.evidence],
+    supportingEvidence,
+    weakeningEvidence,
+    blockingEvidence,
+  };
+}
+
+// 杀刃驾权——阳日主见刃有根、七杀有力，以刚制刚、掌权担纲的潜质。
+const YANG_DAY_STEMS = ["甲", "丙", "戊", "庚", "壬"];
+
+function evaluateKillBladeAuthority(rule, context) {
+  const thresholds = rule.thresholds ?? {};
+  const dayStem = normalizeText(
+    context.structureSynopsis?.dayMaster?.stem,
+  );
+
+  if (!YANG_DAY_STEMS.includes(dayStem)) {
+    return null;
+  }
+
+  const kill = context.tenGods?.["七杀"] ?? {};
+  const rob = context.tenGods?.["劫财"] ?? {};
+  const peer = context.groups.peer;
+
+  const killCount = finite(kill.weightedCount);
+  // 羊刃象：阳日主之劫财坐旺有根即为阳刃本体（癸/乙类劫财通根其帝旺地）。
+  // 仅「比劫成势有根」不等于羊刃，须劫财自身通根，避免身强见杀即误判。
+  const bladePresent =
+    Boolean(rob.hasRoot) && finite(rob.weightedCount) >= 0.5;
+
+  if (killCount < finite(thresholds.killMin) || !bladePresent) {
+    return null;
+  }
+
+  if (!kill.hasRoot) {
+    return null;
+  }
+
+  const blockingEvidence = uniqueText([
+    context.groups.officer.total >= 2 &&
+    context.tenGods?.["正官"]?.weightedCount >= 1
+      ? "正官透出混杂、清纯度不足，杀刃格降格"
+      : "",
+  ]);
+
+  const supportingEvidence = uniqueText([
+    `${dayStem}日主为阳干、见刃`,
+    `七杀加权约${round(killCount)}`,
+    kill.hasRoot ? "七杀有根、攻身有力" : "",
+    "劫财通根、阳刃本体有根",
+    context.groups.resource.total >= 1 ? "印星在旁、可通关化杀" : "",
+    context.groups.output.total >= 1 ? "食伤在旁、可制杀存刃" : "",
+  ]);
+
+  const weakeningEvidence = uniqueText([
+    context.strengthState === "weak" && killCount >= 1.6
+      ? "身弱杀重、驾驭吃力，宜印比扶助"
+      : "",
+    context.groups.resource.total < 0.5 &&
+    context.groups.output.total < 0.5
+      ? "杀刃两刚无制化，锋芒易反噬"
+      : "",
+  ]);
+
+  const confirmed =
+    killCount >= finite(thresholds.confirmedKillMin) &&
+    kill.hasRoot &&
+    bladePresent &&
+    (context.groups.resource.total >= 0.8 ||
+      context.groups.output.total >= 0.8);
+
+  return {
+    status: confirmed ? "confirmed" : "conditional",
+    confidence: confirmed ? "high" : "medium",
+    evidence: uniqueText([...(kill.statusText ? [kill.statusText] : []), ...peer.evidence]),
+    supportingEvidence,
+    weakeningEvidence,
+    blockingEvidence,
+  };
+}
+
+// 从格候选——日主极弱无根、印比不接，全局倒向一方之势（从财/从杀/从儿）。
+function evaluateFollowPatternCandidate(rule, context) {
+  const thresholds = rule.thresholds ?? {};
+
+  if (context.strengthState !== "weak") {
+    return null;
+  }
+
+  const peer = context.groups.peer;
+  const resource = context.groups.resource;
+  const selfSupport = round(finite(peer.total) + finite(resource.total));
+
+  if (selfSupport > finite(thresholds.selfSupportMax)) {
+    return null;
+  }
+
+  // 印比若仍有根接应，则非真从（有根不从）。
+  if (peer.hasRoot || resource.hasRoot) {
+    return null;
+  }
+
+  const candidates = [
+    { key: "wealth", label: "从财", group: context.groups.wealth },
+    { key: "officer", label: "从杀（官）", group: context.groups.officer },
+    { key: "output", label: "从儿（食伤）", group: context.groups.output },
+  ]
+    .map((item) => ({ ...item, total: finite(item.group.total) }))
+    .sort((left, right) => right.total - left.total);
+
+  const dominant = candidates[0];
+
+  if (!dominant || dominant.total < finite(thresholds.dominantMin)) {
+    return null;
+  }
+
+  const supportingEvidence = uniqueText([
+    "日主极弱、印比不接（无根不生扶）",
+    `印比合计仅约${selfSupport}`,
+    `${dominant.label}一方独旺，加权约${round(dominant.total)}`,
+    dominant.group.hasRoot ? "旺势有根、成党" : "",
+  ]);
+
+  const weakeningEvidence = uniqueText([
+    candidates[1] && candidates[1].total >= dominant.total * 0.7
+      ? "另有一党分势，旺势不纯、从象存疑"
+      : "",
+    "真从假从须逐项核实：印比是否确无接应、旺势是否纯粹",
+  ]);
+
+  return {
+    status: "conditional",
+    confidence: "low",
+    evidence: uniqueText([...dominant.group.evidence]),
+    supportingEvidence,
+    weakeningEvidence,
+    blockingEvidence: [],
+  };
+}
+
 
 function evaluateResourcePeerDominance(
   rule,

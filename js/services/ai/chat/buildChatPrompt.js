@@ -1,5 +1,10 @@
 import { buildSpouseEvidence } from "../../../domain/natal/spouse/buildSpouseEvidence.js";
 import { buildTimeAtlas } from "../../../domain/transit/buildTimeAtlas.js";
+import {
+  buildTimingCandidates,
+  detectTimingDomains,
+  formatTimingCandidates,
+} from "./buildTimingCandidates.js";
 
 const INTERNAL_FIELD_NAMES = [
   "natalHardFacts",
@@ -53,7 +58,11 @@ const BASE_CHAT_RULES = [
   "正式格局名称只能在所需角色、力量、位置和制化链条基本齐备时使用；否则写成结构倾向或条件。",
   "男命感情优先结合财星、日支、夫妻结构与当前岁运；女命感情优先结合官杀、日支、夫妻结构与当前岁运。",
   "输入含 spouseEvidence 时（感情类问题）：配偶星定位、夫妻宫关系、应期候选年份以该字段的确定性计算为准，禁止自行另推配偶星或应期年份；答应期时从 timingCandidates 中选择并解释引动逻辑（配偶星到/印到=家到、前后一年原则），候选之外的年份不得写为应期。",
-  "时间铁律：凡提及任何公历年份的干支、或该年所处的大运，必须查载荷中的 timeAtlas 对照表，严禁心算年份干支或心推大运区间；答应期给'年份窗口'（如某年前后一至二年）而非单点保证；timeAtlas.years 覆盖范围之外的远期年份不要展开具体断语。",
+  "时间铁律：凡提及任何公历年份的干支、或该年所处的大运，必须查载荷中的 timeAtlas 对照表，严禁心算年份干支或心推大运区间；答应期给'年份窗口'（如某年前后一至二年）而非单点保证；timeAtlas.years 覆盖范围之外的远期年份不要展开具体断语。岁数铁律：凡涉及'X岁'一律查 timeAtlas.years 的 age 列（虚岁）对应年份，严禁自行做岁数换算；用户未注明虚岁周岁时按虚岁答并注明口径。",
+  "回溯铁律：对用户未确认的过去年份，一律以'候选年+请核对'口吻表述（如'2021年官星透干，是感情候选年，可核对当年是否有人接近'），严禁使用'确实出现过/已经历/此人已出现'等断定式回溯；用户已给出的事实与系统候选冲突时，以用户事实为锚重新解释结构（如官透之年无人=虚透或暗至，得根之年有人=根承应期），不得坚持原候选。",
+  "应期铁律：凡回答'什么时候结婚/离婚/有孩子/走好运/发财/升职'等长时间线应期问题，若载荷含 timingCandidates（系统按盘面逐年确定性计算的候选年表），应期年份只得从表中选取，并原样引用其引动机制；表外年份严禁作为应期给出；候选多时选机制最重的2-3年并说明取舍与先后；窗口内无合适候选时如实说明，并指出需要何种引动（如配偶星透干、冲开某库）而不给具体年份。",
+  "作答结构铁律：输出顺序固定为——①直答结论（一两句，先回答问题本身）；②命理依据（干支作用、十神落点、宫位引动、做工关系等专业推理，此段必须紧随结论、置于全文前部）；③应期与时间（如涉及，引用 timeAtlas 与 timingCandidates）；④白话解释与现实建议（放在最后、从简）。严禁把象义科普、生活化解释放在专业推理之前。",
+  "追问区块铁律：每次回答的最末尾，单独输出2至4行追问建议，每行以「追问：」开头、一行一个问题，问题必须紧扣本次回答的未尽之处（如已给候选年→追问某年细节；已断结构→追问对应现实核对）；除末尾区块外，正文中不得出现「追问：」字样。",
   "月级时间铁律：凡提及某年某月，必须查 timeAtlas.months[年份] 月表（含流月干支、公历日期区间、对日主十神），严禁心算流月干支；表述必须同时给节气月与公历区间（如'午月（公历6月5日—7月6日）'），不得按公历自然月直接对位；月级断语只允许出现在有月表覆盖的年份，感情类月级应期优先引用 spouseEvidence.monthlyCandidates。",
   "婚姻类取象允许点破关系人：当规则召回或硬事实中出现比劫夺财、争合妒合、财星（男命）或官杀（女命）被合去、桃花咸池引动等象时，可直接指出第三者介入、竞争者夺爱、感情被夺或多角关系的取象方向，并写清由哪步大运流年引动、成立条件与削弱因素——这属于对已召回象的合理点破，不受下一条'单信号不得拟人化'限制；但至少要有一条明确的婚姻类象支撑，且严禁虚构系统未提供的关系。要坐实成确定事件仍需两条独立依据汇合，只点取象方向时一条明确象即可。",
   "事业与权威类取象允许点破冲突对象：当规则召回或硬事实中出现伤官见官／伤官克杀（顶撞上司、与领导或权威剧烈冲突、官非是非）、官杀被冲克刑、比劫夺权等象时，可直接点明与领导／上司／权威发生对抗冲突的取象方向；按年龄映射对象——未成年映射为老师、学校、父亲等管束方，成年后才映射为领导、上司。须写清由哪步大运流年引动、成立条件与削弱因素；这属于对已召回象的合理点破，坐实为确定事件仍需两条独立依据，只点方向时一条明确象即可。",
@@ -268,8 +277,42 @@ export function buildChatPrompt({
               Array.isArray(requestedYears)
                 ? requestedYears
                 : [],
+            extraYears:
+              Array.isArray(requestedYears)
+                ? requestedYears
+                : [],
+            birthYear:
+              Number(chart?.input?.year) ||
+              Number(chart?.input?.birthYear) ||
+              undefined,
           })
         : undefined,
+
+    /*
+     * 应期候选年表：长时间线问题（何时结婚/有孩子/转运…）的确定性预筛。
+     * AI 按应期铁律只从此表选年，杜绝自造应期年份。
+     */
+    timingCandidates:
+      (() => {
+        const timingDomains = detectTimingDomains(question);
+        if (!timingDomains.length || !natalImageReport?.featureVector) return undefined;
+        const fv = natalImageReport.featureVector;
+        const candidates = buildTimingCandidates({
+          pillars: fv.pillars ?? {},
+          dayStem: String(fv.dayMaster?.stem ?? ""),
+          gender: String(fv.meta?.gender ?? "unknown"),
+          strengthState:
+            String(natalImageReport?.structureSynopsis?.dayMaster?.strengthState ?? ""),
+          birthYear:
+            Number(chart?.input?.year) ||
+            Number(chart?.input?.birthYear) ||
+            undefined,
+          domains: timingDomains,
+        });
+        return candidates
+          ? { table: candidates, digest: formatTimingCandidates(candidates) }
+          : undefined;
+      })(),
 
     subjectContext:
       compactSubjectContext({

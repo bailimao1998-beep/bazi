@@ -1047,6 +1047,10 @@ function buildNatalBaseline({
       structureSynopsis
         .balance,
 
+    gongfang:
+      structureSynopsis
+        .gongfang,
+
     confidence:
       structureSynopsis
         .confidence,

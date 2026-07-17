@@ -77,7 +77,7 @@ function renderLuckCard(item = {}, currentLuck = {}) {
       ], "luck-card-title")}
       <span class="luck-card-years transit-card-meta">${escapeHtml(item.yearRange || "年份待查")}</span>
       <span class="luck-card-ten-god transit-card-support">${escapeHtml(tenGodText)}</span>
-      <i class="luck-card-relation transit-card-signal">${escapeHtml(relationText)}</i>
+      <i class="luck-card-relation transit-card-signal${relationText === "暂无明显关系" ? " is-empty" : ""}">${escapeHtml(relationText)}</i>
     </button>
   `;
 }
@@ -96,7 +96,7 @@ function renderYearCard(item = {}, selectedYearItem = {}) {
         { value: item.ganZhi, className: "transit-card-ganzhi" },
       ])}
       <small class="transit-card-support">${escapeHtml(joinTenGods(item.stemTenGod, item.branchTenGod))}</small>
-      <i class="transit-card-signal">${escapeHtml(relationText)}</i>
+      <i class="transit-card-signal${relationText === "暂无明显关系" ? " is-empty" : ""}">${escapeHtml(relationText)}</i>
     </button>
   `;
 }
@@ -183,7 +183,7 @@ function renderMonthCard(
       </small>
 
       <i
-        class="transit-card-signal"
+        class="transit-card-signal${relationText === "暂无明显关系" ? " is-empty" : ""}"
       >
         ${escapeHtml(
           relationText,

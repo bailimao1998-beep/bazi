@@ -735,13 +735,8 @@ function buildContextChain(
   stage,
   item,
 ) {
-  const result = [
-    {
-      level: "natal",
-      label: "原局",
-      value: "底层结构",
-    },
-  ];
+  /* 原局不入溯源条：占位词"底层结构"无信息量，原局分析自有整页 */
+  const result = [];
 
   if (stage === "luck") {
     result.push({

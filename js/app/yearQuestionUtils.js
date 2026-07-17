@@ -135,6 +135,25 @@ export function buildYearSearchPlan({
       currentYear,
     );
 
+  // "X岁/X虚岁/X周岁"→年份：盲派默认虚岁；裸"岁"同时给虚岁与周岁两年，杜绝换算歧义
+  const safeBirth = Number(birthYear);
+  if (Number.isFinite(safeBirth)) {
+    const ageMatches = [...text.matchAll(/(\d{1,3})\s*(虚岁|周岁|岁)/g)];
+    for (const match of ageMatches) {
+      const age = Number(match[1]);
+      if (!Number.isFinite(age) || age < 1 || age > 120) continue;
+      const kind = match[2];
+      if (kind === "周岁") {
+        explicit.push(safeBirth + age);
+      } else if (kind === "虚岁") {
+        explicit.push(safeBirth + age - 1);
+      } else {
+        explicit.push(safeBirth + age - 1);
+        explicit.push(safeBirth + age);
+      }
+    }
+  }
+
   if (
     explicit.length >
     0
@@ -145,7 +164,7 @@ export function buildYearSearchPlan({
       reason:
         "用户明确给出年份或年份范围",
       years:
-        explicit.slice(
+        [...new Set(explicit)].slice(
           0,
           MAX_SCAN_YEARS,
         ),

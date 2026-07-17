@@ -1,6 +1,7 @@
 import { readAiSettings } from "../services/ai/client/aiSettingsClient.js?v=20260613c";
 import { buildLuckAiPrompt } from "../services/ai/transit/buildLuckAiPrompt.js";
 import { buildMonthAiPrompt } from "../services/ai/transit/buildMonthAiPrompt.js";
+import { buildYearAiPrompt } from "../services/ai/transit/buildYearAiPrompt.js";
 import { buildNatalAiPrompt } from "../services/ai/natal/buildNatalAiPrompt.js";
 import { generateWithDeepSeek } from "../services/ai/client/deepseekClient.js?v=20260613b";
 import { generateStageAiReport } from "../services/ai/transit/stageAiReportService.js";
@@ -265,6 +266,48 @@ async function generateLuckAiNarrative() {
     });
   }
 
+  async function generateYearAiNarrative() {
+    // 防重闸门：已有请求在跑时拒绝再发
+    if (store.yearAiState?.loading) return;
+    if (!canUseAi()) {
+      store.yearAiState = { loading: false, text: "", error: AI_TIER_MESSAGE };
+      renderBaseOnly();
+      return;
+    }
+    const generationId = ++store.yearAiGenerationId;
+    const targetYear = store.state?.yearImageReport?.yearItem?.year;
+    store.yearAiState = { loading: true, text: "", error: "", warnings: [] };
+    renderBaseOnly();
+    try {
+      const settings = readAiSettings({ includeSecret: true });
+      const prompt = buildYearAiPrompt({
+        baseBaziViewModel: store.state.baseBaziViewModel,
+        natalImageReport: store.state.natalImageReport,
+        luckImageReport: store.state.luckImageReport,
+        yearImageReport: store.state.yearImageReport,
+      });
+      const outcome = await generateStageAiReport({
+        settings,
+        prompt,
+        stage: "year",
+        generate: generateWithDeepSeek,
+      });
+      if (generationId !== store.yearAiGenerationId || targetYear !== store.state?.yearImageReport?.yearItem?.year) return;
+      globalThis.__lastStageAiDebug = {
+        stage: "year",
+        fallbackUsed: outcome.fallbackUsed,
+        attempts: outcome.attempts,
+        rawFactPack: prompt.rawFactPack,
+        candidatePack: prompt.candidatePack,
+      };
+      store.yearAiState = { loading: false, text: outcome.text, error: "", structured: outcome.structured ?? null, warnings: outcome.warnings || [] };
+    } catch (error) {
+      if (generationId !== store.yearAiGenerationId || targetYear !== store.state?.yearImageReport?.yearItem?.year) return;
+      store.yearAiState = { loading: false, text: "", error: error.message };
+    }
+    renderBaseOnly();
+  }
+
   async function generateMonthAiNarrative() {
     if (store.monthAiState?.loading) return;
     if (!canUseAi()) {
@@ -306,6 +349,7 @@ async function generateLuckAiNarrative() {
   return {
     generateNatalAiNarrative,
     generateLuckAiNarrative,
+    generateYearAiNarrative,
     maybeGeneratePreInterpretAi,
     generateMonthAiNarrative,
   };

@@ -14,10 +14,11 @@ import {
   getProvinceOptions,
 } from "../../shared/locationCatalog.js";
 
-export function renderBirthForm(root, { initialValue = {}, onSubmit, locationCatalog = { cities: [] } }) {
+export function renderBirthForm(root, { initialValue = {}, onSubmit, locationCatalog = { cities: [] }, hideName = false, submitOnInit = false } = {}) {
   if (!root) return;
   const lunar = solarToLunar(initialValue.birthDate ?? "1949-10-01");
   const state = {
+    hideName: hideName === true,
     name: initialValue.name ?? "测试用户",
     calendarType: initialValue.calendarType ?? "solar",
     birthDate: initialValue.birthDate ?? "1949-10-01",
@@ -133,7 +134,7 @@ export function renderBirthForm(root, { initialValue = {}, onSubmit, locationCat
     });
   }
 
-  rerender();
+  rerender({ submit: submitOnInit === true });
 }
 
 function renderForm(state, locationCatalog) {
@@ -156,7 +157,7 @@ function renderForm(state, locationCatalog) {
     <form class="birth-form birth-form-compact birth-form-main-grid birth-form-split">
       <div class="birth-split-left">
         <div class="birth-flex-row birth-row-identity">
-          <label class="field-name birth-field-name"><span>姓名</span><input name="name" value="${escapeHtml(state.name)}" /></label>
+          ${state.hideName ? "" : `<label class="field-name birth-field-name"><span>姓名</span><input name="name" value="${escapeHtml(state.name)}" /></label>`}
           <div class="birth-control-field field-gender-type birth-field-gender">
             <span class="birth-control-label">性别</span>
             <div class="calendar-tabs gender-tabs" role="radiogroup" aria-label="选择性别">

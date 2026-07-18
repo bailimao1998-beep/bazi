@@ -1,0 +1,367 @@
+/* 头像工作台：与八字工作台同一国风体系（宣纸底+青玉/朱砂/鎏金） */
+
+.workspace-switch {
+  display: inline-flex;
+  gap: 0;
+  margin-top: 12px;
+  border: 1px solid rgba(47, 111, 115, 0.35);
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 253, 246, 0.75);
+}
+
+.workspace-tab {
+  border: 0;
+  background: transparent;
+  padding: 7px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #5a5648;
+  transition: background 0.15s, color 0.15s;
+}
+
+.workspace-tab.is-active {
+  background: #2f6f73;
+  color: #fffdf6;
+  font-weight: 600;
+}
+
+.avatar-workbench-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 5fr) minmax(360px, 7fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .avatar-workbench-grid { grid-template-columns: 1fr; }
+}
+
+.avatar-workbench .panel { padding: 16px 18px; }
+.avatar-workbench h2 { margin: 0 0 12px; font-size: 17px; }
+
+/* 上传区：正方形；传图后图片占满替换提示，悬停示"点击更换" */
+.avatar-drop-zone {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-width: 360px;
+  margin: 0 auto;
+  border: 2px dashed rgba(47, 111, 115, 0.45);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(166, 122, 39, 0.05), transparent 60%),
+    rgba(255, 253, 246, 0.6);
+  transition: border-color 0.15s, background 0.15s;
+  overflow: hidden;
+}
+
+.avatar-drop-zone:hover,
+.avatar-drop-zone.is-dragover {
+  border-color: #2f6f73;
+  background: rgba(47, 111, 115, 0.06);
+}
+
+.avatar-drop-zone.is-filled { border-style: solid; border-color: rgba(47, 111, 115, 0.35); }
+
+.avatar-drop-hint {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  color: #6a6555;
+  text-align: center;
+  padding: 24px;
+}
+
+.avatar-drop-hint strong { color: #2f6f73; font-size: 16px; }
+.avatar-drop-hint span { font-size: 12.5px; }
+
+.avatar-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: rgba(20, 24, 28, 0.04);
+  display: block;
+}
+
+/* 传图后悬停提示更换 */
+.avatar-drop-zone.is-filled::after {
+  content: "点击更换 · 或再拖入/粘贴新图";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 8px 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: #fffdf6;
+  background: rgba(20, 24, 28, 0.55);
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.avatar-drop-zone.is-filled:hover::after { opacity: 1; }
+
+.avatar-upload-meta { text-align: center; }
+
+/* 出生日期勾选 */
+.avatar-birth-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 13px;
+  color: #2f6f73;
+  cursor: pointer;
+  user-select: none;
+}
+.avatar-birth-toggle input { margin: 0; accent-color: #2f6f73; }
+
+.avatar-upload-meta {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: #6a6555;
+  min-height: 18px;
+}
+
+.avatar-own-photo { margin-top: 14px; }
+
+/* 工作台硬隔离：头像模式下压制八字区块（只打 main 直接子级，别误伤切换按钮） */
+main.app.workspace-avatar > [data-workspace="bazi"] { display: none !important; }
+
+/* 头像侧复用命盘表单：只留 历法/年月日/出生时间，其余八字专用件全部隐藏 */
+#avatarWorkbench .field-submit,
+#avatarWorkbench .birth-pre-ai-field,
+#avatarWorkbench .birth-field-gender,
+#avatarWorkbench .eyebrow,
+#avatarWorkbench .birth-row-place,
+#avatarWorkbench .field-true-solar,
+#avatarWorkbench .birth-toolbar-row,
+#avatarWorkbench .fine-print { display: none !important; }
+
+/* 可选出生信息折叠 */
+.avatar-birth-details { margin: 12px 0; font-size: 13px; }
+.avatar-birth-details summary { cursor: pointer; color: #2f6f73; line-height: 1.5; }
+.avatar-birth-details[open] summary { margin-bottom: 8px; }
+.avatar-gender-field { margin-bottom: 4px; }
+
+/* AI识别提示条 */
+.avatar-recognized {
+  border-left: 3px solid #a67a27;
+  padding: 6px 10px;
+  background: rgba(166, 122, 39, 0.07);
+  border-radius: 0 6px 6px 0;
+  color: #5a5648;
+}
+
+/* 物体勾选 */
+.avatar-tags { margin-top: 14px; font-size: 13px; }
+.avatar-tags summary {
+  cursor: pointer;
+  color: #2f6f73;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  line-height: 1.5;
+}
+.avatar-tags-picked { font-size: 12px; color: #b03a2e; white-space: nowrap; }
+
+.avatar-object-search {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 8px 0;
+  padding: 7px 12px;
+  border: 1px solid rgba(90, 86, 72, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 253, 246, 0.9);
+  font-size: 13px;
+}
+
+.avatar-object-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+
+.avatar-cat-btn {
+  border: 1px solid rgba(47, 111, 115, 0.3);
+  background: transparent;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #5a5648;
+  cursor: pointer;
+}
+
+.avatar-cat-btn.is-active { background: rgba(47, 111, 115, 0.12); color: #2f6f73; font-weight: 600; }
+
+.avatar-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.avatar-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(90, 86, 72, 0.28);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12.5px;
+  cursor: pointer;
+  background: rgba(255, 253, 246, 0.85);
+  user-select: none;
+}
+
+.avatar-tag input { margin: 0; }
+.avatar-tag.is-checked { border-color: #2f6f73; background: rgba(47, 111, 115, 0.1); }
+.avatar-tag.pol-bad.is-checked { border-color: #b03a2e; background: rgba(176, 58, 46, 0.08); }
+.avatar-tag.pol-good.is-checked { border-color: #a67a27; background: rgba(166, 122, 39, 0.1); }
+
+/* 操作按钮 */
+.avatar-actions { display: flex; gap: 12px; margin-top: 16px; }
+
+.avatar-btn {
+  flex: 1;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 0;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.avatar-btn:hover { filter: brightness(1.08); }
+.avatar-btn:disabled { opacity: 0.55; cursor: wait; }
+.avatar-btn-local { background: #2f6f73; color: #fffdf6; }
+.avatar-btn-ai { background: #a67a27; color: #fffdf6; }
+
+/* 识图设置 */
+.avatar-vision-settings { margin-top: 14px; font-size: 13px; color: #5a5648; }
+.avatar-vision-settings summary { cursor: pointer; color: #2f6f73; }
+.avatar-vision-settings label { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+.avatar-vision-settings label span { min-width: 42px; }
+.avatar-vision-settings input {
+  flex: 1;
+  padding: 5px 10px;
+  border: 1px solid rgba(90, 86, 72, 0.3);
+  border-radius: 6px;
+  font-size: 12.5px;
+}
+.avatar-vision-settings button {
+  border: 1px solid #2f6f73;
+  background: transparent;
+  color: #2f6f73;
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+#visionStatus { font-size: 12px; color: #6a6555; }
+
+/* 结果区 */
+.avatar-result-panel { margin-top: 16px; }
+
+.avatar-verdict-group { margin-bottom: 14px; }
+
+.avatar-verdict-group-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #a67a27;
+  border-left: 3px solid #a67a27;
+  padding-left: 8px;
+}
+
+/* 白话总讲：置顶高亮一句人话 */
+.avatar-plain-summary {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #3d3a30;
+  background: rgba(166, 122, 39, 0.08);
+  border-left: 3px solid #a67a27;
+  border-radius: 0 8px 8px 0;
+}
+
+.avatar-verdict-prose {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #3d3a30;
+}
+
+.avatar-review-card {
+  margin: 10px 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(47, 111, 115, 0.24);
+  border-radius: 9px;
+  background: rgba(255, 253, 246, 0.72);
+}
+
+.avatar-review-card h4 {
+  margin: 0 0 8px;
+  color: #2f6f73;
+  font-size: 14px;
+}
+
+.avatar-review-card p {
+  margin: 5px 0;
+  color: #4b473d;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.avatar-verdict-evidence { margin-bottom: 4px; }
+.avatar-verdict-evidence summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: #8a8471;
+}
+.avatar-verdict-evidence[open] summary { color: #2f6f73; }
+
+.avatar-verdict-list { list-style: none; margin: 0; padding: 0; }
+
+.avatar-verdict-list li {
+  padding: 8px 4px;
+  border-bottom: 1px dashed rgba(90, 86, 72, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.avatar-verdict-text { font-size: 13.5px; line-height: 1.65; color: #3d3a30; }
+.avatar-verdict-basis { font-size: 11.5px; color: #8a8471; }
+
+/* 九宫格 */
+.avatar-zone-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  max-width: 320px;
+  margin: 14px 0;
+}
+
+.avatar-zone-cell {
+  border: 1px solid rgba(47, 111, 115, 0.25);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+  background: rgba(255, 253, 246, 0.7);
+}
+
+.avatar-zone-label { display: block; font-size: 13px; color: #2f6f73; font-weight: 600; }
+.avatar-zone-label i { display: block; font-style: normal; font-size: 10.5px; color: #8a8471; font-weight: 400; }
+.avatar-zone-element { font-size: 15px; font-weight: 700; }
+.el-金 { color: #8a8471; }
+.el-木 { color: #3a7d44; }
+.el-水 { color: #2c5f8a; }
+.el-火 { color: #b03a2e; }
+.el-土 { color: #a67a27; }
+
+.avatar-note { font-size: 12px; color: #8a8471; line-height: 1.6; }

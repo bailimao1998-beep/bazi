@@ -1,0 +1,2665 @@
+{
+  "module": "avatar-domain-rules",
+  "version": 1,
+  "source": {
+    "book": "边永涛2024微信头像铁口断（317页）",
+    "pagesCovered": "20-317（婚姻/桃花外遇、财运/投资合伙、事业官运/工作调动/行业十神、父母健康/六亲身体总纲、房产/买房买车、子息/头胎男女、考试看印、三关取数、头像格局、LOGO/名片/招牌同法等案例规则）",
+    "note": "分领域断法（感情婚姻/桃花、财运、事业、父母健康、房产等）。每条规则带 page 出处，供本地/AI 分析按领域检索。"
+  },
+  "safetyRules": {
+    "note": "本头像库沿用八字项目『安全铁律』——凡涉以下内容，抽取时一律排除、本地/AI 分析输出中一律不判：",
+    "excluded": [
+      "寿命、死亡、短寿、去世、意外身亡等生命预测（书中『白点=白孝/短寿/去世』等寿命死亡断法一律不入库、不输出）",
+      "红线词：横死/自杀/自残/夭折/丧命/必死等",
+      "民俗仪式/超度/改命作法等整章内容",
+      "同性恋等隐私性向断法、以及贩毒黑社会等指控性内容",
+      "白点/白光等仅可作『身体不适之征象』温和提示，绝不引申为生命/死亡结论"
+    ]
+  },
+  "domains": {
+    "marriage_love": {
+      "label": "感情婚姻·桃花",
+      "coreRule": "断男女桃花感情婚姻，以太极点『男看财、女看官』为主，以宫位为辅（男妻宫=兑、女夫宫=震、参乾）；有突出的象则取象，没有突出的象就以太极点方法定论（太极点与取象互换）。稳定婚姻=男财女官颜色面积平衡、色泽均匀鲜艳或宫色相生。",
+      "rules": [
+        {
+          "id": "av_mar_male_wealth",
+          "condition": {
+            "gender": "male"
+          },
+          "text": "男人对象/桃花/恋爱/婚姻，看『财』面积大小及颜色深浅明暗——财颜色深浅明暗=感情质量高低。",
+          "page": "21,22"
+        },
+        {
+          "id": "av_mar_female_officer",
+          "condition": {
+            "gender": "female"
+          },
+          "text": "女性恋爱/桃花/婚姻/老公，看『官』面积大小及颜色深浅明暗——官颜色明暗=恋爱婚姻质量高低。",
+          "page": "21,22"
+        },
+        {
+          "id": "av_mar_male_wealth_balance",
+          "condition": {
+            "gender": "male"
+          },
+          "text": "稳健婚姻：男图财不严重受克、财面积平衡（不过旺也不过少）、颜色明亮。",
+          "page": "22"
+        },
+        {
+          "id": "av_mar_male_wealth_excess",
+          "condition": {
+            "gender": "male",
+            "tenGodStrong": "财"
+          },
+          "text": "男财面积过多→财变桃花；老婆有个性、有异性桃花；财分布几处→本人桃花多、犯二婚、恋爱次数多、结婚后有外遇。",
+          "page": "22,23"
+        },
+        {
+          "id": "av_mar_male_wealth_weak",
+          "condition": {
+            "gender": "male",
+            "tenGodWeak": "财",
+            "tenGodStrong": "比劫"
+          },
+          "text": "男财面积太少→婚姻信息弱、留不住。比肩面积大而财面积太小→婚姻不稳、夫妻摩擦吵架、最后离婚。",
+          "page": "22"
+        },
+        {
+          "id": "av_mar_male_peer_excess",
+          "condition": {
+            "gender": "male",
+            "tenGodStrong": "比劫"
+          },
+          "text": "男比肩多→克财克感情、恋爱不稳、婚后妻子/老人有意见、夫妻摩擦分居闹离婚、离婚破财。未婚男比肩旺→女方/女方家人/老丈人对自己有意见（财=父亲/妻子/女友/桃花/老丈人）。",
+          "page": "23"
+        },
+        {
+          "id": "av_mar_male_wealth_dark",
+          "condition": {
+            "gender": "male",
+            "tenGodStrong": "财",
+            "color": "暗淡"
+          },
+          "text": "男财很多但颜色暗淡→也离婚破财。",
+          "page": "23"
+        },
+        {
+          "id": "av_mar_male_food_peach",
+          "condition": {
+            "gender": "male",
+            "tenGodStrong": "食伤"
+          },
+          "text": "男头像食伤过多也有桃花（食伤生财、食伤=自由恋爱）。明食伤为好，暗食伤有负能量。",
+          "page": "21"
+        },
+        {
+          "id": "av_mar_female_officer_strong",
+          "condition": {
+            "gender": "female",
+            "tenGodStrong": "官杀"
+          },
+          "text": "女官面积大→老公强、常管自己、婚前有人追、丈夫管制自己。官分布几处（官多）→犯二婚、烂桃花多、有异性缘、因情被困因情所伤。",
+          "page": "23,25"
+        },
+        {
+          "id": "av_mar_female_officer_weak",
+          "condition": {
+            "gender": "female",
+            "tenGodWeak": "官杀"
+          },
+          "text": "女官面积太小/过淡→婚姻信息弱、留不住男人或分居、男人体贴不够、婚姻不稳。",
+          "page": "23,25"
+        },
+        {
+          "id": "av_mar_female_food_kill_officer",
+          "condition": {
+            "gender": "female",
+            "tenGodStrong": "食伤"
+          },
+          "text": "女食伤多克官→婚姻感情不稳；未婚女谈恋爱较真、感情不稳、异地恋；已婚为子女操心、感情摩擦、找老公麻烦、易生气分居闹离婚。食伤围克官太重→第一次婚姻难保、丈夫有病/身体不好/常破财；官色暗淡丈夫有牢狱之灾。",
+          "page": "23,24"
+        },
+        {
+          "id": "av_mar_female_wealth_officer_combo",
+          "condition": {
+            "gender": "female"
+          },
+          "text": "女财官组合在一起的颜色=官耗财结构→女人倒贴给男人花钱（财生官、财被官吸收）。",
+          "page": "23"
+        },
+        {
+          "id": "av_mar_officer_wealth_distinction",
+          "text": "官旺≠官多：官旺=官面积大；官多=官色分成几片分布几个位置。",
+          "page": "25"
+        },
+        {
+          "id": "av_mar_female_head_missing",
+          "condition": {
+            "gender": "female",
+            "palaceBroken": "头/乾"
+          },
+          "text": "女性头像（本人照片或别人人头）头部代表婚姻（头=先天乾），缺头部对恋爱婚姻不好。",
+          "page": "22"
+        },
+        {
+          "id": "av_mar_dui_broken_male",
+          "condition": {
+            "gender": "male",
+            "palaceBroken": "兑"
+          },
+          "text": "男兑宫破损（门洞/剪刀煞/物体冲/路冲/枯黄/暗影/色克宫/白点）→妻子身体与婚姻质量受损、头婚不好、第一次婚姻坎坷难到头。兑宫整齐秀丽→妻子优秀婚姻好对方有能力。",
+          "page": "22,24"
+        },
+        {
+          "id": "av_mar_zhen_broken_female",
+          "condition": {
+            "gender": "female",
+            "palaceBroken": "震"
+          },
+          "text": "女震宫破损/乱/带煞→丈夫身体与婚姻质量受损。震宫整齐秀丽→婚姻好对方有能力。断女图兼乾宫（乾=老公/工作），以震为主乾为辅。",
+          "page": "22"
+        },
+        {
+          "id": "av_mar_peach_timing",
+          "text": "太极点流年：女出现官/男出现财→有桃花；流月也出现桃花→当下会发生同居的事。看男结婚流年逢财旺或食伤生财；看女结婚流年主要以交官运及生助官的流年。",
+          "page": "23"
+        },
+        {
+          "id": "av_mar_multi_regions",
+          "text": "财（男）/官（女）分成几大区域→多婚结构（分几区≈几次婚）；但分区多而面积太小→婚姻信息弱、站不住。",
+          "page": "26,27,29"
+        },
+        {
+          "id": "av_mar_spouse_color_absent",
+          "text": "配偶星颜色不上图/信息弱→夫妻容易分居、感情一热一凉、意见不好合。",
+          "page": "26",
+          "condition": {
+            "distribution": "配偶星不上图"
+          }
+        },
+        {
+          "id": "av_mar_who_controls",
+          "text": "谁管制谁看男财女官旺弱：男财面积大→找的女人有个性、男人管制不住女人；女官面积大→老公强常管自己。",
+          "page": "23,26"
+        },
+        {
+          "id": "av_mar_self_photo_special",
+          "condition": {
+            "ownPhoto": true
+          },
+          "text": "本人照片（太极点土）特殊案例：黑色水=自己的财=婚姻；水（黑）明暗与分布定婚姻稳定与次数。",
+          "page": "29"
+        },
+        {
+          "id": "av_mar_officer_wealth_mixed",
+          "text": "官（黄）财（红）混合粘在一起→别的女人/第三者：女谈的男朋友被别的女人勾走，或遇二手男、离过婚的男人、渣男。",
+          "page": "30",
+          "condition": {
+            "distribution": "官财两色混合粘连"
+          }
+        },
+        {
+          "id": "av_mar_color_depth_time",
+          "text": "配偶星颜色深浅=时间远近：明显色=现在的婚姻/感情；淡色=经历过、已过去的感情。",
+          "page": "32"
+        },
+        {
+          "id": "av_mar_hand_gesture_affair",
+          "text": "手在嘴边似咬似托/手势抓某人（配偶星色在手臂手上）→婚姻之外另一个男人、犯外遇、想抓住某人。手在震青龙方=男人有能力。",
+          "page": "32",
+          "condition": {
+            "object": "手"
+          }
+        },
+        {
+          "id": "av_mar_star_split",
+          "text": "配偶星被别色一分为二/被分割→多次恋爱、一段感情被第三者（女人）破坏。",
+          "page": "32",
+          "condition": {
+            "distribution": "配偶星被分割"
+          }
+        },
+        {
+          "id": "av_mar_illusory",
+          "text": "图片虚幻模糊、桃花虚幻→追求的对象假心假意、桃花一晃而过、感情禁不起考验。",
+          "page": "33",
+          "condition": {
+            "distribution": "虚幻模糊"
+          }
+        },
+        {
+          "id": "av_mar_leave_qian",
+          "text": "人物从乾宫离开/背对→离家离婚之象（乾=婚姻/老公的家）。",
+          "page": "33",
+          "condition": {
+            "palace": "乾"
+          }
+        },
+        {
+          "id": "av_mar_food_kill_officer_late",
+          "condition": {
+            "gender": "female",
+            "ownPhoto": false,
+            "tenGodStrong": "食伤"
+          },
+          "text": "绿色伤官克官→谈恋爱关键点容易断、结婚早会离婚，晚婚为宜。",
+          "page": "32"
+        },
+        {
+          "id": "av_mar_timing_officer_year",
+          "text": "流年天干地支官/财来+图片对应色量足→婚恋应期；食伤旺之流年与图中食伤构成食伤克官→失恋。",
+          "page": "32"
+        },
+        {
+          "id": "av_mar_affair_multi_region",
+          "text": "外遇桃花：男财面积区域多=本人有桃花/外遇、未婚谈好几次恋爱；女官颜色区域多=婚前有男人追、婚后感情不稳易外遇、旧对象还惦记自己。男交财女交官旺之流年流月→交桃花或外遇。",
+          "page": "35,36",
+          "condition": {
+            "distribution": "星色多区域分布"
+          }
+        },
+        {
+          "id": "av_mar_affair_bright_dark",
+          "text": "感情色鲜艳亮丽=开心/浪漫/公开的恋爱；暗淡=不愉快/耗财没结果；暗色=暗恋（有人暗恋/自己暗恋）。流年结合颜色所在宫位。",
+          "page": "35,36"
+        },
+        {
+          "id": "av_mar_star_dark_dull",
+          "text": "配偶星（男财女官）颜色暗淡：男→妻子身体不好生闷气、未婚易失恋损财被骗、因女人破财；女→对方有隐瞒/运气差/条件差/身体不好/情绪不好、感情易被忽悠。",
+          "page": "36",
+          "condition": {
+            "distribution": "配偶星色暗淡"
+          }
+        },
+        {
+          "id": "av_mar_star_shape",
+          "text": "配偶星的『象/形状』反映配偶现实状态：如官为月牙（圆缺一半）=男人能量小/不圆满；官被水冲/木克=男人运气衰退。",
+          "page": "37",
+          "condition": {
+            "object": "月牙"
+          }
+        },
+        {
+          "id": "av_mar_star_surrounded_peer",
+          "text": "配偶星被比肩包围/在比肩中间→周边有第三者（别的女人/男人）。",
+          "page": "37",
+          "condition": {
+            "surroundedBy": "配偶星被比肩包围"
+          }
+        },
+        {
+          "id": "av_mar_star_forehead",
+          "text": "配偶星在额头（额头代表天）→天天想这个人。",
+          "page": "37"
+        },
+        {
+          "id": "av_mar_color_track_break",
+          "text": "打九宫格沿年份宫位追踪配偶星色（如兑宫绿财=某年恋爱）：色出现=当年起恋爱；色枯黄暗淡=恋爱不稳/不如愿；色跨宫间断消退=对象逐渐消退、分手。整图配偶星色枯黄模糊→恋爱不稳、婚姻不好成。",
+          "page": "50,51",
+          "condition": {
+            "palace": "兑"
+          }
+        },
+        {
+          "id": "av_mar_star_split_two",
+          "text": "配偶星色被一分为二/分成两份（如背景绿官分两份）→第一次婚姻天天吵架、一直闹离婚（多婚之象）。",
+          "page": "56",
+          "condition": {
+            "distribution": "配偶星一分为二"
+          }
+        },
+        {
+          "id": "av_mar_food_year_divorce",
+          "condition": {
+            "gender": "female"
+          },
+          "text": "女命：食伤为克婚姻之十神（食伤克官）。逢食伤旺之流年（天干食伤又坐旺其之地支，如辛金坐丑土使辛金旺）→离婚机率增强、婚姻/工作办事不顺。",
+          "page": "56,57"
+        },
+        {
+          "id": "av_mar_dui_high",
+          "text": "兑宫过高（白虎旺）→女人强、妻子强、妻子娘家强势；兑太高克震→无论男女用图，夫妻多摩擦。",
+          "page": "64",
+          "condition": {
+            "palace": "兑"
+          }
+        },
+        {
+          "id": "av_mar_yinyang_inverted",
+          "text": "阴阳颠倒（阴=女在上、阳=男在下，女上男下）→男女性格颠倒（女孩有男孩性格、男孩有女孩性格）；女人常折腾男人、跟男人生气。阴少阳多/黄官被黑严重压盖→婚姻不好。",
+          "page": "65"
+        },
+        {
+          "id": "av_mar_star_behind",
+          "text": "配偶星（官/财）在人物背后→对方在背后粘着自己、背后有别的人/丰富感情故事；自己背后有感情苦却无处诉说。",
+          "page": "66"
+        },
+        {
+          "id": "av_mar_officer_covered_crime",
+          "text": "官（女命之男人）被暗色财遮盖、变成暗淡无光之象→男人能量运气被压、心力不足、易想偏门；有经济纠纷，重则因经济犯罪坐牢。逢食伤旺流年（食伤克官）→丈夫出事/入狱应期。",
+          "page": "66,67"
+        },
+        {
+          "id": "av_mar_officer_wealth_mix_unclean",
+          "text": "官（黄）带红财混杂、又带暗红→对象跟前任还没断干净、纠缠不清；黄红混+红变暗红=进财耗尽、婚姻不好、易二婚、交往男人多为二手或当下另有别的女人。",
+          "page": "70,71"
+        },
+        {
+          "id": "av_mar_star_unstable_spot",
+          "text": "配偶星落在『不牢靠』之位（如动物尾巴、边缘、飘动/悬空处）→对应流年感情不牢靠、恋爱很不稳定。分析须结合当下图片宫位 + 当下流年天干地支之十神力量。",
+          "page": "74"
+        },
+        {
+          "id": "av_mar_pillar_thrust_qian",
+          "text": "黄柱/物体冲乾宫（乾=父亲/女命之男人）→冲丈夫、婚姻失败之应期（乾坎同冲则运不稳）。",
+          "page": "76",
+          "condition": {
+            "palace": "乾"
+          }
+        },
+        {
+          "id": "av_mar_officer_dark_old_man",
+          "text": "官色暗淡老成、乾宫暗→所交为老男人/老成的男人（离婚后再交往之象）。",
+          "page": "76",
+          "condition": {
+            "palace": "乾"
+          }
+        },
+        {
+          "id": "av_mar_officer_year_secondhand",
+          "text": "配偶星流年干支组合断对象背景：官（女命对象）流年若坐比肩（比肩=官星之女人=前妻/前任）→该对象是有过婚姻的人、二手男（男命财坐比肩同理=二手女）。缺官之年交官运→易失恋，同年另交往。",
+          "page": "87"
+        },
+        {
+          "id": "av_mar_knot_palace_divorce",
+          "text": "心结物（蝴蝶结/花）在头上=脑子有心结；落某宫（如离宫）→对应流年心坎重、感情打结；若红印（证件）同入该宫→办证件=离婚证之应期（书例蝴蝶结入离、离对应甲午年→当年离婚）。官星流年坐下泄耗（如甲木官坐午火）→婚姻不稳。",
+          "page": "95",
+          "condition": {
+            "palace": "离"
+          }
+        },
+        {
+          "id": "av_mar_officer_wrapped_wealth",
+          "text": "女命官（男人）被红财包围/包含→男朋友老在外边找别的女人；官受食伤克→对感情不利、易约束对方或找对方的事。",
+          "page": "110"
+        },
+        {
+          "id": "av_mar_water_clash_earth",
+          "text": "水多冲土（土=官/婚姻，如女命本人土、黄官在坎受水冲）→感情婚姻不稳；逢水旺流年给原图水加力冲土（官）→离婚应期（书例2019结婚、2020水年离婚）。",
+          "page": "130",
+          "condition": {
+            "surroundedBy": "水冲土官"
+          }
+        },
+        {
+          "id": "av_mar_officer_around_suitors",
+          "text": "官色（绿，女命之官/桃花）四周都有→结婚前追求她的人多；官/财色压在自己和配偶头顶→自己和配偶有压力。",
+          "page": "133",
+          "condition": {
+            "surroundedBy": "官色四周"
+          }
+        },
+        {
+          "id": "av_mar_officer_around_wealth_family",
+          "text": "配偶星（女命之官）周围都是红财→所找的对象是有家庭的男人（男命财周围围官/比肩同理断对方背景）。女抓住配偶（配偶=自己的财/官）→靠配偶给自己挣钱/依附对方。",
+          "page": "134,135"
+        },
+        {
+          "id": "av_mar_pink_face_peach",
+          "text": "脸上粉红色/红色=招桃花（桃花的表现）；好好的脸被粉红桃花遮盖住→有『没脸见人』的感觉。（脸红须分辨：桃花之艳 vs 病态泛红=心脑血管，见健康域）",
+          "page": "143",
+          "condition": {
+            "object": "脸"
+          }
+        },
+        {
+          "id": "av_mar_star_faint_long_distance",
+          "text": "配偶星（绿官/财等）淡、暗、被暗色遮盖、破裂、信号不强→异地恋、婚姻弱、头婚易离；乾/坎位配偶星淡暗破裂→所交对象多为二手（离过婚）。",
+          "page": "147"
+        },
+        {
+          "id": "av_mar_food_dark_affair",
+          "text": "食伤暗（暗水多、暗淡食伤色）→搞暗情/私情、感情走私、桃花旺（男命食伤旺又暗）。兑宫有物体（兑=少女）→易找比自己年龄小的对象。",
+          "page": "161",
+          "condition": {
+            "palace": "兑"
+          }
+        },
+        {
+          "id": "av_mar_hair_cover_zhen",
+          "text": "头发/物体遮盖震位（青龙方，代表老公/婚姻）、尤其遮住震位眼睛→婚姻不给力、青龙方阴暗、男人不给力、婚姻不好。黄官多、四个黄物→二婚信息明显（甚至二婚+外遇）。",
+          "page": "164,165",
+          "condition": {
+            "object": "头发"
+          }
+        },
+        {
+          "id": "av_mar_star_weak_clash_year",
+          "text": "配偶星弱（如坎偏艮仅一小片绿、婚姻能量弱）+ 逢克婚之流年（如辛丑年辛金坐丑土比庚金旺、克婚严重）→夫妻天天吵架、当年或次年离婚。缺头/缺配偶星宫者，逢交官/财运之流年才有合适对象出现。",
+          "page": "170,171",
+          "condition": {
+            "palace": "流年"
+          }
+        },
+        {
+          "id": "av_mar_self_photo_green_weak",
+          "condition": {
+            "ownPhoto": true,
+            "tenGodWeak": "官杀"
+          },
+          "text": "本人照片太极点土，绿色为官杀/婚姻。头像中绿色基本看不到，或坎偏艮只有很少绿色→感情和姻缘弱、婚姻能量弱。",
+          "page": "171"
+        },
+        {
+          "id": "av_mar_yellow_regions_shallow",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀",
+            "distribution": "多处浅色"
+          },
+          "text": "女命黄色官分布几个位置→恋爱时会谈三四次；黄色分布区域多但颜色浅→婚姻不稳定。",
+          "page": "172"
+        },
+        {
+          "id": "av_mar_skin_yellow_red_affair",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀"
+          },
+          "text": "皮肤黄色带红色，黄色是自己的官、自己的男人→老公有外遇；同时有经济纠缠、负债累累。男人位置都不好，又冲乾→男人信息不好。",
+          "page": "173"
+        },
+        {
+          "id": "av_mar_officer_center_heart",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀",
+            "palace": "中宫"
+          },
+          "text": "女命官色居中宫/图片中心→男人、感情或工作在心中常常挂着；官色面积小、形体有缺、周围被比肩旺水围冲→婚姻感情和工作都不稳定。",
+          "page": "174-178"
+        },
+        {
+          "id": "av_mar_officer_water_surrounded",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀",
+            "surroundedBy": "比劫/水"
+          },
+          "text": "女命官星（土/黄色）被旺水比肩包围或冲克→男人经济不好、感情不稳、工作不稳；官星越小、越暗、越破，感情和工作越弱。",
+          "page": "174-178"
+        },
+        {
+          "id": "av_mar_officer_center_home",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀",
+            "palace": "中宫"
+          },
+          "text": "黄色的官在中宫，中宫代表家→自己的官恋家，男人在家里管一些事情、为家人付出。",
+          "page": "176,177"
+        },
+        {
+          "id": "av_mar_ring_split_officer",
+          "condition": {
+            "object": "戒指",
+            "tenGod": "官杀"
+          },
+          "text": "戒指或环状物把官色虚分为两份，或官色多而围绕戒指→两个男人之象；戒指破损、有暗影→因为感情事不开心、感情纠缠。",
+          "page": "183-185"
+        },
+        {
+          "id": "av_mar_scattered_officer_regions",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀",
+            "distribution": "多处少量"
+          },
+          "text": "女命官色分布在多个宫位但每处少而淡→恋爱或婚姻信息分散，容易有多段正式恋爱/反复关系；以官色所在宫位对应流年判断应期，官印组合流年可见领证/成婚信息。",
+          "page": "188,189"
+        },
+        {
+          "id": "av_mar_yellow_surround_body",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀"
+          },
+          "text": "黄色官基本包围整个人身体→为情所困；相当于九宫每个宫都有黄色，各宫对应流年都会出现感情事情，或都会想感情事。",
+          "page": "192,193"
+        },
+        {
+          "id": "av_mar_palace_officer_year_love",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀"
+          },
+          "text": "九宫对应位置出现官色，该宫对应流年即使天干地支不交官，也会出现恋爱、谈情之事。官色在丑位→己丑年喜欢人；官色在震卯位→辛卯年恋爱。",
+          "page": "193,194"
+        },
+        {
+          "id": "av_mar_food_year_break",
+          "condition": {
+            "gender": "female",
+            "tenGod": "食伤"
+          },
+          "text": "女命流年天干透食伤，食伤克官→感情受克、断断合合、失恋；两年连续食伤流年要连着看，前一年开始克感情，后一年接着克，事情更明显。",
+          "page": "193,194"
+        },
+        {
+          "id": "av_mar_officer_year_flash_marriage",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀"
+          },
+          "text": "原图官旺，交天干地支都是官星、官很旺的流年→结婚时间到，容易闪婚。",
+          "page": "194"
+        },
+        {
+          "id": "av_mar_two_yellow_dragons",
+          "condition": {
+            "gender": "female",
+            "object": "龙",
+            "tenGod": "官杀"
+          },
+          "text": "左右两个黄色的龙→两个黄色的官，二婚信息明显；两个带黄色的动物分别在左右两个位置，代表两个男人、两次婚姻。两个黄色在一起不一定就是两个男人。",
+          "page": "195"
+        },
+        {
+          "id": "av_mar_green_trees_split_peach",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀",
+            "object": "树"
+          },
+          "text": "本人照片太极点土，绿色为官；绿色树很多且被本人从中宫分成两大片→桃花旺、两次婚姻明显，也有外遇信息。绿色官旁边都是水财→认识的男人多有婚姻有女人，原有男人也会有外遇。",
+          "page": "198,199"
+        },
+        {
+          "id": "av_mar_zhen_qian_husband_state",
+          "condition": {
+            "gender": "female",
+            "object": "暗影"
+          },
+          "text": "女命后天震宫和乾宫都代表丈夫位置；震宫、乾宫颜色明暗影响丈夫能力和状态。震宫官得本位但带暗影→原有丈夫能力弱；乾宫地砖破损→男人气息被破、败落之象。",
+          "page": "199"
+        },
+        {
+          "id": "av_mar_count_peach_objects",
+          "text": "男女桃花旺时，可根据代表桃花的五行物体结构数量，大致分析有几个桃花。绿色官在栏杆外边→外边有几个男人；被白色栏杆隔开，因子女原因不容易和别的男人结婚。",
+          "page": "199",
+          "condition": {
+            "object": "杆"
+          }
+        },
+        {
+          "id": "av_mar_old_sick_man_tree",
+          "text": "红花也是桃花；面前高树带白枯色→年龄大的男人，枯色代表年龄老或身体不好的男人。",
+          "page": "200",
+          "condition": {
+            "object": "树"
+          }
+        },
+        {
+          "id": "av_mar_hand_phone_cover_face",
+          "condition": {
+            "gender": "female"
+          },
+          "text": "手拿手机盖住脸，大象突出内心；黑暗背景寒气重，水多冲黄色官→姻缘不稳，早恋不好成婚。黄色手指显示七个→恋爱七八次，断断续续不成。",
+          "page": "209"
+        },
+        {
+          "id": "av_mar_yellow_hand_grab_peer",
+          "condition": {
+            "gender": "female"
+          },
+          "text": "黄色手代表官，抓住黑色比肩（手机）→男朋友有别的女人；黄色官里带红色，或暗红指甲与黄色手指相连→找的男人有别的女人，容易碰到二手男、离过婚男人。",
+          "page": "209,210"
+        },
+        {
+          "id": "av_mar_yellow_bg_trapped",
+          "condition": {
+            "gender": "female"
+          },
+          "text": "整个背景都是黄色官，女性人物在黄色背景中→被情所困，男人对自己管得严；黄色中带红色→找的男人有别的女人、有家庭。",
+          "page": "210"
+        },
+        {
+          "id": "av_mar_self_photo_missing_green_dark_zhen",
+          "condition": {
+            "ownPhoto": true,
+            "palace": "震"
+          },
+          "text": "本人照片太极点土，缺绿色官，震宫太暗、阴压阳，婚姻弱；头发冲乾，婚姻受冲，第一次婚姻弱、占不住。",
+          "page": "211"
+        },
+        {
+          "id": "av_mar_wall_corner_lonely",
+          "condition": {
+            "ownPhoto": true,
+            "object": "暗影"
+          },
+          "text": "本人照片缺绿色官，人靠墙角，比较孤独、缺爱；从坤到乾都有暗影→婚姻不开心、分居冷战。",
+          "page": "212"
+        },
+        {
+          "id": "av_mar_food_tree_late_marriage",
+          "condition": {
+            "gender": "female",
+            "tenGodStrong": "食伤"
+          },
+          "text": "女命绿色食伤多，克制婚姻明显，婚姻信息弱，结婚晚；食伤旺的图片不结婚还好，一结婚就容易出事。",
+          "page": "219"
+        },
+        {
+          "id": "av_mar_food_excess_husband_accident",
+          "condition": {
+            "gender": "female",
+            "tenGodStrong": "食伤"
+          },
+          "text": "女命原图绿色食伤过旺，食伤克官、克婚姻、克男人；逢官星弱而被食伤克的流年，丈夫或感情容易出事故、官非、病灾等不顺。",
+          "page": "221"
+        },
+        {
+          "id": "av_mar_inverted_yellow_cat",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀",
+            "object": "猫"
+          },
+          "text": "黄色倒立的猫为官倒行，官色状态颠倒、闭眼迷茫→感情、对象和工作都迷茫，运气下滑；官旺流年引动官司口舌。",
+          "page": "223,224"
+        },
+        {
+          "id": "av_mar_broken_yellow_floor",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀"
+          },
+          "text": "女命黄色官多而凌乱，兑乾黄色地砖破碎→感情婚姻不稳定，第一次婚姻难到头；官多而乱，也主姻缘多、男人问题多。",
+          "page": "230,231"
+        },
+        {
+          "id": "av_mar_yellow_floor_second_man",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀",
+            "palace": "震"
+          },
+          "text": "青龙方黄色可取第一次婚姻，白虎方黄色可取第二个男人；白虎侧黄官破碎、暗淡又耗财，常见第二段关系里的男人投资破财、纠纷多，且对方与原配或别的女人牵扯。",
+          "page": "230,231"
+        },
+        {
+          "id": "av_mar_yellow_hair_press_head",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀",
+            "object": "头发"
+          },
+          "text": "金黄色头发很长、很乱并压头→官色压头，为感情婚姻烦恼压身；交官运年份，婚姻烦恼更明显。",
+          "page": "232"
+        },
+        {
+          "id": "av_mar_missing_green_separation",
+          "condition": {
+            "ownPhoto": true,
+            "tenGodWeak": "官杀"
+          },
+          "text": "本人照片太极点土，缺绿色官杀→姻缘婚姻弱；若震乾又受冲，夫妻语言沟通不顺，容易分居、不同床或关系疏离。",
+          "page": "232"
+        },
+        {
+          "id": "av_mar_zhen_triangle_affair",
+          "text": "震宫有三角形，震为婚姻/男人位→感情上有三角恋、外遇或第三方牵扯，震受冲则婚姻沟通更不顺。",
+          "page": "232",
+          "condition": {
+            "palace": "震"
+          }
+        },
+        {
+          "id": "av_mar_withered_leaf_officer",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀",
+            "object": "叶"
+          },
+          "text": "黄色枯叶作女命官星，叶子枯黄病态、无气息→姻缘质量下跌，感情对象状态不好，不易找到合适对象。",
+          "page": "245,246"
+        },
+        {
+          "id": "av_mar_yellow_table_pressed",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀",
+            "object": "桌"
+          },
+          "text": "黄色桌子为女命官、感情；黄色桌面上有盘子压着→本人重感情，但感情有被压制的感觉，可见一段交往多年的关系。",
+          "page": "247"
+        },
+        {
+          "id": "av_mar_yellow_wood_many_love",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀",
+            "object": "木条"
+          },
+          "text": "女性头像黄色木条多、身上四支都是黄色官→官多桃花多，恋爱坎坷，经历感情过程多；黄色所在宫位对应流年易有异性出现。",
+          "page": "256,257"
+        },
+        {
+          "id": "av_mar_yellow_wood_dark_break",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀",
+            "palace": "震"
+          },
+          "text": "震宫、兑宫黄色木条暗淡→对应流年的男朋友不给力，恋爱结果不乐观；逢食伤流年克官，容易失恋。",
+          "page": "257"
+        },
+        {
+          "id": "av_mar_robot_officer_weak",
+          "condition": {
+            "gender": "female",
+            "tenGodWeak": "官杀",
+            "object": "机器人"
+          },
+          "text": "机器人图金生水、水旺，黄色官弱→本人能力强，男人能力弱；官弱则婚姻经常分居。",
+          "page": "259,260"
+        },
+        {
+          "id": "av_mar_broccoli_plate_wealth_ke",
+          "condition": {
+            "gender": "male",
+            "tenGod": "财",
+            "object": "菜花"
+          },
+          "text": "男命绿色菜花为财、感情，绿菜花在白盘中且暗淡，白金克绿木→感情运不好；绿色出现在兑乾等宫位，对应流年有恋爱但不稳。",
+          "page": "265,266"
+        },
+        {
+          "id": "av_mar_red_meat_girl_center",
+          "condition": {
+            "gender": "male",
+            "tenGod": "官杀",
+            "palace": "中宫"
+          },
+          "text": "红色肉做的女孩居中，自己心里一直有女孩；红色官杀多克身，容易被女人或感情所伤，工作也辛苦。",
+          "page": "266"
+        },
+        {
+          "id": "av_mar_sugarcane_food_kill_officer",
+          "condition": {
+            "gender": "female",
+            "tenGodStrong": "食伤"
+          },
+          "text": "甘蔗图绿色食伤多而旺，木克黄色官→婚姻受克，二婚信息重；食伤多、官受克的女图，远嫁可减轻克婚力量。",
+          "page": "270,271"
+        },
+        {
+          "id": "av_mar_bamboo_slips_two_marriages",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀"
+          },
+          "text": "黄色竹简为官、婚姻；下边细短竹简为第一任丈夫，信息弱，第一次婚姻难占住；上边粗长竹简为第二次婚姻，能力较强但食伤旺仍易分居。",
+          "page": "271"
+        },
+        {
+          "id": "av_mar_water_wood_no_officer",
+          "condition": {
+            "gender": "female",
+            "tenGodStrong": "食伤",
+            "tenGodWeak": "官杀"
+          },
+          "text": "水旺生木、食伤旺而官不现→婚姻弱，对男人吸引力低；生子女或食伤运明显时，容易与丈夫分居、丈夫外出。",
+          "page": "273,274"
+        },
+        {
+          "id": "av_mar_pale_yellow_rod_weak",
+          "condition": {
+            "gender": "female",
+            "tenGodWeak": "官杀",
+            "object": "杆"
+          },
+          "text": "淡黄色杆为官，黄色太淡太模糊，官弱信号弱；背景蓝水又冲黄色官，第一次婚姻不稳，早恋也不稳定。",
+          "page": "279"
+        },
+        {
+          "id": "av_mar_head_wall_black_waves",
+          "condition": {
+            "gender": "male",
+            "tenGod": "财",
+            "object": "波浪"
+          },
+          "text": "男命身上黑色衣服为财、感情姻缘；黑衣服呈波浪形，波浪代表恋爱不稳、女朋友情绪不稳。",
+          "page": "296,297"
+        },
+        {
+          "id": "av_mar_panda_pale_green_window",
+          "condition": {
+            "gender": "male",
+            "tenGod": "财",
+            "object": "窗"
+          },
+          "text": "男命窗外淡绿色树为财，绿色浅淡则感情信息弱；离宫窗户有绿色，财顺窗户跑出去，恋爱不稳也主外出。",
+          "page": "298,299"
+        },
+        {
+          "id": "av_mar_cartoon_impure_green_qian",
+          "condition": {
+            "gender": "male",
+            "tenGod": "财",
+            "object": "手"
+          },
+          "text": "男命乾宫绿色绿不绿、蓝不蓝，色变质，又乾宫有手出来（比肩/朋友象）→感情不顺，女友易被朋友或别人介入。",
+          "page": "294,295"
+        },
+        {
+          "id": "av_mar_dark_male_sad_expression",
+          "condition": {
+            "gender": "male"
+          },
+          "text": "男性头像阴暗、表情忧伤，恋爱容易失恋，留不住女人。",
+          "page": "305"
+        }
+      ]
+    },
+    "wealth": {
+      "label": "财运",
+      "coreRule": "断一生财运以图中代表『财』的颜色面积大小与旺衰明暗为主，结合太极点流年与九宫流年。财多本人财旺、财少财弱；但财过多过旺→身弱不担财反而不好。",
+      "rules": [
+        {
+          "id": "av_wea_area",
+          "text": "图中财面积大颜色旺→本人财旺；财少→财弱。财鲜明为吉，暗淡模糊/有暗影→财运不旺、破财。",
+          "page": "40",
+          "condition": {
+            "object": "暗影"
+          }
+        },
+        {
+          "id": "av_wea_excess_weak",
+          "text": "财很多很多→身弱不担财，反而不好（守不住/因财受累）。",
+          "page": "40"
+        },
+        {
+          "id": "av_wea_food_generates",
+          "text": "财旁有食伤紧贴生财→本人求财流畅。没有财但『比肩生食伤』结构也是财运结构（食伤=财之原神、食伤亦是财）。",
+          "page": "40"
+        },
+        {
+          "id": "av_wea_position_palace",
+          "text": "财在何宫位→该宫对应之流年得财。财落巽/离/坤→本人外地（远方）求财。",
+          "page": "40"
+        },
+        {
+          "id": "av_wea_year_palace_clean",
+          "text": "断本年财运须看本流年对应宫位：该宫不能太乱/路冲/物体冲/白点/剪刀煞/污点/色克宫；财色与所在宫位相生较好。",
+          "page": "40",
+          "condition": {
+            "palace": "流年宫"
+          }
+        },
+        {
+          "id": "av_wea_shape_messy",
+          "text": "财的形状不能乱，太乱则财不聚（如衣服作财、衣服纹皱太多→财不稳、求财波动）。",
+          "page": "40",
+          "condition": {
+            "object": "衣服"
+          }
+        },
+        {
+          "id": "av_wea_no_wealth_good_structure",
+          "text": "财不上图但图片结构合理、格局高→人生照样财多（后有『头像格局』专章）。",
+          "page": "40"
+        },
+        {
+          "id": "av_wea_peer_excess",
+          "text": "比肩过旺→开支大、财来财去；此类头像异地求财较好，一生不宜往外借钱（借出难收回）。",
+          "page": "40"
+        },
+        {
+          "id": "av_wea_short_term_month",
+          "text": "短期求财重视流月财的旺衰变化。",
+          "page": "40"
+        },
+        {
+          "id": "av_wea_consumed_dark_red",
+          "text": "暗红色的财=被消耗的财→开支出去/借出去的财；明红为进项之财。",
+          "page": "41,42"
+        },
+        {
+          "id": "av_wea_bright_in_dark_out",
+          "text": "财色鲜艳明亮=进财；暗淡/有暗影/暗红=出财、已花掉的财、负债（『暗淡』与『纯黑』不同论）。背景红变暗红且太多→有负债。",
+          "page": "42",
+          "condition": {
+            "object": "暗影"
+          }
+        },
+        {
+          "id": "av_wea_year_stem_wealth",
+          "text": "逢流年天干出现财→进/出财之时机；再以太极点地支流年结合所在宫位综合断（宫位乱/带煞则不吉）。",
+          "page": "42"
+        },
+        {
+          "id": "av_wea_two_liunian_conflict",
+          "text": "九宫流年与太极点流年结论矛盾时综合断（如比肩之年：九宫说进财、太极点说开支→既进财又开支）。财星若为小火（丁）则能量小、进财有限；原局财色暗则财的级别下降。",
+          "page": "42,43"
+        },
+        {
+          "id": "av_wea_peer_dark_drain",
+          "text": "比肩色（黑）过多克财→不旺财、退财耗财之象。",
+          "page": "43"
+        },
+        {
+          "id": "av_wea_flow_rich",
+          "text": "图片五行相生流通（如天空蓝水生绿木、木生火、食伤生财）+财色鲜艳清晰+得宫位相助→财很多、可达大富（书例称上百亿级别）。财面积小则如小烛：能量小但持久（红面积多则木火发挥好、财更旺）。",
+          "page": "44,45"
+        },
+        {
+          "id": "av_wea_metal_water_smart",
+          "text": "金水组合（金生水）→本人聪明；水作食伤=客源/财源，明水=进财、暗淡水=出财。财不上图但金水相生结构好→财照样不错。",
+          "page": "44"
+        },
+        {
+          "id": "av_wea_color_quality",
+          "text": "财色优美、清晰度高、纯正→财旺（选/设计头像的条件之一）；财色带败气（绿带枯黄、浑浊模糊）→看似财多其实挣的都是小钱。财受所在宫位所生→这份财更有力、更能发挥。",
+          "page": "46"
+        },
+        {
+          "id": "av_wea_shadow_pervasive",
+          "text": "代表财之色（如红）虽多但每一个宫位都带暗影/暗红→流年走到任何宫位都出现破财耗财，财运总是一会儿又低落；暗影过多→本人有负债不少。红黄杂色暗淡=财婚皆不清爽。",
+          "page": "68,69",
+          "condition": {
+            "object": "暗影"
+          }
+        },
+        {
+          "id": "av_wea_invest_timing",
+          "text": "投资/合伙应期：投资流年不能克财运；须同参本年 + 来年流年对财之吉凶（如2018戊戌土财旺投资兴、2019己土弱则转衰），断投资必析下一年财运旺衰。流年流月同交财运=投资有财。交比肩/比劫运→夺财、投资开支大、易破财、合伙被骗；交比肩+印→更防上当受骗；交比肩+食伤→自己出技术、让合伙人出资金较好。本头像财很弱却突然交流年财旺=过路的财（留不住）。",
+          "page": "118,119",
+          "condition": {
+            "palace": "流年"
+          }
+        },
+        {
+          "id": "av_wea_invest_palace",
+          "text": "合伙成败看当下流年对应宫位：该宫有财有食伤 + 色宫相生→合伙成功；宫位破损/物体冲/过暗过乱→合伙坎坷不顺。图中对应流年有财→投资有收获；宫位色宫相生则该宫对应流年也投资有财。",
+          "page": "118,119"
+        },
+        {
+          "id": "av_wea_water_clash_fire",
+          "text": "水多冲火（蓝黑水色过多、水克火财）→冲财、缺钱；头像财星弱又暗、暗水太多→负债。",
+          "page": "129",
+          "condition": {
+            "gender": "female",
+            "tenGodStrong": "比劫",
+            "tenGodWeak": "财"
+          }
+        },
+        {
+          "id": "av_wea_must_have_wealth",
+          "text": "任何头像都必须有财（无论做何行业，目的都是收入）——头像有财是基本要求，财卦得位则财好。有钱人的头像不一定显示出明财，但图片格局级别一定高。比肩色克财色→开支较大。",
+          "page": "138"
+        },
+        {
+          "id": "av_wea_metal_water_rich_structure",
+          "text": "金水相生、结构干净有层次（水=食伤=客户/财源，食伤生财）→即使绿财不上图，人也有层次、可达大富（书例几千万资产）。图片格局/组合结构好→本人层次就高。",
+          "page": "161"
+        },
+        {
+          "id": "av_wea_peer_bg_hardwork",
+          "text": "背景为比肩色且旺（头像比肩多而旺）→开支大、挣钱辛苦；财色在身上披着→有财但挣得辛苦。本人照片太极点土，黄色背景为比肩、黑色衣服为财，亦主有财但挣钱辛苦。",
+          "page": "171",
+          "condition": {
+            "object": "衣服"
+          }
+        },
+        {
+          "id": "av_wea_missing_wealth_peer_strong",
+          "text": "财色不上图或财色很弱，同时比肩色过旺→收入与存钱能力偏弱、开支偏大，易有缺钱/负债压力；若去外地求财，须看外地方位宫位是否有财与生财结构。",
+          "page": "177,181",
+          "condition": {
+            "tenGodWeak": "财",
+            "tenGodStrong": "比劫"
+          }
+        },
+        {
+          "id": "av_wea_work_more_income_less",
+          "text": "官色面积明显大于财色，且财色少或淡→工作劳累忙碌，收入不多，付出和回报不成正比。",
+          "page": "187"
+        },
+        {
+          "id": "av_wea_yellow_black_outwealth",
+          "text": "黄色官中间夹杂黑色，黑暗的地方不好，代表出财、耗财。",
+          "page": "187"
+        },
+        {
+          "id": "av_wea_xun_cross_loss",
+          "text": "巽宫有十字架→对自己的财不利，退财多。",
+          "page": "185",
+          "condition": {
+            "palace": "巽"
+          }
+        },
+        {
+          "id": "av_wea_missing_color_outside",
+          "text": "某十神色不上图，代表该十神信息弱；财弱可取外地财机会，官弱可取外地工作/创业机会。这里的外地以离开出生县市为口径，仍需结合目标宫位吉凶。",
+          "page": "181"
+        },
+        {
+          "id": "av_wea_self_photo_money_on_head",
+          "condition": {
+            "ownPhoto": true,
+            "object": "镜"
+          },
+          "text": "本人照片太极点土，蓝天、黑发、黑眼镜、黑裤子、黑影、海水都是财；蓝天在头上、黑发黑眼镜在头部→脑子里想的都是钱。",
+          "page": "196,197"
+        },
+        {
+          "id": "av_wea_self_photo_balanced_wealth",
+          "condition": {
+            "ownPhoto": true
+          },
+          "text": "本人照片财旺，财在图片中平衡→收入不错。",
+          "page": "197"
+        },
+        {
+          "id": "av_wea_impure_red_purple_loss",
+          "text": "红色花红不红、紫不紫，颜色暗淡杂乱，财不聚；红色变紫红不明、带暗影→破财。",
+          "page": "213,214",
+          "condition": {
+            "object": "暗影"
+          }
+        },
+        {
+          "id": "av_wea_sick_officer_drain_wealth",
+          "text": "枯黄暗影分布各部位，黄色官是耗财五行→有财也被官损耗，有财必破。",
+          "page": "214",
+          "condition": {
+            "object": "暗影"
+          }
+        },
+        {
+          "id": "av_wea_self_photo_wealth_press_body",
+          "condition": {
+            "ownPhoto": true
+          },
+          "text": "本人照片太极点土，黑色水为财；上身下身都是水、身上全是财→财太多压身，因财而累、因财所困，钱财难驾驭。",
+          "page": "222"
+        },
+        {
+          "id": "av_wea_balcony_trapped_debt",
+          "condition": {
+            "ownPhoto": true
+          },
+          "text": "人站在阳台望外边，被玻璃和阳台挡住，配合财压身→想出去又出不去，财务受困、负债、追债压力大。",
+          "page": "222"
+        },
+        {
+          "id": "av_wea_yellow_floor_drain_wealth",
+          "condition": {
+            "gender": "female",
+            "tenGodStrong": "官杀"
+          },
+          "text": "女命黄色官多而凌乱、破碎，官耗财→多因男人、感情、投资工程类事情破财；红色财暗淡又被官耗，钱财支出多。",
+          "page": "230,231"
+        },
+        {
+          "id": "av_wea_black_wealth_excess_spend",
+          "condition": {
+            "ownPhoto": true,
+            "tenGodStrong": "财"
+          },
+          "text": "本人照片黑色财多而寒，自己驾驭不住→财来财去、开支大，有钱也容易花掉。",
+          "page": "232"
+        },
+        {
+          "id": "av_wea_dark_tree_debt_dispute",
+          "condition": {
+            "gender": "male",
+            "tenGod": "财",
+            "object": "树"
+          },
+          "text": "男命绿色财树暗影重、分布乾坎艮，并见阴暗房屋之象→破财、负债、经济纠纷，严重时有官非拘束信息。",
+          "page": "232"
+        },
+        {
+          "id": "av_wea_withered_leaf_family_wealth",
+          "text": "枯黄叶子居中，四周地面破损掉皮→家宅风水差，家人身体不安，财气不好；本人多在外打工挣钱。",
+          "page": "245,246",
+          "condition": {
+            "object": "叶"
+          }
+        },
+        {
+          "id": "av_wea_broccoli_plate_weak_wealth",
+          "condition": {
+            "gender": "male",
+            "tenGod": "财",
+            "object": "菜花"
+          },
+          "text": "男命绿色菜花为财，绿菜花暗淡又在白盘中受克→财和感情均不稳，财气被克。",
+          "page": "265,266"
+        },
+        {
+          "id": "av_wea_kan_small_red_gain_spend",
+          "condition": {
+            "gender": "female",
+            "tenGod": "财",
+            "palace": "坎"
+          },
+          "text": "女命红色财在坎宫少而受宫克，坎流年虽有进财，也会开支大、财不聚。",
+          "page": "267"
+        },
+        {
+          "id": "av_wea_no_fire_weak_wealth",
+          "condition": {
+            "gender": "female",
+            "tenGodWeak": "财"
+          },
+          "text": "图片火不现，财弱；若有官有印而财不现，多取单位工作、工资性收入，不以大财投资为主。",
+          "page": "279,280"
+        },
+        {
+          "id": "av_wea_male_dark_water_debt",
+          "condition": {
+            "gender": "male",
+            "tenGodStrong": "食伤"
+          },
+          "text": "男命暗水食伤多，若财色暗淡、父母星弱，又整体阴暗，容易负债、感情不顺，钱财压力重。",
+          "page": "290,291"
+        },
+        {
+          "id": "av_wea_gen_half_pot_income",
+          "text": "艮宫盆子少一小半，艮对应丑寅流年，盆少半取收入、成就不全，2021/2022 附近收益少一些。",
+          "page": "300",
+          "condition": {
+            "palace": "艮"
+          }
+        },
+        {
+          "id": "av_wea_water_wood_cloud_press",
+          "condition": {
+            "gender": "male",
+            "object": "树"
+          },
+          "text": "男命水生木组合有财，但白云金压绿色树木，金克木→经济受困；若水旺通关，可缓解金克木带来的经济压力。",
+          "page": "310"
+        }
+      ]
+    },
+    "career": {
+      "label": "事业·官运",
+      "coreRule": "看太极点『官杀』（黄）面积与明暗定事业能力大小，配九宫方位（官落宫）；官旺平衡=有能力、管理强，官过旺=辛苦官非官司，官弱=管理不到。『印』（白）代表工作证件/文凭/职位/权力/名誉，亦为事业依据。",
+      "rules": [
+        {
+          "id": "av_car_officer_seal",
+          "text": "事业官运看官（黄）面积明暗 + 印（白=工作证件/文凭/职位/权力/名誉）。官色明亮平衡=有能力有职位；官暗淡/受克=事业受阻、上司运差。",
+          "page": "50,51"
+        },
+        {
+          "id": "av_car_year_officer_stem",
+          "text": "流年官透天干（如丁酉年丁火为金命之官）=当年有工作的事/工作变动；结合该年对应宫位官色明暗定升降。",
+          "page": "51"
+        },
+        {
+          "id": "av_car_seal_move",
+          "text": "印旺之流年（如戊戌土为金命之印）→工作变动/内部调整（印动主职位、证件、文书之变）。",
+          "page": "51"
+        },
+        {
+          "id": "av_car_year_palace_track",
+          "text": "打九宫格沿年份宫位追踪官/印色的演变：某宫官/印色出现=当年工作事起；色枯黄败气=虽变动但没涨/不理想；色间断消退=工作/职位中断。",
+          "page": "50,51"
+        },
+        {
+          "id": "av_car_officer_many_wealth_few",
+          "text": "官（黄）多而财（红）少→工作辛苦不顺心、付出量大但收入很少、得财少；官过多亦耗财+图中阴暗位置多→负债。",
+          "page": "55",
+          "condition": {
+            "tenGodStrong": "官杀",
+            "tenGodWeak": "财"
+          }
+        },
+        {
+          "id": "av_car_qian_thrust",
+          "text": "乾宫（代表老公/父亲/祖业/工作）受冲→对应流年工作变动；乾冲艮（子息宫）→怀孕难亦与男人/工作有关。",
+          "page": "54",
+          "condition": {
+            "palace": "乾"
+          }
+        },
+        {
+          "id": "av_car_officer_strong_body_weak",
+          "text": "官色过多、克太极点（官旺身弱）→因事业与感情所困、压抑多、失眠多梦、身体不好、心口压抑；官旺阴暗不协调更验。官多亦耗财→开支大。",
+          "page": "75"
+        },
+        {
+          "id": "av_car_finance_officer_seal_roles",
+          "text": "分析工作以财官印为主：官=工作/工作地位，印=证件/名气/工作中的贵人，财=工资。官印都有力→有好工作；有印贴身相生→会有贵人相助；本人头像财旺→因挣钱劳累。",
+          "page": "79"
+        },
+        {
+          "id": "av_car_wealth_business",
+          "text": "财旺缺官少印→本人做生意几率很强；财旺财多→喜欢做生意、老想投资的事（官印代表工作、财代表生意）。",
+          "page": "79"
+        },
+        {
+          "id": "av_car_food_free_trade",
+          "text": "食伤旺、没有官→喜欢自由行业、服务行业（食伤=技术）；食伤旺又有印来配→喜欢虚拟行业（网络销售、网络培训等，图中若有类似网络格子状图案更主网络/虚拟销售）。印=想法/思想。颜色须结合图中构成的图象一起断。",
+          "page": "79"
+        },
+        {
+          "id": "av_car_year_stem_combine",
+          "text": "取象断工作只能断明显之象、无法连贯推断每一年的流年，故断工作宜结合流年天干地支十神（更方便连贯）。",
+          "page": "79"
+        },
+        {
+          "id": "av_car_promotion_officer_seal",
+          "text": "工作调动/升迁以官印为主：官=工作，印=工作手续/证件。原图官印颜色面积给力、官印相生→工作环境好、多贵人相助、本人可掌权。分析调动升迁须看当下流年 + 本流年对应宫位之象/物体形态/颜色十神：该宫整齐秀丽、色宫相生→利调动；破损/败气/路冲/煞冲→带来不顺、调动失败。",
+          "page": "80"
+        },
+        {
+          "id": "av_car_promotion_timing",
+          "text": "工作调动应期：在官旺之流年、流年生助官印、或流年交官印之运→调动/升迁可成；交食伤运或官受克之流年→升迁难、易调动失败或下滑下岗离职。图中官色少而弱→工作多变动；官弱逢交官旺流年→反得升迁。短期调动参考流月（流月很关键）。",
+          "page": "80"
+        },
+        {
+          "id": "av_car_officer_seal_generate",
+          "text": "官印相生（如红火官生黄土印，火生土）→有稳定工作、在单位上班；官印组合好而财（工资）少→工作不错但收入与付出不成正比。印（主体物，如冲锋号）姿态霸气=工作上进心强；印被物体从中间切断→名声/声望受损（印被断=没名声）。",
+          "page": "82,83"
+        },
+        {
+          "id": "av_car_year_stem_strength",
+          "text": "流年官星透天干=当年交工作运、要发生工作之事；天干为阳干（如丙火）力强→工作提升成；阴干（如丁火）力弱→想提升中途没弄成。太极点流年（重天干也重地支、部分同八字流年）比九宫流年推断更丰富。",
+          "page": "83"
+        },
+        {
+          "id": "av_car_seal_year_documents",
+          "text": "交印运（印星流年）=办证件、办身份、找领导办手续、想提升一把手/正职之事。印星流年若坐下地支无根（如己土印坐亥水、己土无根变弱）→找人办事无力、事情拖延办不成。官印聚集于同一宫（如皆聚乾宫）→该宫对工作起重要作用、有好工作。",
+          "page": "84,85",
+          "condition": {
+            "palace": "乾"
+          }
+        },
+        {
+          "id": "av_car_officer_star_thrust",
+          "text": "物体尖端/嘴（如冲锋号嘴）冲某宫→该宫受冲；若冲乾（工作宫）=工作运受冲、该流年工作受影响。",
+          "page": "86"
+        },
+        {
+          "id": "av_car_lack_officer",
+          "text": "原图缺代表官之色（黄）→工作弱、婚姻弱；须逢交官运/交土年（土=官）之流年才有工作机会（原图没有之十神，逢交该十神流年方显）。流年十神坐下地支帮身则该事稳（如己土官坐丑土/巳火=稳），坐克泄（己土坐亥水）则弱→该事不稳、逐渐做不成。原图乾坎两宫各有一条红官→分对应之流年会做两个事业。",
+          "page": "87"
+        },
+        {
+          "id": "av_car_seal_ke_unstable",
+          "text": "印（黄土，亦代表工作）被财（绿木，木克土）所克→原图印受克、工作不稳定。图中人物衣服颜色可作十神：官色衣（如游人红衣）很少→官弱、工作权利弱；乾宫太暗→不利工作质量。官少而弱者，遇火年（官）官弱受克时工作会变动（有时得贵人帮助）。",
+          "page": "89",
+          "condition": {
+            "object": "衣服"
+          }
+        },
+        {
+          "id": "av_car_seal_food_education",
+          "text": "行业取象：印+食伤组合（黄印+黑食伤）→搞教育/文职/服务行业（印=学习/教育/证件，食伤=技术/服务）；若图中有书本之象（如树皮纹像写字的本子）→办学校、教书（如教数学）。",
+          "page": "108,109"
+        },
+        {
+          "id": "av_car_officer_color_low",
+          "text": "官色不正、五行颜色质量下滑→工作单位/工作地方质量不高（如基层、社区等档次不高之处）。",
+          "page": "115"
+        },
+        {
+          "id": "av_car_partnership_invest",
+          "text": "合伙/合作投资断：以太极点流年、流月 + 本流年对应之宫位同时参考。本流年对应宫位=能量的表现（旺气则成、败气则败）；宫位吉凶直接影响本宫对应流年之成败。",
+          "page": "117"
+        },
+        {
+          "id": "av_car_industry_by_god",
+          "text": "行业与十神对应（结合原图何种十神旺）：食伤旺/交食伤运→服务行业（餐厅、旅游、酒店、教育）；金水组合又交食伤运→建筑。印旺/交印运→教育、网络培训、地产/房产、工程、学校、汽车行业。食伤+印组合（如流年天干食伤、地支印）→保险、金融服务行业（印=靠脑子讲话的行业）。",
+          "page": "118,119"
+        },
+        {
+          "id": "av_car_officer_center_work",
+          "text": "官色居图片中心→工作/事业也常在心中挂念；官色小、缺口、被旺水冲克或所在宫位克官色→工作不稳、手续/编制/岗位落实较慢。缺印时，证件、手续、入编、考试类助力不足。",
+          "page": "174-178"
+        },
+        {
+          "id": "av_car_officer_center_public_security",
+          "text": "女孩头像黄色的官在中宫，一般本人会出现当兵的、或在公检法工作的对象和婚姻。",
+          "page": "175"
+        },
+        {
+          "id": "av_car_water_art_dui_music",
+          "text": "水多代表艺术、运动；月牙象是兑卦，兑主音乐唱歌，月牙兑卦也是艺术的象。",
+          "page": "176",
+          "condition": {
+            "object": "月牙"
+          }
+        },
+        {
+          "id": "av_car_exam_seal_core",
+          "text": "考试运以原图印为中心：印面积大、有力、明亮→考试/证件运较顺；印少或弱→考试良机不稳，需等流年/流月印旺来助。技术证件还要看食伤是否旺，食伤旺配印更利技术考试。",
+          "page": "178"
+        },
+        {
+          "id": "av_car_exam_cloud_count",
+          "text": "临时问考试，可把当下头像作为临时盘：流年天干为印、原图又有白云/白色印象时，为考试信息；突出白云数量可作考试次数参考，云大小不一则考试结果或过程不均。",
+          "page": "179,180",
+          "condition": {
+            "object": "云"
+          }
+        },
+        {
+          "id": "av_car_spouse_job_officer_shape",
+          "text": "配偶职业看官星所在宫位和官星形状：黄色官呈军人/公门标识之象，落肩膀或相关宫位→对象在军警、公检法、监狱、公门单位等地方工作。",
+          "page": "180,181"
+        },
+        {
+          "id": "av_car_wine_hotel_catering",
+          "text": "图中酒杯/红酒等明显酒食之象，结合官旺工作忙→酒店经理、餐饮行业信息。",
+          "page": "187",
+          "condition": {
+            "object": "杯"
+          }
+        },
+        {
+          "id": "av_car_soil_bright_work_years",
+          "text": "头像中土多且土都是亮色→年龄大了仍干劲十足；2018、2019、2021 等土年交工作事业运，仍干个不停。",
+          "page": "188"
+        },
+        {
+          "id": "av_car_zhen_high_manage",
+          "text": "震宫高、有亮光、有阳性结构→事业有气势，自己可以管事管人，有号召力；震代表事业，震高则事业有势。",
+          "page": "188",
+          "condition": {
+            "palace": "震"
+          }
+        },
+        {
+          "id": "av_car_yellow_regions_change",
+          "text": "黄色官分布区域多→工作多变动，或工作跳槽、有别的兼职项目。",
+          "page": "188"
+        },
+        {
+          "id": "av_car_two_dragons_two_careers",
+          "condition": {
+            "gender": "female",
+            "object": "龙",
+            "tenGod": "官杀"
+          },
+          "text": "左右两个黄色龙分开，官也代表事业→本人做两个事业。",
+          "page": "195"
+        },
+        {
+          "id": "av_car_officer_seal_education_school",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀/印"
+          },
+          "text": "女命图中有黄色官，背景又是白色印，官印相生→事业好、贵人多；官+印、印旺，搞教育，开办学校。",
+          "page": "195,196"
+        },
+        {
+          "id": "av_car_road_palace_change",
+          "text": "人在路上，路是出人的地方；路在什么宫位，宫位对应流年就有变动。红色路在坎，人在坎路上走回头看→2020 年工作揪心、想走又走不掉。",
+          "page": "201,202"
+        },
+        {
+          "id": "av_car_red_road_travel",
+          "text": "红色路为印，代表家、房子、母亲、学习、贵人，也代表外出旅游、坐高铁、坐飞机；路上有暗影，代表印的人和事有问题、有阻力。",
+          "page": "202,203",
+          "condition": {
+            "object": "暗影"
+          }
+        },
+        {
+          "id": "av_car_bad_words_text",
+          "text": "图片有不好的文字和词语都不好。黑色文字、右边兑宫字不全→内心不开心、不痛快。",
+          "page": "204",
+          "condition": {
+            "palace": "兑"
+          }
+        },
+        {
+          "id": "av_car_money_symbol",
+          "text": "图片中出现银子的符号→满脑子想银子。",
+          "page": "213"
+        },
+        {
+          "id": "av_car_food_excess_work_unstable",
+          "condition": {
+            "gender": "female",
+            "tenGodStrong": "食伤"
+          },
+          "text": "女命食伤过旺不仅克婚姻，也克官星工作；逢官弱或食伤旺流年，工作事业容易出事故、不稳或受口舌牵连。",
+          "page": "221"
+        },
+        {
+          "id": "av_car_inverted_officer_work",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀"
+          },
+          "text": "黄色官星倒立、闭眼、躺着→工作迷茫、运气下滑；官旺流年容易有官司口舌或工作上的麻烦。",
+          "page": "223,224"
+        },
+        {
+          "id": "av_car_yellow_floor_investment",
+          "condition": {
+            "gender": "female",
+            "tenGod": "官杀"
+          },
+          "text": "黄色官为男人也为事业，地板砖黄色凌乱破碎→工程、土方、工厂、投资类事情不顺，易亏损、破财和口舌。",
+          "page": "230"
+        },
+        {
+          "id": "av_car_qinglong_zhen_authority",
+          "text": "震为青龙、权利、地位、能力宫位；主题物或官星在震得生，代表有地位权利、能管事、能开会主持事务。",
+          "page": "238,239",
+          "condition": {
+            "palace": "震"
+          }
+        },
+        {
+          "id": "av_car_tea_pot_meeting",
+          "text": "茶壶为主题物落震，壶把在震、壶口向乾，对面有茶杯→给几个人开会、招待、商谈或管理事务的象。",
+          "page": "239",
+          "condition": {
+            "object": "壶"
+          }
+        },
+        {
+          "id": "av_car_van_hard_money_tech",
+          "condition": {
+            "gender": "male"
+          },
+          "text": "男性用面包车车尾作头像，红色官克比肩、火炼金→辛苦挣钱、技术信息；面包车本身格局较低，适合水电、水钻、修理等辛苦技术行业取象。",
+          "page": "253,254"
+        },
+        {
+          "id": "av_car_wood_shed_self_startup",
+          "condition": {
+            "gender": "female"
+          },
+          "text": "女性从棚子中走出来，代表自己从家里走出来创业；黄色木条多，感情与工作牵扯多。",
+          "page": "257"
+        },
+        {
+          "id": "av_car_robot_gold_water_industry",
+          "condition": {
+            "gender": "female",
+            "object": "机器人"
+          },
+          "text": "黑色机器人为主题，白色印背景生黑水，金生水组合明显→从事金水、水制品、水器材、制冷电器等相关行业。",
+          "page": "259"
+        },
+        {
+          "id": "av_car_robot_officer_seal_manage",
+          "condition": {
+            "gender": "female",
+            "object": "机器人"
+          },
+          "text": "黑色机器人居中，背后白印生身，肩膀有黄色官，虽官弱但有官有印→在公司有职位、管理能力和贵人帮助。",
+          "page": "259,260"
+        },
+        {
+          "id": "av_car_meat_girl_seafood",
+          "condition": {
+            "gender": "male",
+            "object": "女孩"
+          },
+          "text": "肉做的女孩为主题，配红色官杀和食物象，可取海鲜养殖、肉食、水产、投资生意等行业象。",
+          "page": "266"
+        },
+        {
+          "id": "av_car_water_wood_finance_service",
+          "condition": {
+            "gender": "female"
+          },
+          "text": "水旺生木、食伤旺，金生水结构→喜欢自由、服务行业信息重；若印星明显，可取金融、银行等金水行业。",
+          "page": "274,275"
+        },
+        {
+          "id": "av_car_officer_seal_unit_work",
+          "condition": {
+            "gender": "female"
+          },
+          "text": "财不现，有官有印，印形较好→在单位工作、学习聪明；金生水的头像人聪明。",
+          "page": "279,280"
+        },
+        {
+          "id": "av_car_yellow_print_career_unit",
+          "condition": {
+            "gender": "male",
+            "tenGodStrong": "印"
+          },
+          "text": "男命黄色土为印，黄色主题明显、官印明显而财不明显→爱学习研究，适合以官印工作为中心；交印运可考上事业单位或办工作事项。",
+          "page": "288,289"
+        },
+        {
+          "id": "av_car_cartoon_fire_oral_dispute",
+          "condition": {
+            "gender": "male",
+            "palace": "兑"
+          },
+          "text": "卡通人物颜色笔画乱，黄色偏红、黄红色在额头，火旺流年官杀透出→口舌不断；兑宫乱，对应流年运坎坷。",
+          "page": "294,295"
+        },
+        {
+          "id": "av_car_hands_zhen_technical_work",
+          "condition": {
+            "gender": "male"
+          },
+          "text": "手在震，震代表事业、动、工作、技术；靠手干技术活挣钱。手臂冲坎，坎年运气受冲不稳。",
+          "page": "304"
+        },
+        {
+          "id": "av_car_panda_foreign_western",
+          "condition": {
+            "gender": "male",
+            "object": "熊猫"
+          },
+          "text": "白色熊猫吃西餐，取爱吃、爱享受，也向往国外或西方生活；象信息须与财官印合看。",
+          "page": "298"
+        },
+        {
+          "id": "av_car_officer_seal_bad_combo",
+          "text": "图片有官有印才有工作信息，但官印组合不好、搭配不到位，工作不够给力；看工作起伏须结合当下流年与官印生扶。",
+          "page": "300"
+        },
+        {
+          "id": "av_car_logo_palace_clash",
+          "text": "LOGO、名片、招牌按九宫图案分析；某宫受冲、图案缺少、过乱、交叉或像刀剑，对应流年和该宫名气地位易不顺。",
+          "page": "313,314,315,316",
+          "condition": {
+            "object": "LOGO"
+          }
+        }
+      ]
+    },
+    "parents_health": {
+      "label": "父母·健康",
+      "coreRule": "印（白）=母、财（红）=父（男命财兼父）；对应颜色异常/暗影/带病色/受克→该六亲身体不好；本人身体看图片整体明暗与太极点五行的暗损。五行主脏腑：木=肝、火=心、土=脾胃、金=肺、水=肾。宫位主部位：艮=腿脚膝盖等（各宫部位续补）。",
+      "healthMap": {
+        "fiveOrgan": {
+          "木": "肝(胆)",
+          "火": "心(小肠)",
+          "土": "脾胃",
+          "金": "肺(大肠)",
+          "水": "肾(膀胱)"
+        },
+        "palacePart": {
+          "艮": "腿脚、膝盖"
+        }
+      },
+      "rules": [
+        {
+          "id": "av_health_abnormal_color",
+          "text": "六亲对应色异常（如异常红=病态色）→该六亲身体不好、短寿。",
+          "page": "13"
+        },
+        {
+          "id": "av_health_dark_hidden",
+          "text": "图片阴暗/暗影/物体被阴暗遮盖→暗疾、说不清的病、隐形病；对应五行受损则该部位/六亲有病。",
+          "page": "28",
+          "condition": {
+            "object": "暗影"
+          }
+        },
+        {
+          "id": "av_health_water_dark",
+          "text": "水过暗（黑色暗）→自己肾虚、腰不好。",
+          "page": "28"
+        },
+        {
+          "id": "av_health_self_dark",
+          "text": "图片整体阴暗→本人身体不好、负能量强。",
+          "page": "28"
+        },
+        {
+          "id": "av_health_color_change_illness",
+          "text": "健康颜色（如绿树）变枯黄/变质→对应六亲得病或去世（能过生活的因病伤）。",
+          "page": "27,28",
+          "condition": {
+            "object": "树"
+          }
+        },
+        {
+          "id": "av_health_organ_by_element",
+          "text": "五行主脏腑断病位：木病=肝（如绿色带病色/受克→肝病）、火=心、土=脾胃、金=肺、水=肾。带病色的绿色=病痛缠身。",
+          "page": "52"
+        },
+        {
+          "id": "av_health_father_wealth_sick",
+          "text": "男命财（红/绿作财随图）代表父亲：财色为病色且入受克宫→父亲得病（绿病=肝病），色败入墓库年→父亲去世（书例2017得肝病2018去世）。",
+          "page": "52"
+        },
+        {
+          "id": "av_health_seal_dull_mother",
+          "text": "印/官色（如黄土）淡而模糊、落宫受克→对应六亲身体不好（黄在艮受克→母亲脾胃不好、膝盖受伤，艮代表腿脚）。",
+          "page": "52"
+        },
+        {
+          "id": "av_health_parent_palaces",
+          "text": "父母健康看六亲宫：乾宫乱/头部缺→父亲身体不好（信号），震宫暗淡→父亲（主腰疼），坤宫树暗淡→母亲脾胃不好；头发盖住额头/额头有结（额头=父亲的位置）→对父亲不利。多宫结合分析更准。",
+          "page": "57,116",
+          "condition": {
+            "palace": "乾"
+          }
+        },
+        {
+          "id": "av_health_face_red_heart",
+          "text": "人物脸上发红（非桃花之艳，而是病态泛红）→心脏、血压不好；坤宫太乱→母亲辛苦操心、身体差。",
+          "page": "67",
+          "condition": {
+            "palace": "坤"
+          }
+        },
+        {
+          "id": "av_health_red_impure_liver",
+          "text": "红色阴暗不纯、色泽不正、阴暗红多（病火）→本人火气大、肝火旺盛。红色过多（尤脸/眼发红）→肝火旺、妇科不好、眼睛发红（犯桃花亦生肝火）。",
+          "page": "70,96",
+          "condition": {
+            "distribution": "病态红"
+          }
+        },
+        {
+          "id": "av_health_white_ke_zhen_waist",
+          "text": "白色（金）之物克震宫（木，主腰腿肝）→震受克：腰腿不好；图中有横线/横杆横贯（冲腰）→亦主腰不好。",
+          "page": "70,71",
+          "condition": {
+            "object": "杆"
+          }
+        },
+        {
+          "id": "av_health_wealth_ke_seal_parents",
+          "text": "财（红/父星）克印（白/母星）=父母星相克→父母不合、父母离婚；印受克亦主本人学历普通。",
+          "page": "73",
+          "condition": {
+            "tenGodStrong": "财",
+            "tenGod": "印"
+          }
+        },
+        {
+          "id": "av_health_kan_womb_tumor",
+          "text": "坎宫=子宫（艮=生育子女官、坎=子宫）。坎宫有圆球/异物→主子宫有子宫肌瘤（书例反馈确有）。",
+          "page": "78,79",
+          "condition": {
+            "object": "球"
+          }
+        },
+        {
+          "id": "av_health_father_dark_red_heart",
+          "text": "红（财=父）为暗红色→父亲心脏、血液不好、破财连连；震宫暗红颜色不正→家里男人（如兄长）不争气、游手好闲。",
+          "page": "79",
+          "condition": {
+            "palace": "震"
+          }
+        },
+        {
+          "id": "av_health_parents_divorce_not_separate",
+          "text": "红财（父）与白印（母）分处两个区域、各自成家→父母离婚不离家、父亲外边有情人另有个家。",
+          "page": "79",
+          "condition": {
+            "distribution": "财印分居两区"
+          }
+        },
+        {
+          "id": "av_health_head_dots_depression",
+          "text": "头部/头发区域黑点点多（杂乱暗点）→精神状态不好、情绪不稳、情绪低落、有抑郁倾向。咽喉位置乱+暗影→扁桃体不好。（注：本类为情绪/身体征象，不作寿命死亡判断）",
+          "page": "90,91",
+          "condition": {
+            "object": "暗影"
+          }
+        },
+        {
+          "id": "av_health_qian_zhen_father",
+          "text": "父亲身体：后天乾宫、震宫（震乾+先天乾皆为父亲位）暗淡/被白光照射/带煞→父亲身体不好（金乾主肺、木震主肝，暗则肺肝之疾）。白点/白光落某宫→该宫对应之人身体不好（仅作身体征象参考，一律不作寿命死亡预测）。",
+          "page": "98,99",
+          "condition": {
+            "palace": "乾"
+          }
+        },
+        {
+          "id": "av_health_metal_ke_wood_bones",
+          "text": "金克木（如白球克绿草坪）→木主筋骨、四肢；木受克、或图中出现折痕/折纹→筋骨、四肢受伤；受克落图片下半部/艮位→主下肢受伤。（仅作受伤征象参考，一律不作寿命死亡预测）",
+          "page": "104,105",
+          "condition": {
+            "object": "球"
+          }
+        },
+        {
+          "id": "av_health_speckle_spleen",
+          "text": "图中多珠黄色杂色斑点色→本人脾胃不好、也有痔疮之症。",
+          "page": "106"
+        },
+        {
+          "id": "av_health_kun_belly_surgery",
+          "text": "坤宫破碎→坤主腹部→腹部动手术/腹部之疾；后天坤 + 先天坤（先天坤在后天坎位、坎主泌尿/子宫）破碎或太暗→子宫、腹部疾患（如子宫肌瘤、腹部手术）。分析先后天结合更准。（仅作身体征象参考，不作寿命死亡判断）",
+          "page": "115",
+          "condition": {
+            "palace": "坤"
+          }
+        },
+        {
+          "id": "av_health_six_relatives_framework",
+          "text": "断六亲身体两角度：①太极点十神（印=母亲、财=妻子与父亲、食伤=子女、官=女命之夫、比肩=兄弟姐妹）；②九宫六亲宫位。母亲=印+坤宫（先后天）+中宫：印过旺/过弱→母亲身体失衡（印弱则母亲身体弱）；坤/中宫有破损/插座/剪刀煞/物体冲/白点→伤母亲身体。妻子（男命）=财星+兑宫：财色暗淡→妻子身体不好/生病，财阴暗→先天有暗疾，财枯黄破损→妻子生病生灾；兑宫色克宫/白点/破损/煞冲→妻子身体不好。父亲=财星+先后天震宫：诸宫有破损/插座/剪刀煞/物体冲/白点→父亲身体不好。应期以九宫对应流年 + 太极点财受克之流年流月看。（仅作身体征象参考，一律不作寿命死亡判断）",
+          "page": "121",
+          "condition": {
+            "palace": "坤"
+          }
+        },
+        {
+          "id": "av_health_husband_officer_zhen",
+          "text": "丈夫身体健康：以官星颜色为主、震宫为辅。官旺→丈夫身体强壮；官色枯黄/破损→丈夫生病生灾；震宫有煞/破损→丈夫身体出现问题；官色少 + 震宫又破损→丈夫生病较重。（仅作身体征象参考，一律不作寿命死亡判断）",
+          "page": "122",
+          "condition": {
+            "palace": "震"
+          }
+        },
+        {
+          "id": "av_health_element_clash_relatives",
+          "text": "颜色五行相克断六亲身体：某十神之色被上下或左右『夹克』（如黄土被绿木上下夹克=木克土）→该十神对应六亲身体严重受克（木克土→脾胃、母亲受克，土主脾胃）。某色位置=某六亲：树在中宫（土）=母亲，树干黑（金命之黑=食伤）=子女，绿树=财=妻子/父亲。总则：任何头像以五行相生、宫色相生为吉；颜色相克/色宫相克→受克十神对应之六亲身体不好，皆不吉。（仅作身体征象参考，一律不作寿命死亡判断）",
+          "page": "126,127",
+          "condition": {
+            "surroundedBy": "夹克"
+          }
+        },
+        {
+          "id": "av_health_water_dark_waist",
+          "text": "图片水色太暗又多→腰不好、腰间盘突出（水暗主肾腰）。乾宫太暗→自己不开心、对父亲不好、父亲有官司口舌/牢狱之灾（乾暗对父不利）。（仅作身体/事象征象参考，不作寿命死亡判断）",
+          "page": "130",
+          "condition": {
+            "palace": "乾"
+          }
+        },
+        {
+          "id": "av_health_kun_green_mother_leg",
+          "text": "坤宫有绿色（木克土）、暗淡有暗影→母亲脾胃不好；木代表筋骨风湿→母亲腿不好、类风湿。（仅作身体征象参考，不作寿命死亡判断）",
+          "page": "134",
+          "condition": {
+            "object": "暗影"
+          }
+        },
+        {
+          "id": "av_health_red_face_mother",
+          "text": "红色带在脸上、色不正（像喝过酒的重红）→因母亲之事：土命红=母亲（印）→母亲高血压、心脏病、脑部问题。任何代表六亲之色不正→该六亲身体不好。看本人头像每一张脸颜色略不同，可把脸单独当『小太极』提取信息。（仅作身体征象参考，一律不作寿命死亡判断）",
+          "page": "140,141"
+        },
+        {
+          "id": "av_health_seal_impure_study",
+          "text": "印色不正（黄印绿不绿黄不黄、艮宫印色不正）→自己肝胆脾胃不好、印不好则学业/上学不好。背景阴暗又模糊→靠山不给力、父母家庭背景事情多。（仅作身体/事象征象参考，不作寿命死亡判断）",
+          "page": "154",
+          "condition": {
+            "palace": "艮"
+          }
+        },
+        {
+          "id": "av_health_water_excess_cold",
+          "text": "水太多/太旺→体寒怕冷；女子例假时间容易错位（月经不调）；男太寒=肾虚，女=妇科宫寒；水旺润湿九宫→肾虚、腰疼、耳鸣；图片下半部暗水过多=小时候爱尿床。（仅作身体征象参考，不作寿命死亡判断）",
+          "page": "158,159"
+        },
+        {
+          "id": "av_health_dark_messy_mind",
+          "text": "图片阴暗又乱、逢流年克自己（如戊戌土克水命）→本人心理心情不好、情绪波动、精神状态易出问题。（仅作情绪征象参考，不作寿命死亡判断；若涉严重精神状况宜温和建议寻求专业帮助）",
+          "page": "164"
+        },
+        {
+          "id": "av_health_tree_at_palace",
+          "text": "树/植物落在某宫代表该宫六亲：树在震=父亲（震木=权利，绿财在震→父亲有些能力）。绿财之树被白云（金）压克、或本身是黑暗的病态之树→父亲受克制、身体不好；黑树落兑宫（金克木）受克更重。（仅作身体征象参考，不作寿命判断）",
+          "page": "123",
+          "condition": {
+            "palace": "兑"
+          }
+        },
+        {
+          "id": "av_health_wealth_father_first",
+          "text": "财第一代表父亲、第二代表妻子（人一生先有父亲、长大后才挣钱）：具体是父还是妻，结合乾宫（父）/兑宫（妻）判断。青龙（震）=父亲、白虎（兑）=母亲/女人。震位=父亲亦因震为青龙方。",
+          "page": "124",
+          "condition": {
+            "palace": "乾"
+          }
+        },
+        {
+          "id": "av_health_water_cold_female",
+          "text": "女命头像水色过旺、整体偏寒，或官星被寒水包围→体寒、妇科寒凉、月经不调。",
+          "page": "176,180"
+        },
+        {
+          "id": "av_health_fire_on_head_liver",
+          "text": "头部/脸部火色偏旺、红色偏重或不正→肝火旺、眼睛发红、心血压方面不好。",
+          "page": "180,190"
+        },
+        {
+          "id": "av_health_cross_palace",
+          "text": "十字架/十字符号落某宫→该宫对应人物有手术、伤灾、病灾的信息；也代表信仰。乾有十字架→对父亲和丈夫身体不好，巽有十字架→对姑姑身体不好、对财不利。",
+          "page": "184,185",
+          "condition": {
+            "object": "手"
+          }
+        },
+        {
+          "id": "av_health_white_light_feet",
+          "text": "酒杯脚、器物脚或人体下肢部位有白光/白点→腿脚容易受伤；落乾艮等足腿宫位时更明显，以对应宫位流年看应期。",
+          "page": "187,188",
+          "condition": {
+            "object": "白"
+          }
+        },
+        {
+          "id": "av_health_dark_spots_older",
+          "text": "中老年头像中出现明显暗影、暗点、黑色夹杂或色泽混乱→暗影所在部位就是身体不好的体现；色彩明亮处仍代表干劲。",
+          "page": "187,188",
+          "condition": {
+            "object": "暗影"
+          }
+        },
+        {
+          "id": "av_health_mother_center_kun",
+          "text": "中宫/坤宫与印星共同看母亲：中宫有物体、黄色土居中增力→母亲在家当家作主；中宫物体偏右/白虎侧大→母亲强势，父亲在家不当家。",
+          "page": "175",
+          "condition": {
+            "palace": "坤"
+          }
+        },
+        {
+          "id": "av_health_white_seal_mother_capable",
+          "text": "女命白色为印代表母亲。白色很旺→母亲操心、能干；白色多也代表为娘家操心多。",
+          "page": "180,188"
+        },
+        {
+          "id": "av_health_zhen_white_dot_leg",
+          "text": "震宫有白点，白点为金，金克木→腿不好。",
+          "page": "188",
+          "condition": {
+            "palace": "震"
+          }
+        },
+        {
+          "id": "av_health_qian_kun_clash_parents",
+          "text": "鸭鸭后面的脚冲乾，上面的字后面的条条冲坤→乾坤受冲，父母不合、父母离婚。",
+          "page": "189",
+          "condition": {
+            "palaceBroken": "乾坤受冲"
+          }
+        },
+        {
+          "id": "av_health_kun_missing_half_mother",
+          "text": "女命白色为印代表母亲。白口罩遮下巴、坤位手机缺一半、坤位手也缺一半→坤宫位置有很大问题，母亲身体不好；乾手冲父亲→父亲身体不好。",
+          "page": "172",
+          "condition": {
+            "palace": "坤"
+          }
+        },
+        {
+          "id": "av_health_face_neck_abnormal_red",
+          "text": "脸上和脖子上的红色不正常，虽会来桃花，但来的桃花有问题；这种红色也是破财、官司口舌的颜色。",
+          "page": "191",
+          "condition": {
+            "object": "脸"
+          }
+        },
+        {
+          "id": "av_health_back_glass_empty",
+          "text": "背后是玻璃空→靠山空、祖业空；坎宫不好，祖业不好。",
+          "page": "191",
+          "condition": {
+            "palace": "坎"
+          }
+        },
+        {
+          "id": "av_health_kun_bag_fall_mother",
+          "text": "坎有包下垂，像掉下来似的→母亲有摔伤；坤有瞳孔、坤有线冲→母亲身体不好。乾受冲→父亲身体不好。",
+          "page": "211"
+        },
+        {
+          "id": "av_health_sick_color_officer_disaster",
+          "text": "图片中黄色枯黄、带暗色暗影，为病态颜色；枯黄暗影、破败物体都是败象、病象、灾象。流年交土运，土病态被引发，容易出病灾、官司。",
+          "page": "213,214",
+          "condition": {
+            "object": "暗影"
+          }
+        },
+        {
+          "id": "av_health_impure_blue_body",
+          "text": "天空蓝色不正、病态颜色→自己身体不好；颜色暗而不正，内心不开心。",
+          "page": "204"
+        },
+        {
+          "id": "av_health_axe_qian_father",
+          "text": "斧头冲乾，斧头太斜、形不好→克父亲，父亲身体不好；宫位受冲，对应流年也会有口舌。",
+          "page": "215,216"
+        },
+        {
+          "id": "av_health_dark_deer_mother_father",
+          "text": "阴暗头像背景乱、前景不明朗，鹿角带尖冲坤→对母亲身体不好；鹿头为乾又带尖，乾宫又暗→对父亲身体也不利。",
+          "page": "224",
+          "condition": {
+            "palace": "乾"
+          }
+        },
+        {
+          "id": "av_health_dark_dots_child",
+          "text": "阴暗颜色中有很多白点，若落子女或女儿信息处→子女身体时常不好、易受惊吓；整体阴暗亦主运气不佳。",
+          "page": "224"
+        },
+        {
+          "id": "av_health_water_excess_kidney",
+          "text": "水太多、水旺成病→肾虚、肾不好、肾透支；头被水冲、双手抱头、坎宫受冲时更明显。",
+          "page": "225,226",
+          "condition": {
+            "palace": "坎"
+          }
+        },
+        {
+          "id": "av_health_head_water_clash_parents",
+          "text": "头在坎位受冲，坎先天为坤→母亲身体不好；头又为乾代表父亲，头受冲也要看父亲头部、血液、心脏方面不适。",
+          "page": "226"
+        },
+        {
+          "id": "av_health_pose_unstable_ankle",
+          "text": "人物坐姿似坐非坐、两脚尖着地不稳→脚踝扭伤、脚下不稳；双脚尖冲坎，亦冲母亲位。",
+          "page": "227"
+        },
+        {
+          "id": "av_health_red_bg_liver_sleep",
+          "text": "背景红色多→肝火旺、睡眠不好。",
+          "page": "227"
+        },
+        {
+          "id": "av_health_can_lower_abdomen_scissor",
+          "text": "双手拿易拉罐在小腹位置，又双腿形成剪刀煞→小腹、子宫位置有病象或手术象；若脸带笑容，可兼看良性倾向。",
+          "page": "227",
+          "condition": {
+            "object": "易拉罐"
+          }
+        },
+        {
+          "id": "av_health_horizontal_waist",
+          "text": "有物体横过腰部→腰不好。",
+          "page": "227"
+        },
+        {
+          "id": "av_health_yellow_floor_father",
+          "text": "乾宫黄色地砖破碎，乾为父亲，颜色和象皆破→父亲身体不好；黄砖破碎亦为男人破败之象。",
+          "page": "230",
+          "condition": {
+            "palace": "乾"
+          }
+        },
+        {
+          "id": "av_health_center_well_mother_spleen",
+          "text": "中宫有类似井的物体，中宫也看母亲→母亲身体不好，脾胃不好。",
+          "page": "231"
+        },
+        {
+          "id": "av_health_black_bg_cold_dream",
+          "text": "黑色背景太多、寒气重→体寒、宫寒、多梦。",
+          "page": "232"
+        },
+        {
+          "id": "av_health_qian_zhen_clash_father_marriage",
+          "text": "震受冲、乾受冲→对父亲身体不好，也对婚姻、语言沟通不利。",
+          "page": "232"
+        },
+        {
+          "id": "av_health_missing_head_father",
+          "text": "先天乾位缺头是突出信息，先天乾代表父亲；若后天乾也有插座、暗影、破损等凶符号，先后天共振，父亲身体信息更重。",
+          "page": "233,234",
+          "condition": {
+            "object": "暗影"
+          }
+        },
+        {
+          "id": "av_health_dark_palace_state",
+          "text": "任何宫位有暗影都不好，会影响该宫代表六亲的身体状况和精神状态；阴暗宫位现实对应方位也容易有不好的物品或电器故障。",
+          "page": "234",
+          "condition": {
+            "object": "暗影"
+          }
+        },
+        {
+          "id": "av_health_kun_dark_cold_mother",
+          "text": "坤宫暗影、阴暗、寒气重→母亲体寒、关节炎、类风湿等寒湿不适。",
+          "page": "234",
+          "condition": {
+            "object": "暗影"
+          }
+        },
+        {
+          "id": "av_health_withered_tree_palaces",
+          "text": "枯干枯黄的树叶花草落任一宫位，都是败落衰败之气；落坤兑乾等宫，按该宫对应六亲和流年看身体、婚姻、财运下滑。",
+          "page": "235,236",
+          "condition": {
+            "object": "枯"
+          }
+        },
+        {
+          "id": "av_health_withered_leaf_liver_mind",
+          "text": "枯黄叶子是木而枯黄败气→肝不好，精神状态不好；黄色病态叶居中，还要看母亲身体。",
+          "page": "245,246",
+          "condition": {
+            "object": "叶"
+          }
+        },
+        {
+          "id": "av_health_leaf_red_father_heart",
+          "text": "枯叶左边带淡红、暗红，红色代表父亲时→父亲心脏、血压方面不好。",
+          "page": "246",
+          "condition": {
+            "object": "叶"
+          }
+        },
+        {
+          "id": "av_health_yellow_bg_seal_mother",
+          "condition": {
+            "gender": "male",
+            "tenGodStrong": "印"
+          },
+          "text": "男命黄色背景全是印，印多为母亲信息多→母亲操心辛苦；印旺恋家，但回家也容易心烦。",
+          "page": "248"
+        },
+        {
+          "id": "av_health_yellow_wood_foot_clash_kan",
+          "text": "左脚在前、脚尖冲坎，坎为母亲娘家位，左为阳→冲母亲娘家男性；也作脚下冲坎之不稳。",
+          "page": "257"
+        },
+        {
+          "id": "av_health_flower_fruit_damaged_parents",
+          "text": "六亲个数位置的花果、树枝、字数若破损、半露、枯黄下垂，代表对应辈分六亲有损伤、生病或缘分不全。",
+          "page": "262,263,264,275,276,277",
+          "condition": {
+            "object": "破损"
+          }
+        },
+        {
+          "id": "av_health_book_leaf_clash_qian_zhen",
+          "text": "书尖冲乾、尖叶冲震，乾震同时受冲共振→父亲身体受伤信息重；震也主腰腿，尖叶冲震看父亲腰腿不好。",
+          "page": "263,264",
+          "condition": {
+            "object": "书"
+          }
+        },
+        {
+          "id": "av_health_qian_kan_dark_ancestry",
+          "text": "乾坎颜色过暗淡、乱、破损，主祖业不好、上代或爷爷辈有折损病伤信息。",
+          "page": "266"
+        },
+        {
+          "id": "av_health_sugarcane_dark_red_father",
+          "text": "甘蔗杆暗红，红色为财代表父亲时→父亲身体不好，心脏、血压、脑部方面要看。",
+          "page": "271",
+          "condition": {
+            "object": "杆"
+          }
+        },
+        {
+          "id": "av_health_water_wood_cold_body",
+          "text": "水多、水旺生木，整体寒气重→体寒、类风湿、颈椎和四肢容易寒凉、麻木。",
+          "page": "274"
+        },
+        {
+          "id": "av_health_dead_tree_zhen_elder_brother",
+          "text": "震宫有一棵大树但为死树，震代表老大位置，男命图中可看哥哥身体信息不好。",
+          "page": "277",
+          "condition": {
+            "palace": "震"
+          }
+        },
+        {
+          "id": "av_health_pale_rod_clash_kan_zhong",
+          "text": "淡黄色杆冲坎，坎为女性生殖位置，也主子宫和生产宫，容易出现流产等生殖事项；杆冲中宫土，脾胃不好。",
+          "page": "279,280",
+          "condition": {
+            "object": "杆"
+          }
+        },
+        {
+          "id": "av_health_flower_center_shadow_stomach",
+          "text": "白花中心有暗影，又在图片胸腹中部→胃不好、脾胃不适。",
+          "page": "280",
+          "condition": {
+            "object": "暗影"
+          }
+        },
+        {
+          "id": "av_health_small_taiji_finger_direction",
+          "text": "震宫手指若三个伸开但有一个方向不同或未伸开，取数时需剔除；同时方向不一也作六亲缘分、状态不齐之象。",
+          "page": "282",
+          "condition": {
+            "palace": "震"
+          }
+        },
+        {
+          "id": "av_health_apple_qian_kan_scar",
+          "text": "红苹果乾位有伤疤，伤疤在乾坎之间→父亲、爷爷或祖上缘分浅，乾坎祖业不丰。",
+          "page": "283"
+        },
+        {
+          "id": "av_health_male_dark_water_kidney",
+          "condition": {
+            "gender": "male"
+          },
+          "text": "男命暗色水多，食伤多而阴暗→本人肾虚；绿色在兑又暗淡看父亲身体不好，黄色印暗淡看母亲脾胃弱。",
+          "page": "290,291"
+        },
+        {
+          "id": "av_health_left_foot_toe_kan",
+          "text": "人物左脚在前、右脚在后，脚尖着地落坎宫→坎年容易扭伤脚，脚下不稳。",
+          "page": "291",
+          "condition": {
+            "palace": "坎"
+          }
+        },
+        {
+          "id": "av_health_cartoon_messy_mind",
+          "condition": {
+            "gender": "male",
+            "object": "卡通"
+          },
+          "text": "卡通人物颜色笔画乱、头发衣纹乱、眼睛迷茫、额头色泽不正→精神状态不好、心乱、想得多，小人也多。",
+          "page": "294,295"
+        },
+        {
+          "id": "av_health_kun_wall_corner_head",
+          "condition": {
+            "ownPhoto": true,
+            "palace": "坤"
+          },
+          "text": "本人头像头部受坤宫墙角冲射，头部不利，偏头痛、头伤、学习压力；头为父亲，坤来冲头也取父母不合。",
+          "page": "296,297"
+        },
+        {
+          "id": "av_health_kun_clash_mother_strict",
+          "condition": {
+            "ownPhoto": true
+          },
+          "text": "坤位有物体冲头，也等于冲坤；坤为母亲，主母亲辛苦、身体不佳、管自己严，暗气射坤则母亲脾胃不好。",
+          "page": "297"
+        },
+        {
+          "id": "av_health_dark_avatar_pressure",
+          "condition": {
+            "gender": "male",
+            "object": "手"
+          },
+          "text": "头像很阴暗，图片太阴暗本人状态不好，忧郁、有压力；坎有手可取弟弟信息。",
+          "page": "306"
+        }
+      ]
+    },
+    "property": {
+      "label": "房产·田宅·贵人",
+      "coreRule": "印（白）代表房屋、房产、汽车、证件、贵人、母亲；看印的面积明暗与所落宫位。印明亮多=房产多、贵人多。",
+      "rules": [
+        {
+          "id": "av_prop_seal_house",
+          "text": "白色的房子/云彩=印=房产：印色多而明→房产较多、以印看房产不错。白云=印=贵人，白云多→贵人多。",
+          "page": "53",
+          "condition": {
+            "object": "云"
+          }
+        },
+        {
+          "id": "av_prop_house_with_wealth",
+          "text": "房子（印）上带红色的财→房产/房子会给自己带来财（以房生财、房产增值）。",
+          "page": "53"
+        },
+        {
+          "id": "av_prop_seal_position",
+          "text": "印落中宫/兑宫等有两排房子→自己房产多；印受克/暗淡→房产少或不顺。",
+          "page": "53",
+          "condition": {
+            "palace": "兑"
+          }
+        },
+        {
+          "id": "av_prop_seal_two_house",
+          "text": "印色（红/白，代表房子/母亲/娘家）有两处明显→自己有两处房产；印落乾/坎（祖业/父亲宫）→恋娘家、得祖业之荫。",
+          "page": "67"
+        },
+        {
+          "id": "av_prop_seal_full_meaning",
+          "text": "印代表母亲、学业/学历、房子、车子、证件、家。印旺→一生多与房子/车子/证件打交道；恋家。",
+          "page": "73"
+        },
+        {
+          "id": "av_prop_seal_year_buy",
+          "text": "交印运/印星流年（如申金为水命之印年）=买房/买车/办证件之应期；印受克之流年（如丙火克申金印）→买房不能一步到位（交首付/分批付款）。",
+          "page": "73"
+        },
+        {
+          "id": "av_prop_seal_strong_personality",
+          "text": "印旺（白背景多等）→思想有点固执、恋娘家、内心倔强；若配可爱图画→实际还不成熟。印多而旺（土多为印）→思想多、反复琢磨、较真、钻牛角尖、爱搞学术技术研究；年龄大的中老年人印多→为人比较唠叨。",
+          "page": "87,106"
+        },
+        {
+          "id": "av_prop_seal_center",
+          "text": "买房买车/房产分析以图中『印』为中心：原图印旺→多搬家、多换住的地方；印旺 + 交印流年（流年天干亦印旺）→买房/买车之应期；九宫里有房/车之物的流年→跟房子车子打交道（这是象）。原图有几片印→有几处房产（过弱过小的面积算不上房产，只代表那间房子的信息）。",
+          "page": "121"
+        },
+        {
+          "id": "av_prop_seal_pattern_house",
+          "text": "印色（黄）大面积=母亲的信息；黄色中形成明显的斑纹/纹路→自己的房产。巽宫也代表老婆的信息。",
+          "page": "125",
+          "condition": {
+            "palace": "巽"
+          }
+        },
+        {
+          "id": "av_prop_house_shape_year",
+          "text": "印色（火/红等生我之色）之物、形状像房子/新房结构，且落乾宫之戌位→戌年（如2018戊戌）家里建房/买房之应期（物体形状取象+宫位地支定应期）。",
+          "page": "139",
+          "condition": {
+            "palace": "乾"
+          }
+        },
+        {
+          "id": "av_prop_seal_ke_by_wealth",
+          "text": "印（房子）受财克（如水多克火印）→买房时机遇总不好、想买房却没有合适的入手、住的地方多变动（多搬家）；印受财克同时主母亲身体不好。人背后房子多=多搬家之象。",
+          "page": "159"
+        },
+        {
+          "id": "av_prop_seal_in_water",
+          "text": "印（房子）落在水中/被水冲（黄虎在水中等）→现住的地方不稳、暂时租房、现住风水不好、住后家运不顺。取象买车：黄印物在乾宫（2018土旺年）→买车；虎从离方（离=午=马）来→买了宝马轿车（生肖/卦象取物）。",
+          "page": "167",
+          "condition": {
+            "palace": "乾"
+          }
+        },
+        {
+          "id": "av_prop_white_cloud_exam_house",
+          "text": "白云/白色印象既可取考试证件，也可取房产、车子、娘家与贵人；白色多而明亮→房产/车辆/证件信息较多，白色分布乱则相关事务多变或操心。",
+          "page": "179,188",
+          "condition": {
+            "object": "云"
+          }
+        },
+        {
+          "id": "av_prop_white_vehicle_xiang",
+          "text": "白色动物/载体被人物骑乘或承载时，可取白色车辆之象；白色为印，兼看房产、车、证件、娘家与母亲信息。",
+          "page": "188"
+        },
+        {
+          "id": "av_prop_white_ring_dui",
+          "text": "兑宫有白色戒指，白色是印→2017 年买房买车。",
+          "page": "184",
+          "condition": {
+            "object": "戒指"
+          }
+        },
+        {
+          "id": "av_prop_white_many_house",
+          "text": "白色多→房产多；白色分布比较乱，逢庚辛印年可见搬新家。",
+          "page": "188,189"
+        },
+        {
+          "id": "av_prop_red_road_second_house",
+          "text": "红色路为印，也代表房子；红色路暗淡，买房也是二手房。",
+          "page": "202"
+        },
+        {
+          "id": "av_prop_white_three_palaces_house",
+          "text": "白色衣服照乾坎艮，白色印代表房子，乾坎艮三个宫位对应流年都会说房子车的事情；谈恋爱都会谈到房子上。",
+          "page": "210",
+          "condition": {
+            "object": "衣服"
+          }
+        },
+        {
+          "id": "av_prop_red_lips_house",
+          "text": "本人照片太极点土，红色是印；脸带红、嘴唇红→自己有好房子。",
+          "page": "212"
+        },
+        {
+          "id": "av_prop_home_fengshui_avatar",
+          "text": "头像可论住宅周围风水物体：图片八卦方位有什么物体现实中家里或家附近对应方位常有什么物体。",
+          "page": "240,241,242"
+        },
+        {
+          "id": "av_prop_dark_palace_electric",
+          "text": "什么宫位暗，现实对应方向的电器、灯泡容易坏，也易有阴暗物、不好的场所或医院等象。",
+          "page": "241,242"
+        },
+        {
+          "id": "av_prop_li_kun_house_move",
+          "text": "离坤有房子、高物，或南方/西南方房屋象明显，逢巳午未等对应流年，可看搬家、买房或家宅变动。",
+          "page": "241,242",
+          "condition": {
+            "object": "房屋"
+          }
+        },
+        {
+          "id": "av_prop_leaf_ground_bad_house",
+          "text": "枯黄叶子居中，四周地面破损掉皮→家里的房子风水不好，家人容易生病，财气不好。",
+          "page": "245,246"
+        },
+        {
+          "id": "av_prop_robot_white_seal_support",
+          "condition": {
+            "gender": "female",
+            "object": "机器人"
+          },
+          "text": "机器人背后白色印直接生身，印生身为贵人、单位、靠山，也可作房产证件类扶助。",
+          "page": "259"
+        },
+        {
+          "id": "av_prop_white_print_three_houses",
+          "condition": {
+            "gender": "female",
+            "tenGod": "印"
+          },
+          "text": "女命水太极，白色金为印、房产；明亮白印可取新房，暗淡印可取老房或二手房，白印突出可见多套房产。",
+          "page": "276"
+        },
+        {
+          "id": "av_prop_kun_yellow_study_certificate",
+          "condition": {
+            "gender": "male",
+            "tenGod": "印",
+            "palace": "坤"
+          },
+          "text": "坤宫黄色画为印，印代表学习、证件、考试；坤宫流年印旺或火生土时，可见考证、办证、学习、临时工作等事。",
+          "page": "299,300"
+        },
+        {
+          "id": "av_prop_logo_sign_same_method",
+          "text": "LOGO、名片、店面招牌和头像同法：按九宫、图案、符号、缺损、冲克、杂乱断流年旺衰和气场。",
+          "page": "313,314,315,316"
+        }
+      ]
+    },
+    "children": {
+      "label": "子息·生育·头胎男女",
+      "coreRule": "艮宫=子息宫（子女/男丁）；女命子女兼看食伤（我生者）、男命看官杀。子息宫受冲/带煞/色克→求子难、不孕、子女缘薄。头胎男女以青龙（阳）白虎（阴）高矮强弱+图片明暗断（研究阴阳原理，贵在变通、卦象数互转）。",
+      "rules": [
+        {
+          "id": "av_child_gen_palace",
+          "text": "艮宫为子息宫。艮宫被路冲/物体冲/带煞→要男丁有点难、婚后几年不怀孕、子女缘薄。",
+          "page": "53",
+          "condition": {
+            "palace": "艮"
+          }
+        },
+        {
+          "id": "av_child_male_officer",
+          "condition": {
+            "gender": "female"
+          },
+          "text": "女命子女兼看食伤（食伤=自己所生），男命看官杀为子；对应色明亮有位=子女缘好、聪明，暗淡受克=子女少或操心。子女色面积大→为子女操心多。",
+          "page": "23,53,57"
+        },
+        {
+          "id": "av_child_first_dragon_tiger",
+          "text": "头胎男女：青龙（左·阳）方高而有气→头胎生儿子；青龙方低、白虎（右·阴）方高→头胎生女儿。",
+          "page": "57"
+        },
+        {
+          "id": "av_child_first_dark_female",
+          "text": "头胎男女：图片整体阴暗→头胎生女儿（即使青龙高白虎低，图阴暗仍主女儿，阴压过阳）。",
+          "page": "57"
+        },
+        {
+          "id": "av_child_first_palace_thrust",
+          "text": "头胎男女：艮宫（男丁宫）有物体冲→头胎生女儿；震宫受冲→头胎生女儿。",
+          "page": "57",
+          "condition": {
+            "palace": "艮"
+          }
+        },
+        {
+          "id": "av_child_seal_food_burden",
+          "condition": {
+            "gender": "female"
+          },
+          "text": "女命食伤=子女：食伤色（如土命之白金）压在肩膀（艮）上→因子女而有压力/负担。",
+          "page": "56"
+        },
+        {
+          "id": "av_child_first_count",
+          "text": "头胎男女（特殊图）：图中物体/字为单数（奇数=阳，同时震宫亮/阳宫亮）→头胎生男孩；双数（偶数=阴）→头胎生女孩。此法主用青龙白虎+阴阳强弱，次看八卦九宫强弱。",
+          "page": "58,59",
+          "condition": {
+            "palace": "震"
+          }
+        },
+        {
+          "id": "av_child_dark_weak_son",
+          "text": "头胎男女：图片阴暗→头胎主女孩；若阴暗图仍生男孩→男孩体弱或不在身边。",
+          "page": "59"
+        },
+        {
+          "id": "av_child_conceive_year",
+          "text": "怀孕应期：交子女运的流年/流月（女命食伤运旺）=怀孕信息；谈恋爱/同居逢子女流月运旺易怀孕。",
+          "page": "58"
+        },
+        {
+          "id": "av_child_first_yang_palace",
+          "text": "头胎断法层次：先看青龙白虎强弱；青龙白虎不明显→看阴阳明暗；再看八卦九宫阳宫旺还是阴宫旺（阳宫=乾坎艮震，坎为阳宫）。阳宫独亮/阳气旺→头胎男孩（如黄球坐坎宫独亮、月牙在坎亮→生儿子）；阴宫旺→头胎女孩。",
+          "page": "60,61",
+          "condition": {
+            "object": "球"
+          }
+        },
+        {
+          "id": "av_child_gen_production_palace",
+          "text": "艮宫=生儿子的『生产宫』（阳气所在/开始之地），不能破损。艮宫破损/路冲→伤男丁：怀男孩易流产、不好成胎气，即使生男孩也身体虚弱、幼时易磕碰。艮宫破（男女头像通用）→易出现流产（书例：艮震坎皆破→连生三女、流产两次）。",
+          "page": "61",
+          "condition": {
+            "palace": "艮"
+          }
+        },
+        {
+          "id": "av_child_dui_high_female",
+          "text": "兑宫过高（白虎/阴旺）→头胎多半生女儿。",
+          "page": "64",
+          "condition": {
+            "palace": "兑"
+          }
+        },
+        {
+          "id": "av_child_wedding_veil",
+          "text": "婚纱/白色（子女之色）罩盖在两人头上→婚前后怀孕的信息很强烈。震位白色亮（食伤=子女）→头胎生儿子；但震=木，白（金）在震=金克木→震（腿/父亲/丈夫）受克，丈夫或父亲腿不好。",
+          "page": "133"
+        },
+        {
+          "id": "av_child_food_officer_premarital",
+          "text": "绿食伤（子女）与黄官（婚姻）交杂混合在一起→未婚先育（先怀孕后结婚）；绿克黄官→早恋不顺。",
+          "page": "136"
+        },
+        {
+          "id": "av_child_flower_center_female",
+          "text": "红花独居中宫（花=取象）→头胎生女儿。",
+          "page": "146"
+        },
+        {
+          "id": "av_child_bright_dark_water_gender",
+          "text": "以食伤（子女星）之明暗分子女：明亮的水/食伤色=儿子，暗淡的水/食伤色=女儿。很暗、暗淡的食伤色（暗水）=偷生/私生的子女，或有隐私之子女信息。交子女运（食伤流年）=生育/为子女操心之应期。",
+          "page": "160,161"
+        },
+        {
+          "id": "av_child_tiger_kan_yang_son",
+          "text": "阳性生肖物（虎=寅=艮卦）落坎宫（阳宫）且亮、周围食伤色（水=子女）多→头胎生子、奉子成婚（未婚先孕后结婚）；交食伤旺之流年（如2019水旺）生子。",
+          "page": "167",
+          "condition": {
+            "palace": "坎"
+          }
+        },
+        {
+          "id": "av_child_miscarriage_signs",
+          "text": "流产信息：子女色（女命食伤=绿）到坎宫（子年）=怀孕信息，但绿枯黄→有流产之象；逢刑之年（子卯刑，卯为震）也是流产信息；艮宫受冲之年（如比肩水冲艮）亦主流产/子女开支大。",
+          "page": "70,71",
+          "condition": {
+            "palace": "坎"
+          }
+        },
+        {
+          "id": "av_child_missing_food_star",
+          "condition": {
+            "gender": "female",
+            "tenGodWeak": "食伤",
+            "palace": "艮"
+          },
+          "text": "女命缺绿色/食伤色弱，或食伤色杂、枯黄、被转化→子女信息弱，要孩子晚，交子女流年时怀孕信息才明显；艮宫同时暗、破、受冲则更不利怀孕。",
+          "page": "172,178,180,182,183"
+        },
+        {
+          "id": "av_child_weak_bigger_zodiac",
+          "text": "子女信息弱，要孩子会晚，交子女流年比较旺容易怀孕；子女信息弱需要要属相大的孩子成功率高。",
+          "page": "181"
+        },
+        {
+          "id": "av_child_gen_rail_clash",
+          "text": "栏杆、长条、腿脚、嘴等物体冲艮宫（子息宫/生产宫）→不容易怀孕、容易流产，也冲腰腹；艮宫怕冲、怕破、怕暗。",
+          "page": "182,183,189,190",
+          "condition": {
+            "object": "杆"
+          }
+        },
+        {
+          "id": "av_child_kan_yellow_fetus_xiang",
+          "text": "中宫黄色月牙/圆腹之象对应坎宫或阳宫→有怀孕之象；坎是阳宫、男孩之象。",
+          "page": "179",
+          "condition": {
+            "palace": "坎"
+          }
+        },
+        {
+          "id": "av_child_zhen_light_three_yang",
+          "text": "震宫有亮光、三横等阳性符号，且青龙位高→生儿子的信息；震宫破损、白点、被金克→因为儿子操心、腿脚不好。",
+          "page": "183,188",
+          "condition": {
+            "palace": "震"
+          }
+        },
+        {
+          "id": "av_child_self_photo_food_year_gen_clash",
+          "condition": {
+            "ownPhoto": true,
+            "palace": "艮"
+          },
+          "text": "本人照片太极点为土，金为食伤子女；逢食伤流年又见艮宫受冲/带白点/子女星弱→怀孕容易流产。",
+          "page": "190"
+        },
+        {
+          "id": "av_child_zhen_object_son",
+          "text": "震有物体→头胎生儿子。",
+          "page": "191"
+        },
+        {
+          "id": "av_child_two_dragons_female",
+          "text": "左右两个龙成双数，双数为阴→头胎生女儿。",
+          "page": "195"
+        },
+        {
+          "id": "av_child_white_rail_pay",
+          "condition": {
+            "ownPhoto": true,
+            "object": "杆"
+          },
+          "text": "本人靠在白色栏杆上，白色栏杆为子女；身上黄色比肩贴生白色子女→为子女付出很多。艮宫受冲，生的男孩容易不听话。",
+          "page": "197"
+        },
+        {
+          "id": "av_child_kan_reproduction",
+          "text": "坎宫也代表女性的生殖位置；图片像人站在图上，下方也可看腿和生殖位置。",
+          "page": "200",
+          "condition": {
+            "palace": "坎"
+          }
+        },
+        {
+          "id": "av_child_zhen_gen_clash_gender",
+          "text": "震艮受冲→头胎生女儿；坎有物体有儿子，二胎生儿子。",
+          "page": "211"
+        },
+        {
+          "id": "av_child_gen_white_flower_pregnancy",
+          "condition": {
+            "ownPhoto": true,
+            "palace": "艮"
+          },
+          "text": "本人照片太极点土，辛为食伤子女星；艮宫有白色花形，丑年在艮宫，艮宫白色食伤代表 2021 辛丑年想怀孕。",
+          "page": "211"
+        },
+        {
+          "id": "av_child_dark_first_girl",
+          "text": "头像整体阴暗，阴气重；头胎男女可偏取女儿。白虎位高也主妻子、女性娘家强。",
+          "page": "224"
+        },
+        {
+          "id": "av_child_yin_palaces_high_girl",
+          "text": "兑离坤高而满，阴位强→头胎生女儿。",
+          "page": "231"
+        },
+        {
+          "id": "av_child_li_high_two_horns_girl",
+          "text": "离位高而强，头上两个角成双数→头胎生女儿；坎有手有物体且不空，可看二胎儿子。",
+          "page": "268",
+          "condition": {
+            "object": "手"
+          }
+        },
+        {
+          "id": "av_child_horns_hands_siblings",
+          "text": "头上两个角可取姐妹二人，下边两只手可取弟弟两个；断本人兄弟姊妹数可结合震位、中宫、头角、手等明显数象。",
+          "page": "268,269"
+        },
+        {
+          "id": "av_child_sugarcane_green_many",
+          "condition": {
+            "gender": "female",
+            "tenGodStrong": "食伤"
+          },
+          "text": "甘蔗上绿色叶代表子女，绿叶在外边代表子女在外地上学；绿色很多，子女多的信息强。",
+          "page": "270,271"
+        },
+        {
+          "id": "av_child_sugarcane_mixed_children",
+          "text": "甘蔗图中子女信息多而乱，二婚组合中自己的孩子与对方带来的孩子容易混在一起，要细分取数。",
+          "page": "271,272"
+        },
+        {
+          "id": "av_child_water_wood_son",
+          "condition": {
+            "gender": "female",
+            "tenGodStrong": "食伤",
+            "palace": "震"
+          },
+          "text": "水旺生木，震宫有木在本位得位→有儿子信息；但水多寒气、艮宫树枝受冲，则不利怀胎，子女数会受影响。",
+          "page": "274"
+        },
+        {
+          "id": "av_child_pale_rod_kan_miscarriage",
+          "text": "淡黄色杆冲坎，坎代表女性生殖位置和生产宫，坎受冲可出现流产信息。",
+          "page": "279",
+          "condition": {
+            "object": "杆"
+          }
+        },
+        {
+          "id": "av_child_cup_zhen_high_first_girl",
+          "condition": {
+            "gender": "male"
+          },
+          "text": "男性杯子图绿色多，妻子有个性；离高有势，兑离坤女卦能量强，头胎生女儿。",
+          "page": "285"
+        },
+        {
+          "id": "av_child_dark_male_younger_brother",
+          "condition": {
+            "gender": "male",
+            "object": "手"
+          },
+          "text": "坎有手，坎为弟弟；男命阴暗头像中坎手明显，可取本人下面有一个弟弟。",
+          "page": "306"
+        }
+      ]
+    }
+  },
+  "pendingExtraction": {
+    "pages": "已补至 317",
+    "protocol": "分领域断口诀已按现有 domains[x].rules[] 补录到全书末页；后续若需要 few-shot，可另建 avatar-cases.json 把实盘案例独立整理。"
+  }
+}

@@ -25,9 +25,27 @@ function buildFixtures() {
 
 test("应期问题识别：时间词+领域词才触发", () => {
   assert.deepEqual(detectTimingDomains("我什么时候能结婚？"), ["marriage"]);
+  assert.deepEqual(detectTimingDomains("我什么时候会离婚？"), ["relationshipChange"]);
   assert.ok(detectTimingDomains("我哪一年能翻身走好运？").includes("fortune"));
   assert.deepEqual(detectTimingDomains("我的性格怎么样？"), []);
   assert.deepEqual(detectTimingDomains("结婚要注意什么？"), []);
+});
+
+test("婚育与关系变动分开扫描，岁运同向单独标识", () => {
+  const { chart, natal } = buildFixtures();
+  const fv = natal.featureVector;
+  const candidates = buildTimingCandidates({
+    pillars: fv.pillars, dayStem: fv.dayMaster?.stem,
+    gender: "male", birthYear: 1998, currentYear: 2026,
+    domains: ["marriage", "relationshipChange", "children"],
+    luckCycles: chart.luckCycles.cycles,
+  });
+
+  assert.ok(candidates?.marriage?.some((entry) => entry.tier === "岁运同向候选"));
+  assert.ok(candidates?.children?.some((entry) => entry.tier === "岁运同向候选"));
+  assert.ok(candidates?.relationshipChange?.length);
+  assert.match(formatTimingCandidates({ relationshipChange: candidates.relationshipChange }), /关系重大考验候选年/);
+  assert.doesNotMatch(formatTimingCandidates({ relationshipChange: candidates.relationshipChange }), /离婚候选年/);
 });
 
 test("应期候选年表：机制确定可查、按年排列、带虚岁", () => {

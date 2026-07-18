@@ -22,3 +22,4 @@ config/shared-api-key-content-key.json
 config/rule-content-key.json
 js/generated/imageryRuleBundleCipher.js
 .backtest/
+.avatar-ocr/

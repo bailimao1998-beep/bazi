@@ -1,0 +1,68 @@
+{
+  "module": "avatar-core",
+  "version": 1,
+  "source": {
+    "book": "边永涛2024微信头像铁口断（317页）",
+    "pagesCovered": "1-10",
+    "note": "太极点三定法、五行颜色归类、五神六亲定位、阴阳明暗——书前10页原文口径；其余章节按 pendingExtraction 由后续会话续提。"
+  },
+  "taijiPoints": [
+    { "id": "av_taiji_male_picture", "condition": { "gender": "male", "ownPhoto": false }, "element": "金", "text": "男人用的图画头像，太极点五行是金——庚金阳刚代表男人", "page": "4-5" },
+    { "id": "av_taiji_female_picture", "condition": { "gender": "female", "ownPhoto": false }, "element": "水", "text": "女人用的图画头像，太极点五行是水——癸水阴柔代表女人", "page": "5" },
+    { "id": "av_taiji_own_photo", "condition": { "ownPhoto": true }, "element": "土", "text": "用本人照片做头像，无论男女太极点五行是土——人为万物之主居中宫", "page": "5" }
+  ],
+  "colorElements": [
+    { "element": "金", "colors": ["白"], "desc": "白色是金（近白浅淡色系并入，混色以突出颜色论）", "page": "8" },
+    { "element": "火", "colors": ["红", "紫"], "desc": "红色紫色是火", "page": "8" },
+    { "element": "土", "colors": ["黄"], "desc": "黄色是土", "page": "8" },
+    { "element": "木", "colors": ["绿", "青"], "desc": "绿色青色是木", "page": "8" },
+    { "element": "水", "colors": ["黑", "蓝"], "desc": "黑色蓝色是水", "page": "8" }
+  ],
+  "yinYang": { "bright": "阳神（明亮的颜色）", "dark": "阴神（暗淡的颜色）", "note": "颜色的深浅明暗直接影响事物吉凶变化", "page": "8-10" },
+  "fiveGodSimplify": "十神在头像中简化为五位：官杀、印、比劫、食伤、财（阴阳并组）",
+  "tenGodMeanings": {
+    "male": {
+      "比劫": "朋友",
+      "财": "钱、财产、桃花、女朋友、妻子、父亲",
+      "官杀": "事业、工作，也代表官司和灾病",
+      "食伤": "子女、下级员工、技术",
+      "印": "母亲、房子、汽车和各种证件"
+    },
+    "female": {
+      "比劫": "兄弟姐妹和朋友",
+      "财": "钱财和资产、父亲",
+      "官杀": "事业、工作、男朋友、老公、桃花和婚姻",
+      "食伤": "子女、工作中的下属",
+      "印": "母亲、娘家、房子（各种房产）、汽车、各种证件"
+    }
+  },
+  "objectTags": [
+    { "id": "person_other", "label": "他人人物/明星" },
+    { "id": "buddha", "label": "佛像神像" },
+    { "id": "dragon", "label": "龙" },
+    { "id": "tiger", "label": "虎" },
+    { "id": "animal_other", "label": "其他动物" },
+    { "id": "lotus", "label": "荷花" },
+    { "id": "flower_other", "label": "其他花草" },
+    { "id": "mountain", "label": "山" },
+    { "id": "water_scene", "label": "江河湖海水面" },
+    { "id": "tree", "label": "树木" },
+    { "id": "sun_moon_sky", "label": "日月星空" },
+    { "id": "vehicle", "label": "车辆" },
+    { "id": "building", "label": "房屋建筑" },
+    { "id": "text_number", "label": "文字数字" },
+    { "id": "cartoon", "label": "卡通动漫" }
+  ],
+  "objectRules": [],
+  "palaceRules": [],
+  "pendingExtraction": {
+    "pages": "11-317",
+    "topics": [
+      "九宫八卦取象断法（九宫方位含义与吉凶）",
+      "九宫物体吉凶断（各类物体断语——objectRules 的来源）",
+      "六亲定位财、事业财运婚姻感情桃花案例断",
+      "颜色深浅明暗的吉凶细则（yinYang 细化）",
+      "太极点断法进阶（远断近断细断精断）"
+    ]
+  }
+}

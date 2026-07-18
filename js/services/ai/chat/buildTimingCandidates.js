@@ -3,7 +3,7 @@
  * 长时间线问题，按盘面逐年扫描引动机制，产出候选年清单注入提示词。
  * AI 断应期只许从表中选年并引用机制——这是治"应期给错年"的根。
  */
-import { getTenGod } from "../../../domain/bazi/tenGods.js";
+import { branchMainStem, getTenGod } from "../../../domain/bazi/tenGods.js";
 
 const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
 const BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
@@ -38,6 +38,7 @@ const WEALTH = new Set(["正财", "偏财"]);
 const OFFICER = new Set(["正官", "七杀"]);
 const OUTPUT = new Set(["食神", "伤官"]);
 const RESOURCE = new Set(["正印", "偏印"]);
+const PEER = new Set(["比肩", "劫财"]);
 
 function inPair(pairs, a, b) {
   return pairs.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
@@ -52,7 +53,8 @@ function yearGanZhi(year) {
 }
 
 const TIMING_DOMAIN_RULES = [
-  { key: "marriage", label: "婚恋应期", topic: /结婚|婚期|正缘|对象|嫁|娶|脱单|离婚|复合|感情.{0,6}(来|开始|出现)|遇到.{0,4}(人|缘)/ },
+  { key: "marriage", label: "婚恋落地窗口", topic: /结婚|婚期|正缘|对象|嫁|娶|脱单|复合|感情.{0,6}(来|开始|出现)|遇到.{0,4}(人|缘)/ },
+  { key: "relationshipChange", label: "关系重大考验窗口", topic: /离婚|分居|分手|感情.{0,6}(破裂|结束|危机)|婚姻.{0,6}(危机|破裂|结束)/ },
   { key: "children", label: "子女应期", topic: /孩子|子女|怀孕|生育|生娃|添丁|要娃|备孕/ },
   { key: "career", label: "事业应期", topic: /升职|提拔|转正|编制|考公|事业.{0,6}(起|顺|突破)|工作.{0,6}(转机|突破)|名分/ },
   { key: "wealth", label: "财运应期", topic: /发财|赚大钱|财运.{0,6}(来|好转|爆发)|买房|置业|翻身|暴富/ },
@@ -73,6 +75,7 @@ export function buildTimingCandidates({
   gender = "unknown",
   strengthState = "",
   birthYear,
+  luckCycles = [],
   domains = [],
   currentYear = new Date().getFullYear(),
 } = {}) {
@@ -102,6 +105,9 @@ export function buildTimingCandidates({
 
   const spouseGods = gender === "male" ? WEALTH : gender === "female" ? OFFICER : new Set([...WEALTH, ...OFFICER]);
   const childGods = gender === "male" ? OFFICER : gender === "female" ? OUTPUT : new Set([...OFFICER, ...OUTPUT]);
+  // 关系受压的十神只用于筛出“需要核对的关系转折”，不等同于离婚事实。
+  const relationshipPressureGods = gender === "female" ? OUTPUT : gender === "male" ? PEER : new Set([...OUTPUT, ...PEER]);
+  const normalizedLuckCycles = Array.isArray(luckCycles) ? luckCycles : [];
 
   const starChecks = (godSet, S, tenGodS) => {
     const hits = [];
@@ -136,22 +142,66 @@ export function buildTimingCandidates({
     const { stem: S, branch: B } = yearGanZhi(year);
     const tenGodS = getTenGod(dayStem, S);
     const age = year - birth + 1;
+    const luckCycle = normalizedLuckCycles.find((entry) => year >= entry?.startYear && year <= entry?.endYear);
+    const luckStemGod = luckCycle?.stem ? getTenGod(dayStem, luckCycle.stem) : "";
+    const luckBranchGod = luckCycle?.branch
+      ? getTenGod(dayStem, branchMainStem(luckCycle.branch))
+      : "";
+
+    const pushLuckStarSupport = (hits, godSet, label) => {
+      if (!luckCycle || (!godSet.has(luckStemGod) && !godSet.has(luckBranchGod))) return;
+      hits.push({
+        text: `大运${luckCycle.label ?? `${luckCycle.stem}${luckCycle.branch}`}承接${label}`,
+        weight: 2,
+        layer: "luck",
+      });
+    };
+
+    const pushLuckPalaceMotion = (hits, palaceBranch, { clashText, combineText } = {}) => {
+      if (!luckCycle?.branch || !palaceBranch) return;
+      if (combineText && inPair(BRANCH_COMBINE, luckCycle.branch, palaceBranch)) {
+        hits.push({ text: combineText, weight: 1, layer: "luck" });
+      }
+      if (clashText && inPair(BRANCH_CLASH, luckCycle.branch, palaceBranch)) {
+        hits.push({ text: clashText, weight: 2, layer: "luck" });
+      }
+    };
 
     for (const domain of domains) {
       const hits = [];
       if (domain === "marriage") {
-        hits.push(...starChecks(spouseGods, S, tenGodS));
+        hits.push(...starChecks(spouseGods, S, tenGodS).map((hit) => ({ ...hit, layer: "year" })));
         if (spouseGods.has(tenGodS) && inPair(STEM_COMBINE, S, dayStem)) {
-          hits.push({ text: "配偶星合日主（星来合我）", weight: 3 });
+          hits.push({ text: "配偶星合日主（星来合我）", weight: 3, layer: "year" });
         }
-        if (dayBranch && inPair(BRANCH_COMBINE, B, dayBranch)) hits.push({ text: "年支合入夫妻宫", weight: 2 });
-        if (dayBranch && inPair(BRANCH_CLASH, B, dayBranch)) hits.push({ text: "冲动夫妻宫（动象，聚散两可）", weight: 1 });
-        if (flowers.has(B)) hits.push({ text: "桃花年", weight: 1 });
-        hits.push(...storageHits(spouseGods, B));
+        if (dayBranch && inPair(BRANCH_COMBINE, B, dayBranch)) hits.push({ text: "年支合入夫妻宫", weight: 2, layer: "year" });
+        if (dayBranch && inPair(BRANCH_CLASH, B, dayBranch)) hits.push({ text: "冲动夫妻宫（动象，聚散两可）", weight: 1, layer: "year" });
+        if (flowers.has(B)) hits.push({ text: "桃花年", weight: 1, layer: "year" });
+        hits.push(...storageHits(spouseGods, B).map((hit) => ({ ...hit, layer: "year" })));
+        pushLuckStarSupport(hits, spouseGods, "配偶星");
+        pushLuckPalaceMotion(hits, dayBranch, { combineText: "大运合夫妻宫（关系承接背景）" });
+      } else if (domain === "relationshipChange") {
+        if (dayBranch && inPair(BRANCH_CLASH, B, dayBranch)) {
+          hits.push({ text: "流年冲夫妻宫（关系转折信号）", weight: 3, layer: "year" });
+        }
+        if (relationshipPressureGods.has(tenGodS)) {
+          hits.push({ text: "流年出现关系受压十神", weight: 2, layer: "year" });
+        }
+        const branchGod = getTenGod(dayStem, branchMainStem(B));
+        if (relationshipPressureGods.has(branchGod)) {
+          hits.push({ text: "流年地支主气带来关系压力", weight: 1, layer: "year" });
+        }
+        if (spouseGods.has(tenGodS)) {
+          hits.push({ text: "配偶星同年被牵动（关系议题显化）", weight: 1, layer: "year" });
+        }
+        pushLuckStarSupport(hits, relationshipPressureGods, "关系受压十神");
+        pushLuckPalaceMotion(hits, dayBranch, { clashText: "大运冲夫妻宫（关系压力背景）" });
       } else if (domain === "children") {
-        hits.push(...starChecks(childGods, S, tenGodS));
-        if (hourBranch && inPair(BRANCH_COMBINE, B, hourBranch)) hits.push({ text: "年支合动子女宫", weight: 2 });
-        if (hourBranch && inPair(BRANCH_CLASH, B, hourBranch)) hits.push({ text: "冲动子女宫", weight: 1 });
+        hits.push(...starChecks(childGods, S, tenGodS).map((hit) => ({ ...hit, layer: "year" })));
+        if (hourBranch && inPair(BRANCH_COMBINE, B, hourBranch)) hits.push({ text: "年支合动子女宫", weight: 2, layer: "year" });
+        if (hourBranch && inPair(BRANCH_CLASH, B, hourBranch)) hits.push({ text: "冲动子女宫（事项变化）", weight: 1, layer: "year" });
+        pushLuckStarSupport(hits, childGods, "子女星");
+        pushLuckPalaceMotion(hits, hourBranch, { combineText: "大运合子女宫（事项承接背景）" });
       } else if (domain === "career") {
         hits.push(...starChecks(OFFICER, S, tenGodS));
         if (RESOURCE.has(tenGodS)) hits.push({ text: "印星透年干（文书名分之气）", weight: 1 });
@@ -180,12 +230,20 @@ export function buildTimingCandidates({
       }
 
       const score = hits.reduce((sum, hit) => sum + hit.weight, 0);
-      if (score >= 2) {
+      const hasYearSignal = hits.some((hit) => hit.layer === "year" && hit.weight >= 2);
+      const hasLuckSupport = hits.some((hit) => hit.layer === "luck");
+      // 婚育与关系变动不能由单一流年星直接定时；至少需要年度主信号与足够的合计证据。
+      const requiresTwoLayers = ["marriage", "relationshipChange", "children"].includes(domain);
+      const qualifies = requiresTwoLayers
+        ? score >= 3 && hasYearSignal
+        : score >= 2;
+      if (qualifies) {
         if (!result[domain]) result[domain] = [];
         result[domain].push({
           year, ganZhi: `${S}${B}`, age,
           mechanisms: [...new Set(hits.map((hit) => hit.text))],
           score,
+          tier: hasLuckSupport ? "岁运同向候选" : "流年单层候选（需现实条件复核）",
         });
       }
     }
@@ -201,7 +259,7 @@ export function buildTimingCandidates({
 }
 
 const DOMAIN_LABELS = {
-  marriage: "婚恋", children: "子女", career: "事业名分", wealth: "财运", fortune: "大势起落",
+  marriage: "婚恋", relationshipChange: "关系重大考验", children: "子女推进", career: "事业名分", wealth: "财运", fortune: "大势起落",
 };
 
 export function formatTimingCandidates(candidates) {
@@ -209,7 +267,7 @@ export function formatTimingCandidates(candidates) {
   return Object.entries(candidates)
     .map(([domain, years]) => {
       const rows = years
-        .map((entry) => `${entry.year}${entry.ganZhi}（${entry.age}虚岁）：${entry.mechanisms.join("、")}`)
+        .map((entry) => `${entry.year}${entry.ganZhi}（${entry.age}虚岁，${entry.tier}）：${entry.mechanisms.join("、")}`)
         .join("；");
       return `【${DOMAIN_LABELS[domain] ?? domain}候选年】${rows}`;
     })

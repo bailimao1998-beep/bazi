@@ -5,6 +5,10 @@ import { renderAdminCodePanel } from "./ui/shared/adminCodePanel.js";
 import { parseActivationRequestCode } from "./services/activation/requestCode.js";
 import { loadMasterRules } from "./services/activation/masterContent.js";
 import { loadSharedAiKey } from "./services/activation/sharedApiKey.js";
+import { initAvatarWorkbench, initWorkspaceSwitcher } from "./ui/avatar/avatarWorkbench.js";
+import { loadLocationCatalog } from "./services/location/locationCatalogClient.js";
+import { createAvatarAiHandlers } from "./app/avatarActions.js";
+import { loadRuntimeVisionSettings } from "./services/ai/client/visionClient.js";
 
 const roots = {
   birthForm: document.querySelector("#birthForm"),
@@ -35,7 +39,20 @@ ensureActivated().then(async () => {
   loadMasterRules();
   // 预热共享AI Key（激活码带 sk 授权才解得出），保证首次AI调用即可用。
   await loadSharedAiKey();
+  // 开发机可从被忽略的本地配置预置视觉模型 Key；用户在界面保存的 Key 仍优先。
+  await loadRuntimeVisionSettings();
   app.init();
+  // 头像工作台（独立模块）＋ 八字/头像切换
+  initAvatarWorkbench({
+    root: document.querySelector("#avatarWorkbench"),
+    locationCatalog: await loadLocationCatalog(),
+    ai: createAvatarAiHandlers(),
+  });
+  initWorkspaceSwitcher({
+    switcherRoot: document.querySelector("#workspaceSwitcher"),
+    baziSections: [...document.querySelectorAll("[data-workspace='bazi']")],
+    avatarSection: document.querySelector("#avatarWorkbench"),
+  });
   // 签发版专属：随包携带密钥时预加载会暴露 baziAdmin，渲染签发面板。
   renderAdminCodePanel({ parseRequestCode: parseActivationRequestCode });
 });

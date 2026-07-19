@@ -605,8 +605,9 @@ main.app.workspace-avatar > [data-workspace="bazi"] { display: none !important; 
   white-space: nowrap;
 }
 
-.avatar-relation-verdict {
-  display: block;
+.avatar-relation-conclusions {
+  display: grid;
+  gap: 4px;
   width: min(100%, 258px);
   margin-top: 7px;
   color: #4d493d;
@@ -615,7 +616,9 @@ main.app.workspace-avatar > [data-workspace="bazi"] { display: none !important; 
   text-align: left;
 }
 
-.avatar-relation-verdict b {
+.avatar-relation-conclusion { display: block; }
+
+.avatar-relation-conclusion b {
   margin-right: 3px;
   color: #7a4d12;
   font-weight: 700;
@@ -831,7 +834,7 @@ main.app.workspace-avatar > [data-workspace="bazi"] { display: none !important; 
   .avatar-color-readout { grid-template-columns: 8px minmax(0, 1fr); column-gap: 4px; margin-top: 5px; }
   .avatar-color-swatch { width: 7px; height: 24px; }
   .avatar-color-readout b, .avatar-color-readout small { font-size: 9px; }
-  .avatar-relation-verdict { margin-top: 5px; font-size: 10px; }
+  .avatar-relation-conclusions { margin-top: 5px; font-size: 10px; }
   .avatar-taiji-kicker { font-size: 9px; }
   .avatar-taiji-image-frame, .avatar-taiji-node-year .avatar-taiji-image-frame { width: 43px; height: 43px; margin: 5px 0 4px; }
   .avatar-taiji-node strong { font-size: 11px; }

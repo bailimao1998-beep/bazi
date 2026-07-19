@@ -415,6 +415,19 @@ export function initAvatarWorkbench({ root, locationCatalog = { cities: [] }, ai
           ? "外圈年份按图片方位回看"
           : `${escapeHtml(taijiIdentity)} · 以${escapeHtml(taijiElementLabel)}为“我”`}</small>
       </article>`;
+    const conciseColorVerdict = (card) => {
+      if (!card || !["pressure", "support"].includes(card.state)) return "";
+      const clauses = String(card.ruleVerdict ?? "")
+        .split(/[；。]/)
+        .map((item) => item.trim())
+        .filter(Boolean);
+      const direct = clauses.at(-1) ?? "";
+      return direct
+        .replace(/^这里受克时[，、]?/, "当前受克，")
+        .replace(/^本宫受克时[，、]?/, "当前受克，")
+        .replace(/^这里色气/, "当前色气")
+        .replace(/^本宫色气/, "当前色气");
+    };
     const palaceRelationNode = (gua) => {
       const card = readingByGua.get(gua);
       const zone = zoneByGua.get(gua);
@@ -441,9 +454,14 @@ export function initAvatarWorkbench({ root, locationCatalog = { cities: [] }, ai
         "相克：宫克色": `${palaceInfo.element}克${element} · 宫克色`,
         同气: `${element}与${palaceInfo.element} · 同气`,
       }[colorInfo.relationType] ?? relationShort;
-      const verdict = colorInfo.independentReading === false
-        ? ""
-        : `<span class="avatar-relation-verdict"><b>由此断：</b>${escapeHtml(card?.verdict ?? "待结合本宫颜色与物象复核")}</span>`;
+      const colorVerdict = conciseColorVerdict(card);
+      const conclusions = colorInfo.independentReading === false ? [] : [
+        { label: "本宫断", text: card?.verdict ?? "待结合本宫颜色与物象复核" },
+        ...(colorVerdict ? [{ label: "补断", text: colorVerdict }] : []),
+      ].filter((item) => item.text);
+      const verdict = conclusions.length
+        ? `<div class="avatar-relation-conclusions">${conclusions.map((item) => `<span class="avatar-relation-conclusion"><b>${escapeHtml(item.label)}：</b>${escapeHtml(item.text)}</span>`).join("")}</div>`
+        : "";
       return `<article class="avatar-relation-node avatar-relation-node-${gua} ${element ? `has-color-${escapeHtml(element)}` : ""} ${colorInfo.independentReading === false ? "is-monochrome" : ""} ${card?.state ? `is-${escapeHtml(card.state)}` : ""}">
         <span class="avatar-relation-gua">${escapeHtml(gua)}<i>图中${escapeHtml(card?.title?.split(" · ")[1] ?? zone?.label ?? "对应方位")} · ${escapeHtml(palaceInfo.direction || "八卦方位待核")}</i></span>
         <span class="avatar-relation-theme"><b>看什么：</b>${escapeHtml(relationTheme(card))}</span>

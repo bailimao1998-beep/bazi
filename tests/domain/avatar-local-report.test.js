@@ -139,6 +139,15 @@ test("九宫颜色教学完整展示宫克色关系", () => {
   assert.match(xun.colorInfo.relationGuide, /宫克色/);
 });
 
+test("九宫关系图结论区只显示实际断事，不把太极关系伪装成断语", () => {
+  const workbenchSource = readFileSync(new URL("../../js/ui/avatar/avatarWorkbench.js", import.meta.url), "utf8");
+  assert.match(workbenchSource, /本宫断/);
+  assert.match(workbenchSource, /补断/);
+  assert.match(workbenchSource, /conciseColorVerdict/);
+  assert.doesNotMatch(workbenchSource, /label: "太极断"/);
+  assert.match(workbenchSource, /avatar-relation-conclusions/);
+});
+
 test("领域断语条件求值：可判则判、不可判返回null跳过", () => {
   const context = {
     gender: "male", ownPhoto: false,

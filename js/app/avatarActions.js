@@ -1,7 +1,13 @@
 /*
- * 头像工作台的AI动作（app层）：AI只当眼睛——识图认物→返回书库规则id，
- * 断语分析一律由本地引擎（buildAvatarLocalReport）完成。
+ * 头像工作台的AI动作（app层）：AI只当眼睛——一次调用抽取结构化画面事实，
+ * 物象命中、领域核验、断语分析一律由本地引擎完成（matchAvatarFacts + 书库）。
+ * 旧"清单认物/二轮核验"接口保留导出以兼容既有测试，但新管线不再使用。
  */
+import {
+  buildAvatarFactsPrompt,
+  parseAvatarFacts,
+  summarizeAvatarFacts,
+} from "../services/ai/avatar/buildAvatarFactsPrompt.js";
 import {
   AVATAR_AUTO_RECOGNITION_RULES,
   AVATAR_OBJECT_RULES,
@@ -26,7 +32,16 @@ export function createAvatarAiHandlers() {
     saveVisionSettings,
     hasVisionSettings: () => hasVisionSettings(),
 
-    /* 识图认物：返回 {ruleIds, labels}；限流重试/降级在 visionClient 内已兜底 */
+    /* 新管线：一次识图 → 结构化画面事实（AI不接触书库） */
+    async extractFacts({ imageDataUrl = "" } = {}) {
+      const prompt = buildAvatarFactsPrompt();
+      const result = await generateWithVision({ prompt, imageDataUrl });
+      const facts = parseAvatarFacts(result.text);
+      if (!facts) throw new Error("识图返回无法解析为画面事实，请重试");
+      return { facts, observations: summarizeAvatarFacts(facts), model: result.model };
+    },
+
+    /* 旧管线（兼容保留）：识图认物：返回 {ruleIds, labels} */
     async recognizeObjects({ imageDataUrl = "" } = {}) {
       const prompt = buildAvatarRecognitionPrompt(autoRecognitionRules);
       const result = await generateWithVision({ prompt, imageDataUrl });

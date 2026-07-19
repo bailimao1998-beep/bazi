@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  sanitizeChatResponse,
   validateChatResponse,
 } from "../../js/services/ai/guards/chatResponseGuard.js";
 
@@ -98,6 +99,17 @@ const valid = `
 ## 注意边界
 命盘不能确认现实人格事实。
 `;
+
+test("命理依据不显示内部英文变量名", () => {
+  const cleaned = sanitizeChatResponse({
+    text: "## 命理依据\n1. 配偶星定位（spouseEvidence）：以财官与夫妻宫复核。2. timingCandidates 婚姻候选表：2031年为候选。3. spouseEvidence.monthlyCandidates：正月可复核。",
+    prompt,
+  });
+  assert.doesNotMatch(cleaned, /spouseEvidence|timingCandidates|monthlyCandidates/i);
+  assert.match(cleaned, /配偶星定位：/);
+  assert.match(cleaned, /婚恋候选年表：/);
+  assert.match(cleaned, /婚恋流月候选：/);
+});
 
 test(
   "命理问题缺少核心取象会被拦截",

@@ -213,7 +213,7 @@ export function buildAvatarReviewReport({
     title: rule.object,
     result: directReadingFor(rule),
     symbolism: symbolicMeaningFor(rule),
-    visibleEvidence: String(matchEvidenceById[rule.id] ?? "").trim() || "AI未提供具体画面依据。",
+    visibleEvidence: String(matchEvidenceById[rule.id] ?? "").trim() || "未取得具体画面依据。",
     condition: `画面中“${rule.object}”清晰可辨，且是主体或关键细节时成立。`,
     kind: "object",
   }));

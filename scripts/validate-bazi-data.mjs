@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 
 const required = [
@@ -54,6 +55,9 @@ for (const filePath of [
 for (const filePath of listJsonFiles("tests/fixtures")) {
   JSON.parse(readFileSync(filePath, "utf8"));
 }
+
+execFileSync(process.execPath, ["scripts/build-imagery-rule-bundle.mjs", "--check"], { stdio: "pipe" });
+execFileSync(process.execPath, ["scripts/build-timing-rule-bundle.mjs", "--check"], { stdio: "pipe" });
 
 const formalDataCount = listJsonFiles("data").length + 1;
 const fixtureCount = listJsonFiles("tests/fixtures").length;

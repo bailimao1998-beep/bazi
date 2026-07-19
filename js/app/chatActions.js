@@ -4,6 +4,7 @@ import { buildChatPrompt } from "../services/ai/chat/buildChatPrompt.js";
 import {
   buildChatRepairPrompt,
   sanitizeChatResponse,
+  sanitizeUserFacingTerminology,
   validateChatResponse,
 } from "../services/ai/guards/chatResponseGuard.js";
 import {
@@ -42,7 +43,7 @@ export function createChatActions({
   function sanitizeStreamingPreview(text) {
     const raw = String(text ?? "");
     const auditStart = raw.indexOf("<!--");
-    return (auditStart >= 0 ? raw.slice(0, auditStart) : raw).trimEnd();
+    return sanitizeUserFacingTerminology(auditStart >= 0 ? raw.slice(0, auditStart) : raw).trimEnd();
   }
 
   async function askAiQuestion(

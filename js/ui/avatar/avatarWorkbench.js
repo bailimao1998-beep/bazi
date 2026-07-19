@@ -1,17 +1,16 @@
 /*
  * 头像工作台：独立于八字工作台的看头像模块（边永涛《微信头像铁口断》体系）。
- * 上传三通道（选择/拖拽/粘贴）→ canvas 颜色五行测量 → 本地分析（书库断语）
- * 或 AI 分析（识图AI配置了走视觉轨带图；否则 DeepSeek 文字轨吃本地测量）。
+ * 管线：上传三通道（选择/拖拽/粘贴）→ canvas 颜色五行测量 →
+ * 识图AI一次抽取结构化画面事实 → 本地词库匹配物象 + 本地核验领域条件 →
+ * 本地书库引擎出断语与人物画像卡。AI 全程不接触书库、不出断语。
  */
 import { analyzeAvatarPixels } from "../../domain/avatar/avatarColorAnalysis.js";
 import { buildAvatarLocalReport } from "../../domain/avatar/buildAvatarLocalReport.js";
+import { buildAvatarProfileCard } from "../../domain/avatar/buildAvatarProfileCard.js";
 import { buildAvatarReadingReport } from "../../domain/avatar/buildAvatarReadingReport.js";
 import { buildAvatarReviewReport } from "../../domain/avatar/buildAvatarReviewReport.js";
+import { analyzeAvatarFacts } from "../../domain/avatar/matchAvatarFacts.js";
 import { AVATAR_RULE_PACK } from "../../generated/avatarRuleBundle.js";
-import { calculateBazi } from "../../domain/bazi/calculateBazi.js";
-import { buildBaseBaziViewModel } from "../../domain/bazi/buildBaseBaziViewModel.js";
-import { buildNatalFeatureVector } from "../../domain/natal/natalFeatureVector.js";
-import { renderBirthForm } from "../shared/birthForm.js";
 
 const MAX_EDGE = 640;
 
@@ -30,7 +29,6 @@ export function initAvatarWorkbench({ root, locationCatalog = { cities: [] }, ai
     imageDataUrl: "",
     colorAnalysis: null,
     gender: "male",
-    userInput: { gender: "male", birthDate: "" },
     ownPhoto: false,
     selectedObjects: new Set(),
     busy: false,
@@ -67,24 +65,12 @@ export function initAvatarWorkbench({ root, locationCatalog = { cities: [] }, ai
             <label data-g="female"><input type="radio" name="avatarGender" value="female" /> <span>女</span></label>
           </div>
         </div>
-        <label class="avatar-focus-year">
-          <span>开始使用此头像的年份</span>
-          <input id="avatarStartYear" type="number" min="1900" max="2100" value="${new Date().getFullYear()}" />
-          <small>不知道就按今年起；系统会连续推看这张头像后的十二年应期</small>
-        </label>
-        <label class="avatar-birth-toggle">
-          <input type="checkbox" id="avatarBirthKnown" />
-          <span>知道出生日期（勾选后填写，可加深分析；不知道就不勾）</span>
-        </label>
-        <div id="avatarBirthWrap" hidden>
-          <div id="avatarBirthForm"></div>
-        </div>
         <div class="avatar-actions">
-          <button type="button" class="avatar-btn avatar-btn-ai" id="avatarAiBtn">识图分析</button>
+          <button type="button" class="avatar-btn avatar-btn-ai" id="avatarAiBtn">头像分析</button>
         </div>
         ${visionConfigured ? "" : `
         <details class="avatar-vision-settings" open>
-          <summary>识图AI设置（首次使用：填入免费Key即可，配置后此区自动隐藏）</summary>
+          <summary>头像识别设置（首次使用：填入服务 Key 即可，配置后此区自动隐藏）</summary>
           <label><span>端点</span><input id="visionEndpoint" placeholder="https://…/chat/completions（OpenAI兼容）" /></label>
           <label><span>模型</span><input id="visionModel" placeholder="glm-4.6v-flash（免费）/ qwen-vl-plus 等" /></label>
           <label><span>Key</span><input id="visionKey" type="password" placeholder="到 bigmodel.cn 免费注册获取，粘贴到这里" /></label>
@@ -109,7 +95,6 @@ export function initAvatarWorkbench({ root, locationCatalog = { cities: [] }, ai
   const resultTitle = root.querySelector("#avatarResultTitle");
   const resultBody = root.querySelector("#avatarResultBody");
   const aiBtn = root.querySelector("#avatarAiBtn");
-  const avatarStartYearInput = root.querySelector("#avatarStartYear");
 
   /* ---------- 图片载入（三通道共用） ---------- */
   function acceptImageFile(file) {
@@ -166,16 +151,6 @@ export function initAvatarWorkbench({ root, locationCatalog = { cities: [] }, ai
   });
 
   /* ---------- 表单与选项 ---------- */
-  renderBirthForm(root.querySelector("#avatarBirthForm"), {
-    initialValue: { birthDate: "1990-01-01" },
-    hideName: true,
-    submitOnInit: true,
-    locationCatalog,
-    onSubmit: (payload) => {
-      state.userInput = payload;
-    },
-  });
-
   root.querySelectorAll("input[name='avatarOwnPhoto']").forEach((control) => {
     control.addEventListener("change", (event) => {
       state.ownPhoto = event.currentTarget.value === "yes";
@@ -234,43 +209,11 @@ export function initAvatarWorkbench({ root, locationCatalog = { cities: [] }, ai
     return true;
   }
 
-  /* 出生日期勾选框：勾上=知道生日显示表单，取消=不填不参与 */
-  const birthKnown = root.querySelector("#avatarBirthKnown");
-  const birthWrap = root.querySelector("#avatarBirthWrap");
-  birthKnown?.addEventListener("change", () => {
-    if (birthWrap) birthWrap.hidden = !birthKnown.checked;
-  });
-
-  /* 命像合参：勾了生日就地排盘取日主强弱（全本地，失败静默降级为纯头像分析） */
-  function computeBaziRef() {
-    if (birthKnown?.checked !== true || !state.userInput.birthDate) return null;
-    try {
-      const chart = calculateBazi({ ...state.userInput, name: "头像分析", gender: state.gender });
-      const viewModel = buildBaseBaziViewModel(chart);
-      const fv = buildNatalFeatureVector({ chart, baseBaziViewModel: viewModel });
-      return {
-        dayStem: fv.dayMaster?.stem ?? "",
-        dayElement: fv.dayMaster?.element ?? "",
-        strengthLevel: fv.dayMaster?.strengthLevel ?? "",
-        luckCycles: chart.luckCycles?.cycles ?? [],
-      };
-    } catch {
-      return null;
-    }
-  }
-
   function collectContext() {
-    const birthOpen = birthKnown?.checked === true;
     return {
       gender: state.gender === "female" ? "female" : "male",
       ownPhoto: state.ownPhoto,
-      /* 出生信息可选：不勾=不知道生日，不进分析 */
-      birthDate: birthOpen ? (state.userInput.birthDate ?? "") : "",
-      bazi: birthOpen ? computeBaziRef() : null,
       currentYear: new Date().getFullYear(),
-      avatarStartYear: Number.isFinite(Number(avatarStartYearInput?.value))
-        ? Number(avatarStartYearInput.value)
-        : new Date().getFullYear(),
       includeYearTiming: true,
       colorAnalysis: state.colorAnalysis,
       selectedObjectIds: [...state.selectedObjects],
@@ -315,7 +258,7 @@ export function initAvatarWorkbench({ root, locationCatalog = { cities: [] }, ai
           <h3 class="avatar-verdict-group-title">${escapeHtml(bucket.name)}</h3>
           <p class="avatar-verdict-prose">${escapeHtml(composeParagraph(bucket.items))}</p>
           <details class="avatar-verdict-evidence">
-            <summary>查看依据（${bucket.items.length}条·引书页码）</summary>
+            <summary>查看依据（${bucket.items.length}条）</summary>
             <ul class="avatar-verdict-list">
               ${bucket.items
                 .map((entry) => `<li><span class="avatar-verdict-text">${escapeHtml(entry.text)}</span>${entry.basis ? `<span class="avatar-verdict-basis">${escapeHtml(entry.basis)}</span>` : ""}</li>`)
@@ -334,137 +277,320 @@ export function initAvatarWorkbench({ root, locationCatalog = { cities: [] }, ai
     `;
   }
 
-  /* 直播初判：只解读已经命中的书库物象，不把颜色统计扩写成六亲/流年结论。 */
-  function renderRuleReviewReport({ observations = [], matches = [], verifiedDomainMatches = [] } = {}) {
-    const matchEvidenceById = Object.fromEntries(
-      matches.map((match) => [match.id, match.evidence ?? ""]),
-    );
+  function renderProfileCard(card) {
+    if (!card) return "";
+    return `
+      <div class="avatar-profile-card">
+        <h3 class="avatar-verdict-group-title">人物画像速览</h3>
+        ${card.headline ? `<p class="avatar-plain-summary">${escapeHtml(card.headline)}</p>` : ""}
+        <div class="avatar-profile-sections">
+          ${card.sections.map((section) => `
+            <article class="avatar-review-card avatar-profile-section">
+              <h4>${escapeHtml(section.title)}</h4>
+              <p>${escapeHtml(section.text)}</p>
+              ${section.evidence ? `<p class="avatar-profile-evidence">依据：${escapeHtml(section.evidence)}</p>` : ""}
+            </article>`).join("")}
+        </div>
+        ${card.hook ? `<p class="avatar-profile-hook">${escapeHtml(card.hook)}</p>` : ""}
+        <p class="avatar-note">${escapeHtml(card.note ?? "")}</p>
+      </div>`;
+  }
+
+  /*
+   * 三层结果页（与书的断法层次一一对应）：
+   * 第一层 颜色与明暗直断（不认物，每图必出）：性格气质→六领域星色强弱→九宫人事
+   * 第二层 画面内容加断（识图事实触发）：画面事实→物象吉凶→书条铁口命中
+   * 第三层 时间轴：十二年应期回测
+   */
+  function renderRuleReviewReport({ observations = [], matches = [], verifiedDomainMatches = [], facts = null, palaceHazards = {} } = {}) {
     const report = buildAvatarReviewReport({
       observations,
       colorAnalysis: state.colorAnalysis,
       confirmedRuleIds: [...state.selectedObjects],
-      matchEvidenceById,
+      matchEvidenceById: Object.fromEntries(matches.map((match) => [match.id, match.evidence ?? ""])),
       objectMatches: matches,
       gender: state.gender,
       ownPhoto: state.ownPhoto,
-      verifiedDomainRuleIds: verifiedDomainMatches.map((match) => match.id),
-      domainEvidenceById: Object.fromEntries(verifiedDomainMatches.map((match) => [match.id, match.evidence ?? ""])),
     });
     const reading = buildAvatarReadingReport({
       ...collectContext(),
       recognizedObjects: matches,
       verifiedDomainRuleIds: verifiedDomainMatches.map((match) => match.id),
+      verifiedDomainMatches,
     });
+    const profileCard = buildAvatarProfileCard({
+      reading,
+      colorAnalysis: state.colorAnalysis,
+      facts,
+      gender: state.gender,
+      ownPhoto: state.ownPhoto,
+    });
+    /* 分层原始断语仅在“查看依据”中展示：单独取本地引擎结果，不进 reading 契约。 */
+    const localReport = buildAvatarLocalReport({
+      ...collectContext(),
+      verifiedDomainRuleIds: verifiedDomainMatches.map((match) => match.id),
+    });
+    const composeProse = (items) =>
+      items.map((entry) => String(entry.text).replace(/（候选）$/, "").replace(/。$/, "")).join("。") + "。";
+
+    /* 第一层：六领域颜色直断（星色旺弱＋宫位生克，不含书条命中） */
+    const domainLabels = Object.fromEntries(
+      Object.entries(AVATAR_RULE_PACK.domains.domains ?? {}).map(([key, domain]) => [key, domain.label]),
+    );
+    /* 每领域＝星色断＋白话主断（eventSummary），一条不落 */
+    const eventByTitle = new Map((localReport.eventSummary ?? []).map((item) => [item.title, item]));
+    const DOMAIN_EVENT_TITLES = {
+      marriage_love: ["感情·关系"],
+      wealth: ["财运·收入"],
+      career: ["事业·工作"],
+      children: ["子女·下属·产出"],
+      parents_health: ["父母·家庭", "健康·状态"],
+      property: ["房产·证件·学习"],
+    };
+    const layerOneDomains = (reading.domains ?? []).map(({ key, title }) => {
+      const lines = (localReport.verdicts ?? []).filter(
+        (entry) => entry.group === domainLabels[key] && !/^书p/.test(entry.basis ?? ""),
+      );
+      const plainEvents = (DOMAIN_EVENT_TITLES[key] ?? [])
+        .map((eventTitle) => eventByTitle.get(eventTitle))
+        .filter(Boolean);
+      return { title, lines, plainEvents };
+    }).filter((entry) => entry.lines.length || entry.plainEvents.length);
+    const palaceAlerts = (localReport.verdicts ?? []).filter((entry) => entry.group === "九宫警讯");
+
+    /* 第二层：书条铁口命中（本地键＋视觉条件全部成立的领域规则），附画面证据 */
+    const domainRuleById = new Map(Object.values(AVATAR_RULE_PACK.domains.domains ?? {})
+      .flatMap((domain) => (domain.rules ?? []).map((rule) => [rule.id, rule])));
+    const evidenceByRuleText = new Map(verifiedDomainMatches
+      .map((match) => [String(domainRuleById.get(match.id)?.text ?? ""), match.evidence ?? ""])
+      .filter(([text]) => text));
+    const domainLabelSet = new Set(Object.values(domainLabels));
+    const bookHits = (localReport.verdicts ?? []).filter(
+      (entry) => domainLabelSet.has(entry.group) && /^书p/.test(entry.basis ?? ""),
+    );
+
     const cycleGuaOrder = ["巽", "离", "坤", "震", "中宫", "兑", "艮", "坎", "乾"];
+    const positionByGua = Object.fromEntries(
+      reading.palaceReadings.map((item) => [item.gua, item.title.split(" · ")[1] ?? "对应位置"]),
+    );
     const yearsByPalace = Object.groupBy
       ? Object.groupBy(reading.years, ({ palace }) => palace)
       : reading.years.reduce((groups, item) => {
         (groups[item.palace] ??= []).push(item);
         return groups;
       }, {});
+    const readingByGua = new Map(reading.palaceReadings.map((item) => [item.gua, item]));
+    const zoneByGua = new Map((localReport.zones ?? []).map((item) => [item.gua, item]));
+    const elementColorLabels = { 金: "白（金）", 木: "绿（木）", 水: "黑蓝（水）", 火: "红紫（火）", 土: "黄（土）" };
+    const taiji = reading.facts?.taiji ?? localReport.taiji ?? {};
+    const taijiElementLabel = elementColorLabels[taiji.element] ?? `${taiji.element ?? ""}五行`;
+    const taijiIdentity = state.ownPhoto
+      ? "本人照片"
+      : state.gender === "female" ? "女用图画/图片" : "男用图画/图片";
+
+    /*
+     * 九宫不该只是九张孤立卡片。图中央固定为太极点（头像本人），外围八宫
+     * 通过方位连回中心；卡片正文仍保留在图下，关系图只负责先让人看懂
+     * “这一个位置与本人之间看的是哪类人、哪件事”。
+     */
+    const relationLineSvg = `
+      <svg class="avatar-relation-lines" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <line x1="150" y1="150" x2="50" y2="50" /><line x1="150" y1="150" x2="150" y2="50" /><line x1="150" y1="150" x2="250" y2="50" />
+        <line x1="150" y1="150" x2="50" y2="150" /><line x1="150" y1="150" x2="250" y2="150" />
+        <line x1="150" y1="150" x2="50" y2="250" /><line x1="150" y1="150" x2="150" y2="250" /><line x1="150" y1="150" x2="250" y2="250" />
+      </svg>`;
+    const relationTheme = (card) => String(card?.representation ?? "")
+      .replace(/^.*?(?:主要看|主要是看)/, "")
+      .replace(/[。；].*$/, "")
+      .replace(/以及/g, "、")
+      .trim() || "本宫对应的人和事";
+    const centralTaijiNode = (variant = "palace") => `
+      <article class="avatar-taiji-node avatar-taiji-node-${variant}">
+        <span class="avatar-taiji-kicker">太极点</span>
+        <span class="avatar-taiji-image-frame">
+          ${state.imageDataUrl ? `<img src="${escapeHtml(state.imageDataUrl)}" alt="本次解读的头像" />` : `<span>头像</span>`}
+        </span>
+        <strong>${variant === "year" ? "当前头像 · 太极点" : `太极：${escapeHtml(`${taiji.elementStem ?? ""}${taiji.element ?? ""}`) || "待定"}`}</strong>
+        <small>${variant === "year"
+          ? "外圈年份按图片方位回看"
+          : `${escapeHtml(taijiIdentity)} · 以${escapeHtml(taijiElementLabel)}为“我”`}</small>
+      </article>`;
+    const palaceRelationNode = (gua) => {
+      const card = readingByGua.get(gua);
+      const zone = zoneByGua.get(gua);
+      const colorInfo = card?.colorInfo ?? {};
+      const palaceInfo = card?.palaceInfo ?? {};
+      const element = colorInfo.element ?? zone?.dominantElement ?? "";
+      const colorLabel = elementColorLabels[element] ?? `${element}色`;
+      const share = Number(colorInfo.share ?? zone?.dominantShare ?? 0);
+      const colorSummary = element
+        ? `色：${colorLabel} ${Math.round(share * 100)}%`
+        : "色：未取得稳定主色";
+      const taijiRelation = colorInfo.taijiRelation ?? {};
+      const relationShort = {
+        "相生：色生宫": "色生宫",
+        "相克：色克宫": "色克宫",
+        "相生：宫生色（泄）": "宫生色（泄）",
+        "相克：宫克色": "宫克色",
+        同气: "同气",
+      }[colorInfo.relationType] ?? "待核";
+      const colorRelation = {
+        "相生：色生宫": `${element}生${palaceInfo.element} · 色生宫`,
+        "相克：色克宫": `${element}克${palaceInfo.element} · 色克宫`,
+        "相生：宫生色（泄）": `${palaceInfo.element}生${element} · 宫生色（泄）`,
+        "相克：宫克色": `${palaceInfo.element}克${element} · 宫克色`,
+        同气: `${element}与${palaceInfo.element} · 同气`,
+      }[colorInfo.relationType] ?? relationShort;
+      const verdict = colorInfo.independentReading === false
+        ? ""
+        : `<span class="avatar-relation-verdict"><b>由此断：</b>${escapeHtml(card?.verdict ?? "待结合本宫颜色与物象复核")}</span>`;
+      return `<article class="avatar-relation-node avatar-relation-node-${gua} ${element ? `has-color-${escapeHtml(element)}` : ""} ${colorInfo.independentReading === false ? "is-monochrome" : ""} ${card?.state ? `is-${escapeHtml(card.state)}` : ""}">
+        <span class="avatar-relation-gua">${escapeHtml(gua)}<i>图中${escapeHtml(card?.title?.split(" · ")[1] ?? zone?.label ?? "对应方位")} · ${escapeHtml(palaceInfo.direction || "八卦方位待核")}</i></span>
+        <span class="avatar-relation-theme"><b>看什么：</b>${escapeHtml(relationTheme(card))}</span>
+        <span class="avatar-palace-property"><b>属性：</b>${escapeHtml(palaceInfo.wuxing || "待核")}</span>
+        <span class="avatar-color-readout">
+          <i class="avatar-color-swatch el-bg-${escapeHtml(element)}"></i>
+          <b>主${escapeHtml(colorSummary)}</b>
+          <small>色宫：${escapeHtml(colorRelation)}${colorInfo.brightnessLabel ? ` · ${escapeHtml(colorInfo.brightnessLabel)}` : ""}</small>
+          <small>太极：${escapeHtml(taijiRelation.relation ?? "待核")}${taijiRelation.tenGod ? ` · ${escapeHtml(taijiRelation.tenGod)}` : ""}</small>
+        </span>
+        ${verdict}
+      </article>`;
+    };
+    const yearRelationNode = (gua) => {
+      const card = readingByGua.get(gua);
+      const years = yearsByPalace[gua] ?? [];
+      const position = years[0]?.position ?? card?.title?.split(" · ")[1] ?? "对应方位";
+      return `<article class="avatar-relation-node avatar-year-relation-node avatar-relation-node-${gua}">
+        <span class="avatar-relation-gua">${escapeHtml(position)}<i>${escapeHtml(relationTheme(card))}</i></span>
+        <span class="avatar-year-list">${years.length ? years.map((item) => `<b>${escapeHtml(`${item.year}${item.ganZhi}`)}</b>`).join("") : "—"}</span>
+        <span class="avatar-relation-state">回看此方位</span>
+      </article>`;
+    };
+    const relationDiagram = (variant) => `
+      <div class="avatar-relation-diagram avatar-relation-diagram-${variant} ${variant === "palace" && localReport.monochrome ? "is-monochrome" : ""}">
+        ${relationLineSvg}
+        ${cycleGuaOrder.map((gua) => gua === "中宫"
+          ? centralTaijiNode(variant)
+          : variant === "year" ? yearRelationNode(gua) : palaceRelationNode(gua)).join("")}
+      </div>`;
+
     resultPanel.hidden = false;
     resultTitle.textContent = "头像解读结果";
     resultBody.innerHTML = `
+      ${renderProfileCard(profileCard)}
+
+      <div class="avatar-layer-banner">第一层 · 颜色与明暗直断<span>不认物体，光凭五色占比、明暗与九宫落色，每张图必出</span></div>
       <div class="avatar-verdict-group">
-        <h3 class="avatar-verdict-group-title">主断</h3>
-        <p class="avatar-verdict-prose">${escapeHtml(reading.overall.verdict)}</p>
-        <p class="avatar-note">依据：${escapeHtml(reading.overall.basis)}</p>
+        <h3 class="avatar-verdict-group-title">六大领域星色强弱</h3>
+        ${layerOneDomains.length ? `<div class="avatar-card-grid">` + layerOneDomains.map((domain) => `
+          <article class="avatar-review-card">
+            <h4>${escapeHtml(domain.title)}</h4>
+            ${domain.lines.length ? `<p>${escapeHtml(composeProse(domain.lines))}</p>` : ""}
+            ${domain.plainEvents.map((event) => `<p><strong>白话：</strong>${escapeHtml(`${event.title.includes("健康") ? "健康——" : ""}${event.verdict}`)}</p>`).join("")}
+            <details class="avatar-verdict-evidence">
+              <summary>断法依据（${domain.lines.length + domain.plainEvents.length}条）</summary>
+              <ul class="avatar-verdict-list">
+                ${domain.lines.map((entry) => `<li><span class="avatar-verdict-text">${escapeHtml(entry.text)}</span><span class="avatar-verdict-basis">${escapeHtml(entry.basis)}</span></li>`).join("")}
+                ${domain.plainEvents.map((event) => `<li><span class="avatar-verdict-text">${escapeHtml(event.verdict)}</span><span class="avatar-verdict-basis">${escapeHtml(event.basis ?? "")}</span></li>`).join("")}
+              </ul>
+            </details>
+          </article>`).join("") + `</div>` : `<p class="avatar-note">颜色测量不足，未能形成领域直断。</p>`}
       </div>
+      ${reading.palaceReadings.length ? `<div class="avatar-verdict-group">
+        <h3 class="avatar-verdict-group-title">九宫八卦：每一格代表什么，这张图又显示了什么（头像本人在中间）</h3>
+        <div class="avatar-jiugong-guide" aria-label="九宫颜色读法">
+          <span><b>① 太极</b>先定“我”</span>
+          <span><b>② 方位</b>再定看谁、看什么事</span>
+          <span><b>③ 颜色</b>最后看五行生克</span>
+        </div>
+        <p class="avatar-relation-note">${escapeHtml(taijiIdentity)}取${escapeHtml(`${taiji.elementStem ?? ""}${taiji.element ?? ""}`)}为“我”。色生宫=主色生本宫；色克宫=主色克本宫；宫生色=本宫外泄；宫克色=本宫制色；同气=同五行。黄=土、红紫=火、白=金、绿/青=木、黑/蓝=水。</p>
+        ${localReport.monochrome && palaceAlerts.length ? `<div class="avatar-monochrome-summary"><strong>单色统宫总断</strong><p>${escapeHtml(composeProse(palaceAlerts))}</p></div>` : ""}
+        ${relationDiagram("palace")}
+        ${!localReport.monochrome && palaceAlerts.length ? `<p class="avatar-verdict-prose">${escapeHtml(composeProse(palaceAlerts))}</p>` : ""}
+      </div>` : ""}
+
+      <div class="avatar-layer-banner">第二层 · 画面内容加断<span>识图事实触发：物象吉凶与书条铁口，全部附画面证据</span></div>
       <div class="avatar-verdict-group">
-        <h3 class="avatar-verdict-group-title">识图依据</h3>
+        <h3 class="avatar-verdict-group-title">图片上明显体现的信息</h3>
         <p class="avatar-verdict-prose">${escapeHtml(report.facts.length ? report.facts.join("、") : "未返回足够清晰的画面事实")}</p>
         <p class="avatar-note">${escapeHtml(report.visualSummary)}</p>
       </div>
-      ${reading.domains.length ? `<div class="avatar-verdict-group">
-        <h3 class="avatar-verdict-group-title">人生断事</h3>
-        ${reading.domains.map((item) => `<article class="avatar-review-card">
-          <h4>${escapeHtml(item.title)}</h4>
-          <p><strong>主断：</strong>${escapeHtml(item.verdict)}</p>
-          ${item.details.length ? `<p><strong>连断：</strong>${escapeHtml(item.details.map((detail) => detail.verdict).join("；"))}</p>` : ""}
-          <p><strong>依据：</strong>${escapeHtml(item.basis)}</p>
-          <p><strong>成立条件：</strong>${escapeHtml(item.condition)}</p>
-        </article>`).join("")}
-      </div>` : ""}
-      ${reading.palaceReadings.length ? `<div class="avatar-verdict-group">
-        <h3 class="avatar-verdict-group-title">九宫断事</h3>
-        ${reading.palaceReadings.map((card) => `
+      <div class="avatar-verdict-group">
+        <h3 class="avatar-verdict-group-title">图片里的特殊东西命中了什么规则（${reading.objectReadings.length}条）</h3>
+        ${reading.objectReadings.length ? `<div class="avatar-card-grid">` + reading.objectReadings.map((card) => `
           <article class="avatar-review-card">
-            <h4>${escapeHtml(card.title)}</h4>
-            <p><strong>主断：</strong>${escapeHtml(card.verdict)}</p>
-            <p><strong>依据：</strong>${escapeHtml(card.basis)}</p>
-            <p><strong>成立条件：</strong>${escapeHtml(card.condition)}</p>
-          </article>`).join("")}
-      </div>` : ""}
+            <h4>${card.polarity === "凶" ? `<span class="avatar-polarity avatar-polarity-bad">凶</span>` : card.polarity === "吉" ? `<span class="avatar-polarity avatar-polarity-good">吉</span>` : `<span class="avatar-polarity">象</span>`}${escapeHtml(card.ruleName)}</h4>
+            <p><strong>图片里看到：</strong>${escapeHtml(card.pictureInfo)}</p>
+            <p><strong>代表什么：</strong>${escapeHtml(card.meaning)}</p>
+            ${card.zone ? `<p><strong>图片位置：</strong>${escapeHtml(positionByGua[card.zone] ?? "对应位置")}</p>` : ""}
+          </article>`).join("") + `</div>` : `<p class="avatar-note">未识别到可与物象规则对应的清晰细节；换更清晰或元素更多的图可多出断。</p>`}
+      </div>
+      <div class="avatar-verdict-group">
+        <h3 class="avatar-verdict-group-title">规则命中（${bookHits.length}条）</h3>
+        ${bookHits.length ? [...new Set(bookHits.map((entry) => entry.group))].map((group) => {
+          const items = bookHits.filter((entry) => entry.group === group);
+          return `
+          <details class="avatar-verdict-evidence" ${items.some((entry) => evidenceByRuleText.get(entry.text)) ? "open" : ""}>
+            <summary>${escapeHtml(group)}（${items.length}条）</summary>
+            <ul class="avatar-verdict-list">
+              ${items.map((entry) => `<li><span class="avatar-verdict-text">${escapeHtml(entry.text)}</span><span class="avatar-verdict-basis">${escapeHtml(entry.basis)}${evidenceByRuleText.get(entry.text) ? ` · 画面证据：${escapeHtml(evidenceByRuleText.get(entry.text))}` : ""}</span></li>`).join("")}
+            </ul>
+          </details>`;
+        }).join("") : `<p class="avatar-note">本图未有画面条件完整成立的铁口书条（宁缺勿滥，不硬凑）。</p>`}
+      </div>
+
+      <div class="avatar-layer-banner">第三层 · 十二年年份取象<span>以今年为参照的年份主题；未提供出生信息或头像启用年份时，不对应具体年龄经历</span></div>
       ${reading.years.length ? `<div class="avatar-verdict-group">
-        <h3 class="avatar-verdict-group-title">十二年应期落宫图</h3>
-        <p class="avatar-note">以${escapeHtml(String(reading.years[0].year))}年开始使用此头像为起点。年份按地支回落头像九宫：例如丙午年落离宫（图片上方中间），不是单纯按年份排成时间轴。</p>
-        <div class="avatar-zone-grid avatar-year-cycle-grid">
-          ${cycleGuaOrder.map((gua) => {
-            const years = yearsByPalace[gua] ?? [];
-            const position = years[0]?.position ?? "对应位置";
-            return `<div class="avatar-zone-cell"><span class="avatar-zone-label">${escapeHtml(gua)}<i>${escapeHtml(position)}</i></span><span class="avatar-zone-element">${years.length ? years.map((item) => `${item.year}${item.ganZhi}`).join("<br>") : "—"}</span></div>`;
-          }).join("")}
-        </div>
+        <h3 class="avatar-verdict-group-title">十二年年份主题</h3>
+        <p class="avatar-note">从${escapeHtml(String(reading.years[0].year))}年往回看十二年。这里是头像九宫与流年的对应主题，不代表已经确认的个人经历。</p>
+        <p class="avatar-relation-note">仍以这张头像为太极点：每个年份回到外圈对应方位，再看该方位所主的人事主题。</p>
+        ${relationDiagram("year")}
+        <div class="avatar-card-grid">
         ${reading.years.map((item) => `<article class="avatar-review-card">
           <h4>${escapeHtml(item.title)}</h4>
-          <p><strong>主断：</strong>${escapeHtml(item.verdict)}</p>
-          <p><strong>依据：</strong>${escapeHtml(item.basis)}</p>
-          <p><strong>成立条件：</strong>${escapeHtml(item.condition)}</p>
+          <p><strong>这一年主题：</strong>${escapeHtml(item.verdict)}</p>
+          <p><strong>对应图片位置：</strong>${escapeHtml(item.basis)}</p>
         </article>`).join("")}
-      </div>` : ""}
-      <div class="avatar-verdict-group">
-        <h3 class="avatar-verdict-group-title">命中物象</h3>
-        ${reading.objectReadings.length ? reading.objectReadings.map((card) => `
-          <article class="avatar-review-card">
-            <h4>${escapeHtml(card.title)}</h4>
-            <p><strong>主断：</strong>${escapeHtml(card.verdict)}</p>
-            <p><strong>画面依据：</strong>${escapeHtml(card.basis)}</p>
-            ${card.zone ? `<p><strong>落宫：</strong>${escapeHtml(card.zone)}宫</p>` : ""}
-            <p><strong>成立条件：</strong>${escapeHtml(card.condition)}</p>
-          </article>`).join("") : `<p class="avatar-note">未命中可用于解读的书库物象。</p>`}
-      </div>
+        </div>
+      </div>` : `<p class="avatar-note">未取得年份序列。</p>`}
     `;
   }
 
-  /* AI识图分析：AI只认物→自动勾选→本地书库引擎出断语 */
+  /* 识图分析：AI一次抽取画面事实→本地词库匹配+本地核验→本地书库引擎出断语 */
   aiBtn.addEventListener("click", async () => {
     if (!requireImage() || state.busy) return;
-    if (!ai?.recognizeObjects || !ai?.hasVisionSettings?.()) {
+    if (!ai?.extractFacts || !ai?.hasVisionSettings?.()) {
       resultPanel.hidden = false;
-      resultTitle.textContent = "识图AI未配置";
-      resultBody.innerHTML = `<p class="avatar-note">请在下方"识图AI设置"填入Key（默认智谱免费识图，注册即得）。</p>`;
+      resultTitle.textContent = "头像识别尚未配置";
+      resultBody.innerHTML = `<p class="avatar-note">请在下方“头像识别设置”填入服务 Key 后再开始分析。</p>`;
       return;
     }
     state.busy = true;
     aiBtn.disabled = true;
     resultPanel.hidden = false;
-    resultTitle.textContent = "AI 识图中…";
-    resultBody.innerHTML = `<p class="avatar-note">正在识别图中物体，请稍候。</p>`;
+    resultTitle.textContent = "头像分析中…";
+    resultBody.innerHTML = `<p class="avatar-note">正在提取画面信息并匹配头像规则。</p>`;
     try {
-      const { ruleIds, observations = [], matches = [] } = await ai.recognizeObjects({ imageDataUrl: state.imageDataUrl });
-      for (const id of ruleIds) state.selectedObjects.add(id);
-      const draft = buildAvatarReviewReport({
-        observations,
+      const { facts: rawFacts, observations = [] } = await ai.extractFacts({ imageDataUrl: state.imageDataUrl });
+      resultTitle.textContent = "头像规则匹配中…";
+      const { facts, corrections, matches, ruleIds, verifiedDomainMatches, palaceHazards } = analyzeAvatarFacts({
+        facts: rawFacts,
         colorAnalysis: state.colorAnalysis,
-        confirmedRuleIds: [...state.selectedObjects],
         gender: state.gender,
         ownPhoto: state.ownPhoto,
+        currentYear: new Date().getFullYear(),
       });
-      resultTitle.textContent = "核对书库条件…";
-      resultBody.innerHTML = `<p class="avatar-note">正在核对姿态、位置和形状条件，只保留画面中完整成立的断事。</p>`;
-      let verifiedDomainMatches = [];
-      try {
-        const verified = await ai.verifyInterpretationRules?.({
-          imageDataUrl: state.imageDataUrl,
-          candidates: draft.domainCandidates,
-        });
-        verifiedDomainMatches = verified?.matches ?? [];
-      } catch {
-        /* 第二轮核验失败时宁可不扩展领域断事，也不把候选当结论。 */
-      }
-      renderRuleReviewReport({ observations, matches, verifiedDomainMatches });
+      for (const id of ruleIds) state.selectedObjects.add(id);
+      renderRuleReviewReport({
+        observations: [...observations, ...corrections],
+        matches,
+        verifiedDomainMatches,
+        facts,
+        palaceHazards,
+      });
     } catch (error) {
-      resultTitle.textContent = "AI 识图失败";
+      resultTitle.textContent = "头像分析未完成";
       resultBody.innerHTML = `<p class="avatar-note">${escapeHtml(error?.message ?? "请求失败")}；稍后重试即可（免费识图高峰偶有排队）。</p>`;
     } finally {
       state.busy = false;

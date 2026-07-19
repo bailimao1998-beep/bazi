@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  buildTimingRealityContext,
   buildTimingCandidates,
   detectTimingDomains,
   formatTimingCandidates,
@@ -36,13 +37,13 @@ test("婚育与关系变动分开扫描，岁运同向单独标识", () => {
   const fv = natal.featureVector;
   const candidates = buildTimingCandidates({
     pillars: fv.pillars, dayStem: fv.dayMaster?.stem,
-    gender: "male", birthYear: 1998, currentYear: 2026,
+    gender: "male", birthYear: 1998, currentYear: 2026, horizon: 44,
     domains: ["marriage", "relationshipChange", "children"],
     luckCycles: chart.luckCycles.cycles,
   });
 
-  assert.ok(candidates?.marriage?.some((entry) => entry.tier === "岁运同向候选"));
-  assert.ok(candidates?.children?.some((entry) => entry.tier === "岁运同向候选"));
+  assert.ok(candidates?.marriage?.some((entry) => entry.tier.startsWith("岁运同向窗口")));
+  assert.ok(candidates?.children?.some((entry) => entry.tier.startsWith("岁运同向窗口")));
   assert.ok(candidates?.relationshipChange?.length);
   assert.match(formatTimingCandidates({ relationshipChange: candidates.relationshipChange }), /关系重大考验候选年/);
   assert.doesNotMatch(formatTimingCandidates({ relationshipChange: candidates.relationshipChange }), /离婚候选年/);
@@ -75,6 +76,13 @@ test("应期表与铁律注入提示词；非应期问题不注入", () => {
 
   const plain = buildChatPrompt({ question: "我的性格怎么样？", chart, natalImageReport: natal });
   assert.equal(String(plain.user).includes("婚恋候选年"), false);
+});
+
+test("应期现实条件只从明确陈述或结构化输入采纳", () => {
+  assert.equal(buildTimingRealityContext("我什么时候结婚？").relationshipStatus, "");
+  assert.equal(buildTimingRealityContext("我已婚，什么时候适合协商分居？").relationshipStatus, "separated");
+  assert.equal(buildTimingRealityContext("我离异后什么时候适合再婚？").relationshipStatus, "divorced");
+  assert.equal(buildTimingRealityContext("什么时候换工作？", { realityContext: { careerStatus: "employed" } }).careerStatus, "employed");
 });
 
 test("推荐提问断语驱动：盘上结构生成问题优先于通用清单", () => {

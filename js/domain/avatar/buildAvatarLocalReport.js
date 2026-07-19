@@ -8,6 +8,7 @@
 import { AVATAR_RULE_PACK } from "../../generated/avatarRuleBundle.js";
 import { branchMainStem, getTenGod } from "../bazi/tenGods.js";
 import { createPillarFromYear } from "../bazi/pillarMath.js";
+import { isMonochromeAvatar } from "./avatarColorAnalysis.js";
 
 const ELEMENT_GENERATES = { 木: "火", 火: "土", 土: "金", 金: "水", 水: "木" };
 const ELEMENT_CONTROLS = { 木: "土", 土: "水", 水: "火", 火: "金", 金: "木" };
@@ -107,7 +108,7 @@ function shortMeaning(text = "") {
 }
 
 /*
- * 六领域直断模板：每档一句直断（命书腔、候选口径）。
+ * 六领域直断模板：断语腔——短句直断、附占比证据，不绕命书长文。
  * {p}=占比。星名按性别注入。
  */
 const DOMAIN_STAR_LINES = {
@@ -116,75 +117,75 @@ const DOMAIN_STAR_LINES = {
     starName: (gender) => (gender === "female" ? "夫星（官）" : "妻星（财）"),
     palace: (gender) => (gender === "female" ? "震" : "兑"),
     lines: {
-      不现: (n) => `${n}之色于图上不现——感情之事不在此像当家：缘分动静小、心思不在情上`,
-      弱: (n, p) => `${n}之色只得淡淡几分（约${p}）——感情有其位而不旺，正处平淡经营之期`,
-      平: (n, p) => `${n}之色安稳一席（约${p}）——婚恋有位置、不喧宾，感情质量随色之明暗走`,
-      旺: (n, p) => `${n}之色成势（约${p}）——感情占心重、缘分动静大，来往热络`,
-      过旺: (n, p) => `${n}之色铺得过开（约${p}）——星多变桃花之象：身边异性缘杂，感情线上人多事杂`,
+      不现: (n) => `${n}不现——感情缘分薄，心思不在情上`,
+      弱: (n, p) => `${n}偏淡（约${p}）——感情平淡，缘分浅`,
+      平: (n, p) => `${n}平稳（约${p}）——婚恋有位置，质量随明暗走`,
+      旺: (n, p) => `${n}成势（约${p}）——感情占心重，来往热络`,
+      过旺: (n, p) => `${n}过旺（约${p}）——桃花杂，感情线上人多事杂`,
     },
-    dark: "唯整图色暗，此星蒙尘——感情质量打折，事多在暗里磨",
+    dark: "此星色暗——感情质量打折，事多在暗里磨",
   },
   wealth: {
     star: () => "财",
     starName: () => "财星",
     palace: () => "",
     lines: {
-      不现: (n) => `${n}之色于图上不现——此像不带聚财之气，财上心思淡、进项平平`,
-      弱: (n, p) => `${n}之色浅淡（约${p}）——财来如细水，宜守不宜搏`,
-      平: (n, p) => `${n}之色有一席（约${p}）——财路平稳，量入为出自然安`,
-      旺: (n, p) => `${n}之色成势（约${p}）——财上有胃口、有动静，进出都放大`,
-      过旺: (n, p) => `${n}之色漫图（约${p}）——财多身逸之象，贪多反不聚，见好就收`,
+      不现: (n) => `${n}不现——不聚财，财上心思淡`,
+      弱: (n, p) => `${n}偏淡（约${p}）——财来如细水，宜守不宜搏`,
+      平: (n, p) => `${n}平稳（约${p}）——财路平顺`,
+      旺: (n, p) => `${n}成势（约${p}）——财上动静大，进出放大`,
+      过旺: (n, p) => `${n}过旺（约${p}）——贪多反不聚，见好就收`,
     },
-    dark: "唯整图色暗，财色蒙尘——进财的路子发闷，防暗耗漏财",
+    dark: "财色蒙尘——进财发闷，防暗耗漏财",
   },
   career: {
     star: () => "官杀",
     starName: () => "官杀",
     palace: () => "乾",
     lines: {
-      不现: (n) => `${n}之色于图上不现——名分约束之心不重，自在有余、平台不足`,
-      弱: (n, p) => `${n}之色浅淡（约${p}）——事业、工作平顺少压，升迁名分之事动静不大`,
-      平: (n, p) => `${n}之色有一席（约${p}）——事业、工作有位置有奔头，压力在可担之内`,
-      旺: (n, p) => `${n}之色成势（约${p}）——事业、工作压身，担子重、竞争多，官司灾病之气也随之而重`,
-      过旺: (n, p) => `${n}之色漫图（约${p}）——事业、工作之压铺天盖地，担子先到名分后到，官司灾病之气亦重，须防压力过载`,
+      不现: (n) => `${n}不现——自在有余，平台不足`,
+      弱: (n, p) => `${n}偏淡（约${p}）——工作平顺少压，升迁动静小`,
+      平: (n, p) => `${n}平稳（约${p}）——事业有奔头，压力可担`,
+      旺: (n, p) => `${n}成势（约${p}）——担子重、竞争多，官非之气也重`,
+      过旺: (n, p) => `${n}过旺（约${p}）——压力过载，防官非灾病之气`,
     },
-    dark: "唯整图色暗，官星无光——工作之事多暗流，名分之争宜避锋",
+    dark: "官星无光——工作多暗流，名分之争宜避锋",
   },
   children: {
     star: () => "食伤",
     starName: () => "子女星（食伤）",
     palace: () => "",
     lines: {
-      不现: (n) => `${n}之色于图上不现——子女、下属之缘在此像上偏淡，产出表达之心也收着`,
-      弱: (n, p) => `${n}之色浅淡（约${p}）——子女下属之事平平，才艺产出细水长流`,
-      平: (n, p) => `${n}之色有一席（约${p}）——子女、下属、技艺各有其位，输出顺畅`,
-      旺: (n, p) => `${n}之色成势（约${p}）——心思才艺外放、子女下属之事占心重`,
-      过旺: (n, p) => `${n}之色漫图（约${p}）——泄气过甚之象：操心子女下属、输出多而收成散`,
+      不现: (n) => `${n}不现——子女下属缘淡，表达收着`,
+      弱: (n, p) => `${n}偏淡（约${p}）——子女下属之事平平`,
+      平: (n, p) => `${n}平稳（约${p}）——技艺各有其位，输出顺畅`,
+      旺: (n, p) => `${n}成势（约${p}）——才艺外放，为小辈占心`,
+      过旺: (n, p) => `${n}漫图（约${p}）——泄气过甚，输出多收成散；未育者应在带人与作品上`,
     },
-    dark: "唯整图色暗，子女星之色发沉——为小辈下属操的多是暗心",
+    dark: "子女星色沉——为小辈下属操的多是暗心",
   },
   parents_health: {
     star: () => "印",
     starName: () => "印星",
     palace: () => "坤",
     lines: {
-      不现: (n) => `${n}之色于图上不现——长辈庇荫之力薄，凡事多靠自己张罗`,
-      弱: (n, p) => `${n}之色浅淡（约${p}）——长辈之助时有时无，文书保障之事宜自己上心`,
-      平: (n, p) => `${n}之色有一席（约${p}）——上有庇荫、后有靠山，长辈缘分安稳`,
-      旺: (n, p) => `${n}之色成势（约${p}）——长辈之力厚重，受荫也受管，母亲长辈在生活中分量重`,
-      过旺: (n, p) => `${n}之色漫图（约${p}）——荫重反滞之象：受照拂多、自主少，惰性暗生`,
+      不现: (n) => `${n}不现——长辈庇荫薄，凡事靠自己`,
+      弱: (n, p) => `${n}偏淡（约${p}）——长辈之助时有时无`,
+      平: (n, p) => `${n}平稳（约${p}）——上有庇荫，长辈缘安稳`,
+      旺: (n, p) => `${n}成势（约${p}）——长辈分量重，受荫也受管`,
+      过旺: (n, p) => `${n}过旺（约${p}）——荫重反滞，受照拂多、自主少`,
     },
-    dark: "整像阴气偏重，身体气机发沉——作息情绪先自查（此为传统取象，仅供参考，不构成医学诊断）",
+    dark: "整像阴气偏重，气机发沉——先自查作息情绪（非医学诊断）",
   },
   property: {
     star: () => "印",
     starName: () => "印星",
     palace: () => "",
     lines: {
-      不现: (n) => `${n}之色不现——房车证件之事在此像上不显，置业之心未起`,
-      弱: (n, p) => `${n}之色浅淡（约${p}）——房车证件之事进展慢，文书手续多磨`,
-      平: (n, p) => `${n}之色有一席（约${p}）——房车证件之事有着落，按部就班可成`,
-      旺: (n, p) => `${n}之色成势（约${p}）——置业添产之气足，房车证件之事有动静`,
+      不现: (n) => `${n}不现——房车证件不显，置业心未起`,
+      弱: (n, p) => `${n}偏淡（约${p}）——房车证件进展慢，文书多磨`,
+      平: (n, p) => `${n}平稳（约${p}）——房车证件按部就班可成`,
+      旺: (n, p) => `${n}成势（约${p}）——置业添产之气足`,
       过旺: null /* 与父母健康档重叠，过旺档不重复出置业断语 */,
     },
     dark: "",
@@ -193,10 +194,14 @@ const DOMAIN_STAR_LINES = {
 
 const DOMAIN_ORDER = ["marriage_love", "wealth", "career", "children", "parents_health", "property"];
 
-/* 教学句剔除：条件只有 gender（或空）的书库规则是方法论叙述，不作为个体断语输出 */
+/*
+ * 教学句剔除：条件只有 gender/ownPhoto（或空）的书库规则，其正文里的画面前提
+ * （拿手机遮脸、站阳台被挡、坤位冲头等）并未编码成条件——放行等于对每张同类型
+ * 图无条件命中，会出现"财旺""财弱"同时上榜的矛盾。一律视为方法论叙述剔除。
+ */
 function isTeachingRule(condition = {}) {
   const keys = Object.keys(condition);
-  return keys.length === 0 || keys.every((key) => key === "gender");
+  return keys.length === 0 || keys.every((key) => key === "gender" || key === "ownPhoto");
 }
 
 /* 流年干支（口径与八字侧一致：(年-4)%10 / %12） */
@@ -292,7 +297,7 @@ export function buildAvatarLocalReport({
   verifiedDomainRuleIds = [],
   birthDate = "",
   currentYear = new Date().getFullYear(),
-  /* 头像开始使用的年份；未知时由界面传入今年，作为十二年应期起点。 */
+  /* 头像参考年份；未知时由界面传入今年，从该年向前回看十二年。 */
   avatarStartYear = currentYear,
   includeYearTiming = true,
   /* 命像合参（可选）：{dayStem, dayElement, strengthLevel}——由八字引擎排盘而来 */
@@ -333,13 +338,13 @@ export function buildAvatarLocalReport({
       tenGodDarkShares[god] = (tenGodShares[god] ?? 0) > 0 ? darkWeighted[god] / tenGodShares[god] : 0;
     }
   }
-  /* 单色统御：一色占比过大时，分宫之断不立（夜景类图防全家轰炸） */
+  /* 单色统御须同时排除清晰的第二主色，避免把夜景背景误作全图单色。 */
   const rankedElements = Object.entries(colorAnalysis?.elementShares ?? {}).sort((a, b) => b[1] - a[1]);
-  const monochrome = (rankedElements[0]?.[1] ?? 0) >= 0.75;
+  const monochrome = isMonochromeAvatar(colorAnalysis);
 
   /* ---------- 一、总断（定盘） ---------- */
   if (taiji) {
-    add(`定太极点：${taiji.text}。以下六亲十神皆以${taiji.element}为"我"定位。`, `书p${taiji.page}`, "总断");
+    add(`定太极点：${taiji.text}。以下六亲十神皆以${taiji.element}为"我"定位。`, "太极点定位", "总断");
   }
   if (colorAnalysis && taiji) {
     const ranked = Object.entries(colorAnalysis.elementShares)
@@ -353,13 +358,13 @@ export function buildAvatarLocalReport({
         `此像${isDark ? "阴气为底、为阴神之象——事多走暗线" : "阳气为底、为阳神之象——事在明处"}；` +
           `${ELEMENT_COLOR_LABELS[top[0]]}当家（约${pct(top[1])}），定位${topGod}——${shortMeaning(meanings[topGod])}之事领衔` +
           `${second && meanings[secondGod] ? `；${ELEMENT_COLOR_LABELS[second[0]]}为${secondGod}辅之` : ""}（候选）`,
-        "颜色定十神＋阴阳明暗（书p8-10）", "总断",
+        "颜色定十神＋阴阳明暗", "总断",
       );
     }
     if (worstObject) {
       add(
         `图中${shortPerson(worstObject.object)}为凶象，此像先失一分底色（细断见物体取象）`,
-        `物体取象（书p${worstObject.page ?? "?"}）`, "总断",
+        "物体取象", "总断",
       );
     }
 
@@ -412,7 +417,7 @@ export function buildAvatarLocalReport({
         add(`${lineFn(config.starName(gender), pct(share))}（候选）`, `${god}色占比${pct(share)}（颜色定十神）`, group);
         /* 暗星口径：此星自身之色偏暗才打折（明星为好、暗星有负担），不再拿整图明暗一刀切 */
         if (config.dark && tier !== "不现" && (tenGodDarkShares[god] ?? 0) > 0.6) {
-          add(`${config.dark}（候选）`, `此星之色偏暗（暗色占${pct(tenGodDarkShares[god])}，书p8-10明暗定质量）`, group);
+          add(`${config.dark}（候选）`, `此星之色偏暗（暗色占${pct(tenGodDarkShares[god])}，明暗影响取象质量）`, group);
         }
       }
 
@@ -426,13 +431,13 @@ export function buildAvatarLocalReport({
         if (ELEMENT_CONTROLS[zoneElement] === palaceElement) {
           add(
             `${zone.label}${palaceGua}宫（主${shortPerson(palace.person)}）被${ELEMENT_COLOR_LABELS[zoneElement]}所克——此宫人事受制减力（候选）`,
-            `色宫生克（书p${palace.page ?? "233"}）`, group,
+            "色宫生克", group,
           );
         } else if (ELEMENT_GENERATES[zoneElement] === palaceElement && tier !== "不现") {
           /* 只认色生宫为护持；宫生色属泄宫不作吉断；星不现时宫吉亦不出（星宫互参，防自相矛盾） */
           add(
             `${zone.label}${palaceGua}宫得色相生——宫有生气，${shortPerson(palace.person)}一路有护持（候选）`,
-            `色宫相生为吉（书p${palace.page ?? "233"}）`, group,
+            "色宫相生", group,
           );
         }
       }
@@ -443,7 +448,7 @@ export function buildAvatarLocalReport({
         const hasVisualCondition = Object.keys(rule.condition ?? {}).some((key) => VISUAL_CONDITION_KEYS.has(key));
         /* 视觉条件不能只靠“有一只手/一片叶子”猜中；须由第二轮核验完整形态、位置后放行。 */
         if (verifiedDomainRuleIdSet.has(rule.id) || (!hasVisualCondition && evaluateDomainCondition(rule.condition ?? {}, context) === true)) {
-          add(rule.text, `书p${rule.page ?? "?"}`, group);
+          add(rule.text, "规则依据", group);
         }
       }
     }
@@ -493,7 +498,7 @@ export function buildAvatarLocalReport({
     add(
       `全图${ELEMENT_COLOR_LABELS[topElement]}一色统御九宫（约${pct(topShare)}）——分宫之断不立，九宫以整体色论` +
         (controlledGuas.length ? `；${controlledGuas.join("、")}宫五行被此色所克（色克宫），所主人事整体减力（候选）` : ""),
-      "单色统御·色宫生克（书p233）", "九宫警讯",
+      "单色统御·色宫生克", "九宫警讯",
     );
   } else if (colorAnalysis && taiji) {
     const dimYangGuas = [];
@@ -507,7 +512,7 @@ export function buildAvatarLocalReport({
         const heavy = zone.dominantShare >= 0.5 ? "且此色成势，减力更甚" : "";
         add(
           `${zone.label}${gua}宫（主${shortPerson(palace.person)}）被${ELEMENT_COLOR_LABELS[zone.dominantElement]}所克——色克宫，此宫所主人事减力${heavy}（候选）`,
-          `色宫生克（书p${palace.page ?? "233"}）`, "九宫警讯",
+          "色宫生克", "九宫警讯",
         );
       } else if (String(palace.yinYang ?? "").includes("阳") && zone.brightness < 0.35) {
         dimYangGuas.push(gua);
@@ -533,7 +538,7 @@ export function buildAvatarLocalReport({
     const tag = rule.polarity === "凶" ? "【凶】" : rule.polarity === "吉" ? "【吉】" : "【象】";
     add(
       `${tag}图中有${rule.object}——${rule.judgement}`,
-      `物体取象（书p${rule.page ?? "?"}）`, "物体取象",
+      "物体取象", "物体取象",
     );
   }
 
@@ -551,6 +556,7 @@ export function buildAvatarLocalReport({
     const palace = palaceByGua[gua];
     const zone = zoneByGua[gua];
     if (!palace || !zone?.dominantElement) return null;
+    if (monochrome) return { palace, zone, controlled: false, dim: false, monochrome: true };
     const palaceElement = String(palace.wuxing ?? "").slice(-1);
     return {
       palace,
@@ -569,12 +575,16 @@ export function buildAvatarLocalReport({
     for (const palace of pack.jiugong.palaces ?? []) {
       const zone = zoneByGua[palace.gua];
       if (!zone?.dominantElement) continue;
-      const state = palaceState(palace, zone);
+      const state = monochrome
+        ? { controlled: false, dim: false, supported: false, kind: "steady" }
+        : palaceState(palace, zone);
       palaceEvents.push({
         title: `${palace.gua}宫 · ${zone.label}`,
-        verdict: palaceEventText(palace.gua, state),
-        basis: `${zone.label}主色${ELEMENT_COLOR_LABELS[zone.dominantElement]}、亮度${pct(zone.brightness)}；${state.controlled ? "该色克本宫" : state.dim ? "本宫偏暗" : state.supported ? "该色生扶/同气于本宫" : "本宫色气中等"}。`,
-        condition: "仅按此头像对应区域的颜色、明暗取象；人物真实处境仍以实际反馈为准。",
+        verdict: monochrome ? "全图单色统御，本宫不单按颜色落具体人事。" : palaceEventText(palace.gua, state),
+        basis: monochrome
+          ? `全图主色${ELEMENT_COLOR_LABELS[rankedElements[0]?.[0]] ?? "未取得"}约${pct(rankedElements[0]?.[1])}，书中单色统御时不作分宫颜色直断。`
+          : `${zone.label}主色${ELEMENT_COLOR_LABELS[zone.dominantElement]}、亮度${pct(zone.brightness)}；${state.controlled ? "该色克本宫" : state.dim ? "本宫偏暗" : state.supported ? "该色生扶/同气于本宫" : "本宫色气中等"}。`,
+        condition: monochrome ? "全图单色时只按整体色与已识别物象取象，不以九格颜色分别下断。" : "仅按此头像对应区域的颜色、明暗取象；人物真实处境仍以实际反馈为准。",
         state: state.kind,
       });
     }
@@ -588,12 +598,12 @@ export function buildAvatarLocalReport({
     addEvent(
       "感情·关系",
       spouseIssue
-        ? `感情关系有反复或受压的信号：${gender === "female" ? "夫宫震" : "妻宫兑"}的颜色状态偏弱，关系推进更容易卡在沟通、节奏或外部压力上。`
+        ? "感情有反复受压之象，多卡在沟通节奏或外力上。"
         : spouse.tier === "旺" || spouse.tier === "过旺"
-          ? `感情与桃花是近期较活跃的主题，容易出现关系推进、选择增多或互动变频繁的情况。`
+          ? "桃花活跃，关系推进快、选择多。"
           : spouse.tier === "不现" || spouse.tier === "弱"
-            ? `感情落地的力量偏弱，容易停在观察、反复或投入不足的阶段。`
-            : "感情主题处于平稳状态，关系质量更取决于相处节奏与现实投入。",
+            ? "感情落地力弱，多停在观察和反复。"
+            : "感情平稳，看相处和投入。",
       `配偶星${spouseGod}占比${pct(spouse.share)}；${gender === "female" ? "震" : "兑"}宫${spousePalace ? `${ELEMENT_COLOR_LABELS[spousePalace.zone.dominantElement]}色、亮度${pct(spousePalace.zone.brightness)}` : "未取得稳定宫色"}。`,
       "按男看财女看官，并结合配偶宫颜色、明暗成立。",
     );
@@ -603,12 +613,12 @@ export function buildAvatarLocalReport({
     addEvent(
       "财运·收入",
       xun?.controlled || xun?.dim
-        ? "财务上更要留意现金流、支出和回款节奏，收入机会有但不宜用高风险方式硬冲。"
+        ? "现金流有耗，回款和开支要盯紧。"
         : wealth.tier === "旺" || wealth.tier === "过旺"
-          ? "财务和项目往来较活跃，进出都会放大，重点在于把机会变成留得住的收入。"
+          ? "财活跃，进出放大，关键在留得住。"
           : wealth.tier === "不现" || wealth.tier === "弱"
-            ? "财运呈细水型，当前更适合守住现金流、稳定积累，不宜把预期放得过大。"
-            : "财务节奏相对平稳，适合按计划推进收入与储蓄事项。",
+            ? "财细水型，宜守宜攒。"
+            : "财路平稳。",
       `财星占比${pct(wealth.share)}；巽宫${xun ? `${ELEMENT_COLOR_LABELS[xun.zone.dominantElement]}色、亮度${pct(xun.zone.brightness)}` : "未取得稳定宫色"}。`,
       "按财星颜色与巽宫财帛主题共同成立。",
     );
@@ -618,12 +628,12 @@ export function buildAvatarLocalReport({
     addEvent(
       "事业·工作",
       qian?.controlled || qian?.dim
-        ? "工作与平台关系有压力，容易遇到责任加重、规则限制或上级沟通成本上升的情况。"
+        ? "工作平台有压，责任重、沟通费力。"
         : career.tier === "旺" || career.tier === "过旺"
-          ? "事业推进和竞争压力会同时变强，适合把重心放在职责、职位、项目结果上。"
+          ? "事业与竞争同强，重职责重结果。"
           : career.tier === "不现" || career.tier === "弱"
-            ? "工作名分与晋升动静偏小，适合先沉淀技能、作品和稳定的平台资源。"
-            : "工作处于可承接的推进期，关键是把责任和节奏安排清楚。",
+            ? "升迁动静小，宜沉淀技能作品。"
+            : "工作可承接，节奏为要。",
       `官杀占比${pct(career.share)}；乾宫${qian ? `${ELEMENT_COLOR_LABELS[qian.zone.dominantElement]}色、亮度${pct(qian.zone.brightness)}` : "未取得稳定宫色"}。`,
       "按官杀颜色与乾宫工作主题共同成立。",
     );
@@ -633,10 +643,10 @@ export function buildAvatarLocalReport({
     addEvent(
       "健康·状态",
       gen?.controlled || gen?.dim
-        ? "脾胃、腿脚与作息状态需留意，先看饮食规律、睡眠与久坐劳累带来的反应。"
+        ? "脾胃腿脚偏弱，久坐劳累易有反应。"
         : kan?.controlled || kan?.dim
-          ? "精力、睡眠和下焦相关的日常状态需留意，先减少疲劳累积并稳住作息。"
-          : "身体状态没有明显受压信号，日常以规律作息、饮食和运动维持即可。",
+          ? "精力睡眠偏弱，下焦状态要留意。"
+          : "身体无明显受压信号。",
       `艮宫${gen?.controlled || gen?.dim ? "受制或偏暗" : "色气平稳"}；坎宫${kan?.controlled || kan?.dim ? "受制或偏暗" : "色气平稳"}。`,
       "这是头像九宫的健康取象，只提示日常状态观察，不替代医疗判断。",
     );
@@ -645,8 +655,8 @@ export function buildAvatarLocalReport({
     addEvent(
       "父母·家庭",
       qian?.controlled || qian?.dim || kun?.controlled || kun?.dim
-        ? "父母或家中长辈这条线需要多做联系与照应，尤其要把工作压力、生活节奏或家事安排说开。"
-        : "父母与家庭的基础关系较平稳，适合主动安排团聚、家事和长期照应。",
+        ? "父母长辈线要多照应，家事与工作互相牵扯。"
+        : "父母家庭平稳。",
       `乾宫（父亲/男性长辈）${qian?.controlled || qian?.dim ? "受制或偏暗" : "色气平稳"}；坤宫（母亲/家庭）${kun?.controlled || kun?.dim ? "受制或偏暗" : "色气平稳"}。`,
       "按乾宫、坤宫所主的父母家庭主题共同成立。",
     );
@@ -655,12 +665,12 @@ export function buildAvatarLocalReport({
     addEvent(
       "子女·下属·产出",
       gen?.controlled || gen?.dim
-        ? "子女、小辈、下属或项目交付这条线更容易让人操心，先把时间、支出和责任边界安排清楚。"
+        ? "为子女小辈下属操心破费，边界要清。"
         : children.tier === "旺" || children.tier === "过旺"
-          ? "子女、下属或作品产出是较活跃的主题，事情多但也适合把成果推出去。"
+          ? "子女下属与产出活跃，事多也有成果。"
           : children.tier === "不现" || children.tier === "弱"
-            ? "子女、下属和项目产出不是当前最强主线，适合先做培养、打基础和流程整理。"
-            : "子女、下属与项目产出处在可推进状态，关键是持续投入和清晰分工。",
+            ? "子女产出非主线，宜培养打基础。"
+            : "子女下属之事可推进。",
       `食伤占比${pct(children.share)}；艮宫${gen?.controlled || gen?.dim ? "受制或偏暗" : "色气平稳"}。`,
       "按食伤主子女/下属/输出，并结合艮宫生产与储蓄主题成立。",
     );
@@ -670,18 +680,18 @@ export function buildAvatarLocalReport({
     addEvent(
       "房产·证件·学习",
       seal.tier === "旺" || seal.tier === "过旺"
-        ? "房产、证件、学习进修或长辈资源这条线有动静，适合把手续、资格和长期安排落实。"
+        ? "房产证件学习有动静，宜落实手续。"
         : li?.controlled || li?.dim
-          ? "学习、证件或居住相关事务容易拖延，先梳理材料、时间节点和沟通流程。"
-          : "房产、证件与学习可按计划推进，适合做资料整理、资格准备和长期安排。",
+          ? "学习证件居住之事易拖延。"
+          : "房产证件按部就班可成。",
       `印星占比${pct(seal.share)}；离宫${li?.controlled || li?.dim ? "受制或偏暗" : "色气平稳"}。`,
       "按印星与离宫学习、资料主题共同成立。",
     );
   }
 
-  /* ---------- 六、十二年应期：从头像启用年起，逐年以地支落宫；未知启用年即按今年起算 ---------- */
-  const startYear = Number.isFinite(Number(avatarStartYear)) ? Number(avatarStartYear) : Number(currentYear);
-  if (colorAnalysis && taiji && includeYearTiming && Number.isFinite(startYear)) {
+  /* ---------- 六、过去十二年：以头像参考年为终点，逐年向前按地支落宫 ---------- */
+  const referenceYear = Number.isFinite(Number(avatarStartYear)) ? Number(avatarStartYear) : Number(currentYear);
+  if (colorAnalysis && taiji && includeYearTiming && Number.isFinite(referenceYear)) {
     const avatarYearTheme = (gods) => {
       const spouseGod = gender === "female" ? "官杀" : "财";
       if (gods.includes(spouseGod)) return gender === "female" ? "感情关系、工作责任与重要选择" : "感情互动、项目收入与资源往来";
@@ -692,12 +702,14 @@ export function buildAvatarLocalReport({
       return "合作竞争、朋友往来与投入分配";
     };
     for (let offset = 0; offset < 12; offset += 1) {
-      const year = startYear + offset;
+      const year = referenceYear - offset;
       const { stem, branch } = yearGanZhiOf(year);
       const mapping = (pack.jiugong.palaceYearMapping?.map ?? []).find((entry) => String(entry.dizhi ?? "").includes(branch));
       const palace = mapping ? palaceByGua[mapping.palace] : null;
       const zone = mapping ? zoneByGua[mapping.palace] : null;
-      const state = palace && zone ? palaceState(palace, zone) : null;
+      const state = palace && zone
+        ? (monochrome ? { controlled: false, dim: false, supported: false, kind: "steady" } : palaceState(palace, zone))
+        : null;
       let theme = "合作竞争、朋友往来与投入分配";
       let annualBasis = "头像太极点流年＋地支落九宫";
       if (bazi?.dayStem) {
@@ -717,7 +729,7 @@ export function buildAvatarLocalReport({
         title: `${year}${stem}${branch}年 · ${mapping?.palace ?? "九宫"}宫应期`,
         verdict: `${theme}会成为这一年的重点；${palaceEventText(mapping?.palace, state)}`,
         basis: annualBasis,
-        condition: `以${startYear}年开始使用此头像为起点；若实际启用年份不同，请改填后重算。`,
+        condition: `以${referenceYear}年作为头像参考点，向前回看十二年；若实际使用年份不同，请改填后重算。`,
         year,
         ganZhi: `${stem}${branch}`,
         branch,
@@ -758,6 +770,7 @@ export function buildAvatarLocalReport({
     zones: (colorAnalysis?.zones ?? []).map((zone, index) => ({
       ...zone, gua: ZONE_GUA_ORDER[index],
     })),
+    monochrome,
     zoneNote: "九宫按书口径落图：上南下北、左东右西（巽离坤/震中兑/艮坎乾）。",
     meta: {
       book: pack.core.source.book,

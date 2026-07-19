@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import {
   classifyPixelElement,
   analyzeAvatarPixels,
+  isMonochromeAvatar,
 } from "../../js/domain/avatar/avatarColorAnalysis.js";
 import {
   tenGodOfElement,
@@ -46,6 +48,34 @@ test("颜色归类依书口径：白金红火黄土绿木黑蓝水", () => {
   assert.equal(classifyPixelElement(10, 10, 10).element, "水"); // 黑
 });
 
+test("单色统御须排除显著第二主色，夜景背景不能压掉人物颜色", () => {
+  const width = 20;
+  const height = 20;
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let index = 0; index < width * height; index += 1) {
+    const offset = index * 4;
+    const [r, g, b] = index < 380 ? [20, 50, 120] : [200, 45, 35];
+    data[offset] = r;
+    data[offset + 1] = g;
+    data[offset + 2] = b;
+    data[offset + 3] = 255;
+  }
+  const mixedNight = analyzeAvatarPixels({ width, height, data });
+  assert.ok(mixedNight.elementShares.水 >= 0.9);
+  assert.ok(mixedNight.elementShares.火 >= 0.04);
+  assert.equal(isMonochromeAvatar(mixedNight), false);
+  assert.equal(isMonochromeAvatar(analyzeAvatarPixels(solidPixels(20, 50, 120))), true);
+});
+
+test("头像用户侧断语不暴露书页编号", () => {
+  const report = buildAvatarLocalReport({
+    gender: "male",
+    ownPhoto: false,
+    colorAnalysis: analyzeAvatarPixels(solidPixels(20, 50, 120)),
+  });
+  assert.doesNotMatch(JSON.stringify(report), /书p\d+/);
+});
+
 test("太极点三定法：男图金、女图水、本人照土", () => {
   assert.equal(resolveTaijiPoint({ gender: "male", ownPhoto: false }).element, "金");
   assert.equal(resolveTaijiPoint({ gender: "female", ownPhoto: false }).element, "水");
@@ -77,6 +107,36 @@ test("红图男命：官杀主色断语+离宫无色克宫误报", () => {
   assert.match(joined, /事业、工作/);
   /* 红(火)克兑/乾(金)：书口径色克宫应报之 */
   assert.match(joined, /色克宫/);
+});
+
+test("九宫颜色图展示与本地色宫断法使用同一套关系", () => {
+  const analysis = analyzeAvatarPixels(solidPixels(200, 30, 30));
+  const report = buildAvatarReadingReport({
+    gender: "male", ownPhoto: false, colorAnalysis: analysis,
+  });
+  const qian = report.palaceReadings.find((item) => item.gua === "乾");
+  const xun = report.palaceReadings.find((item) => item.gua === "巽");
+  assert.equal(qian.colorInfo.element, "火");
+  assert.equal(qian.colorInfo.palaceElement, "金");
+  assert.equal(qian.colorInfo.relation, "火色克金宫");
+  assert.equal(qian.colorInfo.relationType, "相克：色克宫");
+  assert.deepEqual(qian.colorInfo.taijiRelation, { relation: "火克金", tenGod: "官杀" });
+  assert.equal(xun.colorInfo.relation, "木宫生火色（气向外泄）");
+  assert.equal(xun.colorInfo.relationType, "相生：宫生色（泄）");
+  assert.match(qian.colorInfo.brightnessLabel, /偏暗|明暗适中|较明/);
+  assert.equal(qian.palaceInfo.wuxing, "阳金");
+  assert.match(qian.palaceInfo.direction, /西北/);
+});
+
+test("九宫颜色教学完整展示宫克色关系", () => {
+  const analysis = analyzeAvatarPixels(solidPixels(220, 180, 40));
+  const report = buildAvatarReadingReport({
+    gender: "male", ownPhoto: false, colorAnalysis: analysis,
+  });
+  const xun = report.palaceReadings.find((item) => item.gua === "巽");
+  assert.equal(xun.colorInfo.relation, "木宫克土色");
+  assert.equal(xun.colorInfo.relationType, "相克：宫克色");
+  assert.match(xun.colorInfo.relationGuide, /宫克色/);
 });
 
 test("领域断语条件求值：可判则判、不可判返回null跳过", () => {
@@ -206,7 +266,7 @@ test("命像合参：身强日主遇泄耗主色=养人，遇帮扶主色=相悖
   assert.equal(none.verdicts.some((v) => v.group === "命像合参"), false);
 });
 
-test("头像应期从启用年连续推演十二年；未填生辰仍按头像太极点取象", () => {
+test("头像从参考年向前回看十二年；未填生辰仍按头像太极点取象", () => {
   const analysis = analyzeAvatarPixels(solidPixels(240, 240, 240));
   const report = buildAvatarLocalReport({
     gender: "male", ownPhoto: false, colorAnalysis: analysis,
@@ -215,7 +275,7 @@ test("头像应期从启用年连续推演十二年；未填生辰仍按头像�
   assert.equal(report.yearTimeline.length, 12);
   assert.match(report.yearTimeline[0].title, /2026丙午年/);
   assert.match(report.yearTimeline[0].basis, /官杀/); // 男金太极点：丙午皆火=官杀
-  assert.match(report.yearTimeline.at(-1).title, /2037/);
+  assert.match(report.yearTimeline.at(-1).title, /2015/);
 });
 
 test("填写生日时，十二年应期会把日主、大运与九宫当值宫逐年叠加", () => {
@@ -253,13 +313,51 @@ test("重构后的头像结果以命中的书条、九宫断事与十二年落�
   assert.equal(report.domains.length, 6);
   assert.ok(report.domains.find((item) => item.title === "事业·工作").directRuleCount > 0);
   assert.equal(report.palaceReadings.length, 9);
+  assert.match(report.palaceReadings.find((item) => item.gua === "巽").representation, /收入、回款/);
+  assert.match(report.palaceReadings.find((item) => item.gua === "巽").pictureInfo, /单色口径/);
   assert.equal(report.years.length, 12);
   assert.equal(report.years[0].palace, "离");
   assert.match(report.years[0].title, /2026丙午年/);
   assert.match(report.years[0].verdict, /工作责任|竞争|职位/);
-  const wealthYear = report.years.find((item) => item.year === 2034);
+  assert.doesNotMatch(JSON.stringify(report), /书p\d+/);
+  const wealthYear = report.years.find((item) => item.year === 2023);
   assert.match(wealthYear.verdict, /桃花|感情接触|项目收入/);
-  assert.match(wealthYear.verdict, /落艮宫/);
+  assert.match(wealthYear.verdict, /图片左方/);
+});
+
+test("单色图不把九宫拆成九种人事，避免与单色统御相矛盾", () => {
+  const analysis = analyzeAvatarPixels(solidPixels(20, 50, 120));
+  const report = buildAvatarReadingReport({
+    gender: "male", ownPhoto: false, colorAnalysis: analysis,
+    selectedObjectIds: ["obj_crescent_moon"],
+  });
+  assert.ok(report.palaceReadings.every((item) => /单色/.test(item.verdict)));
+  assert.ok(report.palaceReadings.every((item) => /单色/.test(item.basis)));
+  assert.match(report.lifeProfiles.find((item) => item.key === "work").verdict, /技能、表达、内容、服务、技术或项目交付/);
+});
+
+test("简化头像工作台只保留图片、图像类型和性别，并输出完整生活画像", () => {
+  const analysis = analyzeAvatarPixels(solidPixels(200, 30, 30));
+  const report = buildAvatarReadingReport({
+    gender: "male", ownPhoto: false, colorAnalysis: analysis, currentYear: 2026,
+  });
+  assert.deepEqual(
+    report.lifeProfiles.map((item) => item.title),
+    ["感情状态", "身体状态", "工作与职业方向", "收入与钱", "父母与家庭", "子女与小辈"],
+  );
+  assert.match(report.lifeProfiles.find((item) => item.key === "relationship").verdict, /单身|关系/);
+  assert.match(report.lifeProfiles.find((item) => item.key === "health").verdict, /身体|脾胃|头目/);
+  assert.match(report.lifeProfiles.find((item) => item.key === "work").verdict, /工作|岗位|项目/);
+  assert.match(report.lifeProfiles.find((item) => item.key === "children").details.join("；"), /孩子数|子女数量|不凭颜色/);
+  const workbenchSource = readFileSync(new URL("../../js/ui/avatar/avatarWorkbench.js", import.meta.url), "utf8");
+  assert.doesNotMatch(workbenchSource, /avatarStartYear|avatarBirthKnown|avatarBirthForm/);
+  assert.doesNotMatch(workbenchSource, /calculateBazi|buildNatalFeatureVector|renderBirthForm/);
+  assert.match(workbenchSource, /图片上明显体现的信息/);
+  assert.match(workbenchSource, /九宫八卦：每一格代表什么，这张图又显示了什么/);
+  assert.match(workbenchSource, /十二年年份取象/);
+  assert.match(workbenchSource, /图片里的特殊东西命中了什么规则/);
+  assert.doesNotMatch(workbenchSource, /avatar-verdict-group-title">先说结论/);
+  assert.doesNotMatch(workbenchSource, /avatar-verdict-group-title">这个人整体怎么样/);
 });
 
 test("AI提示词：含体系纪律+本地测量+先说事后讲理结构", () => {

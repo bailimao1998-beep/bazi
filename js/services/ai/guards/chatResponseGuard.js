@@ -527,6 +527,10 @@ export function sanitizeChatResponse({ text = "", prompt = {} } = {}) {
     output,
   );
 
+  output = sanitizeUserFacingTerminology(
+    output,
+  );
+
   output = sanitizeInvalidStemControls(
     output,
   );
@@ -572,9 +576,37 @@ export function sanitizeChatResponse({ text = "", prompt = {} } = {}) {
 
   output = appendHealthDisclaimer(output);
 
-  return stripInternalRuleIds(
-    output,
+  return sanitizeUserFacingTerminology(
+    stripInternalRuleIds(
+      output,
+    ),
   ).trim();
+}
+
+/*
+ * 模型偶尔会照抄提示载荷里的字段名。它们只用于程序内部，不能出现在
+ * 面向师傅的命理依据中；这里同时供流式预览与最终结果使用。
+ */
+export function sanitizeUserFacingTerminology(value = "") {
+  return String(value ?? "")
+    .replace(/spouseEvidence\.monthlyCandidates\s*[:：]?/gi, "婚恋流月候选：")
+    .replace(/timingCandidates\s*(?:婚姻|婚恋)?候选表\s*[:：]?/gi, "婚恋候选年表：")
+    .replace(/配偶星定位\s*[（(]\s*spouseEvidence\s*[）)]\s*[:：]?/gi, "配偶星定位：")
+    .replace(/spouseEvidence/gi, "配偶星与夫妻宫依据")
+    .replace(/timingCandidates/gi, "候选年表")
+    .replace(/monthlyCandidates/gi, "流月候选")
+    .replace(/natalHardFacts/gi, "原局基础事实")
+    .replace(/natalAuxiliaryFacts/gi, "原局辅助信息")
+    .replace(/luckHardFacts/gi, "大运基础事实")
+    .replace(/yearHardFacts/gi, "流年基础事实")
+    .replace(/monthHardFacts(?:List)?/gi, "流月基础事实")
+    .replace(/requestedYearFacts/gi, "指定年份事实")
+    .replace(/relationshipStatus/gi, "关系状态")
+    .replace(/matchedRules|methodologyRules|ruleConstraint|ruleAudit/gi, "相关取象规则")
+    .replace(/sourceRefs|ruleId|chatIntent|chatHistory|contextPlan|selectedImagery|imageryRulePack|dataMode|mechanicalRelations|mechanicalStructureFacts/gi, "相关命理信息")
+    .replace(/配偶星定位\s*[（(]\s*配偶星与夫妻宫依据\s*[）)]/g, "配偶星定位")
+    .replace(/相关取象规则\s*规则/g, "相关取象规则")
+    .replace(/\b[a-z]+(?:[A-Z][A-Za-z0-9]+)+\b/g, "相关命理信息");
 }
 
 function requiredHeadingsFor(

@@ -48,6 +48,20 @@ export function classifyPixelElement(r, g, b) {
   return { element: "火", colorName: dark ? "暗紫" : "紫", dark };
 }
 
+/*
+ * “全图一色”不能只看背景面积。主色即使覆盖大部分画面，只要另有一类颜色
+ * 达到可见主体的面积（如夜景中的红色人物），就应按多色图保留各宫颜色关系。
+ * 这里的口径是：主色至少九成，且任一第二五行不得达到四成分之一（4%）。
+ */
+export function isMonochromeAvatar(colorAnalysis = {}) {
+  const ranked = Object.entries(colorAnalysis?.elementShares ?? {})
+    .map(([element, share]) => [element, Number(share) || 0])
+    .sort(([, left], [, right]) => right - left);
+  const [topElement, topShare] = ranked[0] ?? [];
+  const secondShare = ranked.find(([element]) => element !== topElement)?.[1] ?? 0;
+  return Boolean(topElement) && topShare >= 0.9 && secondShare < 0.04;
+}
+
 export function analyzeAvatarPixels({ width = 0, height = 0, data = [] } = {}) {
   if (!width || !height || !data.length) return null;
 
@@ -59,9 +73,11 @@ export function analyzeAvatarPixels({ width = 0, height = 0, data = [] } = {}) {
     brightness: 0,
     darkPixels: 0,
     pixels: 0,
+    brightPixels: 0,
   }));
   let brightnessSum = 0;
   let counted = 0;
+  let brightTotal = 0;
 
   /* 步长采样，控制计算量（约1万采样点足够稳定） */
   const totalPixels = width * height;
@@ -90,10 +106,35 @@ export function analyzeAvatarPixels({ width = 0, height = 0, data = [] } = {}) {
       zones[zoneIndex].counts[element] += 1;
       zones[zoneIndex].brightness += brightness;
       if (dark) zones[zoneIndex].darkPixels += 1;
+      if (brightness >= 0.8) {
+        zones[zoneIndex].brightPixels += 1;
+        brightTotal += 1;
+      }
       zones[zoneIndex].pixels += 1;
     }
   }
   if (!counted) return null;
+
+  /*
+   * 亮斑实测：暗图中的月亮/灯火等高亮物，直接用像素统计其所在九分格。
+   * 只有当亮斑是"小而集中的独立亮物"（占比0.2%–10%，且过半集中于一格）
+   * 才输出——供识图AI报错位置时本地纠偏（如月牙实际在右上却被报上中）。
+   */
+  let brightSpot = null;
+  const brightShare = brightTotal / counted;
+  if (brightShare >= 0.002 && brightShare <= 0.1) {
+    const brightest = zones
+      .map((zone, index) => ({ index, count: zone.brightPixels }))
+      .sort((a, b) => b.count - a.count)[0];
+    if (brightest.count / brightTotal >= 0.5) {
+      brightSpot = {
+        zoneIndex: brightest.index,
+        label: ZONE_LABELS[brightest.index],
+        share: brightShare,
+        dominance: brightest.count / brightTotal,
+      };
+    }
+  }
 
   const shares = Object.fromEntries(
     Object.entries(totals).map(([element, count]) => [element, count / counted]),
@@ -119,6 +160,7 @@ export function analyzeAvatarPixels({ width = 0, height = 0, data = [] } = {}) {
     brightness: avgBrightness,
     /* 书口径：明亮=阳神，暗淡=阴神 */
     yinYang: avgBrightness >= 0.5 ? "阳" : "阴",
+    brightSpot,
     zones: zones.map((zone, index) => {
       const zoneTotal = Math.max(1, zone.pixels);
       const ranked = Object.entries(zone.counts).sort((a, b) => b[1] - a[1]);
@@ -128,6 +170,10 @@ export function analyzeAvatarPixels({ width = 0, height = 0, data = [] } = {}) {
         dominantShare: ranked[0][1] / zoneTotal,
         brightness: zone.brightness / zoneTotal,
         darkShare: zone.darkPixels / zoneTotal,
+        /* 各区五行占比：供领域条件（星色分布/包围/分割）本地求值 */
+        elementShares: Object.fromEntries(
+          Object.entries(zone.counts).map(([element, count]) => [element, count / zoneTotal]),
+        ),
       };
     }),
   };

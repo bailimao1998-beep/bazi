@@ -6,7 +6,7 @@
  *
  * 输入：
  *   - report：buildNatalImageReport 的产物（用 twelveDomains 与 mergedComposition.images）。
- *   - knowledgeRules：象辞库命中（buildImageryRulePack 的 matchedRules，调用方不设上限即为齐全）。
+ *   - knowledgeRules：象辞库全部有结构证据的命中（buildImageryRulePack 的 claimSupportedRules）。
  * 输出：{ version, domains: [{ key, label, rows, tierCounts }], stats }
  *   row = { name, tier, tierRank, trigger, source, kind, priority }
  */
@@ -218,6 +218,7 @@ export function buildNatalEvidenceIndex({ report = {}, knowledgeRules = [] } = {
 
   // 2) 象辞库命中象
   for (const rule of kbRules) {
+    if (rule.claimSupportAllowed === false) continue;
     if (isNoiseKbRule(rule) || isGenericKbMatch(rule)) continue;
     const rawName = cleanText(rule.title || rule.id);
     if (genderMismatch(rawName, gender)) continue;

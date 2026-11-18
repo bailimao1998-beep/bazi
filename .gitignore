@@ -23,3 +23,5 @@ config/rule-content-key.json
 js/generated/imageryRuleBundleCipher.js
 .backtest/
 .avatar-ocr/
+config/android-signing.json
+config/android-signing.jks

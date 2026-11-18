@@ -2,6 +2,8 @@ import { branchMainStem, getTenGod } from "../bazi/tenGods.js";
 import { IMAGERY_RULES } from "../../generated/imageryRuleBundle.js";
 import { TIMING_DECLARATIVE_RULES } from "../../generated/timingRuleBundle.js";
 import { getTimingEventProfile } from "./eventTaxonomy.js";
+import { buildRelationshipYearAnalysis } from "./relationshipTimingEngine.js";
+import { buildDomainAxisYearAnalysis } from "./domainAxisTimingEngine.js";
 
 const STEMS = [..."甲乙丙丁戊己庚辛壬癸"];
 const BRANCHES = [..."子丑寅卯辰巳午未申酉戌亥"];
@@ -46,7 +48,7 @@ function isPair(pairs, left, right) {
 function branchRelations(left, right) {
   if (!left || !right) return [];
   const relations = [];
-  if (left === right) relations.push("同支", "伏吟");
+  if (left === right) relations.push("同支");
   if (isPair(COMBINES, left, right)) relations.push("合", "六合");
   if (isPair(CLASHES, left, right)) relations.push("冲");
   if (isPair(HARMS, left, right)) relations.push("害", "穿");
@@ -94,7 +96,7 @@ function primaryLuckGods(dayStem, segments) {
   }));
 }
 
-export function buildTimingFactMatrix({ pillars = {}, dayStem = "", luckCycles = [], birthYear, fromYear, toYear } = {}) {
+export function buildTimingFactMatrix({ pillars = {}, dayStem = "", luckCycles = [], birthYear, fromYear, toYear, minAge = 16, maxAge = 66 } = {}) {
   if (!dayStem || !Number.isFinite(Number(birthYear))) return [];
   const natalBranches = ["year", "month", "day", "hour"].map((key) => String(pillars[key]?.branch ?? "")).filter(Boolean);
   const natalBranchEntries = ["year", "month", "day", "hour"]
@@ -103,8 +105,8 @@ export function buildTimingFactMatrix({ pillars = {}, dayStem = "", luckCycles =
     .map((entry) => ({ ...entry, mainGod: getTenGod(dayStem, branchMainStem(entry.branch)) }));
   const hiddenStems = ["year", "month", "day", "hour"].flatMap((key) => Array.isArray(pillars[key]?.hiddenStems) ? pillars[key].hiddenStems : []);
   const visibleStems = new Set(["year", "month", "day", "hour"].map((key) => pillars[key]?.stem).filter(Boolean));
-  const start = Math.max(Number(birthYear) + 16, Number(fromYear));
-  const end = Math.min(Number(birthYear) + 66, Number(toYear));
+  const start = Math.max(Number(birthYear) + minAge, Number(fromYear));
+  const end = Math.min(Number(birthYear) + maxAge, Number(toYear));
   const rows = [];
 
   for (let year = start; year <= end; year += 1) {
@@ -143,7 +145,7 @@ function addStarSignals(signals, fact, gods, label) {
     .filter((entry) => entry.branch === fact.branch && gods.has(entry.mainGod))
     .map((entry) => PILLAR_LABELS[entry.key] ?? `${entry.key}支`);
   if (repeatedLocations.length) {
-    pushSignal(signals, { group: "natal-star-branch-repeat", layer: "natal-year", weight: 3, text: `流年${fact.branch}伏吟原局${repeatedLocations.join("、")}，该处${label}被再次引动` });
+    pushSignal(signals, { group: "natal-star-branch-repeat", layer: "natal-year", weight: 3, text: `流年${fact.branch}与原局${repeatedLocations.join("、")}同支重复，该处${label}被再次引动` });
   }
   const hiddenHit = fact.hiddenStems.find((entry) => gods.has(entry?.tenGod) && entry?.stem === fact.stem && !fact.visibleStems.has(entry.stem));
   if (hiddenHit) {
@@ -163,17 +165,39 @@ function addLuckStarSignals(signals, fact, gods, label) {
 
 function addPalaceSignals(signals, fact, palaceBranch, label, { allowClash = false } = {}) {
   if (!palaceBranch) return;
-  if (isPair(COMBINES, fact.branch, palaceBranch)) {
-    pushSignal(signals, { group: "year-palace-combine", layer: "year", weight: 2, text: `流年合动${label}` });
+  const annualRelations = normalizeBranchRelationAliases(
+    branchRelations(fact.branch, palaceBranch),
+  ).filter((relation) => allowClash || ["六合", "同支"].includes(relation));
+  for (const relation of annualRelations) {
+    const tension = ["冲", "害/穿", "刑", "破"].includes(relation);
+    pushSignal(signals, {
+      group: `year-palace:${relation}`,
+      layer: "year",
+      weight: tension ? 3 : 2,
+      text: `流年${relation === "同支" ? "与" : ""}${relation === "同支" ? label : `${relation}动${label}`}${relation === "同支" ? "同支重复" : tension ? "（关系模式变动信号）" : ""}`,
+    });
   }
-  if (allowClash && isPair(CLASHES, fact.branch, palaceBranch)) {
-    pushSignal(signals, { group: "year-palace-clash", layer: "year", weight: 3, text: `流年冲动${label}（变动信号）` });
-  }
-  const luckHit = fact.luckSegments.find(({ cycle }) => isPair(COMBINES, cycle?.branch, palaceBranch) || (allowClash && isPair(CLASHES, cycle?.branch, palaceBranch)));
+  const luckHit = fact.luckSegments.find(({ cycle }) =>
+    normalizeBranchRelationAliases(branchRelations(cycle?.branch, palaceBranch)).some((relation) =>
+      allowClash || ["六合", "同支"].includes(relation),
+    ),
+  );
   if (luckHit) {
-    const relation = isPair(CLASHES, luckHit.cycle.branch, palaceBranch) ? "冲动" : "合动";
-    pushSignal(signals, { group: "luck-palace", layer: "luck", weight: 2, text: `大运${relation}${label}（背景承接）` });
+    const relation = normalizeBranchRelationAliases(branchRelations(luckHit.cycle.branch, palaceBranch))[0] ?? "作用";
+    pushSignal(signals, { group: "luck-palace", layer: "luck", weight: 2, text: `大运${relation}动${label}（背景承接）` });
   }
+}
+
+function normalizeBranchRelationAliases(relations) {
+  const values = new Set(relations);
+  const normalized = [];
+  if (values.has("同支")) normalized.push("同支");
+  if (values.has("六合") || values.has("合")) normalized.push("六合");
+  if (values.has("冲")) normalized.push("冲");
+  if (values.has("害") || values.has("穿")) normalized.push("害/穿");
+  if (values.has("刑")) normalized.push("刑");
+  if (values.has("破")) normalized.push("破");
+  return normalized;
 }
 
 function addStorageSignal(signals, fact, dayStem, gods, label) {
@@ -348,8 +372,7 @@ function matchBlindRulesForFact(domain, fact, context, gender) {
       };
     })
     .filter(Boolean)
-    .sort((left, right) => right.score - left.score || right.priority - left.priority)
-    .slice(0, 4);
+    .sort((left, right) => right.score - left.score || right.priority - left.priority);
 }
 
 function relationMatches(expected, actualRelations) {
@@ -558,8 +581,7 @@ function matchDeclarativeRulesForFact(domain, fact, context) {
       };
     })
     .filter(Boolean)
-    .sort((left, right) => right.score - left.score || right.matchedBy.length - left.matchedBy.length)
-    .slice(0, 6);
+    .sort((left, right) => right.score - left.score || right.matchedBy.length - left.matchedBy.length);
 }
 
 function addSignalsForDomain(domain, signals, fact, context) {
@@ -568,8 +590,21 @@ function addSignalsForDomain(domain, signals, fact, context) {
   else if (domain === "children") addChildrenSignals(signals, fact, context);
   else if (domain === "career") addCareerSignals(signals, fact, context);
   else if (domain === "wealth") addWealthSignals(signals, fact, context);
+  else if (domain === "study") addStudySignals(signals, fact, context);
   else if (domain === "movement") addMovementSignals(signals, fact, context);
   else if (domain === "fortune") addFortuneSignals(signals, fact, context);
+}
+
+function addStudySignals(signals, fact, context) {
+  if (RESOURCE.has(fact.stemGod) || RESOURCE.has(fact.branchGod)) {
+    pushSignal(signals, { group: "study-resource", layer: "year-study", weight: 2, text: "流年印星到，学习吸收、资料与师长资源主题被引动" });
+  }
+  if (OFFICER.has(fact.stemGod) || OFFICER.has(fact.branchGod)) {
+    pushSignal(signals, { group: "study-officer", layer: "year-study", weight: 2, text: "流年官杀到，考试规则、资格要求与纪律压力主题被引动" });
+  }
+  if (fact.luckSegments.some((segment) => RESOURCE.has(segment.stemGod) || RESOURCE.has(segment.branchGod))) {
+    pushSignal(signals, { group: "study-luck-resource", layer: "luck", weight: 2, text: "大运印星承接，适合复核学习、资格与资源积累背景" });
+  }
 }
 
 function tierFor({ score, hasLuck, hasAnnual, missingRealityFacts }) {
@@ -581,13 +616,62 @@ function tierFor({ score, hasLuck, hasAnnual, missingRealityFacts }) {
   return missingRealityFacts.length ? `${base}（现实条件待核）` : base;
 }
 
+function relationshipTierFor(summary = {}, missingRealityFacts = []) {
+  const baseLabel = {
+    complete: "星、宫与大运完整接通",
+    star_palace: "夫妻星与夫妻宫同年接通",
+    stage_linked: "大运承接、流年继续引动",
+    star_only: "关系星单点引动",
+    palace_only: "夫妻宫单点引动",
+    luck_background: "大运背景观察",
+    inactive: "婚恋结构弱触发",
+  }[summary.chainLevel] ?? "婚恋结构观察";
+  const label = summary.chainDirection === "tension" &&
+    ["complete", "star_palace"].includes(summary.chainLevel)
+    ? "主线与夫妻宫同时受作用"
+    : summary.chainDirection === "mixed" &&
+      ["complete", "star_palace"].includes(summary.chainLevel)
+      ? "主线与夫妻宫同时有推进与压力"
+      : baseLabel;
+  return missingRealityFacts.length ? `${label}（现实条件待核）` : label;
+}
+
+function domainAxisTierFor(summary = {}, missingRealityFacts = []) {
+  const baseLabel = {
+    complete: "领域主线、宫位与大运完整承接",
+    node_palace: "领域主线与宫位同年共同受作用",
+    stage_linked: "大运承接、流年继续触发领域主线",
+    node_only: "领域主线单点引动",
+    palace_only: "领域宫位单点引动",
+    luck_background: "领域大运背景观察",
+    inactive: "领域结构弱触发",
+  }[summary.chainLevel] ?? "领域结构观察";
+  const label = summary.chainDirection === "tension" && ["complete", "node_palace"].includes(summary.chainLevel)
+    ? "领域主线与宫位同时受作用，现实调整较重"
+    : summary.chainDirection === "mixed" && ["complete", "node_palace"].includes(summary.chainLevel)
+      ? "领域主线与宫位同时有承接与压力"
+      : baseLabel;
+  return missingRealityFacts.length ? `${label}（现实条件待核）` : label;
+}
+
 export function buildTimingWindows({
   pillars = {}, dayStem = "", gender = "unknown", strengthState = "", birthYear,
   luckCycles = [], domains = [], currentYear = new Date().getFullYear(), realityContext = {}, horizon = 20,
+  relationshipRoleProfile = null, domainWorkingAxes = null, fromYear: requestedFromYear, toYear: requestedToYear,
+  includeAllYears = false,
 } = {}) {
   if (!dayStem || !Number.isFinite(Number(birthYear)) || !Array.isArray(domains) || !domains.length) return null;
-  const fromYear = Math.max(Number(birthYear) + 16, Number(currentYear) - 6);
-  const toYear = Math.min(Number(birthYear) + 66, fromYear + Math.max(1, Math.min(44, Number(horizon) || 20)) - 1);
+  const defaultFromYear = Math.max(Number(birthYear) + 16, Number(currentYear) - 6);
+  const fromYear = Number.isFinite(Number(requestedFromYear))
+    ? Math.max(Number(birthYear) + 16, Math.trunc(Number(requestedFromYear)))
+    : defaultFromYear;
+  const defaultToYear = fromYear + Math.max(1, Math.min(44, Number(horizon) || 20)) - 1;
+  const toYear = Math.min(
+    Number(birthYear) + 66,
+    Number.isFinite(Number(requestedToYear))
+      ? Math.trunc(Number(requestedToYear))
+      : defaultToYear,
+  );
   const genderKey = String(gender).toLowerCase();
   const spouseGods = genderKey === "female" || gender === "女" ? OFFICER : genderKey === "male" || gender === "男" ? WEALTH : new Set([...WEALTH, ...OFFICER]);
   const childGods = genderKey === "female" || gender === "女" ? OUTPUT : genderKey === "male" || gender === "男" ? OFFICER : new Set([...OFFICER, ...OUTPUT]);
@@ -598,6 +682,7 @@ export function buildTimingWindows({
     yearBranch: natalBranches[0], monthBranch: natalBranches[1], dayBranch: natalBranches[2], hourBranch: natalBranches[3],
     flowers: new Set([natalBranches[0], natalBranches[2]].map((base) => Object.entries(FLOWER_BY_GROUP).find(([group]) => group.includes(base))?.[1]).filter(Boolean)),
     dominantElements: dominantElements(countElements(pillars)),
+    relationshipRoleProfile: relationshipRoleProfile ?? {},
   };
   const factMatrix = buildTimingFactMatrix({ pillars, dayStem, luckCycles, birthYear, fromYear, toYear });
   const result = {};
@@ -609,14 +694,42 @@ export function buildTimingWindows({
     const rows = factMatrix.map((fact) => {
       const signals = [];
       addSignalsForDomain(domain, signals, fact, context);
-      const blindRules = matchBlindRulesForFact(domain, fact, context, gender).slice(0, 3);
+      const relationshipAnalysis = ["marriage", "relationshipChange"].includes(domain) && relationshipRoleProfile
+        ? buildRelationshipYearAnalysis({
+            fact,
+            pillars,
+            dayStem,
+            relationshipRoleProfile,
+          })
+        : null;
+      const domainAxis = resolveDomainAxis(domain, domainWorkingAxes);
+      const domainAxisAnalysis = !relationshipAnalysis && domainAxis
+        ? buildDomainAxisYearAnalysis({
+            fact,
+            pillars,
+            dayStem,
+            axis: domainAxis,
+          })
+        : null;
+      for (const signal of relationshipAnalysis?.signals ?? []) {
+        pushSignal(signals, signal);
+      }
+      for (const signal of domainAxisAnalysis?.signals ?? []) {
+        pushSignal(signals, signal);
+      }
+      const blindRules = matchBlindRulesForFact(domain, fact, context, gender);
       const declarativeRules = matchDeclarativeRulesForFact(domain, fact, context);
-      const matchedRules = [
-        ...declarativeRules.filter((rule) => rule.role === "rule-score" || rule.role === "natal-background").slice(0, 3),
+      const allMatchedRules = [
+        ...declarativeRules.filter((rule) => rule.role === "rule-score" || rule.role === "natal-background"),
         ...blindRules,
-        ...declarativeRules.filter((rule) => rule.role === "rule-audit").slice(0, 3),
+        ...declarativeRules.filter((rule) => rule.role === "rule-audit"),
       ];
-      for (const rule of matchedRules.filter((item) => item.role !== "rule-audit" && item.role !== "natal-background").slice(0, 3)) {
+      const relationshipDomain = ["marriage", "relationshipChange"].includes(domain);
+      const scoringRules = allMatchedRules
+        .filter((item) => item.role !== "rule-audit" && item.role !== "natal-background")
+        .filter((item) => !relationshipDomain || item.role === "rule-score")
+        .slice(0, relationshipDomain ? 2 : 8);
+      for (const rule of scoringRules) {
         pushSignal(signals, {
           group: `blind-rule:${rule.id}`,
           layer: rule.role === "rule-score" ? "rule-score" : "blind-rule",
@@ -627,7 +740,10 @@ export function buildTimingWindows({
       const score = signals.reduce((sum, signal) => sum + signal.weight, 0);
       const hasAnnual = signals.some((signal) => signal.layer.includes("year") && signal.weight >= 2);
       const hasLuck = signals.some((signal) => signal.layer === "luck");
-      return score >= 4 && hasAnnual ? {
+      const rulesForExplanation = allMatchedRules.slice(0, 12);
+      const shouldInclude = score >= 4 && hasAnnual ||
+        includeAllYears;
+      return shouldInclude ? {
         year: fact.year,
         ganZhi: fact.ganZhi,
         age: fact.age,
@@ -640,19 +756,55 @@ export function buildTimingWindows({
         primaryEvidence: signals.filter((signal) => signal.weight >= 3).map((signal) => signal.text),
         supportingEvidence: signals.filter((signal) => signal.weight < 3).map((signal) => signal.text),
         score,
-        tier: tierFor({ score, hasLuck, hasAnnual, missingRealityFacts }),
-        conditions: [...new Set([...profile.conditions, ...matchedRules.flatMap((rule) => rule.requires)])],
-        counterEvidence: [...new Set([...profile.counterEvidence, ...matchedRules.flatMap((rule) => rule.weakeningConditions)])],
+        tier: relationshipAnalysis
+          ? relationshipTierFor(relationshipAnalysis.summary, missingRealityFacts)
+          : domainAxisAnalysis
+            ? domainAxisTierFor(domainAxisAnalysis.summary, missingRealityFacts)
+            : tierFor({ score, hasLuck, hasAnnual, missingRealityFacts }),
+        conditions: [...new Set([
+          ...profile.conditions,
+          ...(relationshipAnalysis?.conditions ?? []),
+          ...(domainAxisAnalysis?.conditions ?? []),
+          ...rulesForExplanation.flatMap((rule) => rule.requires),
+        ])],
+        counterEvidence: [...new Set([
+          ...profile.counterEvidence,
+          ...(relationshipAnalysis?.counterEvidence ?? []),
+          ...(domainAxisAnalysis?.counterEvidence ?? []),
+          ...rulesForExplanation.flatMap((rule) => rule.weakeningConditions),
+        ])],
         missingRealityFacts,
-        matchedRules,
+        matchedRules: allMatchedRules.slice(0, 20),
+        matchedRuleIds: [...new Set(allMatchedRules.map((rule) => rule.id))],
+        matchedRuleCount: allMatchedRules.length,
+        relationshipAnalysis,
+        domainAxisAnalysis,
         ruleAudit: {
-          scored: matchedRules.filter((rule) => rule.role === "rule-score").map((rule) => rule.id),
-          background: matchedRules.filter((rule) => rule.role === "natal-background").map((rule) => rule.id),
-          system: matchedRules.filter((rule) => rule.role === "rule-audit").map((rule) => rule.id),
+          scored: allMatchedRules.filter((rule) => rule.role === "rule-score").map((rule) => rule.id),
+          background: allMatchedRules.filter((rule) => rule.role === "natal-background").map((rule) => rule.id),
+          system: allMatchedRules.filter((rule) => rule.role === "rule-audit").map((rule) => rule.id),
         },
       } : null;
     }).filter(Boolean);
-    if (rows.length) result[domain] = rows.sort((a, b) => b.score - a.score || a.year - b.year).slice(0, 10).sort((a, b) => a.year - b.year);
+    if (rows.length) {
+      const limit = ["marriage", "relationshipChange"].includes(domain) ? 20 : 10;
+      result[domain] = rows
+        .sort((a, b) => b.score - a.score || a.year - b.year)
+        .slice(0, limit)
+        .sort((a, b) => a.year - b.year);
+    }
   }
   return Object.keys(result).length ? result : null;
+}
+
+function resolveDomainAxis(domain, domainWorkingAxes) {
+  const axes = domainWorkingAxes?.axes ?? {};
+  const key = {
+    children: "children",
+    career: "career",
+    wealth: "wealth",
+    study: "study",
+  }[domain];
+  const axis = key ? axes[key] : null;
+  return axis?.primary && axis.status !== "unresolved" ? axis : null;
 }

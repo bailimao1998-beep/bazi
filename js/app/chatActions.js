@@ -22,6 +22,9 @@ import { loadMasterRules } from "../services/activation/masterContent.js";
 import { buildLuckImageReport } from "../domain/transit/reports/buildLuckImageReport.js";
 import { buildYearImageReport } from "../domain/transit/reports/buildYearImageReport.js";
 import { buildMonthImageReport } from "../domain/transit/reports/buildMonthImageReport.js";
+import { buildMarriageTimingReview, resolveMarriageReviewScope } from "../application/marriageTimingReview.js";
+import { buildLifetimeTimingReview, readTimingBirthYear, resolveLifetimeTimingRequest, resolveLifetimeTimingScope } from "../application/lifetimeTimingReview.js";
+import { getCurrentTransitSelection } from "../domain/transit/currentTransitSelection.js";
 import {
   buildRequestedYearReports,
   buildYearSearchPlan,
@@ -89,7 +92,48 @@ export function createChatActions({
 
     renderBaseOnly();
 
+    function completeAnswer(answer) {
+      store.chatState = {
+        question: "",
+        loading: false,
+        error: "",
+        messages: [...(store.chatState.messages ?? []), { question: trimmedQuestion, answer }].slice(-8),
+      };
+    }
+
     try {
+      const marriageScope = resolveMarriageReviewScope(trimmedQuestion);
+      const timingDomains = resolveLifetimeTimingRequest(trimmedQuestion);
+      const marriageOnly = marriageScope && !timingDomains.some((domain) => domain !== "marriage" && domain !== "relationshipChange");
+      if (marriageOnly || timingDomains.length) {
+        const currentYear = getCurrentTransitSelection().targetYear;
+        const birthYear = readTimingBirthYear(store.state);
+        const plan = buildYearSearchPlan({
+          question: trimmedQuestion,
+          baseYear: currentYear,
+          birthYear,
+          maxExplicitYears: 201,
+          maxExplicitYear: 2299,
+        });
+        const years = plan.mode === "explicit" ? plan.years : [];
+        if (!years.length && /那年|这一年|目标年份/.test(trimmedQuestion) && Number.isInteger(store.currentInput?.targetYear)) {
+          years.push(store.currentInput.targetYear);
+        }
+        const answer = marriageOnly
+          ? buildMarriageTimingReview({ workspace: store.state, scope: marriageScope, currentYear, years })
+          : buildLifetimeTimingReview({
+            workspace: store.state,
+            domains: timingDomains,
+            question: trimmedQuestion,
+            scope: resolveLifetimeTimingScope(trimmedQuestion),
+            currentYear,
+            years,
+          });
+        completeAnswer(answer);
+        renderBaseOnly();
+        return;
+      }
+
       const settings =
         readAiSettings({
           includeSecret:
@@ -605,31 +649,7 @@ export function createChatActions({
             ),
         };
 
-      store.chatState = {
-        question:
-          "",
-
-        loading:
-          false,
-
-        error:
-          "",
-
-        messages: [
-          ...store.chatState
-            .messages,
-
-          {
-            question:
-              trimmedQuestion,
-
-            answer:
-              finalText,
-          },
-        ].slice(
-          -8,
-        ),
-      };
+      completeAnswer(finalText);
     } catch (
       error
     ) {

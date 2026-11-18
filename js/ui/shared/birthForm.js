@@ -13,6 +13,7 @@ import {
   getCitiesByProvince,
   getProvinceOptions,
 } from "../../shared/locationCatalog.js";
+import { resolveTransitSelection } from "../../domain/transit/currentTransitSelection.js";
 
 export function renderBirthForm(root, { initialValue = {}, onSubmit, locationCatalog = { cities: [] }, hideName = false, submitOnInit = false } = {}) {
   if (!root) return;
@@ -30,8 +31,7 @@ export function renderBirthForm(root, { initialValue = {}, onSubmit, locationCat
     gender: initialValue.gender === "female" ? "female" : "male",
     birthProvince: initialValue.birthProvince ?? "北京市",
     birthplace: initialValue.birthplace ?? "北京",
-    targetYear: initialValue.targetYear ?? new Date().getFullYear(),
-    selectedMonth: initialValue.selectedMonth ?? 1,
+    ...resolveTransitSelection(initialValue),
     trueSolarTime: initialValue.trueSolarTime !== false,
     preInterpretNatalAi: Boolean(initialValue.preInterpretNatalAi),
     error: "",

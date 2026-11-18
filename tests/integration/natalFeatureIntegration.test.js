@@ -62,6 +62,7 @@ test("natal feature V2 integrates with the real bazi calculation entry", () => {
   assert.equal(featureVector.growthStageFeatures.referenceStem, featureVector.dayMaster.stem);
   assert.ok(featureVector.climateProfile);
   assert.ok(featureVector.workChains);
+  assert.ok(featureVector.relationshipRoleProfile);
   assert.equal(typeof featureVector.climateProfile.scores, "object");
   assert.ok(Array.isArray(featureVector.climateProfile.priorityNeeds));
   assert.equal(featureVector.climateProfile.monthBranch, featureVector.pillars.month.branch);
@@ -103,6 +104,8 @@ test("natal feature V2 integrates with the real bazi calculation entry", () => {
   assert.equal(featureVector.workChains.summary.nodeCount, featureVector.workChains.nodes.length);
   assert.equal(featureVector.workChains.summary.edgeCount, featureVector.workChains.edges.length);
   assert.equal(featureVector.workChains.summary.chainCount, featureVector.workChains.chains.length);
+  assert.ok(featureVector.relationshipRoleProfile.workingLine.candidate);
+  assert.equal(featureVector.relationshipRoleProfile.workingLine.status, "resolved");
 
   const validation = validateNatalFeatureVector(featureVector);
   assert.equal(validation.valid, true, validation.errors.join("; "));

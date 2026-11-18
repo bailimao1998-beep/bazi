@@ -1,4 +1,6 @@
 import { getCachedSharedAiKey, hasSharedAiKeyGrant } from "../../activation/sharedApiKey.js";
+import { isOpenAccess } from "../../activation/licenseState.js";
+import { DEFAULT_DEEPSEEK_ENDPOINT, DEFAULT_DEEPSEEK_MODEL, resolveDeepSeekModel } from "./deepseekDefaults.js";
 
 const storageKey = "fortune-ai-settings";
 const defaultSettings = {
@@ -6,8 +8,8 @@ const defaultSettings = {
   enabled: false,
   deepseek: {
     apiKey: "",
-    endpoint: "https://api.deepseek.com/chat/completions",
-    model: "deepseek-chat",
+    endpoint: DEFAULT_DEEPSEEK_ENDPOINT,
+    model: DEFAULT_DEEPSEEK_MODEL,
   },
 };
 let runtimeAiSettings = null;
@@ -39,7 +41,7 @@ export async function loadRuntimeAiSettings() {
  */
 function resolveBaseSettings() {
   const stored = normalizeSettings(readStoredSettings());
-  if (!runtimeAiSettings) {
+  if (isOpenAccess() || !runtimeAiSettings) {
     return { settings: stored, source: stored.deepseek.apiKey ? "own" : "none" };
   }
   if (runtimeAiSettings.deepseek.apiKey) {
@@ -68,7 +70,7 @@ export function readAiSettings({ includeSecret = false } = {}) {
   let resolved = settings;
   let keySource = source;
 
-  if (!resolved.deepseek.apiKey) {
+  if (!isOpenAccess() && !resolved.deepseek.apiKey) {
     const sharedKey = getCachedSharedAiKey();
     if (sharedKey) {
       resolved = normalizeSettings({
@@ -81,7 +83,7 @@ export function readAiSettings({ includeSecret = false } = {}) {
   }
 
   const result = includeSecret ? resolved : publicSettings(resolved);
-  return { ...result, keySource, sharedGrant: hasSharedAiKeyGrant() };
+  return { ...result, keySource, sharedGrant: !isOpenAccess() && hasSharedAiKeyGrant() };
 }
 
 export function saveAiSettings(input = {}) {
@@ -120,13 +122,14 @@ function normalizeSettings(input = {}, existing = defaultSettings) {
   const deepseekInput = input.deepseek ?? {};
   const existingDeepseek = existing.deepseek ?? {};
   const apiKey = String(deepseekInput.apiKey ?? "").trim() || existingDeepseek.apiKey || "";
+  const endpoint = String(deepseekInput.endpoint ?? existingDeepseek.endpoint ?? defaultSettings.deepseek.endpoint).trim() || defaultSettings.deepseek.endpoint;
   return {
     provider,
     enabled: Boolean(input.enabled),
     deepseek: {
       apiKey,
-      endpoint: String(deepseekInput.endpoint ?? existingDeepseek.endpoint ?? defaultSettings.deepseek.endpoint).trim() || defaultSettings.deepseek.endpoint,
-      model: String(deepseekInput.model ?? existingDeepseek.model ?? defaultSettings.deepseek.model).trim() || defaultSettings.deepseek.model,
+      endpoint,
+      model: resolveDeepSeekModel(deepseekInput.model ?? existingDeepseek.model, endpoint),
     },
   };
 }

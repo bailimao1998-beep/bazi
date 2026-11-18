@@ -8,6 +8,7 @@
 import { verifyInviteCode, getMachineCode } from "../services/activation/verifyInviteCode.js";
 import { buildActivationRequestCode } from "../services/activation/requestCode.js";
 import { setActiveLicense, TIER_LABELS } from "../services/activation/licenseState.js";
+import { copyText } from "../shared/clipboard.js";
 
 const STORAGE_KEY = "bazi-activation-code";
 
@@ -47,8 +48,8 @@ function showActivationGate({ documentRef }) {
         <div class="activation-machine">
           <button type="button" id="activationCopyRequest">复制申请码</button>
           <span class="activation-copy-hint" id="activationCopyHint">申请码只用于开通本机授权，不包含个人信息。</span>
-        </div>` : `<p class="activation-machine-missing">当前为浏览器开发环境，无法生成申请码，仅可使用未绑定的激活码。</p>`}
-        <textarea id="activationInput" rows="3" placeholder="粘贴激活码"></textarea>
+        </div>` : `<p class="activation-machine-missing">当前使用网页版，请输入未绑定电脑机器码的激活码。</p>`}
+        <textarea id="activationInput" rows="3" placeholder="粘贴激活码" autocapitalize="off" spellcheck="false"></textarea>
         <p class="activation-error" id="activationError"></p>
         <button type="button" id="activationSubmit">激活</button>
       </div>
@@ -56,10 +57,14 @@ function showActivationGate({ documentRef }) {
     documentRef.body.appendChild(overlay);
     const input = overlay.querySelector("#activationInput");
     const errorBox = overlay.querySelector("#activationError");
-    overlay.querySelector("#activationCopyRequest")?.addEventListener("click", () => {
-      navigator.clipboard?.writeText(requestCode).catch(() => {});
+    overlay.querySelector("#activationCopyRequest")?.addEventListener("click", async () => {
       const hint = overlay.querySelector("#activationCopyHint");
-      if (hint) hint.textContent = "已复制，微信发给对方即可。";
+      try {
+        await copyText(requestCode);
+        if (hint) hint.textContent = "已复制，微信发给对方即可。";
+      } catch (error) {
+        if (hint) hint.textContent = error.message;
+      }
     });
     overlay.querySelector("#activationSubmit").addEventListener("click", async () => {
       const code = input.value.trim();

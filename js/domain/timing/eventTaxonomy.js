@@ -20,6 +20,13 @@ export const TIMING_EVENT_TAXONOMY = {
     conditions: ["现实中存在备孕、家庭规划或已有关联子女事务"],
     counterEvidence: ["若没有相关安排，只作家庭规划或子女事务观察，不直接断言怀孕或出生。"],
   },
+  study: {
+    title: "学业与资格推进",
+    summary: "学习投入、考试、证书、升学或资格评定的候选窗口",
+    requiredRealityFacts: ["studyContext"],
+    conditions: ["现实中有学习、考试、申请、证书或资格评定安排"],
+    counterEvidence: ["若没有学习或资格场景，只作资源吸收、规则压力或能力积累主题观察。"],
+  },
   career: {
     title: "事业名分与交付",
     summary: "岗位责任、考试名分、项目交付或职业调整的候选窗口",

@@ -17,7 +17,12 @@
     "imagery",
     "advice",
     "prohibitions",
-    "sourceRefs"
+    "sourceRefs",
+    "module",
+    "verificationStatus",
+    "riskTier",
+    "researchOnly",
+    "allowInUserAnswer"
   ],
   "properties": {
     "id": {
@@ -55,7 +60,8 @@
         "direct",
         "structurally_supported",
         "conditional",
-        "candidate"
+        "candidate",
+        "tendency"
       ]
     },
     "priority": {

@@ -957,7 +957,7 @@
   max-height: 144px;
 }
 
-/* 中间正文更舒展，减少头像栏对内容宽度的占用。 */
+/* 中间正文更舒展，减少侧栏对内容宽度的占用。 */
 .ai-chat-assistant-row {
   grid-template-columns: 30px minmax(0, 1fr);
   gap: 9px;

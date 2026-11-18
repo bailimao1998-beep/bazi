@@ -14,6 +14,8 @@ export function createEmptyNatalFeatureVector() {
     growthStageFeatures: emptyGrowthStageFeatures(),
     climateProfile: emptyClimateProfile(),
     workChains: emptyWorkChains(),
+    relationshipRoleProfile: emptyRelationshipRoleProfile(),
+    domainWorkingAxes: emptyDomainWorkingAxes(),
     meta: {
       gender: "unknown",
       source: "chart",
@@ -285,6 +287,36 @@ export function validateNatalFeatureVector(input) {
       }
       if (!Array.isArray(vector.workChains.passThroughCandidates)) {
         errors.push("workChains.passThroughCandidates should be an array");
+      }
+    }
+
+    if (!isPlainObject(vector.relationshipRoleProfile)) {
+      errors.push("missing feature group relationshipRoleProfile");
+    } else {
+      if (!isPlainObject(vector.relationshipRoleProfile.spousePalace)) {
+        errors.push("relationshipRoleProfile.spousePalace should be an object");
+      }
+      if (!isPlainObject(vector.relationshipRoleProfile.workingLine)) {
+        errors.push("relationshipRoleProfile.workingLine should be an object");
+      }
+      if (!Array.isArray(vector.relationshipRoleProfile.personSignals)) {
+        errors.push("relationshipRoleProfile.personSignals should be an array");
+      }
+      if (!Array.isArray(vector.relationshipRoleProfile.interactionSignals)) {
+        errors.push("relationshipRoleProfile.interactionSignals should be an array");
+      }
+    }
+
+    if (!isPlainObject(vector.domainWorkingAxes)) {
+      errors.push("missing feature group domainWorkingAxes");
+    } else {
+      if (!isPlainObject(vector.domainWorkingAxes.axes)) {
+        errors.push("domainWorkingAxes.axes should be an object");
+      }
+      for (const key of ["relationship", "study", "wealth", "career", "children", "family"]) {
+        if (!isPlainObject(vector.domainWorkingAxes.axes?.[key])) {
+          errors.push(`domainWorkingAxes.axes.${key} should be an object`);
+        }
       }
     }
 
@@ -602,6 +634,81 @@ function emptyWorkChains() {
     confidence: "unknown",
     evidence: [],
     warnings: [],
+  };
+}
+
+function emptyRelationshipRoleProfile() {
+  return {
+    version: "relationship-role-axes-v3",
+    gender: "unknown",
+    dayStem: "",
+    spousePalace: {
+      nodeId: "natal.day.branch",
+      pillarKey: "day",
+      branch: "",
+      tenGod: "",
+      relationIds: [],
+      relations: [],
+    },
+    workingLine: {
+      status: "unresolved",
+      confidence: "low",
+      candidate: null,
+      sourceRuleIds: [],
+      selectionScore: 0,
+      selectionGap: 0,
+      selectionReasons: [],
+      verification: "",
+      alternatives: [],
+      scope: {
+        palaceBranch: "",
+        primaryInHost: false,
+      },
+    },
+    candidateNodeIds: [],
+    personSignals: [],
+    interactionSignals: [],
+    evidence: [],
+    realityChecks: [],
+    warnings: [],
+  };
+}
+
+function emptyDomainWorkingAxes() {
+  return {
+    version: "domain-working-axes-v1",
+    gender: "unknown",
+    axes: Object.fromEntries(
+      ["relationship", "study", "wealth", "career", "children", "family"].map((key) => [key, emptyDomainWorkingAxis(key)]),
+    ),
+    evidence: [],
+    warnings: [],
+  };
+}
+
+function emptyDomainWorkingAxis(key) {
+  return {
+    key,
+    label: "",
+    status: "unresolved",
+    confidence: "low",
+    primary: null,
+    supports: [],
+    palaceRefs: [],
+    anchorRefs: [],
+    palaceTargets: [],
+    timingTargetNodeIds: [],
+    targetTenGods: [],
+    workMode: null,
+    selectionReasons: [],
+    sourceRuleIds: [],
+    timingTargets: [],
+    verification: "",
+    counterEvidence: [],
+    alternatives: [],
+    evidence: [],
+    warnings: [],
+    subjects: [],
   };
 }
 

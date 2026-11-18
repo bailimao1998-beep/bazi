@@ -16,6 +16,7 @@ export function buildAtomicFactContract(featureVector = {}) {
       ...extractRelationFacts(featureVector),
       ...extractPalaceFacts(featureVector),
       ...extractKinshipFacts(featureVector),
+      ...extractRelationshipRoleFacts(featureVector),
       ...extractVoidFacts(featureVector),
       ...extractStorageFacts(featureVector),
       ...extractGrowthStageFacts(featureVector),
@@ -291,6 +292,54 @@ function extractKinshipFacts(fv) {
       confidence: "medium",
       sourceRefs: [sourceRef("kinshipFeatures", `${key}.palaceProfile`, key)],
       tags: ["kinship_palace", key],
+    }));
+  }
+  return facts;
+}
+
+function extractRelationshipRoleFacts(fv) {
+  const profile = fv.relationshipRoleProfile ?? {};
+  const facts = [];
+  const addRoleFact = (role, candidate) => {
+    if (!candidate) return;
+    facts.push(baseFact({
+      category: "relationship_role",
+      subject: subject(
+        `relationship_${role}`,
+        candidate.nodeId ?? "spouse",
+        [candidate.pillarKey].filter(Boolean),
+        role === "person" ? "关系人物线" : "关系互动线",
+      ),
+      predicate: `relationship_${role}_signal`,
+      value: {
+        nodeId: candidate.nodeId ?? "",
+        stem: candidate.stem ?? "",
+        branch: candidate.branch ?? "",
+        tenGod: candidate.tenGod ?? "",
+        pillarKey: candidate.pillarKey ?? "",
+        pillarLabel: candidate.pillarLabel ?? "",
+      },
+      status: "derived",
+      confidence: "medium",
+      sourceRefs: [sourceRef("relationshipRoleProfile", `${role}Signals`, candidate.nodeId ?? "spouse")],
+      tags: ["relationship_role", "spouse", role],
+    }));
+  };
+  for (const candidate of (profile.personSignals ?? []).slice(0, 4)) addRoleFact("person", candidate);
+  for (const candidate of (profile.interactionSignals ?? []).slice(0, 4)) addRoleFact("interaction", candidate);
+  if (profile.spousePalace?.branch) {
+    facts.push(baseFact({
+      category: "relationship_role",
+      subject: subject("relationship_spouse_palace", "natal.day.branch", ["day"], "夫妻宫"),
+      predicate: "relationship_spouse_palace",
+      value: {
+        branch: profile.spousePalace.branch,
+        pillarKey: profile.spousePalace.pillarKey ?? "day",
+      },
+      status: "derived",
+      confidence: "high",
+      sourceRefs: [sourceRef("relationshipRoleProfile", "spousePalace", "natal.day.branch")],
+      tags: ["relationship_role", "spouse", "palace"],
     }));
   }
   return facts;

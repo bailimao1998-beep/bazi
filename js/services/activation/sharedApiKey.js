@@ -5,6 +5,7 @@
  */
 import { SHARED_API_KEY_PACK } from "../../generated/sharedApiKeyPack.js";
 import { getSharedAiKeyGrant } from "./licenseState.js";
+import { requestMobileLicense } from "./mobileLicenseClient.js";
 
 let cachedKey = null;
 let warmed = false;
@@ -21,6 +22,11 @@ export async function loadSharedAiKey({ grant = getSharedAiKeyGrant() } = {}) {
   warmed = true;
   if (!SHARED_API_KEY_PACK || !grant) return null;
   try {
+    if (!globalThis.crypto?.subtle) {
+      const result = await requestMobileLicense("shared");
+      cachedKey = result.valid ? result.apiKey || null : null;
+      return cachedKey;
+    }
     const key = await crypto.subtle.importKey(
       "raw", base64UrlToBytes(grant), { name: "AES-GCM" }, false, ["decrypt"],
     );

@@ -1,0 +1,486 @@
+/* 手机覆盖层最后加载，保留桌面布局与原有研判内容。 */
+.mobile-chart-matrices {
+  display: none;
+}
+
+/* 安卓长报告使用轻量纸色，避免动态 SVG 纹理与大面积阴影反复栅格化。 */
+.android-app .app *,
+.android-app .app *::before,
+.android-app .app *::after {
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+.android-app #birthForm,
+.android-app .birth-toolbar-tips :is(.calendar-preview, .location-preview),
+.android-app .ai-key-panel,
+.android-app .floating-assist-drawer,
+.android-app .natal-master-summary.natal-structure-synopsis,
+.android-app .natal-integrated-report,
+.android-app .stage-quick-summary-compact,
+.android-app .stage-evidence-details-compact {
+  background-image: none !important;
+  background-color: #fffdf8 !important;
+}
+
+.android-app .natal-evidence-popup-backdrop {
+  backdrop-filter: none;
+}
+
+.android-app .transit-select-card:hover {
+  transform: none;
+}
+
+.ai-key-own-settings {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.ai-key-own-settings > summary {
+  display: list-item;
+  min-height: 44px;
+  align-content: center;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .app,
+  .app *,
+  .app *::before,
+  .app *::after,
+  .activation-overlay,
+  .activation-overlay *,
+  .natal-evidence-popup-backdrop,
+  .natal-evidence-popup-backdrop *,
+  .ai-key-panel {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 12px;
+  }
+
+  .app {
+    width: 100%;
+    padding: max(12px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+      calc(88px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+
+  .app > *,
+  .core-chart-matrix,
+  .stage-image-content,
+  .stage-analysis-section,
+  .transit-selector-shell {
+    min-width: 0;
+  }
+
+  .hero,
+  .panel,
+  .stage-analysis-section {
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+
+  .hero {
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    padding-right: 165px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: 24px;
+  }
+
+  .app :is(p, li, dd, strong, small) {
+    overflow-wrap: anywhere;
+  }
+
+  button,
+  summary {
+    touch-action: manipulation;
+  }
+
+  .app button,
+  .app summary {
+    min-height: 44px;
+  }
+
+  .app input:not([type="radio"]):not([type="checkbox"]),
+  .app select,
+  .app textarea,
+  .ai-key-panel input {
+    font-size: 16px;
+    max-width: 100%;
+  }
+
+  #birthForm .birth-form-split {
+    gap: 14px;
+  }
+
+  #birthForm .birth-split-left {
+    gap: 12px;
+    padding: 0;
+    border: 0;
+  }
+
+  #birthForm .birth-row-identity,
+  #birthForm .birth-row-place {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 8px;
+  }
+
+  #birthForm .birth-field-name {
+    grid-column: 1 / -1;
+  }
+
+  #birthForm .birth-row-date {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  #birthForm .birth-row-date .birth-field-date,
+  #birthForm .birth-field-time,
+  #birthForm .birth-field-city {
+    grid-column: auto;
+  }
+
+  #birthForm .birth-control-field {
+    grid-template-rows: auto minmax(44px, auto);
+  }
+
+  #birthForm .birth-form-main-grid input:not([type="checkbox"]):not([type="radio"]),
+  #birthForm .birth-form-main-grid select {
+    min-height: 44px;
+    width: 100%;
+    padding: 6px;
+    font-size: 16px;
+  }
+
+  #birthForm .field-calendar-type .calendar-tabs,
+  #birthForm .field-gender-type .calendar-tabs {
+    max-width: none;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  #birthForm .calendar-tabs label {
+    min-height: 38px;
+    font-size: 14px;
+  }
+
+  #birthForm .birth-form-main-grid label > span,
+  #birthForm .birth-control-label {
+    font-size: 13px;
+  }
+
+  #birthForm .birth-time-control {
+    min-height: 48px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+
+  #birthForm .compact-switch-row {
+    min-height: 44px;
+    white-space: normal;
+  }
+
+  #birthForm .compact-switch-row input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  #birthForm .birth-split-right {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  #birthForm .birth-split-right .field-submit.is-start-chart {
+    height: 48px;
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  #birthForm .birth-form-split .birth-toolbar-tips {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+    padding: 0;
+  }
+
+  #birthForm .birth-toolbar-tips :is(.calendar-preview, .location-preview) {
+    display: block;
+    max-height: none;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  #birthForm::after {
+    display: none;
+  }
+
+  .core-seven-chart-section > #chartSummary,
+  .core-seven-chart-section .core-chart-matrix {
+    display: grid;
+  }
+
+  .core-chart-topline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .core-seven-chart-section .plugin-header {
+    order: 0;
+  }
+
+  .core-chart-topline .element-mini {
+    grid-column: 1 / -1;
+  }
+
+  .desktop-chart-matrix {
+    display: none;
+  }
+
+  .mobile-chart-matrices {
+    display: grid;
+    gap: 14px;
+  }
+
+  .mobile-chart-group h3 {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 14px;
+  }
+
+  .mobile-pillar-matrix {
+    display: grid;
+    gap: 4px;
+  }
+
+  .mobile-pillar-matrix .matrix-row {
+    grid-template-columns: 48px repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    overflow: visible;
+  }
+
+  .is-transit > .mobile-pillar-matrix .matrix-row {
+    grid-template-columns: 48px repeat(3, minmax(0, 1fr));
+  }
+
+  .mobile-pillar-matrix :is(.matrix-cell, .matrix-col-head, .matrix-row-label) {
+    min-width: 0;
+    padding: 6px 2px;
+    border-right: 0;
+    font-size: 12px;
+  }
+
+  .mobile-pillar-matrix .matrix-col-head {
+    min-height: 40px;
+    font-size: 14px;
+  }
+
+  .mobile-pillar-matrix .matrix-symbol {
+    min-width: 0;
+    min-height: 40px;
+    font-size: 30px;
+  }
+
+  .mobile-pillar-matrix .matrix-symbol strong {
+    font-size: 30px;
+  }
+
+  .mobile-pillar-matrix .matrix-symbol small {
+    padding: 2px;
+    font-size: 10px;
+  }
+
+  .mobile-pillar-matrix :is(.matrix-stem-cell, .matrix-branch-cell) {
+    min-height: 64px;
+  }
+
+  .mobile-pillar-matrix .matrix-hidden-cell {
+    min-height: 0;
+  }
+
+  .mobile-pillar-matrix .matrix-hidden-stems {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .mobile-pillar-matrix .matrix-hidden-stems span {
+    min-width: 0;
+    min-height: 34px;
+    padding: 4px 2px;
+  }
+
+  .mobile-pillar-matrix .matrix-hidden-stems b {
+    font-size: 16px;
+  }
+
+  .mobile-pillar-matrix .matrix-hidden-stems em {
+    font-size: 10px;
+  }
+
+  .core-chart-assist {
+    margin-top: 0;
+  }
+
+  .core-chart-assist .floating-assist-drawer {
+    top: max(10px, env(safe-area-inset-top));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    max-height: none;
+  }
+
+  .transit-selector-row,
+  .transit-hierarchy-row {
+    min-width: 0;
+  }
+
+  .transit-context-pill {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+
+  .transit-card-list {
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+  }
+
+  .natal-integrated-overview-grid,
+  .stage-knowledge-grid,
+  .natal-evidence-image-grid,
+  .natal-image-card-evidence-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage-analysis-header,
+  .natal-domain-subhead {
+    flex-wrap: wrap;
+  }
+
+  .hero .ai-key-chip {
+    top: 7px;
+    right: 10px;
+    max-width: 160px;
+    min-height: 44px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .ai-key-panel {
+    max-width: calc(100vw - 24px);
+  }
+
+  .ai-key-panel header button {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+
+  .ai-chat-float {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: auto;
+    padding: 0;
+  }
+
+  body.ai-chat-drawer-open {
+    overflow: hidden;
+  }
+
+  body.ai-chat-drawer-open .ai-chat-toggle {
+    visibility: hidden;
+  }
+
+  .ai-chat-drawer {
+    inset: var(--mobile-viewport-top, 0px) 0 auto;
+    width: 100%;
+    max-width: none;
+    height: var(--mobile-viewport-height, 100dvh);
+    max-height: var(--mobile-viewport-height, 100dvh);
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    border-radius: 0;
+  }
+
+  .ai-chat-drawer #aiChatPanel {
+    padding: 0;
+  }
+
+  .ai-chat-drawer-head {
+    min-height: 56px;
+  }
+
+  .ai-chat-context-bar {
+    padding: 8px 12px;
+  }
+
+  .ai-chat-question-shelf {
+    margin: 8px;
+    padding: 10px;
+    max-height: 32dvh;
+    overflow-y: auto;
+  }
+
+  .ai-chat-question-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ai-chat-history {
+    padding-inline: 10px;
+  }
+
+  .ai-chat-reading-v3 .ai-chat-form textarea {
+    font-size: 16px;
+  }
+
+  .activation-overlay {
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+
+  .activation-card {
+    width: min(420px, 100%);
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 20px;
+  }
+
+  .activation-card textarea {
+    font-size: 16px;
+  }
+
+  .natal-evidence-popup {
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top));
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .natal-evidence-popup-body {
+    padding: 16px 16px 28px;
+  }
+
+  .natal-evidence-popup .natal-evidence-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .natal-evidence-popup-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* 横屏或键盘弹起时，把空间留给问答正文和输入区。 */
+@media (max-width: 760px) and (max-height: 520px) {
+  .ai-chat-context-bar,
+  .ai-chat-question-shelf {
+    display: none;
+  }
+}

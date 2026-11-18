@@ -32,7 +32,7 @@ function loadState() {
   try {
     return JSON.parse(fs.readFileSync(statePath, "utf8"));
   } catch {
-    return { hitCounts: {}, packRuns: 0, chartsDone: [] };
+    return { hitCounts: {}, contextHitCounts: {}, packRuns: 0, chartsDone: [] };
   }
 }
 
@@ -75,6 +75,11 @@ const sampleQuestions = [
 
 const state = loadState();
 
+if (reportOnly && state.chartsDone.length === 0) {
+  console.error(`审计状态为空：请先用 --from/--to 生成命例扫描结果，再执行 --report（${statePath}）`);
+  process.exit(1);
+}
+
 if (!reportOnly) {
   const slice = sampleCharts.slice(fromIndex, Math.min(toIndex, sampleCharts.length));
   for (const input of slice) {
@@ -101,12 +106,17 @@ if (!reportOnly) {
           domainKeys: sample.domainKeys,
           // 审计测"可达性"：统计所有过打分门槛的规则，不受选取上限与类目配额影响。
           includeScoredIds: true,
+          includeClaimSupportedIds: true,
         },
         natalImageReport,
       });
       state.packRuns += 1;
-      for (const id of pack.scoredRuleIds ?? []) {
+      for (const id of pack.claimSupportedRuleIds ?? []) {
         state.hitCounts[id] = (state.hitCounts[id] ?? 0) + 1;
+      }
+      state.contextHitCounts ??= {};
+      for (const id of pack.scoredRuleIds ?? []) {
+        state.contextHitCounts[id] = (state.contextHitCounts[id] ?? 0) + 1;
       }
     }
     state.chartsDone.push(chartKey);
@@ -117,6 +127,9 @@ if (!reportOnly) {
 }
 
 const hitCounts = new Map(IMAGERY_RULES.map((rule) => [rule.id, state.hitCounts[rule.id] ?? 0]));
+const contextHitCounts = new Map(
+  IMAGERY_RULES.map((rule) => [rule.id, state.contextHitCounts?.[rule.id] ?? 0]),
+);
 
 const zeroHit = IMAGERY_RULES.filter((rule) => (hitCounts.get(rule.id) ?? 0) === 0);
 const lowHit = IMAGERY_RULES.filter((rule) => {
@@ -124,14 +137,63 @@ const lowHit = IMAGERY_RULES.filter((rule) => {
   return count > 0 && count <= 2;
 });
 
+// 零命中不等于规则坏了：边界规则本来就只响应相应问法，伏吟、制净、制过等
+// 结构也可能恰好没有出现在本轮样本中。先将这类“样本未覆盖”与真正的召回故障分开。
+function uncoveredReason(rule) {
+  const trigger = rule?.trigger ?? {};
+  if (rule?.category === "boundary" || (trigger.queryKeywordsAny ?? []).length) {
+    return "需要对应问法或风险场景";
+  }
+  const rareRelations = new Set(["伏吟"]);
+  if ((trigger.relationsAny ?? []).some((item) => rareRelations.has(item))) {
+    return "本轮命例未出现对应关系";
+  }
+  const rareFeatures = new Set(["制净", "制过"]);
+  if ((trigger.featuresAny ?? []).some((item) => rareFeatures.has(item))) {
+    return "本轮报告尚无对应结构结果";
+  }
+  if (/([子丑寅卯辰巳午未申酉戌亥])([子丑寅卯辰巳午未申酉戌亥])(合|冲|穿|害|刑|破)/.test(rule?.title ?? "")) {
+    return "本轮命例未出现该组地支及对应关系";
+  }
+  if ((trigger.featuresAny ?? []).some((item) => ["合绊", "被合", "牵制"].includes(item))) {
+    return "本轮报告未形成明确合绊结果";
+  }
+  return "";
+}
+
+const contextOnly = zeroHit.filter((rule) => (contextHitCounts.get(rule.id) ?? 0) > 0);
+const zeroContextHit = zeroHit.filter((rule) => (contextHitCounts.get(rule.id) ?? 0) === 0);
+const sampleUncovered = zeroContextHit
+  .map((rule) => ({ rule, reason: uncoveredReason(rule) }))
+  .filter((item) => item.reason);
+const unreachable = zeroContextHit.filter((rule) => !uncoveredReason(rule));
+
 console.log(`\n审计完成：${state.chartsDone.length} 个命例 × ${sampleQuestions.length} 个问题 = ${state.packRuns} 次召回`);
 console.log(`规则总数：${IMAGERY_RULES.length}`);
-console.log(`零命中：${zeroHit.length} 条；低命中(1-2次)：${lowHit.length} 条`);
+console.log(
+  `直接证据未命中：${zeroHit.length} 条（仅作上下文框架 ${contextOnly.length}，` +
+  `样本/场景未覆盖 ${sampleUncovered.length}，待排查 ${unreachable.length}）；` +
+  `低命中(1-2次)：${lowHit.length} 条`,
+);
 
-if (zeroHit.length) {
-  console.log("\n===== 零命中规则 =====");
-  for (const rule of zeroHit) {
+if (unreachable.length) {
+  console.log("\n===== 待排查的零命中规则 =====");
+  for (const rule of unreachable) {
     console.log(`- [${rule.module}] ${rule.id}（${rule.title}）trigger=${JSON.stringify(rule.trigger)}`);
+  }
+}
+
+if (verbose && sampleUncovered.length) {
+  console.log("\n===== 样本/场景未覆盖（不判为召回故障） =====");
+  for (const { rule, reason } of sampleUncovered) {
+    console.log(`- [${rule.module}] ${rule.id}（${rule.title}）：${reason}`);
+  }
+}
+
+if (verbose && contextOnly.length) {
+  console.log("\n===== 已召回但不直接支撑断语的上下文规则 =====");
+  for (const rule of contextOnly) {
+    console.log(`- [${rule.module}] ${rule.id}（${rule.title}）contextHits=${contextHitCounts.get(rule.id)}`);
   }
 }
 

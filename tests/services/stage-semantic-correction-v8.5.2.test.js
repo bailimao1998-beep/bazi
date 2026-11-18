@@ -7,14 +7,6 @@ import {
   formatLuckDateRange,
 } from "../../js/domain/transit/stageSemanticModel.js";
 
-import {
-  buildStageFixedReportModel,
-} from "../../js/domain/transit/buildStageFixedReportModel.js";
-
-import {
-  validateStageNarrative,
-} from "../../js/services/ai/transit/stageFixedNarrativeService.js";
-
 const natalViewModel = {
   pillars: [
     { name: "年柱", stem: "戊", branch: "寅", ganZhi: "戊寅" },
@@ -167,92 +159,4 @@ test("癸水克丙火按施克方向解释", () => {
   assert.equal(relation.controlledLayer, "流年");
   assert.match(relation.text, /大运癸.*制约或调节流年丙/);
   assert.match(relation.interpretation, /不能|不应|不等同/);
-});
-
-test("固定报告补齐中文领域且保留主象与替代分支", () => {
-  const model = buildStageFixedReportModel({
-    stage: "year",
-    item: yearItem(),
-    baseBaziViewModel: natalViewModel,
-  });
-
-  assert.equal(model.schemaVersion, "stage-fixed-report-v8.5.2");
-  assert.ok(
-    model.primaryDomains.some(
-      (domain) => domain.label === "任务执行与成果落地",
-    ),
-  );
-  assert.ok(
-    model.primaryDomains.every(
-      (domain) => !/[a-z_]{3,}/i.test(domain.label),
-    ),
-  );
-  assert.ok(
-    model.primaryDomains.some(
-      (domain) =>
-        Array.isArray(domain.alternativeScenarios),
-    ),
-  );
-  assert.equal(
-    model.semanticContext.relationshipEvidence.spousePalaceDirect,
-    false,
-  );
-});
-
-test("语义校验保留结构性拦截，允许证据支持下的肯定语气", () => {
-  const model = buildStageFixedReportModel({
-    stage: "year",
-    item: yearItem(),
-    baseBaziViewModel: natalViewModel,
-  });
-
-  const text = [
-    "### 年度总判",
-    "今年一定会遇到对象。",
-    "### 今年新增的作用",
-    "日柱被流年合动，夫妻宫被合动，并形成财破印。",
-    "### 最强现实落点",
-    "年初主要处理任务执行（execution）。",
-    "内容".repeat(50),
-  ].join("\n");
-
-  const result = validateStageNarrative({
-    text,
-    stage: "year",
-    fixedReportModel: model,
-  });
-
-  assert.equal(result.usable, false);
-  assert.equal(result.issues.some((issue) => /英文枚举|内部字段/.test(issue)), false);
-  assert.ok(result.issues.some((issue) => /缺少核心章节/.test(issue)));
-});
-
-test("没有逐年证据时拒绝大运前中后期具体年份", () => {
-  const model = {
-    semanticContext: {
-      temporalEvidence: {
-        allowsExactPhaseYears: false,
-      },
-      relationshipEvidence: {},
-      allowedNamedPatterns: [],
-    },
-  };
-
-  const result = validateStageNarrative({
-    text: [
-      "### 阶段总判",
-      "内容".repeat(50),
-      "### 主要现实领域",
-      "事业。",
-      "### 阶段节奏",
-      "前期（2017-2020年）建立资源，中期继续推进。",
-      "### 现实验证点",
-      "核实。",
-    ].join("\n"),
-    stage: "luck",
-    fixedReportModel: model,
-  });
-
-  assert.equal(result.usable, false);
-  assert.ok(result.issues.some((issue) => /具体年份区间/.test(issue)));
 });

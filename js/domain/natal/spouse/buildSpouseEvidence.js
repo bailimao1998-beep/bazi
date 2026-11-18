@@ -1,32 +1,19 @@
 /*
- * 确定性配偶证据（杨氏口径）：
- * 感情问题断不准的根源之一是AI要自己从四柱推配偶星与应期，易错。
- * 本模块把这三件事算死给AI：
- *   1. 配偶星定位（四步顺序：夫妻宫→家里→体所合→相反五行）与虚实
- *   2. 夫妻宫全部关系（冲穿刑破合，被合=暗桃花候选）
- *   3. 应期候选年份（流年为配偶星或印星五行的年份，含大运背景）
+ * 婚恋案件的结构化证据。
+ * 人物线、夫妻宫和互动线分别保留；年份、当前状态统一由案件引擎给出，
+ * 此模块只承担角色定位与流月复核，不能另起一套应期算法。
  */
-import { getTenGod, branchMainStem } from "../../bazi/tenGods.js";
+import { branchMainStem } from "../../bazi/tenGods.js";
 import { buildMonthTable } from "../../transit/buildTimeAtlas.js";
+import { buildBaziDomainCase } from "../../case/buildBaziCaseEngine.js";
+import { buildRelationshipRoleProfile } from "./buildRelationshipRoleProfile.js";
+import { buildRelationshipCaseDecision } from "../../case/relationship/buildRelationshipCaseDecision.js";
 
-// 地支六合与六冲对照（用于流月引动夫妻宫）
-const BRANCH_COMBINE = { 子: "丑", 丑: "子", 寅: "亥", 亥: "寅", 卯: "戌", 戌: "卯", 辰: "酉", 酉: "辰", 巳: "申", 申: "巳", 午: "未", 未: "午" };
-const BRANCH_CLASH = { 子: "午", 午: "子", 丑: "未", 未: "丑", 寅: "申", 申: "寅", 卯: "酉", 酉: "卯", 辰: "戌", 戌: "辰", 巳: "亥", 亥: "巳" };
-
-const STEMS = [..."甲乙丙丁戊己庚辛壬癸"];
-const BRANCHES = [..."子丑寅卯辰巳午未申酉戌亥"];
 const STEM_ELEMENT = {
   甲: "木", 乙: "木", 丙: "火", 丁: "火", 戊: "土",
   己: "土", 庚: "金", 辛: "金", 壬: "水", 癸: "水",
 };
-const SEAL_GODS = ["正印", "偏印"];
 const PILLAR_LABEL = { year: "年柱", month: "月柱", day: "日柱", hour: "时柱" };
-
-function yearGanZhi(year) {
-  const stem = STEMS[(year - 4) % 10];
-  const branch = BRANCHES[(year - 4) % 12];
-  return { stem, branch, label: `${stem}${branch}` };
-}
 
 function spouseStarsFor(gender) {
   return String(gender).toLowerCase() === "female" || gender === "女"
@@ -39,7 +26,14 @@ export function buildSpouseEvidence({
   natalImageReport,
   fromYear,
   horizon = 10,
+  realityContext = {},
+  currentYear = new Date().getFullYear(),
+  monthlyFocusYears = [],
+  relationshipIntent = "relationship_overview",
 } = {}) {
+  const featureVector = natalImageReport?.featureVector
+    ?? natalImageReport?.natalDebug?.featureVector
+    ?? {};
   const summary = natalImageReport?.natalAiEvidencePack?.chartSummary
     ?? natalImageReport?.natalDebug?.natalAiEvidencePack?.chartSummary;
   if (!summary?.pillars || !chart) return null;
@@ -50,6 +44,13 @@ export function buildSpouseEvidence({
   if (!dayStem) return null;
 
   const stars = spouseStarsFor(gender);
+  const relationshipRoleProfile = featureVector.relationshipRoleProfile
+    ?? buildRelationshipRoleProfile({
+      gender,
+      dayMaster: featureVector.dayMaster ?? { stem: dayStem },
+      pillars: featureVector.pillars ?? pillars,
+      relationMatrix: featureVector.relationMatrix ?? {},
+    });
 
   // 1) 配偶星定位（宫→家→全盘），区分明透/主气/藏干
   const positions = [];
@@ -80,13 +81,11 @@ export function buildSpouseEvidence({
   );
   const floating = transparent.filter((item) => !branchElements.has(STEM_ELEMENT[item.char]));
 
-  const locateStep = inPalace.length
-    ? "第一步命中：配偶星在夫妻宫（日支）"
-    : inHome.length
-      ? "第二步命中：配偶星在家里（日时）"
-      : positions.length
-        ? "配偶星在外层（年月），须结合宫位联动看"
-        : "全盘不见配偶星，按体所合或相反五行定（星弱缘隐）";
+  const locateStep = buildLocateSummary(relationshipRoleProfile, {
+    inPalace,
+    inHome,
+    positions,
+  });
 
   // 2) 夫妻宫关系
   const palaceBranch = pillars.day?.branch ?? "";
@@ -100,55 +99,54 @@ export function buildSpouseEvidence({
   const palaceCombined = palaceRelations.some((relation) => /六合|暗合|半合|三合/.test(relation.type));
   const palaceDamaged = palaceRelations.some((relation) => /六冲|六害|刑|六破/.test(relation.type));
 
-  // 3) 应期候选：流年为配偶星五行或印星五行（印是家，家到人到）
+  // 3) 统一调用岁运做功引擎，不再在配偶证据层维护第二套年份算法。
   const startYear = Number.isFinite(Number(fromYear)) ? Math.trunc(Number(fromYear)) : new Date().getFullYear();
   const cycles = chart.luckCycles?.cycles ?? [];
-  const dayElement = STEM_ELEMENT[dayStem];
-  const palaceBranchForTiming = pillars.day?.branch ?? "";
-  const timing = [];
-  for (let offset = 0; offset < horizon; offset += 1) {
-    const year = startYear + offset;
-    const { stem, branch, label } = yearGanZhi(year);
-    const stemGod = getTenGod(dayStem, stem);
-    const branchGod = getTenGod(dayStem, branchMainStem(branch));
-    const hits = [];
-    let starTransparent = false;
-    let palaceMoved = false;
-    if (stars.includes(stemGod)) { hits.push(`流年天干${stem}为${stemGod}（配偶星明透）`); starTransparent = true; }
-    if (stars.includes(branchGod)) hits.push(`流年地支${branch}主气为${branchGod}（配偶星支到）`);
-    if (SEAL_GODS.includes(stemGod)) hits.push(`流年天干${stem}为${stemGod}（印到=家到）`);
-    if (SEAL_GODS.includes(branchGod)) hits.push(`流年地支${branch}主气为${branchGod}（印到=家到）`);
-    // 根承：流年支主气与日主同五行=日主得根，身弱者此年方有底气承接感情落地（禄刃到同理）
-    if (STEM_ELEMENT[branchMainStem(branch)] === dayElement) {
-      hits.push(`流年地支${branch}为日主之根（根承：自身能承接，身弱者感情多在此类年落地）`);
-    }
-    // 宫动：流年支合/冲夫妻宫（合=缘聚且可暗至，冲=关系变动）
-    if (palaceBranchForTiming && BRANCH_COMBINE[branch] === palaceBranchForTiming) {
-      hits.push(`流年支${branch}合夫妻宫${palaceBranchForTiming}（宫动缘聚；若星不透干则偏暗至——对方或已出现而未必公开、命主未必察觉）`);
-      palaceMoved = true;
-    }
-    if (palaceBranchForTiming && BRANCH_CLASH[branch] === palaceBranchForTiming) {
-      hits.push(`流年支${branch}冲夫妻宫${palaceBranchForTiming}（宫动变动方向）`);
-      palaceMoved = true;
-    }
-    if (!hits.length) continue;
-
-    const cycle = cycles.find((entry) => year >= entry.startYear && year <= entry.endYear);
-    const luckContext = cycle
-      ? `大运${cycle.label}（天干${getTenGod(dayStem, cycle.stem)}/支主气${getTenGod(dayStem, branchMainStem(cycle.branch))}）`
-      : "";
-    const grade = starTransparent
-      ? "明透（关系可公开可见）"
-      : palaceMoved
-        ? "暗至（宫动星藏：可能有人已至而命主未察觉或未公开）"
-        : "候选（支藏/根承/家到）";
-    timing.push({ year, ganZhi: label, hits, luckContext, grade });
-  }
+  const birthYear = Number(chart?.input?.birthYear)
+    || Number(String(chart?.input?.birthDate ?? "").slice(0, 4));
+  const asOfYear = Number.isFinite(Number(currentYear))
+    ? Math.trunc(Number(currentYear))
+    : new Date().getFullYear();
+  const relationshipCase = buildBaziDomainCase({
+    domain: "relationship",
+    pillars: featureVector.pillars ?? pillars,
+    dayStem,
+    gender,
+    birthYear,
+    luckCycles: cycles,
+    currentYear: asOfYear,
+    realityContext,
+    // 当前状态至少回看六年；年度候选仍只从调用方指定起点开始输出。
+    fromYear: Math.min(startYear, asOfYear - 6),
+    toYear: startYear + Math.max(1, Number(horizon) || 10) - 1,
+    horizon,
+    relationshipRoleProfile,
+    domainWorkingAxes: featureVector.domainWorkingAxes ?? {},
+    relationshipIntent,
+  });
+  const currentState = relationshipCase?.currentState ?? null;
+  const timing = (relationshipCase?.timeline ?? [])
+    .filter((entry) => entry.year >= startYear)
+    .filter((entry) => !["none", "background"].includes(entry.classification?.category))
+    .map((entry) => ({
+    year: entry.year,
+    ganZhi: entry.ganZhi,
+    score: entry.classification?.structuralRank ?? 0,
+    hits: (entry.evidence ?? []).map((item) => item.text),
+    luckContext: (entry.luckSegments ?? []).map((item) => item.label).join("；"),
+    grade: entry.classification?.label ?? "",
+    chainLevel: entry.chain?.level ?? "",
+    evidenceMatrix: compactRelationshipEvidenceMatrix(entry.relationshipAnalysis?.evidenceMatrix),
+    conditions: entry.conditions,
+    counterEvidence: entry.counterEvidence,
+    matchedRuleIds: [],
+  }));
 
   return {
     gender: String(gender).toLowerCase() === "female" || gender === "女" ? "女" : "男",
     spouseStars: stars,
     locateStep,
+    relationshipAxes: compactRelationshipAxes(relationshipRoleProfile),
     positions: positions.slice(0, 8),
     floatingStars: floating.map((item) => `${item.char}（${item.star}，明透无根=虚透）`),
     palace: {
@@ -159,41 +157,152 @@ export function buildSpouseEvidence({
       damaged: palaceDamaged,
     },
     timingCandidates: timing,
+    currentState,
 
-    /*
-     * 月级应期候选：对最近的应期候选年逐月算死——
-     * 流月为配偶星（星到）、流月为印（家到）、流月支合/冲夫妻宫（宫动）。
-     * 月份带节气边界的公历日期区间，杜绝"按公历月对位"的错乱。
-     */
-    monthlyCandidates: timing.slice(0, 3).map((candidate) => {
-      const table = buildMonthTable(candidate.year, dayStem);
-      const hits = [];
-      for (const entry of table) {
-        const reasons = [];
-        if (stars.includes(entry.stemTenGod) || stars.includes(entry.branchTenGod)) {
-          reasons.push("配偶星到（月）");
+    // 月级按与年度相同的多证据案件模型复核，不能退回单一做功主线。
+    monthlyCandidates: selectMonthlyTimingCandidates({ timing, monthlyFocusYears })
+      .sort((left, right) => right.score - left.score || left.year - right.year)
+      .slice(0, 3)
+      .sort((left, right) => left.year - right.year)
+      .map((candidate) => {
+        const table = buildMonthTable(candidate.year, dayStem);
+        const hits = [];
+        for (const entry of table) {
+          const monthStem = (entry.ganZhi ?? "").slice(0, 1);
+          const monthBranch = (entry.ganZhi ?? "").slice(1);
+          const analysis = buildRelationshipCaseDecision({
+            fact: {
+              year: candidate.year,
+              ganZhi: entry.ganZhi,
+              stem: monthStem,
+              branch: monthBranch,
+              stemGod: entry.stemTenGod,
+              branchGod: entry.branchTenGod,
+              luckSegments: [],
+            },
+            pillars: featureVector.pillars ?? pillars,
+            dayStem,
+            relationshipRoleProfile,
+            intent: relationshipIntent,
+          });
+          const reasons = analysis.signals
+            .filter((signal) => signal.weight > 0)
+            .map((signal) => signal.text.replace(/^流年/, "流月"));
+          const hasExactCandidateAction =
+            analysis.evidenceMatrix.person.annual.active ||
+            analysis.evidenceMatrix.interaction.annual.active;
+          const monthStrength =
+            (analysis.evidenceMatrix.palace.annual.active ? 3 : 0) +
+            (hasExactCandidateAction ? 2 : 0) +
+            (analysis.summary.hasAnnualStarActivation ? 1 : 0);
+          if (reasons.length && monthStrength >= 2) {
+            hits.push({
+              month: entry.month,
+              ganZhi: entry.ganZhi,
+              dateRange: entry.dateRange,
+              chainLevel: analysis.summary.chainLevel,
+              strength: monthStrength,
+              reasons,
+            });
+          }
         }
-        if (SEAL_GODS.includes(entry.stemTenGod) || SEAL_GODS.includes(entry.branchTenGod)) {
-          reasons.push("印到=家到（月）");
-        }
-        const monthBranch = (entry.ganZhi ?? "").slice(1);
-        if (palaceBranch && BRANCH_COMBINE[monthBranch] === palaceBranch) {
-          reasons.push("流月合夫妻宫（缘聚方向）");
-        }
-        if (palaceBranch && BRANCH_CLASH[monthBranch] === palaceBranch) {
-          reasons.push("流月冲夫妻宫（关系变动方向）");
-        }
-        if (reasons.length) {
-          hits.push({ month: entry.month, ganZhi: entry.ganZhi, dateRange: entry.dateRange, reasons });
-        }
-      }
-      return { year: candidate.year, months: hits };
-    }),
+        return {
+          year: candidate.year,
+          yearScore: candidate.score,
+          months: hits
+            .sort((left, right) => right.strength - left.strength || left.month - right.month)
+            .slice(0, 8)
+            .sort((left, right) => left.month - right.month),
+        };
+      }),
     method: [
-      "找配偶星顺序：1夫妻宫里找 2家里（日时）找 3都没有找体所合之字 4以与日主相反五行定",
-      "应期口诀：配偶星或印星到的前后一年，两年内其一为婚恋应期候选；流年印星与配偶星同来为最强候选",
-      "候选分级：明透=关系公开可见；暗至（宫动星藏）=对方或已出现而命主未必察觉/未公开；根承=身弱者自身能承接、感情多在此类年落地——身弱之命尤其重视根承年（日主得根之年常胜过官星虚透之年）",
-      "以上为确定性计算结果，AI必须以此为准，不得自行另推配偶星或应期年份",
+      "婚恋同时保留人物星、夫妻宫、互动线与大运承接，不压缩为单一主线",
+      "应期按具体事项分别裁决：恋爱出现、婚期、关系变化与再婚不共用同一套结论",
+      "同支重复与整柱伏吟严格区分；刑冲合害破保留具体目标柱位",
+      "AI只翻译结构化证据，不得重新选择取用、另造应期年份或把候选写成既成事实",
     ],
+  };
+}
+
+function selectMonthlyTimingCandidates({ timing = [], monthlyFocusYears = [] } = {}) {
+  const focus = new Set(
+    (Array.isArray(monthlyFocusYears) ? monthlyFocusYears : [monthlyFocusYears])
+      .map((year) => Math.trunc(Number(year)))
+      .filter(Number.isFinite),
+  );
+  if (focus.size) return timing.filter((candidate) => focus.has(candidate.year));
+
+  // 未指定年份时只选最接近当前的有效候选，避免把多年不同事件类别混成一个“最强月”。
+  return [...timing]
+    .sort((left, right) => left.year - right.year)
+    .slice(0, 3);
+}
+
+function buildLocateSummary(profile, legacy = {}) {
+  const person = profile?.personSignals?.[0];
+  const interaction = profile?.interactionSignals?.[0];
+  const palace = profile?.spousePalace;
+  if (person || interaction || palace?.branch) {
+    const parts = [];
+    if (person) parts.push(`人物线在${formatRelationshipNode(person)}`);
+    if (palace?.branch) parts.push(`夫妻宫为日支${palace.branch}`);
+    if (interaction) parts.push(`互动线在${formatRelationshipNode(interaction)}`);
+    return parts.join("；");
+  }
+  if (legacy.inPalace?.length) return "传统配偶星在夫妻宫（日支）";
+  if (legacy.inHome?.length) return "传统配偶星在家里（日时）";
+  if (legacy.positions?.length) return "传统配偶星在年月外层，须结合宫位联动";
+  return "原局传统配偶星无明确落点，等待岁运与宫位复核";
+}
+
+function compactRelationshipAxes(profile = {}) {
+  return {
+    personSignals: (profile.personSignals ?? []).map(compactRelationshipNode).filter(Boolean).slice(0, 4),
+    spousePalace: profile.spousePalace?.branch
+      ? {
+          branch: profile.spousePalace.branch,
+          pillarKey: profile.spousePalace.pillarKey ?? "day",
+          pillarLabel: profile.spousePalace.pillarLabel ?? "日柱",
+        }
+      : undefined,
+    interactionSignals: (profile.interactionSignals ?? []).map(compactRelationshipNode).filter(Boolean).slice(0, 4),
+  };
+}
+
+function compactRelationshipNode(node = {}) {
+  if (!node) return undefined;
+  return {
+    nodeId: node.nodeId,
+    pillarKey: node.pillarKey,
+    pillarLabel: node.pillarLabel ?? PILLAR_LABEL[node.pillarKey],
+    position: node.position,
+    stem: node.stem,
+    branch: node.branch,
+    tenGod: node.tenGod,
+  };
+}
+
+function formatRelationshipNode(node = {}) {
+  const location = node.pillarLabel ?? PILLAR_LABEL[node.pillarKey] ?? "原局";
+  const char = node.position === "stem" ? node.stem : node.branch;
+  return `${location}${char ?? ""}${node.tenGod ? `（${node.tenGod}）` : ""}`;
+}
+
+function compactRelationshipEvidenceMatrix(matrix = {}) {
+  return Object.fromEntries(["person", "palace", "interaction"].map((key) => {
+    const axis = matrix?.[key] ?? {};
+    return [key, {
+      annual: compactEvidencePeriod(axis.annual),
+      luck: compactEvidencePeriod(axis.luck),
+    }];
+  }));
+}
+
+function compactEvidencePeriod(period = {}) {
+  return {
+    active: Boolean(period?.active),
+    connection: Boolean(period?.connection),
+    tension: Boolean(period?.tension),
+    records: (period?.records ?? []).slice(0, 4).map((item) => item.text),
   };
 }

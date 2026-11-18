@@ -116,6 +116,8 @@ export function buildYearSearchPlan({
       .getFullYear(),
   birthYear,
   luckItems = [],
+  maxExplicitYears = MAX_SCAN_YEARS,
+  maxExplicitYear = 2100,
 } = {}) {
   const text =
     String(
@@ -133,6 +135,8 @@ export function buildYearSearchPlan({
     extractExplicitYears(
       text,
       currentYear,
+      maxExplicitYears,
+      maxExplicitYear,
     );
 
   // "X岁/X虚岁/X周岁"→年份：盲派默认虚岁；裸"岁"同时给虚岁与周岁两年，杜绝换算歧义
@@ -166,7 +170,7 @@ export function buildYearSearchPlan({
       years:
         [...new Set(explicit)].slice(
           0,
-          MAX_SCAN_YEARS,
+          maxExplicitYears,
         ),
     };
   }
@@ -369,13 +373,15 @@ export function buildRequestedYearReports({
 function extractExplicitYears(
   text,
   currentYear,
+  maxExplicitYears = MAX_SCAN_YEARS,
+  maxExplicitYear = 2100,
 ) {
   const years =
     new Set();
 
   const rangeMatch =
     text.match(
-      /((?:19|20)\d{2})\s*(?:到|至|-|—|~)\s*((?:19|20)\d{2})/,
+      /\b((?:19|20|21|22)\d{2})\s*年?\s*(?:到|至|-|—|~)\s*((?:19|20|21|22)\d{2})\b/,
     );
 
   if (
@@ -396,10 +402,8 @@ function extractExplicitYears(
         start,
         end,
       ),
-      Math.max(
-        start,
-        end,
-      ),
+      Math.min(Math.max(start, end), maxExplicitYear),
+      maxExplicitYears,
     ).forEach(
       (year) =>
         years.add(
@@ -411,7 +415,7 @@ function extractExplicitYears(
   for (
     const match of
       text.matchAll(
-        /(?:19|20)\d{2}/g,
+      /\b(?:19|20|21|22)\d{2}\b/g,
       )
   ) {
     years.add(
@@ -441,7 +445,7 @@ function extractExplicitYears(
       index <
         count &&
       index <
-        MAX_SCAN_YEARS;
+        maxExplicitYears;
       index +=
         1
     ) {
@@ -495,7 +499,7 @@ function extractExplicitYears(
         year >=
           1900 &&
         year <=
-          2100,
+          maxExplicitYear,
     )
     .sort(
       (
@@ -507,13 +511,14 @@ function extractExplicitYears(
     )
     .slice(
       0,
-      MAX_SCAN_YEARS,
+      maxExplicitYears,
     );
 }
 
 function rangeYears(
   start,
   end,
+  limit = MAX_SCAN_YEARS,
 ) {
   const years = [];
 
@@ -527,7 +532,7 @@ function rangeYears(
         end,
       ) &&
     years.length <
-      MAX_SCAN_YEARS;
+      limit;
     year +=
       1
   ) {

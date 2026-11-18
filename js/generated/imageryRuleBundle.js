@@ -19995,9 +19995,8 @@ export const IMAGERY_RULES = [
       "制用"
     ],
     "trigger": {
-      "featuresAny": [
+      "featuresAll": [
         "通根",
-        "连体",
         "制用"
       ]
     },

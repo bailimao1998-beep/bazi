@@ -149,6 +149,7 @@ export function buildDomainStructureVerdicts({
   dayMaster = {},
   gender = "unknown",
   strengthState = "",
+  relationshipRoleProfile = null,
 } = {}) {
   const rels = (Array.isArray(relations) ? relations : [])
     .map((item) => ({ ...item, kind: relKind(item.type ?? item.name) }))
@@ -174,6 +175,26 @@ export function buildDomainStructureVerdicts({
     rels.filter((item) => item.kind === "伏吟" && pillarKeysOf(item).includes(key));
 
   /* ---- 夫妻感情：夫妻宫＋配偶星 ---- */
+  const personSignal = relationshipRoleProfile?.personSignals?.[0];
+  const interactionSignal = relationshipRoleProfile?.interactionSignals?.[0];
+  const palaceBranch = relationshipRoleProfile?.spousePalace?.branch;
+  if (personSignal || interactionSignal || palaceBranch) {
+    const roleText = [
+      personSignal
+        ? `人物线取${personSignal.pillarLabel || PILLAR_LABELS[personSignal.pillarKey] || "原局"}${personSignal.branch || personSignal.stem}${personSignal.tenGod ? `（${personSignal.tenGod}）` : ""}`
+        : "人物线待补",
+      palaceBranch ? `夫妻宫为日支${palaceBranch}` : "夫妻宫待补",
+      interactionSignal
+        ? `互动线取${interactionSignal.pillarLabel || PILLAR_LABELS[interactionSignal.pillarKey] || "原局"}${interactionSignal.branch || interactionSignal.stem}${interactionSignal.tenGod ? `（${interactionSignal.tenGod}）` : ""}`
+        : "互动线待补",
+    ].join("；");
+    add(
+      "spouse",
+      `婚恋取用分开看：${roleText}；后续阶段重点复核三层是否在同年承接`,
+      "relationship_four_layer_case_map",
+      "核对既往对象出现、关系确认和关系改变的年份，人物线、夫妻宫与互动线是否连续同应",
+    );
+  }
   const dayHarms = harmsOn("day");
   if (dayHarms.length >= 2) {
     const sides = [...new Set(dayHarms.flatMap((item) => otherPillars(item, "day")))]

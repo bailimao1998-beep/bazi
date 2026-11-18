@@ -2,7 +2,16 @@
  * 全局许可状态：激活成功后记录当前档位与载荷，
  * 供 AI 门禁（pro+）与高风险内容门禁（master）查询。
  */
-const state = { payload: null };
+const state = { payload: null, openAccess: false };
+
+export function enableOpenAccess() {
+  state.payload = null;
+  state.openAccess = true;
+}
+
+export function isOpenAccess() {
+  return state.openAccess;
+}
 
 export function setActiveLicense(payload) {
   state.payload = payload ?? null;
@@ -17,7 +26,7 @@ export function getLicenseTier() {
 }
 
 export function canUseAi() {
-  return ["pro", "master"].includes(getLicenseTier());
+  return isOpenAccess() || ["pro", "master"].includes(getLicenseTier());
 }
 
 export function isMaster() {

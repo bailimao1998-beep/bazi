@@ -6,6 +6,7 @@
  */
 import { MASTER_RULE_PACK } from "../../generated/masterRulePack.js";
 import { getMasterContentKey, isMaster } from "./licenseState.js";
+import { requestMobileLicense } from "./mobileLicenseClient.js";
 
 let cache = null;
 
@@ -21,6 +22,11 @@ export async function loadMasterRules({ keyBase64Url = getMasterContentKey() } =
   // pro 安装包为空壳（无密文），任何档位都读不到受限内容。
   if (!MASTER_RULE_PACK || !keyBase64Url) return [];
   try {
+    if (!globalThis.crypto?.subtle) {
+      const result = await requestMobileLicense("master");
+      if (result.valid) cache = Array.isArray(result.rules) ? result.rules : [];
+      return cache ?? [];
+    }
     const key = await crypto.subtle.importKey(
       "raw",
       base64UrlToBytes(keyBase64Url),

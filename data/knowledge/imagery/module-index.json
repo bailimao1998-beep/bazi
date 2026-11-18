@@ -104,31 +104,31 @@
    "id": "relationship",
    "label": "relationship",
    "file": "rules-relationship.json",
-   "activeRuleCount": 22
+   "activeRuleCount": 27
   },
   {
    "id": "family",
    "label": "family",
    "file": "rules-family.json",
-   "activeRuleCount": 15
+   "activeRuleCount": 19
   },
   {
    "id": "career",
    "label": "career",
    "file": "rules-career.json",
-   "activeRuleCount": 20
+   "activeRuleCount": 24
   },
   {
    "id": "wealth",
    "label": "wealth",
    "file": "rules-wealth.json",
-   "activeRuleCount": 14
+   "activeRuleCount": 18
   },
   {
    "id": "health-state",
    "label": "health-state",
    "file": "rules-health-state.json",
-   "activeRuleCount": 10
+   "activeRuleCount": 20
   },
   {
    "id": "transit",

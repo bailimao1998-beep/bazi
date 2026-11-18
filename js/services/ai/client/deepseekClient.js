@@ -1,3 +1,5 @@
+import { DEFAULT_DEEPSEEK_ENDPOINT, DEFAULT_DEEPSEEK_MODEL, isOfficialDeepSeekEndpoint, resolveDeepSeekModel } from "./deepseekDefaults.js";
+
 export async function generateWithDeepSeek({
   settings,
   prompt,
@@ -36,14 +38,10 @@ export async function generateWithDeepSeek({
   const endpoint =
     String(
       deepseek.endpoint ??
-      "https://api.deepseek.com/chat/completions",
+      DEFAULT_DEEPSEEK_ENDPOINT,
     ).trim();
 
-  const model =
-    String(
-      deepseek.model ??
-      "deepseek-chat",
-    ).trim();
+  const model = resolveDeepSeekModel(deepseek.model, endpoint);
 
   const wantsJson =
     prompt?.responseFormat ===
@@ -84,6 +82,11 @@ export async function generateWithDeepSeek({
     stream:
       useStream,
   };
+
+  // 延续原有聊天模式；显式关闭默认思考，避免占满 JSON 输出额度。
+  if (isOfficialDeepSeekEndpoint(endpoint) && model === DEFAULT_DEEPSEEK_MODEL) {
+    requestBody.thinking = { type: "disabled" };
+  }
 
   const requestedMaxTokens =
     Number(

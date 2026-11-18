@@ -40,28 +40,39 @@ test("婚育与关系变动分开扫描，岁运同向单独标识", () => {
     gender: "male", birthYear: 1998, currentYear: 2026, horizon: 44,
     domains: ["marriage", "relationshipChange", "children"],
     luckCycles: chart.luckCycles.cycles,
+    relationshipRoleProfile: fv.relationshipRoleProfile,
+    domainWorkingAxes: fv.domainWorkingAxes,
   });
 
-  assert.ok(candidates?.marriage?.some((entry) => entry.tier.startsWith("岁运同向窗口")));
-  assert.ok(candidates?.children?.some((entry) => entry.tier.startsWith("岁运同向窗口")));
+  assert.equal(candidates.caseResults.relationship.domain, "relationship");
+  assert.equal(
+    candidates?.marriage?.some((entry) => entry.caseClassification.category === "settlement_candidate"),
+    true,
+    "落实候选必须来自独立的星、宫、体、大运汇合路径，不能来自软合或大运背景单独凑象",
+  );
+  assert.ok(candidates?.children?.some((entry) => entry.caseClassification.category === "settlement_candidate"));
   assert.ok(candidates?.relationshipChange?.length);
   assert.match(formatTimingCandidates({ relationshipChange: candidates.relationshipChange }), /关系重大考验候选年/);
   assert.doesNotMatch(formatTimingCandidates({ relationshipChange: candidates.relationshipChange }), /离婚候选年/);
 });
 
 test("应期候选年表：机制确定可查、按年排列、带虚岁", () => {
-  const { natal } = buildFixtures();
+  const { chart, natal } = buildFixtures();
   const fv = natal.featureVector;
   const candidates = buildTimingCandidates({
     pillars: fv.pillars, dayStem: fv.dayMaster?.stem,
     gender: "male", strengthState: "strong",
     birthYear: 1998, domains: ["marriage"],
+    relationshipIntent: "marriage_timing",
+    luckCycles: chart.luckCycles.cycles,
+    relationshipRoleProfile: fv.relationshipRoleProfile,
+    domainWorkingAxes: fv.domainWorkingAxes,
   });
   assert.ok(candidates?.marriage?.length >= 3);
   const y2024 = candidates.marriage.find((entry) => entry.year === 2024);
-  assert.ok(y2024, "2024甲辰应为候选（财透+引动+合入夫妻宫）");
+  assert.ok(y2024, "2024甲辰应为候选（感情主线与夫妻宫共同承接）");
   assert.equal(y2024.age, 27);
-  assert.ok(y2024.mechanisms.join("").includes("透干引动"));
+  assert.equal(y2024.caseClassification.category, "progress");
   assert.match(formatTimingCandidates(candidates), /【婚恋候选年】/);
 });
 
@@ -80,6 +91,8 @@ test("应期表与铁律注入提示词；非应期问题不注入", () => {
 
 test("应期现实条件只从明确陈述或结构化输入采纳", () => {
   assert.equal(buildTimingRealityContext("我什么时候结婚？").relationshipStatus, "");
+  assert.equal(buildTimingRealityContext("哪一年有对象？").relationshipStatus, "");
+  assert.equal(buildTimingRealityContext("我目前有对象，什么时候结婚？").relationshipStatus, "dating");
   assert.equal(buildTimingRealityContext("我已婚，什么时候适合协商分居？").relationshipStatus, "separated");
   assert.equal(buildTimingRealityContext("我离异后什么时候适合再婚？").relationshipStatus, "divorced");
   assert.equal(buildTimingRealityContext("什么时候换工作？", { realityContext: { careerStatus: "employed" } }).careerStatus, "employed");

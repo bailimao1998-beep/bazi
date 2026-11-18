@@ -257,6 +257,16 @@ export function buildNatalAiEvidencePack({
         featureVector.workChains,
       ),
 
+    relationshipRoleProfile:
+      compactRelationshipRoleProfile(
+        featureVector.relationshipRoleProfile,
+      ),
+
+    domainWorkingAxes:
+      compactDomainWorkingAxes(
+        featureVector.domainWorkingAxes,
+      ),
+
     arbitration:
       compactArbitration(
         professionalPatterns,
@@ -1128,6 +1138,54 @@ function compactWorkChains(
             .interruptionSignals
             .length
         : 0,
+  });
+}
+
+function compactRelationshipRoleProfile(profile) {
+  if (!profile || typeof profile !== "object") return undefined;
+  return deepClean({
+    version: profile.version,
+    gender: profile.gender,
+    spousePalace: profile.spousePalace,
+    personSignals: profile.personSignals,
+    interactionSignals: profile.interactionSignals,
+    boundary: "感情应期同时核对人物线、夫妻宫、互动线与大运背景；不得以任何单一线替代婚期判断。",
+  });
+}
+
+function compactDomainWorkingAxes(value) {
+  if (!value || typeof value !== "object") return undefined;
+  const axes = value.axes && typeof value.axes === "object" ? value.axes : {};
+  return deepClean({
+    version: value.version,
+    boundary: "各领域先按原局主节点、做功链与对应宫位选轴；岁运只能评价对该轴的承接与触发，不能跳过选轴直接自造应期。",
+    axes: Object.fromEntries(
+      Object.entries(axes).map(([key, axis]) => [key, deepClean({
+        key: axis?.key ?? key,
+        label: axis?.label,
+        status: axis?.status,
+        confidence: axis?.confidence,
+        primary: axis?.primary,
+        supports: axis?.supports,
+        palaceRefs: axis?.palaceRefs,
+        timingTargetNodeIds: axis?.timingTargetNodeIds,
+        targetTenGods: axis?.targetTenGods,
+        workMode: axis?.workMode,
+        selectionReasons: axis?.selectionReasons,
+        sourceRuleIds: axis?.sourceRuleIds,
+        verification: axis?.verification,
+        counterEvidence: axis?.counterEvidence,
+        subjects: Array.isArray(axis?.subjects)
+          ? axis.subjects.map((subject) => ({
+              key: subject?.key,
+              label: subject?.label,
+              status: subject?.status,
+              primary: subject?.primary,
+              palaceRefs: subject?.palaceRefs,
+            }))
+          : undefined,
+      })]),
+    ),
   });
 }
 

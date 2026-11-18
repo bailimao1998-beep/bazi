@@ -7,6 +7,8 @@
   "type": "module",
   "scripts": {
     "start": "electron .",
+    "mobile": "node scripts/serve-mobile.mjs",
+    "dist:android": "node scripts/build-android.mjs",
     "test": "node --test tests/**/*.test.js",
     "validate:generated": "node scripts/build-imagery-rule-bundle.mjs --check && node scripts/build-location-catalog.mjs --check",
     "regression:natal-v2": "node scripts/check-natal-v2-regression.mjs",
@@ -37,6 +39,7 @@
       "index.html",
       "styles/**/*",
       "js/**/*",
+      "!js/local-deepseek-config.local.js",
       "config/ai-config.example.json",
       "config/ai-config.json",
       "electron/**/*",

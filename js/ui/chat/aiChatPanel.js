@@ -1,4 +1,5 @@
 import { renderAiText } from "../shared/aiTextRenderer.js";
+import { copyText as copyToClipboard } from "../../shared/clipboard.js";
 import {
   buildFollowUpQuestions,
   buildStarterQuestions,
@@ -478,7 +479,7 @@ function firstText(...values) {
 async function copyText(value) {
   const text = String(value ?? "");
   try {
-    await navigator.clipboard?.writeText?.(text);
+    await copyToClipboard(text);
     return true;
   } catch {
     // Electron 或旧浏览器可能没有剪贴板权限，继续使用后备方案。

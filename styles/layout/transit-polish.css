@@ -817,6 +817,66 @@
   color: #c9a24b;
 }
 
+/* 感情做功主线：正文只展示一条收敛后的主线。 */
+.natal-relationship-methods {
+  margin: 14px 0;
+  padding: 18px;
+  border: 1px solid #d5d0c3;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fffdfa 0%, #f7f4ec 100%);
+  box-shadow: 0 6px 18px rgba(74, 62, 44, 0.06);
+}
+
+.natal-relationship-methods-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.natal-relationship-methods-head .eyebrow {
+  margin: 0 0 3px;
+  color: #2f6f73;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.natal-relationship-methods-head h3 {
+  margin: 0;
+  color: #273d3f;
+  font-size: 18px;
+}
+
+.natal-relationship-methods-head > span {
+  padding: 4px 10px;
+  border: 1px solid rgba(178, 126, 35, 0.34);
+  border-radius: 999px;
+  background: #fbf1dc;
+  color: #8a6420;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.natal-relationship-methods-note {
+  margin: 8px 0 14px;
+  color: #6e6a61;
+  font-size: 13px;
+}
+
+.natal-relationship-reason {
+  color: #777167;
+  font-size: 12px;
+}
+
+.natal-relationship-verify {
+  margin: 12px 0 0;
+  padding-top: 11px;
+  border-top: 1px dashed rgba(47, 111, 115, 0.24);
+  color: #5e625e;
+  font-size: 13px;
+}
+
 /* ==== 角标降噪：置信度签从"又一个标签"降为安静小注 ==== */
 .natal-domain-confidence {
   border: none !important;
@@ -912,6 +972,13 @@
   content: "◆ ";
   font-size: 11px;
   color: #b95d3b;
+}
+
+.natal-zongpi-section-title {
+  margin: 14px 0 2px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: #6f5a2e;
 }
 
 /* 七段分卷：双列宣纸小卷，末卷落单时横贯全行 */

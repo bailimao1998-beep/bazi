@@ -11,6 +11,8 @@ import { buildStorageFeatures } from "./featureBuilders/buildStorageFeatures.js"
 import { buildGrowthStageFeatures } from "./featureBuilders/buildGrowthStageFeatures.js";
 import { buildClimateProfile } from "./featureBuilders/buildClimateProfile.js";
 import { buildWorkChains } from "./featureBuilders/buildWorkChains.js";
+import { buildRelationshipRoleProfile } from "./spouse/buildRelationshipRoleProfile.js";
+import { buildDomainWorkingAxes } from "./domain/buildDomainWorkingAxes.js";
 
 const pillarKeys = ["year", "month", "day", "hour"];
 const pillarLabels = { year: "年柱", month: "月柱", day: "日柱", hour: "时柱" };
@@ -92,6 +94,20 @@ export function buildNatalFeatureVector({ chart, baseBaziViewModel } = {}) {
     climateProfile,
   });
 
+  const relationshipRoleProfile = buildRelationshipRoleProfile({
+    gender,
+    dayMaster,
+    pillars,
+    relationMatrix,
+  });
+  const domainWorkingAxes = buildDomainWorkingAxes({
+    gender,
+    workChains,
+    kinshipFeatures,
+    relationshipRoleProfile,
+    relationMatrix,
+  });
+
   const legacyFields = {
     dayMaster,
     elements,
@@ -124,6 +140,8 @@ export function buildNatalFeatureVector({ chart, baseBaziViewModel } = {}) {
     growthStageFeatures,
     climateProfile,
     workChains,
+    relationshipRoleProfile,
+    domainWorkingAxes,
   });
 }
 

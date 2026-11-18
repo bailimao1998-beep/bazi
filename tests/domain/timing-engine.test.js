@@ -120,7 +120,8 @@ test("星透临禄、原局同支与大运同星会作为独立应期机制保�
   assert.ok(entry);
   const mechanisms = entry.mechanisms.join("；");
   assert.match(mechanisms, /星透根实/);
-  assert.match(mechanisms, /伏吟原局年支/);
+  assert.match(mechanisms, /与原局年支同支重复/);
+  assert.doesNotMatch(mechanisms, /整柱伏吟/, "只有地支相同不得写成整柱伏吟");
   assert.match(mechanisms, /岁运同类承接/);
 });
 

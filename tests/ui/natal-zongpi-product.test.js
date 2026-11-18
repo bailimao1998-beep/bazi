@@ -60,4 +60,34 @@ test("总批卡渲染定盘句与七段分卷，旧四点栅格移除", () => {
   assert.match(html, /卷一 · /);
   assert.equal(html.includes("natal-integrated-overview-grid"), false);
   assert.equal(html.includes("主线取象"), false);
+  assert.ok(
+    html.indexOf("一句话总览") < html.indexOf("证据链 · 原局结构") &&
+    html.indexOf("证据链 · 原局结构") < html.indexOf("专业复核卡片"),
+    "原局页面应按总览、证据链、专业复核卡片排列",
+  );
+});
+
+test("十二领域书证不在不同卡片重复展示同一条", () => {
+  const html = renderToHtml(buildReferenceReport());
+  const names = [...html.matchAll(/natal-book-name">([^<]+)</g)]
+    .map((match) => match[1].trim())
+    .filter(Boolean);
+
+  assert.ok(names.length > 0, "book evidence missing");
+  assert.equal(new Set(names).size, names.length, "book evidence is duplicated across domains");
+  assert.doesNotMatch(html, /一定|必定|绝对|必然|必离婚|必发财|必有灾|必坐牢|必死亡/);
+});
+
+test("婚恋案件取用在证据链中展示人物线、夫妻宫与互动线", () => {
+  const html = renderToHtml(buildReferenceReport());
+
+  assert.match(html, /婚恋案件取用/);
+  assert.match(html, /人物线：/);
+  assert.match(html, /互动线：/);
+  assert.match(html, /查看依据/);
+  assert.doesNotMatch(html, /三法有分歧/);
+  assert.ok(
+    html.indexOf("婚恋案件取用") < html.indexOf("专业复核卡片"),
+    "婚恋案件取用应位于专业复核卡片之前",
+  );
 });

@@ -1,3 +1,5 @@
+import { getCurrentTransitSelection, resolveTransitSelection } from "../domain/transit/currentTransitSelection.js";
+
 export const defaultInput = {
   name: "测试用户",
   birthDate: "1949-10-01",
@@ -5,8 +7,7 @@ export const defaultInput = {
   birthProvince: "北京市",
   birthplace: "北京",
   gender: "male",
-  targetYear: new Date().getFullYear(),
-  selectedMonth: 1,
+  ...getCurrentTransitSelection(),
   trueSolarTime: true,
   preInterpretNatalAi: false,
 };
@@ -28,9 +29,9 @@ export function createEmptyChatState() {
   };
 }
 
-export function createAppState(initialInput = defaultInput) {
+export function createAppState(initialInput = {}) {
   return {
-    currentInput: { ...defaultInput, ...initialInput },
+    currentInput: { ...defaultInput, ...initialInput, ...resolveTransitSelection(initialInput) },
     state: null,
     natalAiState: createEmptyAiState(),
     luckAiState: createEmptyAiState(),

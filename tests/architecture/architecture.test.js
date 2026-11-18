@@ -34,6 +34,7 @@ const requiredPaths = [
   "js/app/aiActions.js",
   "js/app/chatActions.js",
   "js/app/yearQuestionUtils.js",
+  "js/application/baziWorkspace.js",
   "js/app/renderBaseError.js",
   "js/app/shenshaPopup.js",
   "js/generated/locationCatalog.js",
@@ -51,9 +52,6 @@ const requiredPaths = [
   "js/domain/transit/reports/buildYearImageReport.js",
   "js/domain/transit/reports/buildMonthImageReport.js",
   "js/domain/natal/domains/domainRuleDatabase.js",
-  "js/domain/natal/domains/combinationRuleDatabase.js",
-  "js/domain/natal/domains/domainEvidenceEngine.js",
-  "js/domain/natal/domains/domainNarrativeEngine.js",
   "js/domain/natal/domains/domainPortraitEngineV2.js",
   "js/domain/natal/natalFeatureVector.js",
   "js/domain/natal/atomicNatalRuleDatabase.js",
@@ -74,7 +72,6 @@ const requiredPaths = [
   "js/ui/shared/floatingAssistPanel.js",
   "js/ui/chat/aiChatPanel.js",
   "js/ui/shared/chartSummary.js",
-  "js/ui/shared/auxiliaryObservation.js",
   "js/shared/html.js",
   "styles/main.css",
   "config/ai-config.example.json",
@@ -116,6 +113,8 @@ test("package metadata points at the static Electron shell", () => {
     "index.html",
     "styles/**/*",
     "js/**/*",
+    // 本机调试配置永不进入安装包。
+    "!js/local-deepseek-config.local.js",
     "config/ai-config.example.json",
     "config/ai-config.json",
     "electron/**/*",
@@ -134,6 +133,7 @@ test("index and app use only the current frontend panels", () => {
   const index = readFileSync("index.html", "utf8");
   const appSource = readFileSync("js/app.js", "utf8");
   const appControllerSource = readFileSync("js/app/appController.js", "utf8");
+  const workspaceSource = readFileSync("js/application/baziWorkspace.js", "utf8");
   const aiActionsSource = readFileSync("js/app/aiActions.js", "utf8");
   const chatActionsSource = readFileSync("js/app/chatActions.js", "utf8");
   const chartSummarySource = readFileSync("js/ui/shared/chartSummary.js", "utf8");
@@ -150,9 +150,6 @@ test("index and app use only the current frontend panels", () => {
   const narrativeBuilderSource = readFileSync("js/domain/shared/evidence/narrativeBuilder.js", "utf8");
   const natalReportSource = readFileSync("js/domain/natal/reports/buildNatalImageReport.js", "utf8");
   const domainRuleSource = readFileSync("js/domain/natal/domains/domainRuleDatabase.js", "utf8");
-  const combinationRuleSource = readFileSync("js/domain/natal/domains/combinationRuleDatabase.js", "utf8");
-  const domainEvidenceSource = readFileSync("js/domain/natal/domains/domainEvidenceEngine.js", "utf8");
-  const domainNarrativeSource = readFileSync("js/domain/natal/domains/domainNarrativeEngine.js", "utf8");
   const domainPortraitV2Source = readFileSync("js/domain/natal/domains/domainPortraitEngineV2.js", "utf8");
   const natalFeatureVectorSource = readFileSync("js/domain/natal/natalFeatureVector.js", "utf8");
   const atomicNatalRuleSource = readFileSync("js/domain/natal/atomicNatalRuleDatabase.js", "utf8");
@@ -169,7 +166,7 @@ test("index and app use only the current frontend panels", () => {
     + readFileSync("styles/layout/responsive.css", "utf8");
 
   assert.match(index, /<script src="js\/generated\/locationCatalog\.js\?v=20260612b"><\/script>/);
-  assert.match(index, /<script type="module" src="js\/app\.js\?v=20260613c"><\/script>/);
+  assert.match(index, /<script type="module" src="js\/app\.js\?v=[^"]+"><\/script>/);
   assert.match(index, /id="birthForm"/);
   assert.match(index, /id="fortuneTransitPanel"/);
   assert.match(index, /id="coreChartSection"/);
@@ -200,13 +197,16 @@ test("index and app use only the current frontend panels", () => {
   assert.doesNotMatch(appSource, /function renderChartSummary|function renderBaziMatrix|function renderBirthInfoStrip|function bindShenshaPopupEvents|function askAiQuestion|function generateNatalAiNarrative|function detectChatIntent|function escapeHtml|generateWithDeepSeek|readAiSettings/);
   assert.doesNotMatch(appSource, /birthDock|birthSummary/);
 
-  assert.match(appControllerSource, /calculateBazi\(.*locations: .*locationCatalog/s);
-  assert.match(appControllerSource, /buildBaseBaziViewModel\(chart\)/);
-  assert.match(appControllerSource, /buildNatalImageReport\(\{ chart, baseBaziViewModel \}\)/);
+  assert.match(appControllerSource, /buildBaziWorkspace/);
+  assert.match(appControllerSource, /rebuildBaziWorkspaceTransit/);
+  assert.doesNotMatch(appControllerSource, /calculateBazi|buildBaseBaziViewModel|buildNatalImageReport|buildLuckImageReport|buildYearImageReport|buildMonthImageReport/);
+  assert.match(workspaceSource, /calculateBazi\(normalizedInput, \{ locations \}\)/);
+  assert.match(workspaceSource, /buildBaseBaziViewModel\(chart\)/);
+  assert.match(workspaceSource, /buildNatalImageReport\(\{ chart, baseBaziViewModel \}\)/);
   assert.match(appControllerSource, /renderNatalImagePanel\(roots\.natalImagePanel, store\.state\.natalImageReport, \{/);
-  assert.match(appControllerSource, /buildLuckImageReport/);
-  assert.match(appControllerSource, /buildYearImageReport/);
-  assert.match(appControllerSource, /buildMonthImageReport/);
+  assert.match(workspaceSource, /buildLuckImageReport/);
+  assert.match(workspaceSource, /buildYearImageReport/);
+  assert.match(workspaceSource, /buildMonthImageReport/);
   assert.match(appControllerSource, /renderFortuneTransitPanel\(roots\.fortuneTransitPanel/);
   assert.match(appControllerSource, /renderStageAnalysisPanel\(roots\.luckStageAnalysis/);
   assert.match(appControllerSource, /renderStageAnalysisPanel\(roots\.yearStageAnalysis/);
@@ -300,7 +300,7 @@ test("index and app use only the current frontend panels", () => {
   assert.match(natalImagePanelSource, /renderDomainEvidenceDetail/);
   assert.doesNotMatch(natalImagePanelSource, /renderProfessionalReviewPanel/);
   assert.doesNotMatch(natalImagePanelSource + styles, /natal-professional-review/);
-  assert.match(natalImagePanelSource, /原局综合报告/);
+  assert.match(natalImagePanelSource, /专业复核卡片/);
   assert.match(natalAiPanelSource, /AI 原局综合分析/);
   assert.match(natalAiPanelSource, /AI会读取四柱、十神、藏干、位置和明确干支关系/);
   assert.match(natalAiPanelSource, /生成原局 AI 分析/);
@@ -318,39 +318,6 @@ test("index and app use only the current frontend panels", () => {
   assert.match(domainRuleSource, /key:\s*"fortune"/);
   assert.match(domainRuleSource, /命主自身/);
   assert.match(domainRuleSource, /福德精神/);
-  assert.match(combinationRuleSource, /export const combinationRules/);
-  assert.ok((combinationRuleSource.match(/id:\s*"/g) || []).length >= 20);
-  for (const label of [
-    "比劫重而财星不显",
-    "比劫重而财星有迹",
-    "印星明显而食伤弱",
-    "印星明显而食伤明显",
-    "官杀明显而印星承接",
-    "官杀明显而伤官明显",
-    "财星明显而比劫明显",
-    "食伤明显而财星有迹",
-    "食伤明显而官杀有压力",
-    "日支被冲",
-    "日支被合",
-    "日支被刑害破",
-    "年月被冲合刑害",
-    "时柱食伤明显",
-    "时柱被冲",
-    "土气明显而财印有迹",
-    "水气明显而寒湿感较重",
-    "火弱或火受制",
-    "五行流通较好",
-    "五行偏颇明显",
-  ]) {
-    assert.match(combinationRuleSource, new RegExp(label));
-  }
-  assert.match(domainEvidenceSource, /export function buildDomainEvidence/);
-  assert.match(domainEvidenceSource, /domainRules/);
-  assert.match(domainEvidenceSource, /combinationRules/);
-  assert.match(domainEvidenceSource, /atomicFacts/);
-  assert.match(domainEvidenceSource, /primaryFact/);
-  assert.match(domainEvidenceSource, /secondaryFacts/);
-  assert.match(domainEvidenceSource, /tensionFact/);
   assert.match(domainPortraitV2Source, /export function buildFactDrivenDomainReport/);
   assert.match(domainPortraitV2Source, /atomicFacts\.contractFacts/);
   assert.match(domainPortraitV2Source, /for \(const rule of domainRules\)/);
@@ -369,14 +336,6 @@ test("index and app use only the current frontend panels", () => {
   assert.match(atomicNatalFactSource, /export function buildAtomicNatalFacts/);
   assert.match(atomicNatalFactSource, /byDomain/);
   assert.match(atomicNatalFactSource, /byCategory/);
-  assert.match(domainNarrativeSource, /export function buildTwelveDomainPortrait/);
-  assert.match(domainNarrativeSource, /function buildDomainHumanTitle/);
-  assert.match(domainNarrativeSource, /function buildDomainFrontText/);
-  assert.match(domainNarrativeSource, /function composeDomainNarrative/);
-  assert.match(domainNarrativeSource, /function pickPrimaryCombinationForDomain/);
-  assert.match(domainNarrativeSource, /pressure/);
-  assert.match(domainNarrativeSource, /buildDomainEvidence/);
-  assert.match(domainNarrativeSource, /domainRules/);
   assert.match(masterSummaryEngineSource, /export function buildNatalMasterSummary/);
   assert.match(masterSummaryEngineSource, /export async function loadMasterSummaryDatabase/);
   assert.match(masterSummaryEngineSource, /atomicFacts/);
@@ -388,10 +347,6 @@ test("index and app use only the current frontend panels", () => {
   assert.match(masterSummaryEngineSource, /function buildMasterSections/);
   assert.match(masterSummaryEngineSource, /function composeMasterHeadline/);
   assert.match(masterSummaryEngineSource, /defaultMasterSummaryDatabase/);
-  assert.match(domainNarrativeSource, /主见和理解系统较强，做事讲自己的节奏/);
-  assert.match(domainNarrativeSource, /财星有迹，但更偏长期承载和现实责任/);
-  assert.match(domainNarrativeSource, /原局输出不算最外放，后天引动后成果感更明显/);
-  assert.match(domainNarrativeSource, /环境适应和信息流动感较明显/);
   assert.ok(Array.isArray(masterSummaryJson.rules));
   assert.ok(masterSummaryJson.rules.length >= 7);
   for (const rule of masterSummaryJson.rules) {
@@ -923,8 +878,8 @@ test("stage analysis panels render calculated report data without breaking refre
   assert.doesNotMatch(headerHtml(root.innerHTML), /stage-ai-collapse|ai-collapse-card|data-stage-ai-generate/);
 
   assert.doesNotThrow(() => renderNatalImagePanel(root, natalImageReport, { chart, baseBaziViewModel }));
-  assert.match(root.innerHTML, /原局总纲/);
-  assert.match(root.innerHTML, /原局综合报告/);
+  assert.match(root.innerHTML, /证据链 · 原局结构/);
+  assert.match(root.innerHTML, /专业复核卡片/);
   assert.match(root.innerHTML, /natal-master-summary/);
   assert.match(root.innerHTML, /这个原局|这个人|现实中|容易|倾向/);
   const masterSummaryStart =
@@ -941,7 +896,7 @@ test("stage analysis panels render calculated report data without breaking refre
   assert.doesNotMatch(masterSummaryHtml, /同时[^。]+现实中容易带出|整体来看，|观察入口|开盘先看|先看|再看|资料取象|命中依据/);
   assert.match(masterSummaryHtml, /现实/);
   // 综合报告折叠头一行式契约：标题+方面数+开合，说明文字与角标已删。
-  assert.match(root.innerHTML, /原局综合报告/);
+  assert.match(root.innerHTML, /专业复核卡片/);
   assert.match(root.innerHTML, /个方面/);
   assert.doesNotMatch(root.innerHTML, /十二领域详解|分领域查看/);
   assert.match(root.innerHTML, /natal-domain-section/);
@@ -977,7 +932,8 @@ test("stage analysis panels render calculated report data without breaking refre
   assert.match(root.innerHTML, /命中组合/);
   // 查看依据已收敛为「命盘依据 + 命中组合」，不再渲染资料解释/复核栏
   assert.doesNotMatch(root.innerHTML, /natal-evidence-block is-explanation/);
-  assert.ok(root.innerHTML.indexOf("natal-master-summary") < root.innerHTML.indexOf("natal-domain-section"));
+  assert.ok(root.innerHTML.indexOf("一句话总览") < root.innerHTML.indexOf("证据链 · 原局结构"));
+  assert.ok(root.innerHTML.indexOf("证据链 · 原局结构") < root.innerHTML.indexOf("专业复核卡片"));
   const domainSectionHtml = root.innerHTML.slice(
     root.innerHTML.indexOf("natal-domain-section"),
   );

@@ -121,7 +121,7 @@ test("月表容量8且请求年份优先不被截断", async () => {
   assert.ok(Object.keys(atlas.months).length <= 8);
 });
 
-test("感情应期候选含根承/宫动维度并分级", async () => {
+test("感情应期候选保留人物线、夫妻宫、互动线与大运证据并分级", async () => {
   const { calculateBazi } = await import("../../js/domain/bazi/calculateBazi.js");
   const { buildBaseBaziViewModel } = await import("../../js/domain/bazi/buildBaseBaziViewModel.js");
   const { buildNatalImageReport } = await import("../../js/domain/natal/reports/buildNatalImageReport.js");
@@ -132,8 +132,14 @@ test("感情应期候选含根承/宫动维度并分级", async () => {
   assert.ok(ev.timingCandidates.length > 0);
   for (const candidate of ev.timingCandidates) {
     assert.ok(candidate.grade, `候选年${candidate.year}必须有分级`);
+    assert.ok(candidate.chainLevel, `候选年${candidate.year}必须有星宫链级别`);
+    assert.ok(candidate.evidenceMatrix?.person, `候选年${candidate.year}必须保留人物线证据`);
+    assert.ok(candidate.evidenceMatrix?.palace, `候选年${candidate.year}必须保留夫妻宫证据`);
+    assert.ok(candidate.evidenceMatrix?.interaction, `候选年${candidate.year}必须保留互动线证据`);
   }
   const hitTypes = ev.timingCandidates.flatMap((c) => c.hits).join("|");
-  assert.ok(/根承|宫动/.test(hitTypes), "候选维度须包含根承或宫动（不再只看星到印到）");
-  assert.ok(ev.method.some((line) => line.includes("候选分级")), "method须解释分级口径");
+  assert.ok(/夫妻宫|配偶人物线|关系互动线/.test(hitTypes), "候选维度须包含人物线、互动线或夫妻宫作用");
+  assert.ok(ev.relationshipAxes?.personSignals?.length, "人物线必须定位");
+  assert.ok(ev.relationshipAxes?.interactionSignals?.length, "互动线必须定位");
+  assert.ok(ev.method.some((line) => line.includes("人物星、夫妻宫、互动线")), "method须解释四层证据口径");
 });

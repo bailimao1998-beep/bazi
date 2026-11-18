@@ -237,6 +237,8 @@ const domainResult =
       gender: featureVector.meta?.gender,
       strengthState:
         structureSynopsis?.dayMaster?.strengthState,
+      relationshipRoleProfile:
+        featureVector.relationshipRoleProfile,
     });
 
   for (const domain of twelveDomains) {

@@ -5,6 +5,7 @@
  * 而 app 层不允许直接依赖 generated，故校验逻辑放在这里，app/activation.js 只负责编排。
  */
 import { ACTIVATION_PUBLIC_KEY_JWK } from "../../generated/activationPublicKey.js";
+import { requestMobileLicense } from "./mobileLicenseClient.js";
 
 function base64UrlToBytes(text) {
   const normalized = String(text).replaceAll("-", "+").replaceAll("_", "/");
@@ -50,6 +51,13 @@ export async function verifyInviteCode(code, {
 } = {}) {
   const parsed = parseInviteCode(code);
   if (!parsed) return { valid: false, reason: "格式不正确" };
+  if (!globalThis.crypto?.subtle) {
+    try {
+      return await requestMobileLicense("verify", code);
+    } catch (error) {
+      return { valid: false, reason: error.message };
+    }
+  }
   const { payload, payloadBytes, signatureBytes } = parsed;
   try {
     const key = await crypto.subtle.importKey(

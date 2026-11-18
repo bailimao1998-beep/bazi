@@ -3,8 +3,11 @@ import { buildTimeAtlas } from "../../../domain/transit/buildTimeAtlas.js";
 import {
   buildTimingCandidates,
   buildTimingRealityContext,
+  compactTimingCandidatesForPrompt,
+  detectCaseDomains,
   detectTimingDomains,
   formatTimingCandidates,
+  resolveRelationshipIntentFromQuestion,
 } from "./buildTimingCandidates.js";
 
 const INTERNAL_FIELD_NAMES = [
@@ -63,12 +66,16 @@ const BASE_CHAT_RULES = [
   "正式格局名称只能在所需角色、力量、位置和制化链条基本齐备时使用；否则写成结构倾向或条件。",
   "男命感情优先结合财星、日支、夫妻结构与当前岁运；女命感情优先结合官杀、日支、夫妻结构与当前岁运。",
   "子女类问题：男命以官杀为子女星、女命以食伤为子女星，时支子女宫为共同落点；时支所藏之星只作宫位出口参考，不得称其为'唯一子女星'而顶替正星；由藏星阴阳推子女性别只许作倾向表述，不得铁口。",
-  "输入含 spouseEvidence 时（感情类问题）：配偶星定位、夫妻宫关系以该字段的确定性计算为准，禁止自行另推；长时间应期以 timingCandidates 的岁运同向窗口为唯一年份来源，spouseEvidence 中的年份只可作配偶星定位与流月复核，不得越过候选表另报年份。",
+  "输入含 spouseEvidence 时（感情类问题）：它只用于人物星、夫妻宫、互动线的原局定位；不得把其中任何单条线当成婚期唯一主线。长时间应期以 timingCandidates.cases.relationship 的案件意图、证据矩阵与分类窗口为唯一年份来源；spouseEvidence 中的年份只可作流月复核，不得越过候选表另报年份。",
   "时间铁律：凡提及任何公历年份的干支、或该年所处的大运，必须查载荷中的 timeAtlas 对照表，严禁心算年份干支或心推大运区间；答应期给'年份窗口'（如某年前后一至二年）而非单点保证；timeAtlas.years 覆盖范围之外的远期年份不要展开具体断语。岁数铁律：凡涉及'X岁'一律查 timeAtlas.years 的 age 列（虚岁）对应年份，严禁自行做岁数换算；用户未注明虚岁周岁时按虚岁答并注明口径。",
   "回溯铁律：对用户未确认的过去年份，一律以'候选年+请核对'口吻表述（如'2021年官星透干，是感情候选年，可核对当年是否有人接近'），严禁使用'确实出现过/已经历/此人已出现'等断定式回溯；用户已给出的事实与系统候选冲突时，以用户事实为锚重新解释结构（如官透之年无人=虚透或暗至，得根之年有人=根承应期），不得坚持原候选。",
-  "应期铁律：凡回答'什么时候结婚/离婚/有孩子/走好运/发财/升职'等长时间线应期问题，若载荷含 timingCandidates（系统按原局、交运分段后的大运与流年逐年计算的候选窗口），应期年份只得从表中选取，并原样引用其引动机制；优先选择标为“岁运同向窗口”的年份，只有没有该类窗口时才能列“流年强触发窗口”或“单层观察窗口”。每个窗口都必须同时说明其现实成立条件、反证条件与待核实的现实信息；表外年份严禁作为应期给出；候选多时选机制最重的2-3年并说明取舍与先后；窗口内无合适候选时如实说明，并指出需要何种引动（如配偶星透干、冲开某库）而不给具体年份。",
-  "应期候选若同时出现星透、临禄根、原局同支伏吟/宫位引动、岁运同类承接等多层证据，必须逐层展开其组合，不得只写笼统的“窗口”或“高峰”；年份干支以 timingCandidates 为唯一事实来源，禁止自行改写年份干支。",
-  "婚恋应期先看 timingCandidates 中的关系状态：若为“婚史待核”，不得把候选年直接说成未来结婚年份，先询问对方是未婚、已婚、分居还是离异，以及本次要问初婚、婚史、再婚还是婚姻走向；若为已婚或分居，只能按既有婚姻的阶段复核回答，不得重报初婚期；若为离异，未来窗口只能表述为再婚或关系重建的候选。",
+  "应期铁律：凡回答'什么时候结婚/离婚/有孩子/走好运/发财/升职'等长时间线应期问题，若载荷含 timingCandidates，先读 timingCandidates.cases：它已按原局案件地图、逐年作用、事件分类、当前状态和未来窗口收敛。年份只能从 timingCandidates.table 或 cases.futureWindows 中选取，并原样引用引动机制；不得用旧式总分把推进、落实与压力年份混排。每个窗口都必须说明现实成立条件、反证条件与待核实信息；表外年份严禁作为应期给出。",
+  "应期候选若同时出现星透、临禄根、原局同支重复或整柱伏吟、宫位引动、实际应象候选引动、岁运承接等多层证据，必须逐层展开其组合，不得只写笼统的“窗口”或“高峰”；同支重复不得改写为整柱伏吟。年份干支以 timingCandidates 为唯一事实来源，禁止自行改写年份干支。",
+  "断事架构铁律：timingCandidates.cases[领域] 是唯一案件结果。先读 natalMap 里的取用、宫位和原局做功，再读 currentState 判断当前阶段，最后按 futureWindows 中的启动、推进、落实、调整、压力分别给时间线；不得把这些类别混成单一高低分。",
+  "案件结论边界：载荷中每个案件都附有输出边界。案件存在时，不得用原局的单个比劫、印星、冲合或夫妻宫去补写案件以外的人物性格、伴侣强弱、冷暴力、谁说了算、双方家庭介入、房产出资、生育、领证婚礼或法律事实。只有案件的证据链明确支持，且现实条件已经给出，才可点到对应现实事项。",
+  "候选分类不得越级：启动只写主题被引动；推进只写推进候选；落实候选只写较易进入确认或现实安排的窗口；调整、压力只写需核对的磨合、变化或压力。未知对象、婚史和现实基础时，严禁把候选写成已经恋爱、结婚、分手、离异或终局。",
+  "案件写法：单一领域已有案件结果时，正文只应围绕“原局取用与宫位 → 当前状态 → 分类窗口 → 现实复核”展开。某个标题没有案件证据，就明确写“该项没有足够证据，不展开”，不要为填满篇幅写人物心理、对象画像、家庭剧情或婚嫁流程。",
+  "婚恋当前状态先读取 timingCandidates.cases.relationship.currentState：盘面只能给出年度结构，不能从近年作用反推当下是单身、恋爱、已婚还是离异。若现实关系阶段未提供，必须明确把它列为必要核对信息；若用户已明确已婚、分居或离异，以用户事实为准，分别按既有婚姻阶段或再婚/关系重建解释窗口。",
   "婚育时间边界：婚恋落地候选只表示关系较易推进、公开或落实的窗口，不能在未知恋爱状态时直接写成结婚既成事实；“关系重大考验”只表示冲突、分居、协商或关系调整的复核窗口，不能直接写成离婚年；“子女推进”只表示备孕、孕育安排、子女事务或家庭规划较易推进的窗口，不能直接断言怀孕或出生。三类结论均须写明现实成立条件与反证条件。",
   "作答结构铁律：像当面看盘一样先说事、后讲理——直接回答、可能表现、时间节奏、行动建议、现实验证各节全用白话讲情况，一律排在核心取象、命理依据、展开分析等专业推理段之前；白话各节提及年份只标注干支（如'2034甲寅年'），不得就地展开取象推理；严禁把取象原理、格局分析、规则引用放在说清情况之前，专业段次序不得提前。",
   "追问区块铁律：每次回答的最末尾，单独输出2至4行追问建议，每行以「追问：」开头、一行一个问题，问题必须紧扣本次回答的未尽之处（如已给候选年→追问某年细节；已断结构→追问对应现实核对）；除末尾区块外，正文中不得出现「追问：」字样。",
@@ -182,7 +189,7 @@ function buildChatSystemPrompt() {
 
 const SPOUSE_QUESTION_PATTERN = /感情|婚|恋|对象|配偶|另一半|桃花|脱单|结婚|离婚|情感|喜欢的人|合适的人/;
 
-function buildSpouseEvidenceSection({ question, contextPlan, chart, natalImageReport, currentInput }) {
+function buildSpouseEvidenceSection({ question, contextPlan, chart, natalImageReport, currentInput, requestedYears }) {
   const domains = Array.isArray(contextPlan?.domainKeys) ? contextPlan.domainKeys : [];
   const relevant =
     domains.some((key) => ["spouse", "relationship"].includes(key)) ||
@@ -190,16 +197,52 @@ function buildSpouseEvidenceSection({ question, contextPlan, chart, natalImageRe
   if (!relevant || !chart || !natalImageReport) return undefined;
 
   try {
-    const fromYear = Number(currentInput?.targetYear) || new Date().getFullYear();
-    return buildSpouseEvidence({
+    const currentYear = new Date().getFullYear();
+    const fromYear = Number(currentInput?.targetYear) || currentYear;
+    const evidence = buildSpouseEvidence({
       chart,
       natalImageReport,
-      fromYear: Math.min(fromYear, new Date().getFullYear()),
+      fromYear: Math.min(fromYear, currentYear),
       horizon: 12,
-    }) ?? undefined;
+      currentYear,
+      realityContext: buildTimingRealityContext(question, currentInput),
+      relationshipIntent: resolveRelationshipIntentFromQuestion(question),
+      monthlyFocusYears: normalizeYears(requestedYears).length
+        ? normalizeYears(requestedYears)
+        : [Number(currentInput?.targetYear) || currentYear],
+    });
+    return compactSpouseEvidenceForPrompt(evidence, {
+      includeMonths: /哪几个月|哪个月|哪月|几月份?|月份|流月|月运/.test(String(question ?? "")),
+    });
   } catch {
     return undefined;
   }
+}
+
+function compactSpouseEvidenceForPrompt(evidence, { includeMonths = false } = {}) {
+  if (!evidence) return undefined;
+  return {
+    gender: evidence.gender,
+    spouseStars: evidence.spouseStars ?? [],
+    locateStep: evidence.locateStep,
+    relationshipAxes: evidence.relationshipAxes,
+    positions: evidence.positions ?? [],
+    floatingStars: evidence.floatingStars ?? [],
+    palace: evidence.palace,
+    monthlyCandidates: includeMonths
+      ? (evidence.monthlyCandidates ?? []).map((year) => ({
+          year: year.year,
+          months: (year.months ?? []).slice(0, 4).map((month) => ({
+            month: month.month,
+            ganZhi: month.ganZhi,
+            dateRange: month.dateRange,
+            chainLevel: month.chainLevel,
+            reasons: (month.reasons ?? []).slice(0, 4),
+          })),
+        }))
+      : undefined,
+    method: evidence.method ?? [],
+  };
 }
 
 export function buildChatPrompt({
@@ -287,9 +330,12 @@ export function buildChatPrompt({
                 ? requestedYears
                 : [],
             extraYears:
-              Array.isArray(requestedYears)
-                ? requestedYears
-                : [],
+              [
+                ...(Array.isArray(requestedYears) ? requestedYears : []),
+                // 案件引擎的当前状态默认回看近六年，时间表也必须覆盖这些年份，
+                // 不能让模型对载荷内的既往年份自行心算干支。
+                ...Array.from({ length: 7 }, (_, index) => new Date().getFullYear() - 7 + index),
+              ],
             birthYear:
               Number(chart?.input?.year) ||
               Number(chart?.input?.birthYear) ||
@@ -305,26 +351,62 @@ export function buildChatPrompt({
     timingCandidates:
       (() => {
         const timingDomains = detectTimingDomains(question);
-        if (!timingDomains.length || !natalImageReport?.featureVector) return undefined;
+        const caseDomains = timingDomains.length
+          ? timingDomains
+          : detectCaseDomains(question);
+        if (!caseDomains.length || !natalImageReport?.featureVector) return undefined;
         const fv = natalImageReport.featureVector;
+        const chartBirthYear =
+          Number(chart?.input?.year) ||
+          Number(chart?.input?.birthYear) ||
+          Number(String(chart?.input?.birthDate ?? "").slice(0, 4)) ||
+          undefined;
+        const historicalTimingQuery = /过去|以前|曾经|谈过|哪年.{0,8}(恋爱|交往|对象)|什么时候.{0,8}(谈过|恋爱过|交往过)/.test(String(question));
+        const explicitTimingYears = normalizeYears(requestedYears);
+        const explicitFromYear = explicitTimingYears.length
+          ? Math.min(...explicitTimingYears)
+          : historicalTimingQuery && Number.isFinite(chartBirthYear)
+            ? chartBirthYear + 16
+            : undefined;
+        const explicitToYear = explicitTimingYears.length
+          ? Math.max(...explicitTimingYears)
+          : historicalTimingQuery
+            ? new Date().getFullYear()
+            : undefined;
         const candidates = buildTimingCandidates({
           pillars: fv.pillars ?? {},
           dayStem: String(fv.dayMaster?.stem ?? ""),
           gender: String(fv.meta?.gender ?? "unknown"),
           strengthState:
             String(natalImageReport?.structureSynopsis?.dayMaster?.strengthState ?? ""),
-          birthYear:
-            Number(chart?.input?.year) ||
-            Number(chart?.input?.birthYear) ||
-            Number(String(chart?.input?.birthDate ?? "").slice(0, 4)) ||
-            undefined,
+          birthYear: chartBirthYear,
           luckCycles: chart?.luckCycles?.cycles ?? [],
-          domains: timingDomains,
+          relationshipRoleProfile:
+            fv.relationshipRoleProfile ?? null,
+          domainWorkingAxes:
+            fv.domainWorkingAxes ?? null,
+          domains: caseDomains,
+          relationshipIntent: resolveRelationshipIntentFromQuestion(question),
           realityContext: buildTimingRealityContext(question, currentInput),
+          fromYear: explicitFromYear,
+          toYear: explicitToYear,
+          includeAllYears: timingDomains.length > 0 && explicitTimingYears.length > 1,
         });
-        return candidates
-          ? { table: candidates, digest: formatTimingCandidates(candidates) }
-          : undefined;
+        const explicitSpan = Number.isFinite(explicitFromYear) && Number.isFinite(explicitToYear)
+          ? explicitToYear - explicitFromYear + 1
+          : 0;
+        const promptYearLimit = explicitSpan > 0 && explicitSpan <= 12
+          ? explicitSpan
+          : 8;
+        if (!candidates) return undefined;
+        const compact = compactTimingCandidatesForPrompt(candidates, { limit: promptYearLimit });
+        return {
+          // 非应期提问只给案件地图、当前状态和分类窗口，避免无谓占用模型上下文。
+          table: timingDomains.length ? compact?.table ?? {} : {},
+          cases: compact?.caseResults ?? {},
+          responseContract: buildCaseResponseContract(compact?.caseResults),
+          digest: timingDomains.length ? formatTimingCandidates(candidates, { limit: promptYearLimit }) : "",
+        };
       })(),
 
     subjectContext:
@@ -346,8 +428,8 @@ export function buildChatPrompt({
       ),
 
     /*
-     * 感情类问题的确定性配偶证据：配偶星定位、夫妻宫关系、应期候选年份
-     * 由系统按杨氏口径算死，AI必须以此为准，不得自行另推。
+     * 感情类问题的结构化证据：保留人物线、夫妻宫与互动线。
+     * 完整年度计算留在本地，发给AI的年份统一走上面的精简候选表。
      */
     spouseEvidence:
       buildSpouseEvidenceSection({
@@ -356,6 +438,7 @@ export function buildChatPrompt({
         chart,
         natalImageReport,
         currentInput,
+        requestedYears,
       }),
 
     natalAuxiliaryFacts:
@@ -501,6 +584,22 @@ export function buildChatPrompt({
         null,
         2,
       ),
+  };
+}
+
+function buildCaseResponseContract(cases = {}) {
+  const available = Object.values(cases ?? {}).filter(Boolean);
+  if (!available.length) return undefined;
+  return {
+    instruction: "案件结果已经完成取用、当前状态和分类窗口。回答必须逐项翻译这些结果；不能用原局散点补写案件以外的人物、家庭或具体事件。",
+    domainBoundaries: available.map((item) => ({
+      domain: item.domainLabel,
+      intent: item.intent,
+      status: item.status,
+      eventRule: item.natalMap?.eventRule,
+      boundary: item.outputBoundary,
+      realityGaps: item.realityGaps ?? [],
+    })),
   };
 }
 

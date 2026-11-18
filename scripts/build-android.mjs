@@ -1,0 +1,194 @@
+import { access, chmod, copyFile, cp, lstat, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+import { createHash, randomBytes } from "node:crypto";
+import { homedir } from "node:os";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const runFile = promisify(execFile);
+const root = fileURLToPath(new URL("../", import.meta.url));
+const output = path.join(root, "dist/android");
+const work = path.join(output, ".work");
+
+async function exists(file) {
+  try { await access(file); return true; } catch { return false; }
+}
+
+async function filesUnder(directory, suffix) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const nested = await Promise.all(entries.map(async (entry) => {
+    const file = path.join(directory, entry.name);
+    return entry.isDirectory() ? filesUnder(file, suffix) : (file.endsWith(suffix) ? [file] : []);
+  }));
+  return nested.flat();
+}
+
+export async function prepareAndroidAssets(destination, { sourceRoot = root, encryptRules = true, openAccess = false } = {}) {
+  await mkdir(destination, { recursive: true });
+  await copyFile(path.join(sourceRoot, "index.html"), path.join(destination, "index.html"));
+  for (const directory of ["js", "styles"]) {
+    await cp(path.join(sourceRoot, directory), path.join(destination, directory), {
+      recursive: true,
+      filter: async (file) => {
+        if (path.basename(file).startsWith(".")) return false;
+        const info = await lstat(file);
+        if (info.isSymbolicLink()) return false;
+        if (openAccess && path.dirname(file) === path.join(sourceRoot, "js/generated") &&
+            ["imageryRuleBundleCipher.js", "sharedApiKeyPack.js", "masterRulePack.js"].includes(path.basename(file))) return false;
+        return info.isDirectory() || (directory === "js"
+          ? file.endsWith(".js") && !file.endsWith(".local.js")
+          : file.endsWith(".css"));
+      },
+    });
+  }
+  // 手机上的 AI 配置与电脑分开；不复制 config/ 下任何私有文件。
+  await mkdir(path.join(destination, "config"), { recursive: true });
+  await writeFile(path.join(destination, "config/ai-config.json"), JSON.stringify({ provider: "mock", enabled: false }));
+  if (openAccess) {
+    await writeOpenRuleAssets(destination, sourceRoot);
+  } else if (encryptRules) {
+    await runFile(process.execPath, [path.join(sourceRoot, "scripts/build-imagery-bundle-cipher.mjs"), "--pack", "--output-root", destination], {
+      cwd: sourceRoot, maxBuffer: 1024 * 1024,
+    });
+  }
+}
+
+async function writeOpenRuleAssets(destination, sourceRoot) {
+  const bundle = await import(pathToFileURL(path.join(sourceRoot, "js/generated/imageryRuleBundle.js")).href);
+  const isPublicRule = (rule) => rule.riskTier !== "restricted" && !rule.researchOnly &&
+    rule.allowInUserAnswer !== false && rule.sourceRefs?.length > 0 &&
+    rule.sourceRefs.every((source) => source.sourceId === "system_synthesis");
+  const rules = bundle.IMAGERY_RULES.filter(isPublicRule);
+  if (!rules.length) throw new Error("免激活包需要可公开的基础规则，请先检查明文规则库。");
+
+  const exports = {
+    IMAGERY_RULE_CORPUS_VERSION: `${bundle.IMAGERY_RULE_CORPUS_VERSION}-open`,
+    IMAGERY_RULES: rules,
+    IMAGERY_METHODOLOGY_RULES: bundle.IMAGERY_METHODOLOGY_RULES.filter(isPublicRule),
+    IMAGERY_RULE_MODULES: bundle.IMAGERY_RULE_MODULES.map((module) => ({
+      ...module, ruleCount: rules.filter((rule) => rule.module === module.id).length,
+    })).filter((module) => module.ruleCount),
+    IMAGERY_SOURCE_REGISTRY: bundle.IMAGERY_SOURCE_REGISTRY.filter((source) => source.id === "system_synthesis"),
+    IMAGERY_SOURCE_CONFLICTS: [],
+    IMAGERY_RESEARCH_PENDING: [],
+  };
+  const source = Object.entries(exports).map(([key, value]) => `export const ${key} = ${JSON.stringify(value)};`);
+  source.push("export async function initImageryRuleBundle() { return true; }");
+  const generated = path.join(destination, "js/generated");
+  await writeFile(path.join(generated, "imageryRuleBundle.js"), source.join("\n") + "\n");
+  await writeFile(path.join(generated, "sharedApiKeyPack.js"), "export const SHARED_API_KEY_PACK = null;\n");
+  await writeFile(path.join(generated, "masterRulePack.js"), "export const MASTER_RULE_PACK = null;\n");
+  await rm(path.join(generated, "imageryRuleBundleCipher.js"), { force: true });
+}
+
+async function findJavaHome() {
+  const candidates = [
+    process.env.BAZI_ANDROID_JAVA_HOME,
+    process.env.JAVA_HOME,
+    "/Applications/Android Studio.app/Contents/jbr/Contents/Home",
+  ].filter(Boolean);
+  const cache = path.join(homedir(), ".cache/wenmao-android-tools");
+  if (await exists(cache)) {
+    for (const entry of await readdir(cache, { withFileTypes: true })) {
+      if (entry.isDirectory()) candidates.push(path.join(cache, entry.name, "Contents/Home"));
+    }
+  }
+  for (const candidate of candidates) if (await exists(path.join(candidate, "bin/javac"))) return candidate;
+  if (process.platform === "darwin") {
+    try {
+      const result = await runFile("/usr/libexec/java_home", ["-v", "17"]);
+      if (await exists(path.join(result.stdout.trim(), "bin/javac"))) return result.stdout.trim();
+    } catch { /* 在下面显示同一条配置提示。 */ }
+  }
+  throw new Error("未找到 JDK 17 或更新版本。请设置 BAZI_ANDROID_JAVA_HOME，或安装 Android Studio 自带的 JDK。");
+}
+
+async function ensureSigning(javaHome) {
+  const configPath = path.join(root, "config/android-signing.json");
+  const keyPath = path.join(root, "config/android-signing.jks");
+  const hasConfig = await exists(configPath);
+  const hasKey = await exists(keyPath);
+  if (hasConfig !== hasKey) throw new Error("安卓签名文件不完整，请恢复原有签名文件后重试，避免后续安装包无法覆盖更新。");
+  if (!hasConfig) {
+    const config = { alias: "wenmao", password: randomBytes(24).toString("base64url") };
+    const env = { ...process.env, BAZI_ANDROID_STORE_PASSWORD: config.password };
+    await runFile(path.join(javaHome, "bin/keytool"), [
+      "-genkeypair", "-keystore", keyPath, "-alias", config.alias, "-keyalg", "RSA", "-keysize", "2048",
+      "-validity", "10000", "-dname", "CN=Wenmao Android", "-storetype", "PKCS12",
+      "-storepass:env", "BAZI_ANDROID_STORE_PASSWORD", "-keypass:env", "BAZI_ANDROID_STORE_PASSWORD",
+    ], { env });
+    await chmod(keyPath, 0o600);
+    await writeFile(configPath, JSON.stringify(config, null, 2), { mode: 0o600 });
+  }
+  return { ...(JSON.parse(await readFile(configPath, "utf8"))), keyPath };
+}
+
+async function buildAndroid() {
+  const debug = process.argv.includes("--debuggable");
+  const openAccess = !process.argv.includes("--licensed");
+  const javaHome = await findJavaHome();
+  const sdk = process.env.ANDROID_SDK_ROOT ?? process.env.ANDROID_HOME ?? path.join(homedir(), "Library/Android/sdk");
+  const tools = path.join(sdk, "build-tools/35.0.1");
+  const androidJar = path.join(sdk, "platforms/android-35/android.jar");
+  if (!await exists(androidJar) || !await exists(path.join(tools, "aapt2"))) {
+    throw new Error("需要 Android SDK Platform 35 与 Build Tools 35.0.1；可通过 ANDROID_SDK_ROOT 指定 SDK 路径。");
+  }
+  const metadata = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
+  const versionCode = Number(process.env.BAZI_ANDROID_VERSION_CODE ?? 6);
+  if (!Number.isInteger(versionCode) || versionCode < 1) throw new Error("安卓版本号需要是正整数。");
+  const buildEnv = { ...process.env, JAVA_HOME: javaHome, PATH: `${path.join(javaHome, "bin")}${path.delimiter}${process.env.PATH}` };
+  const run = async (file, args, options = {}) => runFile(file, args, { env: buildEnv, cwd: root, maxBuffer: 4 * 1024 * 1024, ...options });
+  await mkdir(output, { recursive: true });
+  await rm(work, { recursive: true, force: true });
+  for (const name of ["assets/public", "classes", "generated", "dex", "res/drawable"]) await mkdir(path.join(work, name), { recursive: true });
+  console.log(openAccess ? "正在准备免激活安卓资源……" : "正在准备安卓离线页面与加密规则……");
+  await prepareAndroidAssets(path.join(work, "assets/public"), { openAccess });
+  await cp(path.join(root, "android/app/src/main/res/values"), path.join(work, "res/values"), { recursive: true });
+  await copyFile(path.join(root, "build/icon.png"), path.join(work, "res/drawable/app_icon.png"));
+  const manifest = (await readFile(path.join(root, "android/app/src/main/AndroidManifest.xml"), "utf8"))
+    .replace('android:versionName="1.0.0"', `android:versionName="${metadata.version}"`)
+    .replace('android:versionCode="1"', `android:versionCode="${versionCode}"`);
+  const manifestPath = path.join(work, "AndroidManifest.xml");
+  await writeFile(manifestPath, manifest);
+  const compiled = path.join(work, "resources.zip");
+  const unsigned = path.join(work, "unsigned.apk");
+  await run(path.join(tools, "aapt2"), ["compile", "--dir", path.join(work, "res"), "-o", compiled]);
+  await run(path.join(tools, "aapt2"), ["link", "--auto-add-overlay", "-o", unsigned, "-I", androidJar, "--manifest", manifestPath,
+    "-R", compiled, "-A", path.join(work, "assets"), "--java", path.join(work, "generated"), ...(debug ? ["--debug-mode"] : [])]);
+  const javaFiles = [...await filesUnder(path.join(root, "android/app/src/main/java"), ".java"), ...await filesUnder(path.join(work, "generated"), ".java")];
+  console.log("正在编译安卓应用……");
+  const bootClasspath = `${androidJar}${path.delimiter}${path.join(tools, "core-lambda-stubs.jar")}`;
+  await run(path.join(javaHome, "bin/javac"), ["-encoding", "UTF-8", "-source", "8", "-target", "8", "-bootclasspath", bootClasspath,
+    "-d", path.join(work, "classes"), ...javaFiles]);
+  const classesJar = path.join(work, "classes.jar");
+  await run(path.join(javaHome, "bin/jar"), ["cf", classesJar, "-C", path.join(work, "classes"), "."]);
+  await run(path.join(tools, "d8"), ["--release", "--min-api", "26", "--lib", androidJar, "--output", path.join(work, "dex"), classesJar]);
+  await run(path.join(javaHome, "bin/jar"), ["uf", unsigned, "-C", path.join(work, "dex"), "classes.dex"]);
+  const aligned = path.join(work, "aligned.apk");
+  await run(path.join(tools, "zipalign"), ["-f", "4", unsigned, aligned]);
+  const signing = await ensureSigning(javaHome);
+  const apkName = `wenmao-${metadata.version}-android${openAccess ? "" : "-licensed"}${debug ? "-debug" : ""}.apk`;
+  const apk = path.join(output, apkName);
+  await run(path.join(tools, "apksigner"), ["sign", "--ks", signing.keyPath, "--ks-key-alias", signing.alias,
+    "--ks-pass", "env:BAZI_ANDROID_STORE_PASSWORD", "--key-pass", "env:BAZI_ANDROID_STORE_PASSWORD", "--out", apk, aligned], {
+    env: { ...buildEnv, BAZI_ANDROID_STORE_PASSWORD: signing.password },
+  });
+  await run(path.join(tools, "apksigner"), ["verify", "--verbose", apk]);
+  await run(path.join(tools, "zipalign"), ["-c", "4", apk]);
+  const hash = createHash("sha256").update(await readFile(apk)).digest("hex");
+  await writeFile(path.join(output, `${apkName}.sha256`), `${hash}  ${apkName}\n`);
+  if (!debug && openAccess) {
+    await writeFile(path.join(output, "安装说明.txt"), `问猫 · 安卓免激活试用版 ${metadata.version}\n\n1. 在安卓手机的文件管理器里打开 ${apkName} 安装。\n2. 打开后即可排盘、看岁运和复核应期。\n3. 如需联网 AI，点右上角「AI」，展开「DeepSeek 配置教程」并粘贴自己的 API Key。费用从你自己的 DeepSeek API 账户结算。\n\n适用 Android 8.0 及以上，并需较新的 Android 系统 WebView 或 Chrome。已有旧版可覆盖安装，自备 Key 仍保存在本机。\n`);
+  } else if (!debug) {
+    await writeFile(path.join(output, "旧版授权安装说明.txt"), `问猫 · 旧版授权安装包 ${metadata.version}\n\n安装 ${apkName} 后使用原来的申请码和激活码流程。\n`);
+  }
+  console.log(`安卓安装包已生成并通过签名验证：${apk}`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  buildAndroid().catch((error) => {
+    console.error(`安卓打包未完成：${error.message}`);
+    process.exitCode = 1;
+  });
+}

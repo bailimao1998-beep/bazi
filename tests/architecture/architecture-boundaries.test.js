@@ -4,10 +4,11 @@ import path from "node:path";
 import test from "node:test";
 
 const root = path.resolve(import.meta.dirname, "../..");
-const canonicalRoots = ["app", "ui", "domain", "services", "generated", "shared"];
+const canonicalRoots = ["app", "application", "ui", "domain", "services", "generated", "shared"];
 const styleRoots = ["tokens", "base", "layout", "natal", "transit", "chat"];
 const allowedDependencies = {
-  app: new Set(["app", "ui", "services", "domain", "shared"]),
+  app: new Set(["app", "application", "ui", "services", "domain", "shared"]),
+  application: new Set(["application", "services", "domain", "shared", "generated"]),
   ui: new Set(["ui", "domain", "shared", "generated"]),
   services: new Set(["services", "domain", "shared", "generated"]),
   domain: new Set(["domain", "shared", "generated"]),

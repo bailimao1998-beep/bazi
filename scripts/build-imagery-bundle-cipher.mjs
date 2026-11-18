@@ -17,8 +17,12 @@ import { webcrypto, randomBytes } from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const bundlePath = path.join(root, "js", "generated", "imageryRuleBundle.js");
-const cipherPath = path.join(root, "js", "generated", "imageryRuleBundleCipher.js");
+// 安卓打包可只改临时资源副本，避免覆盖正在开发的明文模块。
+const outputArg = process.argv.indexOf("--output-root");
+const outputRoot = outputArg >= 0 ? path.resolve(process.argv[outputArg + 1]) : root;
+const sourceBundlePath = path.join(root, "js", "generated", "imageryRuleBundle.js");
+const bundlePath = path.join(outputRoot, "js", "generated", "imageryRuleBundle.js");
+const cipherPath = path.join(outputRoot, "js", "generated", "imageryRuleBundleCipher.js");
 const keyPath = path.join(root, "config", "rule-content-key.json");
 
 const EXPORT_KEYS = [
@@ -92,13 +96,13 @@ async function main() {
   }
 
   // 防止在已是加载器形态的文件上重复打包
-  const currentSource = fs.readFileSync(bundlePath, "utf8");
+  const currentSource = fs.readFileSync(sourceBundlePath, "utf8");
   if (currentSource.includes("imageryRuleBundleCipher.js")) {
     console.error("当前规则库已是加密加载器形态，请先运行 node scripts/build-imagery-rule-bundle.mjs 恢复明文。");
     process.exit(1);
   }
 
-  const bundle = await import(pathToFileURL(bundlePath).href);
+  const bundle = await import(pathToFileURL(sourceBundlePath).href);
   const payload = {};
   for (const key of EXPORT_KEYS) {
     if (!(key in bundle)) {

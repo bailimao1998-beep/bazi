@@ -78,7 +78,7 @@ export function renderChartSummary(root, currentState) {
 </div>
       </div>
       ${renderChartTopline(viewModel)}
-      <div class="core-matrix-scroll">
+      <div class="core-matrix-scroll desktop-chart-matrix">
         <div class="core-matrix-grid bazi-matrix">
           <div class="matrix-row matrix-group-row">
             <span class="matrix-corner"></span>
@@ -96,6 +96,30 @@ export function renderChartSummary(root, currentState) {
             </div>
           `).join("")}
         </div>
+      </div>
+      <div class="mobile-chart-matrices">
+        ${renderMobileMatrix("原局四柱", columns.slice(3), rows, "natal")}
+        ${renderMobileMatrix("当前岁运", columns.slice(0, 3), rows, "transit")}
+      </div>
+    </section>
+  `;
+}
+
+function renderMobileMatrix(title, columns, rows, type) {
+  return `
+    <section class="mobile-chart-group is-${type}" aria-label="${title}">
+      <h3>${title}</h3>
+      <div class="mobile-pillar-matrix">
+        <div class="matrix-row matrix-head">
+          <span class="matrix-row-label">柱位</span>
+          ${columns.map(renderColumnHead).join("")}
+        </div>
+        ${rows.map(([label, rowType, renderCell]) => `
+          <div class="matrix-row ${rowClass(rowType)}">
+            <span class="matrix-row-label">${escapeHtml(label)}</span>
+            ${columns.map((column, index) => renderMatrixCell(column, rowType, renderCell, index)).join("")}
+          </div>
+        `).join("")}
       </div>
     </section>
   `;

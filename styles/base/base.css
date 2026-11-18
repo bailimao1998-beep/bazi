@@ -507,11 +507,12 @@ pre {
 
 .ai-key-panel {
   position: fixed;
-  top: 52px;
+  top: var(--ai-key-panel-top, 52px);
   right: 16px;
   z-index: 9001;
   width: min(360px, 92vw);
-  overflow: hidden;
+  max-height: calc(var(--mobile-viewport-height, 100vh) - var(--ai-key-panel-top, 52px) - 12px);
+  overflow: hidden auto;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
     linear-gradient(180deg, #fcfbf8 0%, #f5f3ec 100%);
@@ -599,6 +600,47 @@ pre {
 
 .ai-key-note.is-warn {
   color: #a6721f;
+}
+
+.ai-key-guide {
+  margin-top: 8px;
+  color: #43524f;
+}
+
+.ai-key-guide > summary {
+  min-height: 44px;
+  align-content: center;
+  color: #23585c;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.ai-key-guide ol {
+  margin: 0 0 8px;
+  padding-inline-start: 1.4em;
+  line-height: 1.55;
+}
+
+.ai-key-guide-address {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.ai-key-guide-copy {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #cfc9ba;
+  border-radius: 6px;
+  background: #fffdf8;
+  color: #23585c;
+  cursor: pointer;
+}
+
+.ai-key-guide-feedback {
+  margin: 4px 0;
+  color: #23585c;
+  font-size: 12px;
 }
 
 .ai-key-panel label {

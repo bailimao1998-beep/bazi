@@ -1,0 +1,15 @@
+{
+  "baseline": "freeze-2026-11-18",
+  "commit": "db883c3b3237cbb469a85dd012b33dbaf517ec51",
+  "date": "2026-11-19",
+  "directories": {
+    "js/domain": {
+      "files": 89,
+      "sha256": "252621d636acd82d8a4e299f230cb54cd56d18bc2f14e4f6f84840e3a2eb27b8"
+    },
+    "js/application": {
+      "files": 3,
+      "sha256": "d6cb0c2baac65f424bf1f2f39788eee9c105bdcdfa705578184f57d535943144"
+    }
+  }
+}

@@ -150,7 +150,7 @@ function publicSettings(settings) {
 
 function getStorage() {
   try {
-    return globalThis.localStorage ?? null;
+    return globalThis.baziPrivateStorage ?? globalThis.localStorage ?? null;
   } catch {
     return null;
   }

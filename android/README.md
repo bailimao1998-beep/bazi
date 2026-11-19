@@ -28,6 +28,26 @@ npm run dist:android
 
 如需复现旧版授权行为，运行 `npm run dist:android -- --licensed` 生成另一个旧版包，供本地兼容测试。
 
+## 安卓产品版
+
+产品版由独立工作树开发，使用 `product.html` 手机入口，不修改电脑专业版入口。运行：
+
+```bash
+node scripts/build-android.mjs --product
+```
+
+产物为 `dist/android/bazi-mobile-<版本>-android.apk`，默认版本代码从 7 起，安装显示名暂用“四柱排盘”。此包仍为内测 Beta，尚未在应用市场上架。产品打包保留原安卓包标识与签名，缺少原签名材料时停止构建，不自动换签名。
+
+Android 原生桥为产品提供以下本机能力：
+
+- `baziMachine.readPrivateValue(key)`、`writePrivateValue(key, value)`、`removePrivateValue(key)`：键只允许 `product.*` 和 `fortune-ai-settings`，UTF-8 值最大 2 MiB。AES-GCM 密钥位于 Android Keystore，数据密文保存在应用私有目录；安装包不包含这把运行时密钥。
+- `baziMachine.getPrivateStorageError()`：紧跟上一次私有存储操作读取错误码。Java 的空值在部分 WebView 中会映射成 `undefined`，调用方应先用 `?? null` 正规化。读取与错误均为空才表示没有记录；解密失败返回错误并保留原密文，拒绝直接覆盖，需用户明确删除后才能重建。
+- `baziMachine.exportText(fileName, text, mimeType)`：支持 `application/json`、`text/plain`，启动系统另存为界面。返回 `true` 只表示界面已启动；`bazi-export-result` 事件的 `detail.success` 才表示写入成功。
+- `baziMachine.importText()`：启动系统文件选择器，仅读取用户主动选择的 JSON/文本，最大 2 MiB；通过 `bazi-import-result` 事件返回 `{ success, cancelled, text?, error? }`。业务页面应先预览、确认，再决定是否写入档案。
+- 系统返回键先调用 `globalThis.baziProductBack()`，返回 `true` 表示产品页面已处理返回；否则沿用原生既有弹窗与退出逻辑。
+
+导入导出使用系统 Storage Access Framework，不增加存储权限，也不开放 WebView 文件访问。备份由用户明确选择保存位置；备份文件包含个人资料，不自动上传或公开。卸载会删除应用私有数据与运行时密钥。
+
 ## 实现与验证
 
 安卓壳使用系统 `WebView`，通过 HTTPS 本地资源域名读取 APK 内的文件，支持 JavaScript 模块、Web Crypto 和本地存储。文件访问与明文网络关闭，页面导航限制在内置域名，返回键先关闭弹窗和问答。发布包不开放网页调试。

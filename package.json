@@ -23,7 +23,9 @@
     "test:portable-master": "node scripts/build-master-rule-pack.mjs && electron-builder --win portable --publish never -c.portable.artifactName='bazi-${version}-master-portable.${ext}'",
     "dist:win-admin-portable": "node scripts/build-imagery-bundle-cipher.mjs --pack && node scripts/prepare-admin-keys.mjs && node scripts/build-master-rule-pack.mjs && electron-builder --win portable --publish never --config scripts/electron-builder-admin.config.cjs -c.portable.artifactName='bazi-${version}-admin-portable.${ext}' && node scripts/build-imagery-rule-bundle.mjs",
     "dist:win-pro-portable": "node scripts/build-imagery-bundle-cipher.mjs --pack && node scripts/build-master-rule-pack.mjs --stub && electron-builder --win portable --publish never -c.portable.artifactName='bazi-${version}-pro-portable.${ext}' && node scripts/build-master-rule-pack.mjs && node scripts/build-imagery-rule-bundle.mjs",
-    "dist:win-master-portable": "node scripts/build-imagery-bundle-cipher.mjs --pack && node scripts/build-master-rule-pack.mjs && electron-builder --win portable --publish never -c.portable.artifactName='bazi-${version}-master-portable.${ext}' && node scripts/build-imagery-rule-bundle.mjs"
+    "dist:win-master-portable": "node scripts/build-imagery-bundle-cipher.mjs --pack && node scripts/build-master-rule-pack.mjs && electron-builder --win portable --publish never -c.portable.artifactName='bazi-${version}-master-portable.${ext}' && node scripts/build-imagery-rule-bundle.mjs",
+    "dist:android:product": "node scripts/build-android.mjs --product",
+    "preview:product": "node scripts/serve-product-preview.mjs"
   },
   "devDependencies": {
     "electron": "^33.4.11",

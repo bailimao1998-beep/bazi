@@ -33,6 +33,26 @@ test("安卓资源采用允许列表，电脑配置与签发材料不进入安�
   assert.deepEqual(JSON.parse(await readFile(path.join(destination, "config/ai-config.json"), "utf8")), { provider: "mock", enabled: false });
 });
 
+test("安卓产品包使用独立手机入口，保留电脑入口原样并排除本机配置", async (t) => {
+  const temporary = await mkdtemp(path.join(tmpdir(), "bazi-product-android-"));
+  t.after(() => rm(temporary, { recursive: true, force: true }));
+  const source = path.join(temporary, "source");
+  const destination = path.join(temporary, "public");
+  for (const folder of ["js/product", "styles", "config"]) await mkdir(path.join(source, folder), { recursive: true });
+  const desktop = "<h1>电脑专业版入口</h1>";
+  const mobile = '<h1>安卓手机产品版</h1><script type="module" src="js/product/productApp.js"></script>';
+  await writeFile(path.join(source, "index.html"), desktop);
+  await writeFile(path.join(source, "product.html"), mobile);
+  await writeFile(path.join(source, "js/product/productApp.js"), 'export const mode = "product";');
+  await writeFile(path.join(source, "styles/product.css"), "body { margin: 0; }");
+  await writeFile(path.join(source, "config/android-signing.json"), '{"private":"not-for-app"}');
+  await prepareAndroidAssets(destination, { sourceRoot: source, product: true, encryptRules: false });
+  assert.equal(await readFile(path.join(destination, "index.html"), "utf8"), mobile);
+  assert.equal(await readFile(path.join(source, "index.html"), "utf8"), desktop);
+  assert.equal(await hasFile(path.join(destination, "js/product/productApp.js")), true);
+  assert.equal(await hasFile(path.join(destination, "config/android-signing.json")), false);
+});
+
 test("安卓打包只加密资源副本，原始规则不被覆盖；授权钥匙可在离线环境解锁", async (t) => {
   const temporary = await mkdtemp(path.join(tmpdir(), "wenmao-encryption-"));
   t.after(() => rm(temporary, { recursive: true, force: true }));

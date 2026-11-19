@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#f6f8f6" />
+    <title>四柱排盘 · 手机产品版</title>
+    <link rel="stylesheet" href="styles/layout/product.css" />
+  </head>
+  <body class="product-app">
+    <header class="p-header"><button id="productBack" class="p-icon" aria-label="返回">‹</button><a class="p-brand" href="#home"><span class="p-mark">四</span><span>四柱排盘<small>手机产品版 · Beta</small></span></a><button id="productSettings" class="p-icon" aria-label="AI 设置">设置</button></header>
+    <main id="productScreen" tabindex="-1"><p class="p-empty">正在打开本机工作台…</p></main>
+    <nav class="p-tabs" aria-label="主导航"><a href="#home" data-tab="home">排盘</a><a href="#archives" data-tab="archives">档案</a><a href="#reports" data-tab="reports">报告</a><a href="#settings" data-tab="settings">我的</a></nav>
+    <div id="productToast" class="p-toast" role="status" hidden></div>
+    <script src="js/generated/locationCatalog.js"></script>
+    <script type="module" src="js/app/product/productApp.js"></script>
+  </body>
+</html>

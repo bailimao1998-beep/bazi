@@ -24,9 +24,9 @@ async function filesUnder(directory, suffix) {
   return nested.flat();
 }
 
-export async function prepareAndroidAssets(destination, { sourceRoot = root, encryptRules = true, openAccess = false } = {}) {
+export async function prepareAndroidAssets(destination, { sourceRoot = root, encryptRules = true, openAccess = false, product = false } = {}) {
   await mkdir(destination, { recursive: true });
-  await copyFile(path.join(sourceRoot, "index.html"), path.join(destination, "index.html"));
+  await copyFile(path.join(sourceRoot, product ? "product.html" : "index.html"), path.join(destination, "index.html"));
   for (const directory of ["js", "styles"]) {
     await cp(path.join(sourceRoot, directory), path.join(destination, directory), {
       recursive: true,
@@ -126,6 +126,11 @@ async function ensureSigning(javaHome) {
 
 async function buildAndroid() {
   const debug = process.argv.includes("--debuggable");
+  const product = process.argv.includes("--product");
+  if (product && process.argv.includes("--licensed")) throw new Error("安卓产品版使用免激活入口，不支持旧版授权打包参数。");
+  if (product && (!await exists(path.join(root, "config/android-signing.json")) || !await exists(path.join(root, "config/android-signing.jks")))) {
+    throw new Error("安卓产品版需要原有签名材料，请恢复 config 中的签名文件后重试；不会自动生成新签名。");
+  }
   const openAccess = !process.argv.includes("--licensed");
   const javaHome = await findJavaHome();
   const sdk = process.env.ANDROID_SDK_ROOT ?? process.env.ANDROID_HOME ?? path.join(homedir(), "Library/Android/sdk");
@@ -135,20 +140,22 @@ async function buildAndroid() {
     throw new Error("需要 Android SDK Platform 35 与 Build Tools 35.0.1；可通过 ANDROID_SDK_ROOT 指定 SDK 路径。");
   }
   const metadata = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
-  const versionCode = Number(process.env.BAZI_ANDROID_VERSION_CODE ?? 6);
+  const versionCode = Number(process.env.BAZI_ANDROID_VERSION_CODE ?? (product ? 7 : 6));
   if (!Number.isInteger(versionCode) || versionCode < 1) throw new Error("安卓版本号需要是正整数。");
+  if (product && versionCode < 7) throw new Error("安卓产品版版本号需要从 7 起递增，以覆盖此前试用版。");
   const buildEnv = { ...process.env, JAVA_HOME: javaHome, PATH: `${path.join(javaHome, "bin")}${path.delimiter}${process.env.PATH}` };
   const run = async (file, args, options = {}) => runFile(file, args, { env: buildEnv, cwd: root, maxBuffer: 4 * 1024 * 1024, ...options });
   await mkdir(output, { recursive: true });
   await rm(work, { recursive: true, force: true });
   for (const name of ["assets/public", "classes", "generated", "dex", "res/drawable"]) await mkdir(path.join(work, name), { recursive: true });
   console.log(openAccess ? "正在准备免激活安卓资源……" : "正在准备安卓离线页面与加密规则……");
-  await prepareAndroidAssets(path.join(work, "assets/public"), { openAccess });
+  await prepareAndroidAssets(path.join(work, "assets/public"), { openAccess, product });
   await cp(path.join(root, "android/app/src/main/res/values"), path.join(work, "res/values"), { recursive: true });
   await copyFile(path.join(root, "build/icon.png"), path.join(work, "res/drawable/app_icon.png"));
   const manifest = (await readFile(path.join(root, "android/app/src/main/AndroidManifest.xml"), "utf8"))
     .replace('android:versionName="1.0.0"', `android:versionName="${metadata.version}"`)
-    .replace('android:versionCode="1"', `android:versionCode="${versionCode}"`);
+    .replace('android:versionCode="1"', `android:versionCode="${versionCode}"`)
+    .replace('android:label="问猫"', `android:label="${product ? "四柱排盘" : "问猫"}"`);
   const manifestPath = path.join(work, "AndroidManifest.xml");
   await writeFile(manifestPath, manifest);
   const compiled = path.join(work, "resources.zip");
@@ -168,7 +175,7 @@ async function buildAndroid() {
   const aligned = path.join(work, "aligned.apk");
   await run(path.join(tools, "zipalign"), ["-f", "4", unsigned, aligned]);
   const signing = await ensureSigning(javaHome);
-  const apkName = `wenmao-${metadata.version}-android${openAccess ? "" : "-licensed"}${debug ? "-debug" : ""}.apk`;
+  const apkName = `${product ? "bazi-mobile" : "wenmao"}-${metadata.version}-android${openAccess ? "" : "-licensed"}${debug ? "-debug" : ""}.apk`;
   const apk = path.join(output, apkName);
   await run(path.join(tools, "apksigner"), ["sign", "--ks", signing.keyPath, "--ks-key-alias", signing.alias,
     "--ks-pass", "env:BAZI_ANDROID_STORE_PASSWORD", "--key-pass", "env:BAZI_ANDROID_STORE_PASSWORD", "--out", apk, aligned], {
@@ -178,7 +185,9 @@ async function buildAndroid() {
   await run(path.join(tools, "zipalign"), ["-c", "4", apk]);
   const hash = createHash("sha256").update(await readFile(apk)).digest("hex");
   await writeFile(path.join(output, `${apkName}.sha256`), `${hash}  ${apkName}\n`);
-  if (!debug && openAccess) {
+  if (!debug && product) {
+    await writeFile(path.join(output, "产品版安装说明.txt"), `四柱排盘 · 安卓产品 Beta ${metadata.version}\n\n1. 在安卓手机文件管理器中打开 ${apkName} 安装。此包供内测，尚未在应用市场上架。\n2. 排盘与应期内核沿用电脑封版。手机侧提供档案、历史和数据管理入口；本机资料由系统私有存储保护，卸载会删除，请按需导出备份。\n3. 联网 AI 使用用户本人申请、充值并保管的 DeepSeek Key；可按软件内教程操作或获取配置指导。AI 费用从用户自己的 API 账户结算。\n4. 娱乐用途说明用于说明参考范围，不代表平台审核已通过。\n5. 导出备份时由你在系统文件选择器中指定位置，导出的文件包含私人资料，请妥善保管。\n\n适用 Android 8.0 及以上，需较新的 Android 系统 WebView 或 Chrome。此包保留原安装标识和签名，可覆盖此前安卓试用版；不影响电脑上的本地专业版。\n`);
+  } else if (!debug && openAccess) {
     await writeFile(path.join(output, "安装说明.txt"), `问猫 · 安卓免激活试用版 ${metadata.version}\n\n1. 在安卓手机的文件管理器里打开 ${apkName} 安装。\n2. 打开后即可排盘、看岁运和复核应期。\n3. 如需联网 AI，点右上角「AI」，展开「DeepSeek 配置教程」并粘贴自己的 API Key。费用从你自己的 DeepSeek API 账户结算。\n\n适用 Android 8.0 及以上，并需较新的 Android 系统 WebView 或 Chrome。已有旧版可覆盖安装，自备 Key 仍保存在本机。\n`);
   } else if (!debug) {
     await writeFile(path.join(output, "旧版授权安装说明.txt"), `问猫 · 旧版授权安装包 ${metadata.version}\n\n安装 ${apkName} 后使用原来的申请码和激活码流程。\n`);

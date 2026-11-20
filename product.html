@@ -10,7 +10,13 @@
   <body class="product-app">
     <header class="p-header"><button id="productBack" class="p-icon" aria-label="返回">‹</button><a class="p-brand" href="#home"><span class="p-mark">四</span><span>四柱排盘<small>手机产品版 · Beta</small></span></a><button id="productSettings" class="p-icon" aria-label="AI 设置">设置</button></header>
     <main id="productScreen" tabindex="-1"><p class="p-empty">正在打开本机工作台…</p></main>
-    <nav class="p-tabs" aria-label="主导航"><a href="#home" data-tab="home">排盘</a><a href="#archives" data-tab="archives">档案</a><a href="#reports" data-tab="reports">报告</a><a href="#settings" data-tab="settings">我的</a></nav>
+    <nav class="p-tabs" aria-label="主导航">
+      <a href="#archives" data-tab="archives"><span class="p-tab-icon" aria-hidden="true">▤</span><span>档案</span></a>
+      <a href="#chat-select" data-tab="chat"><span class="p-tab-icon" aria-hidden="true">◇</span><span>问答</span></a>
+      <a href="#home" data-tab="home" class="p-tab-center"><span class="p-tab-center-icon" aria-hidden="true">四</span><span>排盘</span></a>
+      <a href="#reports" data-tab="reports"><span class="p-tab-icon" aria-hidden="true">▱</span><span>报告</span></a>
+      <a href="#settings" data-tab="settings"><span class="p-tab-icon" aria-hidden="true">○</span><span>我的</span></a>
+    </nav>
     <div id="productToast" class="p-toast" role="status" hidden></div>
     <script src="js/generated/locationCatalog.js"></script>
     <script type="module" src="js/app/product/productApp.js"></script>

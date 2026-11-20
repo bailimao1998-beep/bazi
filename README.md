@@ -2,6 +2,8 @@
 
 本工作树是独立手机产品项目，页面为 `product.html`，安装包通过 `npm run dist:android:product` 构建。先阅读 [产品版说明](./产品版说明.md)。电脑本地专业版保留在原工程与独立封包中，本项目下方的旧文档用于说明内核来源。
 
+当前产品底部为“档案 / 问答 / 排盘 / 报告 / 我的”五项导航，中间突出排盘。问答按档案进入，与三类报告共用 AI 设置，支持 DeepSeek 或指定范围的 OpenAI Chat Completions 兼容服务。产品默认安卓版本代码已升为 8；iOS 仅完成平台与布局准备，尚无安装包。
+
 ---
 
 # 内核来源：盲派八字断盘工作台
@@ -36,7 +38,7 @@ electron/main.js -> index.html -> js/app.js
 - `js/application/baziWorkspace.js`：命盘工作区的唯一组装入口；首次排盘生成完整工作区，切换岁运时只重算岁运分支。
 - `js/domain/bazi`：前端本地排盘。
 - `js/domain/natal` / `js/domain/transit`：前端本地取象与大运流年流月分析。
-- `js/services/ai`：前端读取本机 AI 配置，并直接调用 DeepSeek；如 endpoint 指向兼容 OpenAI/DeepSeek chat completions 格式的接口，也可作为本地个人用途接入。当前前端设置层默认只内置 mock/deepseek 两类 provider，不做后端 provider 路由。
+- `js/services/ai`：读取本机 AI 配置；本产品客户端提供 DeepSeek 与 `compatible` 两种服务设置，兼容模式使用用户填写的完整 HTTPS Chat Completions 地址、模型与 Bearer Key，JSON 格式参数和流式输出可分别关闭。没有开发者后端路由，具体服务商和模型仍需验证；电脑封版原设置保持原样。
 - `data/rules`：本地 JSON 规则库。
 
 本项目不使用后端 server 作为主链路；封版后不保留旧后端、旧桌面入口和旧路径兼容层。

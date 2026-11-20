@@ -1,4 +1,5 @@
 import { DEFAULT_DEEPSEEK_ENDPOINT, DEFAULT_DEEPSEEK_MODEL, isOfficialDeepSeekEndpoint, resolveDeepSeekModel } from "./deepseekDefaults.js";
+import { validateAiEndpoint } from "./aiSettingsClient.js";
 
 export async function generateWithDeepSeek({
   settings,
@@ -10,38 +11,40 @@ export async function generateWithDeepSeek({
    */
   onDelta,
 } = {}) {
-  const deepseek =
-    settings?.deepseek ??
-    {};
+  const deepseek = { ...(settings?.deepseek ?? {}) };
+  const provider = settings?.provider;
 
   if (
     !settings?.enabled ||
-    settings?.provider !==
-      "deepseek"
+    !["deepseek", "compatible"].includes(provider)
   ) {
     throw new Error(
-      "未检测到本地 DeepSeek Key",
+      provider === "compatible" ? "未检测到本地 DeepSeek Key 或可用的兼容服务设置，请先完成 AI 设置。" : "未检测到本地 DeepSeek Key",
     );
   }
+
+  const apiKey = String(deepseek.apiKey ?? "").trim();
+  deepseek.apiKey = apiKey;
 
   if (
-    !String(
-      deepseek.apiKey ??
-      "",
-    ).trim()
+    !apiKey
   ) {
     throw new Error(
-      "未检测到本地 DeepSeek Key",
+      provider === "compatible" ? "未检测到本地 DeepSeek Key 或兼容服务 Key，请先完成 AI 设置。" : "未检测到本地 DeepSeek Key",
     );
   }
 
-  const endpoint =
-    String(
-      deepseek.endpoint ??
-      DEFAULT_DEEPSEEK_ENDPOINT,
-    ).trim();
-
-  const model = resolveDeepSeekModel(deepseek.model, endpoint);
+  let endpoint;
+  let model;
+  try {
+    endpoint = validateAiEndpoint(provider === "compatible" ? deepseek.endpoint : (deepseek.endpoint || DEFAULT_DEEPSEEK_ENDPOINT));
+    model = provider === "compatible" ? String(deepseek.model ?? "").trim() : resolveDeepSeekModel(deepseek.model, endpoint);
+    if (!model) throw new Error("请填写服务商提供的准确模型名称。");
+    if (/\s/.test(apiKey)) throw new Error("Key 中不能包含空格或换行，请重新复制完整 Key。");
+  } catch (error) {
+    // 原报告动作按此短语识别配置错误，保留以避免无效配置触发自动重试。
+    throw new Error(`未检测到本地 DeepSeek Key 或有效的兼容服务配置。${error.message}`);
+  }
 
   const wantsJson =
     prompt?.responseFormat ===
@@ -49,7 +52,7 @@ export async function generateWithDeepSeek({
 
   const useStream =
     typeof onDelta === "function" &&
-    !wantsJson;
+    !wantsJson && deepseek.stream !== false;
 
   const requestBody = {
     model,
@@ -84,7 +87,8 @@ export async function generateWithDeepSeek({
   };
 
   // 延续原有聊天模式；显式关闭默认思考，避免占满 JSON 输出额度。
-  if (isOfficialDeepSeekEndpoint(endpoint) && model === DEFAULT_DEEPSEEK_MODEL) {
+  if (provider === "deepseek" && isOfficialDeepSeekEndpoint(endpoint) &&
+      new URL(endpoint).origin === "https://api.deepseek.com" && model === DEFAULT_DEEPSEEK_MODEL) {
     requestBody.thinking = { type: "disabled" };
   }
 
@@ -94,8 +98,7 @@ export async function generateWithDeepSeek({
     );
 
   if (wantsJson) {
-    requestBody
-      .response_format = {
+    if (deepseek.jsonMode !== false) requestBody.response_format = {
         type:
           "json_object",
       };
@@ -153,6 +156,8 @@ export async function generateWithDeepSeek({
           ),
 
         signal: controller.signal,
+        // 自定义接口不能利用重定向把凭据带到另一个请求地址。
+        redirect: "error",
       },
     );
   } catch (error) {
@@ -170,6 +175,8 @@ export async function generateWithDeepSeek({
       readErrorMessage(
         data,
         response.status,
+        provider,
+        apiKey,
       ),
     );
   }
@@ -180,6 +187,7 @@ export async function generateWithDeepSeek({
       model,
       onDelta,
       controller,
+      provider,
     });
   }
 
@@ -208,13 +216,13 @@ export async function generateWithDeepSeek({
     !String(text).trim()
   ) {
     throw new Error(
-      "DeepSeek 返回为空。",
+      provider === "deepseek" ? "DeepSeek 返回为空。" : "兼容接口返回为空，请检查模型是否支持文本对话。",
     );
   }
 
   return {
     provider:
-      "deepseek",
+      provider,
 
     model,
 
@@ -233,7 +241,10 @@ export async function generateWithDeepSeek({
  * SSE流式读取：解析 data: {...} 行，拼接增量内容；
  * 以约120ms节流回调累计全文；返回结构与非流式完全一致。
  */
-async function readStreamedCompletion({ response, model, onDelta, controller }) {
+async function readStreamedCompletion({ response, model, onDelta, controller, provider = "deepseek" }) {
+  if (!response.body?.getReader) {
+    throw new Error("当前接口不支持流式读取，请在 AI 设置关闭流式输出后重试。");
+  }
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
@@ -292,7 +303,7 @@ async function readStreamedCompletion({ response, model, onDelta, controller }) 
   } catch (error) {
     if (fullText) {
       // 流中断但已有内容：按截断处理返回，交由上层判断
-      return { provider: "deepseek", model, text: fullText.trim(), finishReason: "length", usage };
+      return { provider, model, text: fullText.trim(), finishReason: "length", usage };
     }
     if (error?.name === "AbortError") {
       throw new Error("AI请求超时，请检查网络后重试。");
@@ -304,7 +315,7 @@ async function readStreamedCompletion({ response, model, onDelta, controller }) 
   }
 
   if (!fullText.trim()) {
-    throw new Error("DeepSeek 返回为空。");
+    throw new Error(provider === "deepseek" ? "DeepSeek 返回为空。" : "兼容接口未返回流式正文，请检查模型或关闭流式输出后重试。");
   }
   try {
     onDelta(fullText);
@@ -312,7 +323,7 @@ async function readStreamedCompletion({ response, model, onDelta, controller }) 
     // 最终回调失败不影响返回
   }
   return {
-    provider: "deepseek",
+    provider,
     model,
     text: fullText.trim(),
     finishReason,
@@ -328,6 +339,9 @@ async function readResponseJson(response) {
   }
 }
 
-function readErrorMessage(data, status) {
-  return data?.error?.message || data?.message || `DeepSeek 请求失败：${status}`;
+function readErrorMessage(data, status, provider = "deepseek", apiKey = "") {
+  let message = String(data?.error?.message || data?.message || "请检查服务商配置、账户余额或稍后重试。");
+  if (apiKey) message = message.split(apiKey).join("[Key 已隐藏]");
+  message = message.replace(/Bearer\s+[^\s"'<>]+/gi, "Bearer [已隐藏]").replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, 500);
+  return `${provider === "deepseek" ? "DeepSeek" : "兼容接口"}请求失败（${status}）：${message}`;
 }

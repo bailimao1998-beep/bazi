@@ -13,17 +13,17 @@ body.product-app::before, body.product-app::after { display:none!important; }
 .product-app button { border:1px solid transparent; border-radius:13px; min-height:44px; padding:10px 16px; background:#ecf3ed; color:#356a53; cursor:pointer; box-shadow:none; text-transform:none; transform:none; letter-spacing:0; white-space:normal; }
 .product-app button:hover { transform:none; box-shadow:none; }
 .product-app button:disabled { opacity:.5; cursor:wait; }
-.product-app input,.product-app select,.product-app textarea { background:#fafcf9; border:1px solid #dfe8e1; border-radius:10px; color:#253c34; min-width:0; width:100%; min-height:46px; padding:10px 12px; box-shadow:none; }
+.product-app input,.product-app select,.product-app textarea { font-size:16px; background:#fafcf9; border:1px solid #dfe8e1; border-radius:10px; color:#253c34; min-width:0; width:100%; min-height:46px; padding:10px 12px; box-shadow:none; }
 .product-app input[type=checkbox],.product-app input[type=radio] { width:18px; min-height:18px; }
 .product-app label { display:block; color:#60766a; font-size:13px; }
 .product-app a { color:inherit; text-decoration:none; }
-.p-header { height:76px; position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:#f6f8f6; border-bottom:1px solid #e6ece5; gap:12px; }
+.p-header { min-height:76px; position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; padding:calc(10px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px)); background:#f6f8f6; border-bottom:1px solid #e6ece5; gap:12px; }
 .product-app .p-icon { min-width:44px; background:transparent; padding:7px; font-size:14px; }
 .product-app #productBack { font-size:30px; line-height:1; }
 .p-brand { display:flex; gap:10px; align-items:center; font-weight:650; font-size:16px; }
 .p-brand small { display:block; font-size:10px; font-weight:400; color:#86968c; letter-spacing:1px; }
 .p-mark { display:grid; place-items:center; width:36px; height:36px; border-radius:12px; background:#39765e; color:white; font-family:serif; font-size:20px; }
-#productScreen { padding:24px 16px 108px; max-width:820px; margin:0 auto; outline:none; }
+#productScreen { padding:24px max(16px, env(safe-area-inset-right, 0px)) 108px max(16px, env(safe-area-inset-left, 0px)); max-width:820px; margin:0 auto; outline:none; }
 .p-intro { padding:12px 0 8px; }
 .p-intro>p:last-child,.p-page-heading>p,.p-page-heading>small { color:#7b8e82; font-size:13px; }
 .p-kicker { margin:0!important; color:#6e8878; font-size:11px; letter-spacing:2px; }
@@ -43,9 +43,13 @@ body.product-app::before, body.product-app::after { display:none!important; }
 .p-feature-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:26px; padding-bottom:12px; }
 .p-feature-grid section { border-top:1px solid #dce6dc; padding-top:15px; }
 .p-feature-grid b { font-size:13px; }.p-feature-grid small { display:block; color:#8c9a90; font-size:11px; }
-.p-tabs { position:fixed; z-index:20; bottom:0; left:0; width:100%; display:grid; grid-template-columns:repeat(4,1fr); background:#fff; border-top:1px solid #e3eae2; padding:8px 8px calc(8px + env(safe-area-inset-bottom)); }
-.p-tabs a { min-height:44px; display:grid; place-items:center; font-size:13px; color:#8b9a8f; border-radius:10px; }
+.p-tabs { position:fixed; z-index:20; bottom:0; left:0; width:100%; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); background:#fff; border-top:1px solid #e3eae2; padding:8px max(8px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
+.p-tabs a { min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-size:11px; color:#8b9a8f; border-radius:10px; }
 .p-tabs a.active { color:#39765e; background:#edf4eb; font-weight:650; }
+.p-tab-icon { font-size:21px; line-height:24px; font-family:system-ui,sans-serif; }
+.p-tabs .p-tab-center { position:relative; margin-top:-18px; background:transparent; gap:3px; }
+.p-tab-center-icon { display:grid; place-items:center; width:46px; height:46px; background:#39765e; color:#fff; border:5px solid #f6f8f6; border-radius:17px; font-size:23px; font-family:serif; box-shadow:0 4px 10px #39765e15; }
+.p-tabs .p-tab-center.active { background:transparent; }
 .p-toast { position:fixed; z-index:100; bottom:100px; left:50%; transform:translateX(-50%); width:max-content; max-width:88%; background:#2f493c; color:white; border-radius:12px; padding:12px 18px; font-size:13px; word-break:break-word; }
 .p-empty { text-align:center; padding:42px 16px; color:#90a091; }.p-empty h2 { font-size:18px; color:#6c8571; }.p-empty p { font-size:13px; }.p-empty-icon { font-size:36px; color:#afc4ae; }
 .p-section-title { margin:30px 0 12px!important; font-size:19px!important; }
@@ -70,11 +74,23 @@ body.product-app::before, body.product-app::after { display:none!important; }
 .product-app .p-report-item { width:100%; text-align:left; }.p-report-item h3 { margin-top:12px; }.p-report-item p { font-size:11px; color:#8e9e8b; }
 .p-report-body { color:#526d56; line-height:1.95; overflow-wrap:anywhere; }.p-report-body h2,.p-report-body h3 { margin-top:24px; }.p-report-body .ai-readable-output { font-size:14px; }.p-report-body .ai-readable-output p { font-size:14px; }
 .p-chat-suggestions { display:grid; gap:10px; margin:24px 0; }.p-chat-suggestions button { text-align:left; font-size:13px; }
+.p-chat-profile { display:flex; align-items:center; gap:12px; padding:14px 16px; margin:18px 0; border:1px solid #dce8db; background:#fff; border-radius:16px; }
+.p-chat-profile>div { flex:1; min-width:0; }.p-chat-profile b { display:block; font-size:16px; overflow-wrap:anywhere; }.p-chat-profile small { display:block; color:#90a08d; font-size:11px; }
+.p-chat-profile button { flex-shrink:0; font-size:12px; padding:9px 12px; }
+.p-chat-picker-search { margin:18px 0; }.p-chat-picker { width:100%; text-align:left; }.p-chat-picker .p-profile-open { cursor:inherit; }
+.p-unsaved { color:#a57653; font-size:11px; margin-top:12px; }
+.p-in-chat .p-tabs { display:none; }
+.p-in-chat #productScreen { padding-bottom:calc(24px + env(safe-area-inset-bottom, 0px)); }
+.p-in-chat .p-composer { position:sticky; bottom:var(--product-keyboard-offset, 0px); z-index:5; padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px)); }
+.p-keyboard-open .p-tabs { display:none; }
 .p-question { background:#e6efdf; padding:13px 17px; border-radius:15px 15px 3px 15px; margin:20px 0 10px 42px!important; font-size:13px; overflow-wrap:anywhere; white-space:pre-wrap; }
 .p-answer { font-size:13px; line-height:1.9; overflow-wrap:anywhere; margin-top:10px; }.p-answer .ai-readable-output { font-size:13px; }.p-answer h2 { font-size:16px; margin-top:20px; }
-.p-composer { border:1px solid #d6e4d0; border-radius:16px; padding:12px; background:#fff; margin:24px 0 4px; }.p-composer textarea { background:transparent; border:0; resize:vertical; max-height:200px; font-size:14px; }.p-composer button { width:100%; margin-top:8px; }
+.p-composer { border:1px solid #d6e4d0; border-radius:16px; padding:12px; background:#fff; margin:24px 0 4px; }.p-composer textarea { background:transparent; border:0; resize:vertical; max-height:200px; font-size:16px; }.p-composer button { width:100%; margin-top:8px; }
 .p-help { padding-left:22px; }.p-help li { margin:20px 0; color:#5f7c61; font-size:13px; }.p-help p { font-size:12px; color:#899d85; }
 #productKeyForm { display:grid; gap:14px; margin-top:18px; }
+.product-app .p-ai-fields { display:grid; gap:14px; border:0; margin:0; padding:0; min-width:0; }
+.product-app .p-check { display:flex; align-items:center; gap:10px; min-height:44px; color:#60776b; font-size:13px; }
+.product-app .p-check input[type=checkbox] { flex-shrink:0; }
 .p-error { color:#a66c56; border:1px solid #efdccd; background:#fff8f0; border-radius:12px; padding:14px; overflow-wrap:anywhere; font-size:13px; }
 .p-loading { color:#5d8b60; font-size:13px; padding:14px; background:#eef6e8; border-radius:12px; }
 .p-visually-hidden { position:absolute; width:1px; height:1px; clip:rect(0,0,0,0); overflow:hidden; }

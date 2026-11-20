@@ -140,9 +140,9 @@ async function buildAndroid() {
     throw new Error("需要 Android SDK Platform 35 与 Build Tools 35.0.1；可通过 ANDROID_SDK_ROOT 指定 SDK 路径。");
   }
   const metadata = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
-  const versionCode = Number(process.env.BAZI_ANDROID_VERSION_CODE ?? (product ? 7 : 6));
+  const versionCode = Number(process.env.BAZI_ANDROID_VERSION_CODE ?? (product ? 8 : 6));
   if (!Number.isInteger(versionCode) || versionCode < 1) throw new Error("安卓版本号需要是正整数。");
-  if (product && versionCode < 7) throw new Error("安卓产品版版本号需要从 7 起递增，以覆盖此前试用版。");
+  if (product && versionCode < 8) throw new Error("本次安卓产品版版本号需要从 8 起递增，以覆盖此前产品试用版。");
   const buildEnv = { ...process.env, JAVA_HOME: javaHome, PATH: `${path.join(javaHome, "bin")}${path.delimiter}${process.env.PATH}` };
   const run = async (file, args, options = {}) => runFile(file, args, { env: buildEnv, cwd: root, maxBuffer: 4 * 1024 * 1024, ...options });
   await mkdir(output, { recursive: true });
@@ -186,7 +186,7 @@ async function buildAndroid() {
   const hash = createHash("sha256").update(await readFile(apk)).digest("hex");
   await writeFile(path.join(output, `${apkName}.sha256`), `${hash}  ${apkName}\n`);
   if (!debug && product) {
-    await writeFile(path.join(output, "产品版安装说明.txt"), `四柱排盘 · 安卓产品 Beta ${metadata.version}\n\n1. 在安卓手机文件管理器中打开 ${apkName} 安装。此包供内测，尚未在应用市场上架。\n2. 排盘与应期内核沿用电脑封版。手机侧提供档案、历史和数据管理入口；本机资料由系统私有存储保护，卸载会删除，请按需导出备份。\n3. 联网 AI 使用用户本人申请、充值并保管的 DeepSeek Key；可按软件内教程操作或获取配置指导。AI 费用从用户自己的 API 账户结算。\n4. 娱乐用途说明用于说明参考范围，不代表平台审核已通过。\n5. 导出备份时由你在系统文件选择器中指定位置，导出的文件包含私人资料，请妥善保管。\n\n适用 Android 8.0 及以上，需较新的 Android 系统 WebView 或 Chrome。此包保留原安装标识和签名，可覆盖此前安卓试用版；不影响电脑上的本地专业版。\n`);
+    await writeFile(path.join(output, "产品版安装说明.txt"), `四柱排盘 · 安卓产品 Beta ${metadata.version}（版本代码 ${versionCode}）\n\n1. 在安卓手机文件管理器中打开 ${apkName} 安装。此包供内测，尚未在应用市场上架。\n2. 底部导航依次为“档案 / 问答 / 排盘 / 报告 / 我的”，中间为排盘入口。问答先选择一份本机档案，对话按档案分别保存。\n3. 排盘与应期内核沿用电脑封版。本机档案、报告和问答由系统私有存储保护，卸载会删除，请按需导出备份。\n4. 问答与原局、大运、流年报告共用“我的”中的 AI 设置。可选 DeepSeek 或使用 Bearer Key 的 OpenAI 兼容 Chat Completions 文本接口；其他接口格式不能仅更换 Key。兼容模式需填写完整 HTTPS 请求地址、准确模型 ID 和对应服务商 Key。费用从用户自己的 API 账户结算。\n5. 服务商不支持 response_format 时，可关闭“发送 JSON 格式参数”，报告仍按原规则检查；不支持流式时可关闭“问答使用流式输出”。真实服务商、模型及手机 WebView 跨域兼容仍需本人试用验证。\n6. 娱乐用途说明用于说明参考范围，不代表平台审核已通过。\n7. 导出备份时由你在系统文件选择器中指定位置，导出的文件包含私人资料，请妥善保管。\n\n适用 Android 8.0 及以上，需较新的 Android 系统 WebView 或 Chrome。此包保留原安装标识和签名，可覆盖此前安卓试用版；不影响电脑上的本地专业版。iOS 当前仅完成平台隔离、安全区和键盘适配准备，尚未构建 iOS 安装包。\n`);
   } else if (!debug && openAccess) {
     await writeFile(path.join(output, "安装说明.txt"), `问猫 · 安卓免激活试用版 ${metadata.version}\n\n1. 在安卓手机的文件管理器里打开 ${apkName} 安装。\n2. 打开后即可排盘、看岁运和复核应期。\n3. 如需联网 AI，点右上角「AI」，展开「DeepSeek 配置教程」并粘贴自己的 API Key。费用从你自己的 DeepSeek API 账户结算。\n\n适用 Android 8.0 及以上，并需较新的 Android 系统 WebView 或 Chrome。已有旧版可覆盖安装，自备 Key 仍保存在本机。\n`);
   } else if (!debug) {

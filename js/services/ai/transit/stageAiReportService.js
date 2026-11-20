@@ -29,7 +29,7 @@ export async function generateStageAiReport({
       error: error?.message || "unknown_error",
       usable: false,
     });
-    throw error;
+    throw normalizeAiRequestError(error);
   }
 
   let rawText = String(result?.text || "").trim();
@@ -50,18 +50,30 @@ export async function generateStageAiReport({
    */
   let parsedReport = null;
   let parseError = null;
+  let requestError = null;
   try {
     parsedReport = parseStageAiReport(rawText);
   } catch (error) {
     parseError = error;
   }
 
-  if (!parsedReport) {
+  if (!parsedReport || result?.finishReason === "length") {
+    attempts[0] = {
+      ...attempts[0],
+      usable: false,
+      error: result?.finishReason === "length" ? "模型输出被截断" : parseError?.message || "JSON无法解析",
+    };
+    let retryResult;
     try {
-      const retryResult = await generate({
+      retryResult = await generate({
         settings,
-        prompt: buildRetryPrompt(prompt, [parseError?.message || "JSON无法解析"], stage),
+        prompt: buildRetryPrompt(prompt, [attempts[0].error], stage),
       });
+    } catch (error) {
+      requestError = normalizeAiRequestError(error);
+      attempts.push({ attempt: 2, error: requestError.message, usable: false, autoRetry: true });
+    }
+    if (retryResult) {
       const retryText = String(retryResult?.text || "").trim();
       attempts.push({
         attempt: 2,
@@ -70,11 +82,15 @@ export async function generateStageAiReport({
         usable: null,
         autoRetry: true,
       });
-      parsedReport = parseStageAiReport(retryText);
       rawText = retryText;
       result = retryResult;
-    } catch (retryError) {
-      parseError = retryError;
+      try {
+        parsedReport = parseStageAiReport(retryText);
+        parseError = null;
+      } catch (retryError) {
+        parsedReport = null;
+        parseError = retryError;
+      }
     }
   }
 
@@ -88,15 +104,23 @@ export async function generateStageAiReport({
       candidatePack: prompt?.candidatePack,
     });
     const structured = validation?.structured || parsed;
+    const incomplete = validation?.usable === false || result?.finishReason === "length" || Boolean(requestError);
+    const errorMessage = requestError?.message || (result?.finishReason === "length"
+      ? "本次 AI 报告未完成：模型输出被截断，请重新生成。"
+      : validation?.usable === false
+        ? "本次 AI 报告未通过事实与规则校验，保留的内容仅供查看，请核对提醒后重新生成。"
+        : "");
     const warnings = uniqueText([
       ...preflightWarnings,
       ...array(validation?.warnings),
       ...array(validation?.issues),
+      errorMessage,
     ]);
 
-    attempts[0] = {
-      ...attempts[0],
-      usable: validation?.usable !== false,
+    const completedAttempt = attempts.length - 1;
+    attempts[completedAttempt] = {
+      ...attempts[completedAttempt],
+      usable: !incomplete,
       issues: array(validation?.issues),
       warnings: array(validation?.warnings),
     };
@@ -104,18 +128,23 @@ export async function generateStageAiReport({
     return {
       text: renderStageAiReportMarkdown(structured, stage),
       structured,
-      fallbackUsed: validation?.usable === false,
+      status: incomplete ? "incomplete" : "complete",
+      incomplete,
+      error: errorMessage,
+      fallbackUsed: incomplete,
       attempts,
       result,
       validation,
       warnings,
-      warning: "",
+      warning: errorMessage,
       advisoryOnly: true,
     };
   } catch (error) {
+    const errorMessage = requestError?.message || "本次 AI 报告未通过结构化校验，已保留可读内容供查看，请重新生成。";
     const warnings = uniqueText([
       ...preflightWarnings,
       `结构化解析提醒：${error?.message || "无法解析JSON"}`,
+      errorMessage,
     ]);
     attempts[0] = {
       ...attempts[0],
@@ -125,7 +154,7 @@ export async function generateStageAiReport({
 
     /*
      * 模型返回的是无法解析的JSON（多为超长截断）时，不能把原始JSON直接甩给用户。
-     * 给出可读的失败说明；若模型返回的是自然语言原文，则照常展示。
+     * 给出可读的失败说明；自然语言原文保留供查看，但不能作为成功报告。
      */
     const looksLikeJson = /^\s*[{[]/.test(rawText) || /^```(?:json)?/i.test(rawText);
     const fallbackText = looksLikeJson
@@ -140,16 +169,53 @@ export async function generateStageAiReport({
     return {
       text: fallbackText,
       structured: null,
+      status: "incomplete",
+      incomplete: true,
+      error: errorMessage,
       fallbackUsed: true,
       attempts,
       result,
       validation: null,
       warnings,
-      warning: "",
+      warning: errorMessage,
       advisoryOnly: true,
       rawResponseUsed: true,
     };
   }
+}
+
+// 请求失败不属于报告格式问题，不能通过追加格式提示词再次计费请求。
+export function normalizeAiRequestError(error) {
+  if (error?.name === "AiRequestError") return error;
+  const original = String(error?.message || "AI 服务未能完成请求。").trim();
+  const explicitStatus = Number(error?.status ?? error?.statusCode ?? error?.response?.status);
+  const status = explicitStatus >= 400 && explicitStatus <= 599
+    ? explicitStatus
+    : Number(original.match(/\b([45]\d{2})\b/)?.[1] || 0);
+  const advice = {
+    400: "请求参数未被服务商接受，请检查模型与 AI 设置。",
+    401: "Key 校验未通过，请检查是否复制完整、是否属于当前服务商。",
+    402: "AI 服务余额或额度不足，请检查自己的 API 账户。",
+    403: "AI 服务拒绝访问，请检查模型权限及服务商的使用限制。",
+    404: "未找到接口或模型，请检查完整请求地址与模型名称。",
+    408: "AI 服务请求超时，请稍后再试。",
+    413: "请求内容超出服务商限制，请减少内容后再试。",
+    422: "请求参数不符合模型要求，请检查 AI 设置。",
+    429: "AI 服务请求过于频繁或额度受限，请检查账户额度并稍后再试。",
+  };
+  let message = original;
+  if (status) {
+    message = `${advice[status] || (status >= 500 ? "AI 服务暂时异常，请稍后再试。" : "AI 服务拒绝了本次请求，请检查账户与接口设置。")}（HTTP ${status}） 原因：${original}`;
+  } else if (error?.name === "AbortError" || /超时|timeout|timed out/i.test(original)) {
+    message = `AI 请求超时，请检查网络后重试。 原因：${original}`;
+  } else if (/网络|network|fetch failed|failed to fetch|load failed|connection|cors|跨域/i.test(original)) {
+    message = `AI 网络连接失败，请检查网络或接口连接设置。 原因：${original}`;
+  }
+  const normalized = new Error(message, { cause: error });
+  normalized.name = "AiRequestError";
+  normalized.code = status ? "http_error" : /超时|网络|network|fetch|connection|cors/i.test(message) ? "network_error" : "request_error";
+  if (status) normalized.status = status;
+  return normalized;
 }
 
 function buildRetryPrompt(prompt, issues = [], stage = "luck") {

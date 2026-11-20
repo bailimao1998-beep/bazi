@@ -60,8 +60,15 @@ public final class MainActivity extends Activity {
     @Override
     public void onCreate(Bundle state) {
         super.onCreate(state);
+        int productModeId = getResources().getIdentifier("product_mode", "bool", getPackageName());
+        boolean productMode = productModeId != 0 && getResources().getBoolean(productModeId);
+        int pageBackground = productMode ? Color.rgb(245, 247, 246) : Color.rgb(244, 241, 234);
+        if (productMode) {
+            getWindow().setStatusBarColor(Color.WHITE);
+            getWindow().setNavigationBarColor(Color.WHITE);
+        }
         FrameLayout container = new FrameLayout(this);
-        container.setBackgroundColor(Color.rgb(244, 241, 234));
+        container.setBackgroundColor(productMode ? Color.WHITE : pageBackground);
         setContentView(container);
         // Android 15 的边到边布局下避开状态栏、导航栏和软键盘。
         container.setOnApplyWindowInsetsListener((view, insets) -> {
@@ -72,7 +79,7 @@ public final class MainActivity extends Activity {
         container.requestApplyInsets();
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.rgb(244, 241, 234));
+        webView.setBackgroundColor(pageBackground);
         container.addView(webView, new FrameLayout.LayoutParams(-1, -1));
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);

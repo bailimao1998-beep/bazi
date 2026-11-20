@@ -36,7 +36,7 @@ npm run dist:android
 node scripts/build-android.mjs --product
 ```
 
-产物为 `dist/android/bazi-mobile-<版本>-android.apk`，本次默认版本代码为 8，安装显示名暂用“四柱排盘”。普通旧安卓构建仍使用版本代码 6。此包仍为内测 Beta，尚未在应用市场上架。产品打包保留原安卓包标识与签名，缺少原签名材料时停止构建，不自动换签名。
+产物为 `dist/android/bazi-mobile-<版本>-android.apk`，本次默认版本代码为 9，安装显示名暂用“四柱排盘”。普通旧安卓构建仍使用版本代码 6。此包仍为内测 Beta，尚未在应用市场上架。产品打包保留原安卓包标识与签名，缺少原签名材料时停止构建，不自动换签名。
 
 产品界面底部为“档案 / 问答 / 排盘 / 报告 / 我的”五项导航，中间为排盘。问答先选择档案；问答和三类报告共用 AI 设置，支持 DeepSeek 或 Bearer 认证的 OpenAI Chat Completions 文本接口。兼容服务需填写完整 HTTPS 请求地址、准确模型 ID 和对应 Key，可分别关闭 JSON 格式参数或流式输出。其他协议与服务商跨域限制需另行适配、验证，不能承诺任意 Key 通用。详见 [产品版说明](../产品版说明.md)。
 

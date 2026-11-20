@@ -4,20 +4,42 @@ import { createProductPlatform } from "../../services/product/platform.js";
 import { createLocalArchive } from "../../services/product/localArchive.js";
 import { loadLocationCatalog } from "../../services/location/locationCatalogClient.js";
 import { readAiSettings, saveAiSettings, clearAiSettings } from "../../services/ai/client/aiSettingsClient.js";
-import { renderBirthForm } from "../../ui/shared/birthForm.js";
+import { renderProductBirthForm } from "../../ui/product/productBirthForm.js";
 import { renderAiText } from "../../ui/shared/aiTextRenderer.js";
 import { resolveMarriageReviewScope } from "../../application/marriageTimingReview.js";
 import { resolveLifetimeTimingRequest } from "../../application/lifetimeTimingReview.js";
 import { createProductSession } from "./productSession.js";
 import { createProfileChat } from "./profileChat.js";
-import { NOTICE, e, button, empty, renderHome, renderArchives, renderChart, renderReportList, renderReportDetail, renderChat, renderChatPicker, renderChatPickerList, renderSettings, renderPrivacy, reportText } from "../../ui/product/productViews.js";
+import { NOTICE, e, button, empty, renderHome, renderBirthPage, renderArchives, renderArchiveList, renderChart, renderReportList, renderReportDetail, renderChat, renderChatPicker, renderChatPickerList, renderSettings, renderPrivacy, reportText } from "../../ui/product/productViews.js";
 
 const root = document.querySelector("#productScreen");
 const consentKey = "product.aiConsent.v1";
-const initialInput = { name: "", birthDate: "1998-09-11", birthTime: "00:30", gender: "male", birthProvince: "北京市", birthplace: "北京", trueSolarTime: true, preInterpretNatalAi: false };
+const initialInput = { name: "", calendarType: "solar", birthDate: "", birthTime: "", gender: "male", birthProvince: "", birthplace: "", trueSolarTime: true, preInterpretNatalAi: false };
+const exampleInput = { name: "示例命盘", birthDate: "1994-05-18", birthTime: "09:20", gender: "female", birthProvince: "北京市", birthplace: "北京", trueSolarTime: false, preInterpretNatalAi: false };
 let platform, storage, archive, locations, session, profileChat, activeId = null, editingId = null, scope = "natal", viewedReport = null;
 let draft = { ...initialInput }, pendingQuestion = "", chatDraft = "", chatLimit = 20, toastTimer, modalCancel;
 let phase = "idle", archiveError = "", aiConfigError = "", route = "home";
+let lastOpenedId = null, lastReport = null, pendingAiTask = null, ready = false, requestedScrollY = null;
+const navigationStack = [], scrollPositions = new Map(), reportMeta = new Map();
+const uiKey = "product.navigation.v1";
+
+function rememberNavigation() {
+  try { storage.setItem(uiKey, JSON.stringify({ lastOpenedId, lastReport })); } catch { /* 导航偏好保存失败不影响已保存的私人档案。 */ }
+}
+function captureReadingPosition() {
+  scrollPositions.set(route, window.scrollY);
+  if (route === "report" && viewedReport && activeId) {
+    lastReport = { profileId: activeId, id: viewedReport.id, y: Math.max(0, Math.round(window.scrollY)) };
+    rememberNavigation();
+  }
+}
+function resumeReport() {
+  if (!lastReport) return null;
+  const profile = archive.list().find(p => p.id === lastReport.profileId);
+  if (!profile) return null;
+  const report = archive.get(profile.id).reports.find(r => r.id === lastReport.id);
+  return report ? { ...report, profileId: profile.id, title: profile.title } : null;
+}
 
 function toast(message) {
   const node = document.querySelector("#productToast");
@@ -45,8 +67,10 @@ function confirmAction(title, message, accept = "确认") {
 
 function isBusy() { return phase !== "idle" || Boolean(session?.busy()) || Boolean(profileChat?.busy()); }
 function requireIdle() { if (isBusy()) throw new Error("请等待当前排盘或生成完成后再切换档案。"); }
-function navigate(next) {
-  if (location.hash === `#${next}`) render();
+function navigate(next, { remember = true } = {}) {
+  captureReadingPosition();
+  if (remember && route !== next) navigationStack.push(route);
+  if (location.hash === `#${next}`) { render(); if (requestedScrollY != null) { window.scrollTo(0, requestedScrollY); requestedScrollY = null; } }
   else location.hash = next;
 }
 function currentRecord() { return activeId ? archive.get(activeId) : null; }
@@ -55,8 +79,8 @@ function serviceId() { const s = readAiSettings(); return `${s.provider}|${s.dee
 function serviceHost() { try { return new URL(readAiSettings().deepseek.endpoint).hostname; } catch { return "所配置的 AI 服务商"; } }
 function consent() { try { const choice = JSON.parse(storage.getItem(consentKey) || "null"); return choice?.accepted === true && choice.serviceId === serviceId(); } catch { return false; } }
 
-async function ensureAi() {
-  if (!readAiSettings().deepseek.hasApiKey) { toast("先配置自己的 AI 服务与 Key，保存不会调用 AI。"); navigate("settings"); return false; }
+async function ensureAi(task) {
+  if (!readAiSettings().deepseek.hasApiKey) { pendingAiTask = task; toast("连接自己的 AI 后，可以回到刚才的报告或问题。"); navigate("settings"); return false; }
   if (!consent()) {
     const accepted = await confirmAction("允许本次及后续 AI 数据发送？", `生成报告或普通 AI 问答时，所选档案的相关命盘事实与问题将发送给 ${serviceHost()}，Key 用于认证，费用从你自己的服务商 API 账户扣除。可在设置撤回；切换服务商后会重新询问。本地排盘和本地应期复核无需这项同意。`, "同意并继续");
     if (!accepted) return false;
@@ -78,7 +102,7 @@ function onChatChange(event = {}) {
   if (route === "chat") render();
 }
 
-async function selectChatProfile(id) {
+async function selectChatProfile(id, { remember = true } = {}) {
   requireIdle();
   const previousId = profileChat.getProfile()?.id;
   if (chatDraft.trim() && previousId !== id && !await confirmAction("切换问答档案？", "切换后会清空尚未发送的问题，已经完成的对话仍保留在各自档案中。", "切换档案")) return;
@@ -89,11 +113,13 @@ async function selectChatProfile(id) {
     profileChat.select(id);
     if (previousId !== id) chatDraft = "";
     pendingQuestion = ""; chatLimit = 20;
-    navigate("chat");
+    requestedScrollY = 0;
+    navigate("chat", { remember });
   } finally { phase = "idle"; render(); }
 }
 
-async function openInput(input, id = null) {
+async function openInput(input, id = null, { show = true } = {}) {
+  captureReadingPosition();
   requireIdle(); phase = "chart";
   root.innerHTML = '<p class="p-loading">正在本机排盘，请稍候…</p>';
   await new Promise(resolve => setTimeout(resolve, 25));
@@ -101,31 +127,17 @@ async function openInput(input, id = null) {
     const history = id ? archive.get(id) : null;
     const next = createProductSession({ input: { ...input, preInterpretNatalAi: false }, locations, history, onChange });
     session = next; activeId = id; viewedReport = null; editingId = null;
-    navigate("chart");
-  } finally { phase = "idle"; render(); }
+    if (id) { lastOpenedId = id; rememberNavigation(); }
+    if (show) { requestedScrollY = 0; navigate("chart"); }
+  } finally { phase = "idle"; if (show) render(); }
 }
 
 function bindBirthForm() {
   const node = document.querySelector("#productBirthForm");
-  renderBirthForm(node, { initialValue: { ...draft, preInterpretNatalAi: false }, locationCatalog: locations, autoSubmitOnChange: false, nameLabel: "称呼 · 可用昵称", onChange(payload) { draft = { ...payload, preInterpretNatalAi: false }; decorateBirthForm(node); }, onSubmit(payload) {
+  renderProductBirthForm(node, { initialValue: { ...draft, preInterpretNatalAi: false }, locationCatalog: locations, editing: Boolean(editingId), onChange(payload) { draft = { ...payload, preInterpretNatalAi: false }; }, onSubmit(payload) {
     draft = { ...payload, preInterpretNatalAi: false };
     saveBirth(draft).catch(error => { toast(error.message); render(); });
   } });
-  decorateBirthForm(node);
-}
-
-function decorateBirthForm(node) {
-  const label = node.querySelector("[name=name]")?.closest("label")?.querySelector("span");
-  if (label) label.textContent = "称呼 · 可用昵称";
-  const submit = node.querySelector('[type="submit"]');
-  if (submit) submit.textContent = editingId ? "修改后另存为新档案" : "排盘并保存到本机";
-  const hint = node.querySelector(".birth-form-hint-row");
-  if (hint && !node.querySelector(".p-calculation-details")) {
-    const details = document.createElement("details"); details.className = "p-details p-calculation-details";
-    details.innerHTML = "<summary>查看历法与时间校正说明</summary>";
-    hint.after(details); details.append(hint);
-    const fine = node.querySelector(".fine-print"); if (fine) details.append(fine);
-  }
 }
 
 async function saveBirth(input) {
@@ -137,29 +149,36 @@ async function saveBirth(input) {
     const next = createProductSession({ input, locations, onChange });
     const saved = archive.upsertProfile({ input: next.store.currentInput });
     session = next; activeId = saved.id; editingId = null; viewedReport = null;
-    toast("已保存到本机档案"); navigate("chart");
+    lastOpenedId = saved.id; rememberNavigation();
+    toast("已保存到本机档案"); requestedScrollY = 0; navigate("chart");
   } finally { phase = "idle"; render(); }
 }
 
 function render() {
+  if (!ready) return;
   route = location.hash.slice(1) || "home";
+  if (route === "chat" && !profileChat.getProfile()) { location.replace("#chat-select"); return; }
   if (archiveError) { root.innerHTML = `<section class="p-card"><h1>本机资料暂时无法读取</h1><p class="p-error">${e(archiveError)}</p><p>旧数据没有被自动清空。请先保留应用和资料，避免直接卸载。</p>${button("recover-clear", "明确删除损坏档案后重新开始", 'class="p-danger p-secondary"')}</section>`; return; }
   document.body.classList.toggle("p-in-chat", route === "chat");
   document.querySelectorAll("[data-tab]").forEach(a => {
-    const active = a.dataset.tab === route || (route === "chart" && a.dataset.tab === "home") || (route === "report" && a.dataset.tab === "reports") || (["chat", "chat-select"].includes(route) && a.dataset.tab === "chat");
+    const active = a.dataset.tab === route || (["chart", "birth"].includes(route) && a.dataset.tab === "home") || (route === "report" && a.dataset.tab === "reports") || (["chat", "chat-select"].includes(route) && a.dataset.tab === "chat");
     a.classList.toggle("active", active);
     if (active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
   document.querySelector("#productBack").hidden = route === "home";
   const profiles = archive.list();
-  if (route === "home") { root.innerHTML = renderHome(); bindBirthForm(); }
+  if (route === "home") root.innerHTML = renderHome({ profiles, lastOpenedId, lastReport: resumeReport(), reportCount: profiles.reduce((n, p) => n + p.reportCount, 0), hasAi: readAiSettings().deepseek.hasApiKey });
+  else if (route === "birth") { root.innerHTML = renderBirthPage({ editing: Boolean(editingId) }); bindBirthForm(); }
   else if (route === "archives") root.innerHTML = renderArchives(profiles);
   else if (route === "chart") root.innerHTML = session ? renderChart(session.store.state, Boolean(activeId)) : empty("先选择一份命盘", "到档案中打开已有命盘，或新建一份。");
   else if (route === "reports") root.innerHTML = renderReportList(profiles, archive);
   else if (route === "report") {
     if (!session) { root.innerHTML = empty("先选择命盘", "从档案中打开命盘，再按需生成报告。"); return; }
     const state = viewedReport || session.store[`${scope}AiState`];
-    root.innerHTML = renderReportDetail(state, { natal: "原局报告", luck: "大运报告", year: "流年报告" }[scope], viewedReport?.context || session.context(scope), isBusy());
+    const context = viewedReport?.context || session.context(scope), profile = currentRecord();
+    const saved = profile?.reports.findLast(r => r.scope === scope && r.context === context);
+    const meta = reportMeta.get(`${activeId}:${context}`) || {};
+    root.innerHTML = renderReportDetail(state, { natal: "原局报告", luck: "大运报告", year: "流年报告" }[scope], context, isBusy(), { profile: profile || { input: session.store.currentInput }, saveStatus: viewedReport ? "history" : state.loading ? "loading" : state.error || state.incomplete ? "failed" : meta.saveStatus || (saved ? "saved" : activeId ? "unsaved" : "sample"), createdAt: viewedReport?.createdAt || meta.createdAt || saved?.createdAt });
   } else if (route === "chat-select" || (route === "chat" && !profileChat.getProfile())) {
     root.innerHTML = renderChatPicker(profiles, profileChat.getProfile()?.id);
   } else if (route === "chat") {
@@ -168,13 +187,16 @@ function render() {
     const all = messages();
     root.innerHTML = renderChat({ profile: selected, messages: all.slice(-chatLimit), loading: state.loading || phase === "chat-start", error: state.error, pendingQuestion, more: all.length > chatLimit });
     const input = root.querySelector("#productQuestion"); if (input) input.value = chatDraft;
-  } else if (route === "settings") root.innerHTML = renderSettings({ settings: readAiSettings(), encrypted: storage.encrypted, consent: consent(), profileCount: profiles.length, busy: isBusy(), aiConfigError });
+  } else if (route === "settings") root.innerHTML = renderSettings({ settings: readAiSettings(), encrypted: storage.encrypted, consent: consent(), profileCount: profiles.length, busy: isBusy(), aiConfigError, pendingAiTask });
   else if (route === "privacy") root.innerHTML = renderPrivacy({ encrypted: storage.encrypted });
-  else { navigate("home"); return; }
+  else { navigate("home", { remember: false }); return; }
   bindForms();
 }
 
 function bindForms() {
+  root.querySelector("#productArchiveSearch")?.addEventListener("input", event => {
+    root.querySelector("#productArchiveList").innerHTML = renderArchiveList(archive.list(), event.target.value);
+  });
   root.querySelector("#productYearForm")?.addEventListener("submit", event => { event.preventDefault(); const form = event.currentTarget; run(() => changeYear(Number(new FormData(form).get("targetYear")))); });
   root.querySelector("#productChatSearch")?.addEventListener("input", event => {
     root.querySelector("#productChatPickerList").innerHTML = renderChatPickerList(archive.list(), profileChat.getProfile()?.id, event.target.value);
@@ -185,7 +207,9 @@ function bindForms() {
     form.elements.model.value = isDefault ? "deepseek-flash" : saved.provider === "compatible" ? saved.deepseek.model : "";
     form.elements.endpoint.readOnly = isDefault;
     form.elements.apiKey.value = "";
+    const options = form.querySelector("#productEndpointOptions"); if (options) options.open = !isDefault;
   });
+  root.querySelector("#productKeyForm")?.addEventListener("invalid", event => { const details = event.target.closest("details"); if (details) details.open = true; }, true);
   root.querySelector("#productKeyForm")?.addEventListener("submit", event => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -199,7 +223,7 @@ function bindForms() {
       if (!key && !(sameService && previous.deepseek.hasApiKey)) throw new Error("请填写这个服务商的 Key。切换服务商或地址时不会沿用旧 Key。");
       saveAiSettings({ provider, enabled: true, deepseek: { apiKey: key, endpoint, model, jsonMode: data.has("jsonMode"), stream: data.has("stream") } });
       aiConfigError = "";
-      form.reset(); render(); toast("Key 已保存，本次未调用 AI。");
+      form.reset(); render(); toast(pendingAiTask ? "AI 配置已保存，可以返回刚才的任务。本次未调用 AI。" : "AI 配置已保存，本次未调用 AI。");
     });
   });
   root.querySelector("#productQuestion")?.addEventListener("input", event => { chatDraft = event.target.value; });
@@ -224,16 +248,26 @@ function changeYear(year, month) {
 
 async function generateReport() {
   if (!session) return;
-  requireIdle(); if (!await ensureAi()) return;
+  requireIdle(); if (!await ensureAi({ type: "report", profileId: activeId, scope, context: session.context(scope), input: { ...session.store.currentInput } })) return;
   const started = session, profileId = activeId, reportScope = scope, context = started.context(reportScope);
+  const metaKey = `${profileId}:${context}`;
   viewedReport = null;
   const result = await started.generate(reportScope);
-  if (result.error) { render(); return; }
-  if ((result.structured || result.text) && !/^\s*### 本次AI报告生成不完整/.test(result.text || "")) {
+  if (result.error || result.incomplete || result.status === "incomplete") { reportMeta.set(metaKey, { saveStatus: "failed" }); render(); return; }
+  if (result.structured && !/^\s*### 本次AI报告生成不完整/.test(result.text || "")) {
     if (profileId) {
-      try { archive.saveReport(profileId, { scope: reportScope, context, text: result.text || "", structured: result.structured || null, warnings: result.warnings || [] }); toast("报告已保存到本机历史"); }
-      catch (error) { toast(`${error.message} 当前报告仍可复制或导出。`); }
-    } else toast("示例报告仅在本次会话中保留，可复制或导出。");
+      try {
+        const updated = archive.saveReport(profileId, { scope: reportScope, context, text: result.text || "", structured: result.structured, warnings: result.warnings || [] });
+        const saved = updated.reports.at(-1);
+        reportMeta.set(metaKey, { saveStatus: "saved", createdAt: saved.createdAt });
+        lastReport = { profileId, id: saved.id, y: 0 }; rememberNavigation();
+        viewedReport = saved;
+        toast("报告已保存，下次可从报告页继续阅读");
+      } catch (error) { reportMeta.set(metaKey, { saveStatus: "unsaved" }); toast(`${error.message} 当前报告仍可复制或导出。`); }
+    } else { reportMeta.set(metaKey, { saveStatus: "sample" }); toast("示例报告仅在本次会话中保留，可复制或导出。"); }
+  } else {
+    reportMeta.set(metaKey, { saveStatus: "failed" });
+    result.error = "这份报告尚未完成结构检查，未存入正常历史。可保留已有内容，稍后重试。";
   }
   render();
 }
@@ -244,7 +278,7 @@ async function ask() {
   const selectedId = profileChat.getProfile().id;
   const question = chatDraft.trim(); if (!question) return;
   const localReview = Boolean(resolveMarriageReviewScope(question) || resolveLifetimeTimingRequest(question).length);
-  if (!localReview && !await ensureAi()) return;
+  if (!localReview && !await ensureAi({ type: "chat", profileId: selectedId, question })) return;
   if (profileChat.getProfile()?.id !== selectedId) { toast("问答档案已变化，请核对档案后重新发送。"); return; }
   phase = "chat-start";
   pendingQuestion = question; chatDraft = "";
@@ -285,13 +319,13 @@ async function restore() {
 }
 
 async function action(actionName, element) {
-  if (actionName === "new") { requireIdle(); editingId = null; draft = { ...initialInput }; navigate("home"); }
-  else if (actionName === "example") await openInput({ ...initialInput, name: "示例命盘", trueSolarTime: false });
+  if (actionName === "new") { requireIdle(); editingId = null; draft = { ...initialInput }; requestedScrollY = 0; navigate("birth"); }
+  else if (actionName === "example") await openInput({ ...exampleInput });
   else if (actionName === "open") { const p = archive.get(element.dataset.id); if (p) await openInput(p.input, p.id); }
-  else if (actionName === "edit") { requireIdle(); const p = archive.get(element.dataset.id); if (p) { editingId = p.id; draft = p.input; navigate("home"); } }
+  else if (actionName === "edit") { requireIdle(); const p = archive.get(element.dataset.id); if (p) { editingId = p.id; draft = p.input; navigate("birth"); } }
   else if (actionName === "delete") {
-    requireIdle(); if (await confirmAction("删除这份档案？", "出生资料及这份档案的报告、问答历史会从本机删除。已经导出的文件不受影响。", "删除档案")) { const selectedChat = profileChat.getProfile()?.id; archive.deleteProfile(element.dataset.id); profileChat.forgetProfile(element.dataset.id); if (activeId === element.dataset.id) { session = null; activeId = null; viewedReport = null; } if (selectedChat === element.dataset.id) chatDraft = ""; render(); }
-  } else if (actionName === "generate") { if (!session) return; scope = element.dataset.scope; viewedReport = null; navigate("report"); }
+    requireIdle(); if (await confirmAction("删除这份档案？", "出生资料及这份档案的报告、问答历史会从本机删除。已经导出的文件不受影响。", "删除档案")) { const id = element.dataset.id, selectedChat = profileChat.getProfile()?.id; archive.deleteProfile(id); profileChat.forgetProfile(id); if (activeId === id) { session = null; activeId = null; viewedReport = null; } if (selectedChat === id) chatDraft = ""; if (lastOpenedId === id) lastOpenedId = null; if (lastReport?.profileId === id) lastReport = null; if (pendingAiTask?.profileId === id) pendingAiTask = null; rememberNavigation(); render(); }
+  } else if (actionName === "generate") { if (!session) return; scope = element.dataset.scope; viewedReport = null; requestedScrollY = 0; navigate("report"); }
   else if (actionName === "run-report") await generateReport();
   else if (actionName === "chat" || actionName === "choose-chat-profile") { if (profileChat.busy()) throw new Error("当前回答正在生成，请完成后再切换档案。"); navigate("chat-select"); }
   else if (actionName === "chat-with-profile") await selectChatProfile(element.dataset.id);
@@ -299,10 +333,24 @@ async function action(actionName, element) {
   else if (actionName === "luck") changeYear(Number(element.dataset.year), Number(element.dataset.month));
   else if (actionName === "history") {
     requireIdle(); const p = archive.get(element.dataset.profile), r = p?.reports.find(r => r.id === element.dataset.id); if (!r) return;
-    await openInput(p.input, p.id); scope = r.scope;
+    captureReadingPosition();
+    const restoreY = lastReport?.profileId === p.id && lastReport?.id === r.id ? lastReport.y : 0;
+    await openInput(p.input, p.id, { show: false }); scope = r.scope;
     if (scope === "year") session.selectYear(Number(r.context.split(":")[1]), undefined, p.reports);
     if (scope === "luck") { const i = Number(r.context.split(":")[1]), luck = session.store.state.luckImageReport.luckItems.find(l => l.index === i); if (luck) session.selectYear(luck.selectionYear, luck.selectionMonth, p.reports); }
-    viewedReport = r; navigate("report");
+    viewedReport = r; lastReport = { profileId: p.id, id: r.id, y: restoreY }; rememberNavigation();
+    requestedScrollY = restoreY; navigate("report");
+  } else if (actionName === "resume-ai") {
+    requireIdle(); const task = pendingAiTask; if (!task) return;
+    pendingAiTask = null;
+    const destination = task.type === "chat" ? "chat" : "report";
+    if (navigationStack.at(-1) === destination) navigationStack.pop();
+    if (task.type === "chat") { if (profileChat.getProfile()?.id !== task.profileId) await selectChatProfile(task.profileId, { remember: false }); if (profileChat.getProfile()?.id !== task.profileId) { pendingAiTask = task; return; } chatDraft = task.question || chatDraft; navigate("chat", { remember: false }); }
+    else { if (activeId !== task.profileId || !session || session.context(task.scope) !== task.context) await openInput(task.input, task.profileId, { show: false }); scope = task.scope; navigate("report", { remember: false }); }
+    toast("已返回原任务，确认内容后再发送或生成");
+  } else if (actionName === "reader-section") {
+    const target = document.getElementById(element.dataset.target);
+    if (target && root.contains(target)) target.scrollIntoView({ block: "start", behavior: "auto" });
   } else if (actionName === "copy-report" || actionName === "export-report") {
     const state = viewedReport || session?.store[`${scope}AiState`]; if (!state) return;
     const text = `AI 生成报告\n\n${reportText(state)}\n\n${NOTICE}`;
@@ -318,17 +366,27 @@ async function action(actionName, element) {
   else if (actionName === "backup") await backup();
   else if (actionName === "restore") await restore();
   else if (actionName === "clear-data" || actionName === "recover-clear") {
-    requireIdle(); if (await confirmAction("删除全部本机档案？", "全部命盘、报告和问答将从此设备删除。此操作无法撤销，Key 需在设置中另行清除。", "删除全部档案")) { archive.clear(); profileChat = createProfileChat({ archive, locations, onChange: onChatChange }); archiveError = ""; session = null; activeId = null; viewedReport = null; chatDraft = ""; navigate("archives"); render(); }
+    requireIdle(); if (await confirmAction("删除全部本机档案？", "全部命盘、报告和问答将从此设备删除。此操作无法撤销，Key 需在设置中另行清除。", "删除全部档案")) { archive.clear(); profileChat = createProfileChat({ archive, locations, onChange: onChatChange }); archiveError = ""; session = null; activeId = null; viewedReport = null; chatDraft = ""; lastOpenedId = null; lastReport = null; pendingAiTask = null; rememberNavigation(); navigate("archives"); render(); }
   }
 }
 
-root.addEventListener("click", event => { const element = event.target.closest("[data-action]"); if (element) run(() => action(element.dataset.action, element)); });
-window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
-document.querySelector("#productSettings").onclick = () => navigate("settings");
+root.addEventListener("click", event => { const element = event.target.closest("[data-action]"); if (element) { element.closest(".p-profile-menu")?.removeAttribute("open"); run(() => action(element.dataset.action, element)); } });
+window.addEventListener("hashchange", () => { render(); const targetRoute = route, y = requestedScrollY ?? scrollPositions.get(route) ?? 0; requestedScrollY = null; requestAnimationFrame(() => { if (route === targetRoute) window.scrollTo(0, y); }); });
+document.querySelector("#productSettings").onclick = () => { if (ready) navigate("settings"); };
+document.querySelector(".p-tabs").addEventListener("click", event => {
+  if (!ready) { event.preventDefault(); return; }
+  if (event.target.closest("[data-tab]")) { captureReadingPosition(); navigationStack.length = 0; }
+});
+document.addEventListener("click", event => {
+  if (ready && event.target.closest('a[href^="#"]')) captureReadingPosition();
+  root.querySelectorAll(".p-profile-menu[open]").forEach(menu => { if (!menu.contains(event.target)) menu.open = false; });
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && ready) captureReadingPosition(); });
 function goBack() {
   if (modalCancel) { modalCancel(); return true; }
   if (route === "home") return false;
-  navigate(route === "chat" ? "chat-select" : route === "report" && session ? "chart" : "home"); return true;
+  const previous = navigationStack.pop();
+  navigate(previous || (route === "chat" ? "chat-select" : route === "report" && session ? "chart" : "home"), { remember: false }); return true;
 }
 document.querySelector("#productBack").onclick = goBack;
 
@@ -372,6 +430,8 @@ async function start() {
   try { archive.list(); } catch (error) { archiveError = error.message; }
   locations = await loadLocationCatalog();
   profileChat = createProfileChat({ archive, locations, onChange: onChatChange });
+  try { const preferences = JSON.parse(storage.getItem(uiKey) || "null"); lastOpenedId = preferences?.lastOpenedId || null; lastReport = preferences?.lastReport || null; } catch { /* 偏好不可读时使用普通首页。 */ }
+  ready = true;
   render();
   if (aiConfigError) toast("AI 配置无法读取，本机排盘与档案仍可使用。请到“我的”处理。");
 }

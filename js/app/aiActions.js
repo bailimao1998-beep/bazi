@@ -4,7 +4,7 @@ import { buildMonthAiPrompt } from "../services/ai/transit/buildMonthAiPrompt.js
 import { buildYearAiPrompt } from "../services/ai/transit/buildYearAiPrompt.js";
 import { buildNatalAiPrompt } from "../services/ai/natal/buildNatalAiPrompt.js";
 import { generateWithDeepSeek } from "../services/ai/client/deepseekClient.js?v=20260613b";
-import { generateStageAiReport } from "../services/ai/transit/stageAiReportService.js";
+import { generateStageAiReport, normalizeAiRequestError } from "../services/ai/transit/stageAiReportService.js";
 import { repairTruncatedJson } from "../services/ai/contracts/stageAiReportContract.js";
 import {
   guardNatalAiContent,
@@ -22,7 +22,7 @@ export function createAiActions({ store, renderBaseOnly }) {
     // 防重闸门：已有请求在跑时拒绝再发，杜绝重复计费与状态互踩
     if (store.natalAiState?.loading) return;
     if (!canUseAi()) {
-      store.natalAiState = { loading: false, text: "", error: AI_TIER_MESSAGE };
+      store.natalAiState = { loading: false, text: "", error: AI_TIER_MESSAGE, status: "incomplete", incomplete: true };
       renderBaseOnly();
       return;
     }
@@ -117,6 +117,9 @@ export function createAiActions({ store, renderBaseOnly }) {
         loading:
           false,
 
+        status: "complete",
+        incomplete: false,
+
         text:
           "",
 
@@ -150,6 +153,9 @@ export function createAiActions({ store, renderBaseOnly }) {
         loading:
           false,
 
+        status: "incomplete",
+        incomplete: true,
+
         text:
           "",
 
@@ -172,7 +178,7 @@ export function createAiActions({ store, renderBaseOnly }) {
 async function generateLuckAiNarrative() {
     if (store.luckAiState?.loading) return;
     if (!canUseAi()) {
-      store.luckAiState = { loading: false, text: "", error: AI_TIER_MESSAGE };
+      store.luckAiState = { loading: false, text: "", error: AI_TIER_MESSAGE, status: "incomplete", incomplete: true };
       renderBaseOnly();
       return;
     }
@@ -211,7 +217,9 @@ async function generateLuckAiNarrative() {
       store.luckAiState = {
         loading: false,
         text: outcome.text,
-        error: "",
+        error: outcome.error || "",
+        status: outcome.status,
+        incomplete: outcome.incomplete,
         structured: outcome.structured ?? null,
         warnings: outcome.warnings || [],
       };
@@ -220,6 +228,8 @@ async function generateLuckAiNarrative() {
         loading: false,
         text: "",
         error: error.message,
+        status: "incomplete",
+        incomplete: true,
         structured: previousStructured,
       };
     }
@@ -270,7 +280,7 @@ async function generateLuckAiNarrative() {
     // 防重闸门：已有请求在跑时拒绝再发
     if (store.yearAiState?.loading) return;
     if (!canUseAi()) {
-      store.yearAiState = { loading: false, text: "", error: AI_TIER_MESSAGE };
+      store.yearAiState = { loading: false, text: "", error: AI_TIER_MESSAGE, status: "incomplete", incomplete: true };
       renderBaseOnly();
       return;
     }
@@ -300,10 +310,10 @@ async function generateLuckAiNarrative() {
         rawFactPack: prompt.rawFactPack,
         candidatePack: prompt.candidatePack,
       };
-      store.yearAiState = { loading: false, text: outcome.text, error: "", structured: outcome.structured ?? null, warnings: outcome.warnings || [] };
+      store.yearAiState = { loading: false, text: outcome.text, error: outcome.error || "", status: outcome.status, incomplete: outcome.incomplete, structured: outcome.structured ?? null, warnings: outcome.warnings || [] };
     } catch (error) {
       if (generationId !== store.yearAiGenerationId || targetYear !== store.state?.yearImageReport?.yearItem?.year) return;
-      store.yearAiState = { loading: false, text: "", error: error.message };
+      store.yearAiState = { loading: false, text: "", error: error.message, status: "incomplete", incomplete: true };
     }
     renderBaseOnly();
   }
@@ -311,7 +321,7 @@ async function generateLuckAiNarrative() {
   async function generateMonthAiNarrative() {
     if (store.monthAiState?.loading) return;
     if (!canUseAi()) {
-      store.monthAiState = { loading: false, text: "", error: AI_TIER_MESSAGE };
+      store.monthAiState = { loading: false, text: "", error: AI_TIER_MESSAGE, status: "incomplete", incomplete: true };
       renderBaseOnly();
       return;
     }
@@ -339,9 +349,9 @@ async function generateLuckAiNarrative() {
         rawFactPack: prompt.rawFactPack,
         candidatePack: prompt.candidatePack,
       };
-      store.monthAiState = { loading: false, text: outcome.text, error: "", structured: outcome.structured ?? null, warnings: outcome.warnings || [] };
+      store.monthAiState = { loading: false, text: outcome.text, error: outcome.error || "", status: outcome.status, incomplete: outcome.incomplete, structured: outcome.structured ?? null, warnings: outcome.warnings || [] };
     } catch (error) {
-      store.monthAiState = { loading: false, text: "", error: error.message };
+      store.monthAiState = { loading: false, text: "", error: error.message, status: "incomplete", incomplete: true };
     }
     renderBaseOnly();
   }
@@ -376,6 +386,7 @@ async function requestNatalAiReportWithRetry({
             prompt,
           );
 
+    let receivedResponse = false;
     try {
       const result =
         await generateWithDeepSeek({
@@ -384,6 +395,7 @@ async function requestNatalAiReportWithRetry({
           prompt:
             attemptPrompt,
         });
+      receivedResponse = true;
 
       attempts.push({
         attempt:
@@ -457,6 +469,10 @@ async function requestNatalAiReportWithRetry({
           error?.message ??
           "unknown_error",
       });
+
+      if (!receivedResponse) {
+        throw normalizeAiRequestError(error);
+      }
 
       if (
         isFatalAiConfigurationError(

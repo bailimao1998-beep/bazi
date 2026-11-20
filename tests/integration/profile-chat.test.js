@@ -30,7 +30,7 @@ function factory(options = {}) {
         if (options.wait) await options.wait();
         if (options.reject) throw new Error("模拟网络失败");
         if (options.error) store.chatState = { ...store.chatState, loading: false, error: "模拟生成失败" };
-        else store.chatState = { question: "", loading: false, error: "", messages: [...store.chatState.messages, { question, answer: `${payload.input.name} / ${payload.input.birthDate} / ${question}` }].slice(-8) };
+        else store.chatState = { question: "", loading: false, error: "", messages: [...store.chatState.messages, { question, answer: options.answer ?? `${payload.input.name} / ${payload.input.birthDate} / ${question}` }].slice(-8) };
         payload.onChange();
         return store.chatState;
       },
@@ -40,6 +40,30 @@ function factory(options = {}) {
   };
   return { create, instances };
 }
+
+test("程序内容与未知JSON不作为成功问答写入历史，旧回答仍保留", async () => {
+  for (const answer of ['```js\nconst rawFactPack = {};\n```', '{"debug":{"value":1}}', '{"answer":']) {
+    const { archive, a } = setup();
+    archive.appendMessage(a.id, { question: "旧问题", answer: "旧回答供复核" });
+    const chat = createProfileChat({ archive, sessionFactory: factory({ answer }).create });
+    chat.select(a.id);
+    const result = await chat.ask("新问题");
+    assert.match(result.error, /未能整理/);
+    assert.equal(archive.get(a.id).messages.length, 1);
+    assert.deepEqual(result.messages, [{ question: "旧问题", answer: "旧回答供复核" }]);
+    assert.equal(chat.busy(), false);
+  }
+});
+
+test("可识别的旧式JSON回答保留原始记录，由展示层转换为正文", async () => {
+  const { archive, a } = setup();
+  const answer = JSON.stringify({ answer: "主断倾向需结合实际记录复核。" });
+  const chat = createProfileChat({ archive, sessionFactory: factory({ answer }).create });
+  chat.select(a.id);
+  const result = await chat.ask("新问题");
+  assert.equal(result.error, "");
+  assert.equal(archive.get(a.id).messages.at(-1).answer, answer);
+});
 
 test("未选已保存档案不能提问，示例对象和不存在ID不能绕过选择", async () => {
   const { archive } = setup();

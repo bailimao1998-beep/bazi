@@ -493,6 +493,9 @@ export function createChatActions({
           },
         });
 
+      if (["length", "max_tokens", "content_filter"].includes(firstResult.finishReason)) {
+        throw new Error("本次回答在完成前被中断，未保存到正常历史。请缩短问题后重新发送。");
+      }
       const firstValidation =
         validateChatResponse({
           text:
@@ -554,6 +557,9 @@ export function createChatActions({
               repairPrompt,
           });
 
+        if (["length", "max_tokens", "content_filter"].includes(repairResult.finishReason)) {
+          throw new Error("本次回答在完成前被中断，未保存到正常历史。请缩短问题后重新发送。");
+        }
         const repairValidation =
           validateChatResponse({
             text:

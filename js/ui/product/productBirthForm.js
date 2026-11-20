@@ -1,9 +1,9 @@
+import { productMessage } from "./productContent.js";
 import { formatLunarDay, getLunarMonthOptions, lunarToSolar, solarToLunar } from "../../domain/bazi/calendar/lunarCalendar.js";
 import { resolveTransitSelection } from "../../domain/transit/currentTransitSelection.js";
 import { findLocation, getCitiesByProvince, getProvinceOptions } from "../../shared/locationCatalog.js";
-import { escapeHtml } from "../../shared/html.js";
+import { e } from "./productViewHelpers.js";
 
-const e = value => escapeHtml(String(value ?? "")).replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const option = (value, label, selected) => `<option value="${e(value)}" ${String(value) === String(selected) ? "selected" : ""}>${e(label)}</option>`;
 
 // 产品输入只负责采集资料，换算、地点和岁运默认继续使用原有内核函数。
@@ -99,7 +99,7 @@ export function renderProductBirthForm(root, { initialValue = {}, locationCatalo
     form.addEventListener("submit", event => {
       event.preventDefault();
       try { onSubmit(buildProductBirthInput(capture(), locationCatalog)); }
-      catch (error) { const node = root.querySelector('[role="alert"]'); node.textContent = error.message; node.hidden = false; }
+      catch (error) { const node = root.querySelector('[role="alert"]'); node.textContent = productMessage(error); node.hidden = false; }
     });
   }
   draw();

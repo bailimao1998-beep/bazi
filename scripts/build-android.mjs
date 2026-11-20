@@ -5,6 +5,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { androidArtifactName, LEGACY_ANDROID_LABEL, PRODUCT_ANDROID_LABEL, resolveAndroidVersionCode } from "./android-product-config.mjs";
 
 const runFile = promisify(execFile);
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -26,6 +27,7 @@ async function filesUnder(directory, suffix) {
 
 export async function prepareAndroidAssets(destination, { sourceRoot = root, encryptRules = true, openAccess = false, product = false } = {}) {
   await mkdir(destination, { recursive: true });
+  if ((await readdir(destination)).length) throw new Error("安卓资源目录不是空目录，请使用新的资源目录重新构建，避免混入旧文件。");
   await copyFile(path.join(sourceRoot, product ? "product.html" : "index.html"), path.join(destination, "index.html"));
   for (const directory of ["js", "styles"]) {
     await cp(path.join(sourceRoot, directory), path.join(destination, directory), {
@@ -54,8 +56,12 @@ export async function prepareAndroidAssets(destination, { sourceRoot = root, enc
   }
 }
 
-async function writeOpenRuleAssets(destination, sourceRoot) {
-  const bundle = await import(pathToFileURL(path.join(sourceRoot, "js/generated/imageryRuleBundle.js")).href);
+export async function getOpenAndroidRuleAssets({ sourceRoot = root, cacheVersion = "" } = {}) {
+  const moduleFile = path.join(sourceRoot, "js/generated/imageryRuleBundle.js");
+  const info = await lstat(moduleFile);
+  const moduleUrl = pathToFileURL(moduleFile);
+  moduleUrl.searchParams.set("v", cacheVersion || `${info.mtimeMs}-${info.size}`);
+  const bundle = await import(moduleUrl.href);
   const isPublicRule = (rule) => rule.riskTier !== "restricted" && !rule.researchOnly &&
     rule.allowInUserAnswer !== false && rule.sourceRefs?.length > 0 &&
     rule.sourceRefs.every((source) => source.sourceId === "system_synthesis");
@@ -75,10 +81,18 @@ async function writeOpenRuleAssets(destination, sourceRoot) {
   };
   const source = Object.entries(exports).map(([key, value]) => `export const ${key} = ${JSON.stringify(value)};`);
   source.push("export async function initImageryRuleBundle() { return true; }");
+  return {
+    "imageryRuleBundle.js": source.join("\n") + "\n",
+    "sharedApiKeyPack.js": "export const SHARED_API_KEY_PACK = null;\n",
+    "masterRulePack.js": "export const MASTER_RULE_PACK = null;\n",
+  };
+}
+
+async function writeOpenRuleAssets(destination, sourceRoot) {
+  const assets = await getOpenAndroidRuleAssets({ sourceRoot });
   const generated = path.join(destination, "js/generated");
-  await writeFile(path.join(generated, "imageryRuleBundle.js"), source.join("\n") + "\n");
-  await writeFile(path.join(generated, "sharedApiKeyPack.js"), "export const SHARED_API_KEY_PACK = null;\n");
-  await writeFile(path.join(generated, "masterRulePack.js"), "export const MASTER_RULE_PACK = null;\n");
+  await mkdir(generated, { recursive: true });
+  await Promise.all(Object.entries(assets).map(([name, content]) => writeFile(path.join(generated, name), content)));
   await rm(path.join(generated, "imageryRuleBundleCipher.js"), { force: true });
 }
 
@@ -140,9 +154,7 @@ async function buildAndroid() {
     throw new Error("需要 Android SDK Platform 35 与 Build Tools 35.0.1；可通过 ANDROID_SDK_ROOT 指定 SDK 路径。");
   }
   const metadata = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
-  const versionCode = Number(process.env.BAZI_ANDROID_VERSION_CODE ?? (product ? 10 : 6));
-  if (!Number.isInteger(versionCode) || versionCode < 1) throw new Error("安卓版本号需要是正整数。");
-  if (product && versionCode < 10) throw new Error("本次安卓产品版版本号需要从 10 起递增，以覆盖此前产品试用版。");
+  const versionCode = resolveAndroidVersionCode({ product, override: process.env.BAZI_ANDROID_VERSION_CODE });
   const buildEnv = { ...process.env, JAVA_HOME: javaHome, PATH: `${path.join(javaHome, "bin")}${path.delimiter}${process.env.PATH}` };
   const run = async (file, args, options = {}) => runFile(file, args, { env: buildEnv, cwd: root, maxBuffer: 4 * 1024 * 1024, ...options });
   await mkdir(output, { recursive: true });
@@ -157,7 +169,7 @@ async function buildAndroid() {
   const manifest = (await readFile(path.join(root, "android/app/src/main/AndroidManifest.xml"), "utf8"))
     .replace('android:versionName="1.0.0"', `android:versionName="${metadata.version}"`)
     .replace('android:versionCode="1"', `android:versionCode="${versionCode}"`)
-    .replace('android:label="问猫"', `android:label="${product ? "四柱排盘" : "问猫"}"`);
+    .replace('android:label="问猫"', `android:label="${product ? PRODUCT_ANDROID_LABEL : LEGACY_ANDROID_LABEL}"`);
   const manifestPath = path.join(work, "AndroidManifest.xml");
   await writeFile(manifestPath, manifest);
   const compiled = path.join(work, "resources.zip");
@@ -177,7 +189,7 @@ async function buildAndroid() {
   const aligned = path.join(work, "aligned.apk");
   await run(path.join(tools, "zipalign"), ["-f", "4", unsigned, aligned]);
   const signing = await ensureSigning(javaHome);
-  const apkName = `${product ? "bazi-mobile" : "wenmao"}-${metadata.version}-android${openAccess ? "" : "-licensed"}${debug ? "-debug" : ""}.apk`;
+  const apkName = androidArtifactName(metadata.version, { product, openAccess, debuggable: debug });
   const apk = path.join(output, apkName);
   await run(path.join(tools, "apksigner"), ["sign", "--ks", signing.keyPath, "--ks-key-alias", signing.alias,
     "--ks-pass", "env:BAZI_ANDROID_STORE_PASSWORD", "--key-pass", "env:BAZI_ANDROID_STORE_PASSWORD", "--out", apk, aligned], {

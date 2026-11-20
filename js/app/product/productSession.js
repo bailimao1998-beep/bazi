@@ -13,6 +13,7 @@ export function createProductSession({ input, locations, history, onChange = () 
   const busy = () => [store.natalAiState, store.luckAiState, store.yearAiState, store.chatState].some(s => s.loading);
   const actions = createAiActions({ store, renderBaseOnly: onChange });
   const chat = createChatActions({ store, renderBaseOnly: onChange, renderChatOnly: onChange, renderChatStream: () => onChange({ streaming: true }) });
+  const reportStates = new Map();
   restoreReports(history?.reports || []);
 
   function context(scope) {
@@ -24,6 +25,11 @@ export function createProductSession({ input, locations, history, onChange = () 
 
   function restoreReports(reports) {
     for (const scope of ["natal", "luck", "year"]) {
+      const key = `${scope}:${context(scope)}`;
+      if (reportStates.has(key)) {
+        store[`${scope}AiState`] = reportStates.get(key);
+        continue;
+      }
       const report = [...reports].reverse().find(r => r.scope === scope && r.context === context(scope));
       store[`${scope}AiState`] = report ? { loading: false, error: "", text: report.text || "", structured: report.structured || null, warnings: report.warnings || [] } : { loading: false, error: "", text: "" };
     }
@@ -34,6 +40,8 @@ export function createProductSession({ input, locations, history, onChange = () 
     selectYear(year, month, reports = []) {
       if (busy()) throw new Error("请等待当前生成完成后再切换年份。");
       if (!Number.isInteger(Number(year)) || Number(year) < 1900 || Number(year) > 2299) throw new Error("请输入 1900—2299 年的年份。");
+      // 只保留报告状态，不缓存体积较大的命盘工作区；尚未落盘的正文也可切回继续阅读。
+      for (const scope of ["natal", "luck", "year"]) reportStates.set(`${scope}:${context(scope)}`, store[`${scope}AiState`]);
       store.state = rebuildBaziWorkspaceTransit({ workspace: store.state, input: { ...store.currentInput, targetYear: Number(year), selectedMonth: month ?? store.currentInput.selectedMonth } });
       store.currentInput = store.state.input;
       store.yearAiGenerationId += 1;

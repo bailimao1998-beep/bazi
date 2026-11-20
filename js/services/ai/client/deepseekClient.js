@@ -134,9 +134,10 @@ export async function generateWithDeepSeek({
   const controller = new AbortController();
   const timeoutTimer = setTimeout(() => controller.abort(), timeoutMs);
 
-  let response;
   try {
-    response = await fetch(
+    let response;
+    try {
+      response = await withAbort(() => fetch(
       endpoint,
       {
         method:
@@ -159,89 +160,50 @@ export async function generateWithDeepSeek({
         // 自定义接口不能利用重定向把凭据带到另一个请求地址。
         redirect: "error",
       },
-    );
+      ), controller.signal);
+    } catch (error) {
+      if (error?.name === "AbortError") throw error;
+      throw new Error("AI请求失败：网络连接异常，请检查网络后重试。");
+    }
+
+    if (!response.ok) {
+      const data = await readResponseJson(response, controller.signal, { allowInvalid: true });
+      const error = new Error(readErrorMessage(data, response.status, provider, apiKey));
+      error.status = response.status;
+      throw error;
+    }
+
+    if (useStream) {
+      return await readStreamedCompletion({ response, model, onDelta, controller, provider, apiKey });
+    }
+
+    const data = await readResponseJson(response, controller.signal);
+
+    const choice = data?.choices?.[0] ?? {};
+    const text = readTextContent(choice?.message?.content ?? data?.message?.content ?? "");
+    const finishReason = String(choice?.finish_reason ?? data?.finish_reason ?? "").trim();
+
+    if (!text.trim()) {
+      throw new Error(provider === "deepseek" ? "DeepSeek 返回为空。" : "兼容接口返回为空，请检查模型是否支持文本对话。");
+    }
+
+    return { provider, model, text: text.trim(), finishReason, usage: data?.usage ?? null };
   } catch (error) {
     if (error?.name === "AbortError") {
-      throw new Error(`AI请求超时（${Math.round(timeoutMs / 1000)}秒无响应），请检查网络后重试。`);
+      throw new Error(`AI请求超时（${Math.round(timeoutMs / 1000)}秒内未完成），请检查网络后重试。`);
     }
-    throw new Error("AI请求失败：网络连接异常，请检查网络后重试。");
+    throw error;
   } finally {
+    // The deadline includes reading the body, not just receiving HTTP headers.
     clearTimeout(timeoutTimer);
   }
-
-  if (!response.ok) {
-    const data = await readResponseJson(response);
-    throw new Error(
-      readErrorMessage(
-        data,
-        response.status,
-        provider,
-        apiKey,
-      ),
-    );
-  }
-
-  if (useStream) {
-    return readStreamedCompletion({
-      response,
-      model,
-      onDelta,
-      controller,
-      provider,
-    });
-  }
-
-  const data =
-    await readResponseJson(
-      response,
-    );
-
-  const choice =
-    data?.choices?.[0] ??
-    {};
-
-  const text =
-    choice?.message?.content ??
-    data?.message?.content ??
-    "";
-
-  const finishReason =
-    String(
-      choice?.finish_reason ??
-      data?.finish_reason ??
-      "",
-    ).trim();
-
-  if (
-    !String(text).trim()
-  ) {
-    throw new Error(
-      provider === "deepseek" ? "DeepSeek 返回为空。" : "兼容接口返回为空，请检查模型是否支持文本对话。",
-    );
-  }
-
-  return {
-    provider:
-      provider,
-
-    model,
-
-    text:
-      String(text).trim(),
-
-    finishReason,
-
-    usage:
-      data?.usage ??
-      null,
-  };
 }
 
 /*
  * SSE流式读取：解析 data: {...} 行，拼接增量内容；
  * 以约120ms节流回调累计全文；返回结构与非流式完全一致。
  */
-async function readStreamedCompletion({ response, model, onDelta, controller, provider = "deepseek" }) {
+async function readStreamedCompletion({ response, model, onDelta, controller, provider = "deepseek", apiKey = "" }) {
   if (!response.body?.getReader) {
     throw new Error("当前接口不支持流式读取，请在 AI 设置关闭流式输出后重试。");
   }
@@ -252,6 +214,25 @@ async function readStreamedCompletion({ response, model, onDelta, controller, pr
   let finishReason = "";
   let usage = null;
   let lastEmit = 0;
+  let completed = false;
+
+  const consumeLine = line => {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("data:")) return;
+    const payload = trimmed.slice(5).trim();
+    if (!payload) return;
+    if (payload === "[DONE]") { completed = true; return; }
+    let chunk;
+    try { chunk = JSON.parse(payload); } catch {
+      throw responseError("AI 流式响应格式不受支持，请关闭流式输出后重试。");
+    }
+    if (chunk?.error) throw responseError(readErrorMessage(chunk, chunk.error.status || 400, provider, apiKey));
+    const choice = chunk?.choices?.[0] ?? {};
+    const delta = readTextContent(choice?.delta?.content ?? "");
+    if (delta) fullText += delta;
+    if (choice?.finish_reason) finishReason = String(choice.finish_reason);
+    if (chunk?.usage) usage = chunk.usage;
+  };
 
   // 空闲保护：60秒收不到任何数据就中断，避免界面永久等待
   let idleTimer = null;
@@ -264,30 +245,22 @@ async function readStreamedCompletion({ response, model, onDelta, controller, pr
   resetIdle();
 
   try {
-    for (;;) {
-      const { done, value } = await reader.read();
+    while (!completed) {
+      const { done, value } = await withAbort(() => reader.read(), controller.signal);
       resetIdle();
-      if (done) break;
+      if (done) {
+        buffer += decoder.decode();
+        if (buffer.trim()) consumeLine(buffer);
+        break;
+      }
       buffer += decoder.decode(value, { stream: true });
 
       const lines = buffer.split("\n");
       buffer = lines.pop() ?? "";
 
       for (const line of lines) {
-        const trimmed = line.trim();
-        if (!trimmed.startsWith("data:")) continue;
-        const payload = trimmed.slice(5).trim();
-        if (!payload || payload === "[DONE]") continue;
-        try {
-          const chunk = JSON.parse(payload);
-          const choice = chunk?.choices?.[0] ?? {};
-          const delta = choice?.delta?.content ?? "";
-          if (delta) fullText += delta;
-          if (choice?.finish_reason) finishReason = String(choice.finish_reason);
-          if (chunk?.usage) usage = chunk.usage;
-        } catch {
-          // 半行JSON等待下一批数据
-        }
+        consumeLine(line);
+        if (completed) break;
       }
 
       const now = Date.now();
@@ -301,6 +274,7 @@ async function readStreamedCompletion({ response, model, onDelta, controller, pr
       }
     }
   } catch (error) {
+    if (error?.name === "AiResponseError") throw error;
     if (fullText) {
       // 流中断但已有内容：按截断处理返回，交由上层判断
       return { provider, model, text: fullText.trim(), finishReason: "length", usage };
@@ -312,6 +286,8 @@ async function readStreamedCompletion({ response, model, onDelta, controller, pr
   } finally {
     if (idleTimer) clearTimeout(idleTimer);
     try { controller?.abort?.(); } catch { /* 释放连接 */ }
+    try { Promise.resolve(reader.cancel()).catch(() => {}); } catch { /* 已关闭 */ }
+    try { reader.releaseLock(); } catch { /* 等待读取已被中断 */ }
   }
 
   if (!fullText.trim()) {
@@ -331,17 +307,51 @@ async function readStreamedCompletion({ response, model, onDelta, controller, pr
   };
 }
 
-async function readResponseJson(response) {
+async function readResponseJson(response, signal, { allowInvalid = false } = {}) {
   try {
-    return await response.json();
-  } catch {
-    return {};
+    return await withAbort(() => response.json(), signal);
+  } catch (error) {
+    if (error?.name === "AbortError") throw error;
+    if (allowInvalid) return {};
+    throw responseError("AI 服务未返回有效的文本响应，请检查接口与模型设置后重试。");
   }
 }
 
 function readErrorMessage(data, status, provider = "deepseek", apiKey = "") {
-  let message = String(data?.error?.message || data?.message || "请检查服务商配置、账户余额或稍后重试。");
+  const reasons = { 400: "请求未被接受，请检查接口与模型设置。", 401: "密钥无效，请检查 AI 设置。", 402: "账户余额或额度不足，请到服务商账户查看。", 403: "账户或模型权限不足，请检查服务商设置。", 404: "接口或模型不存在，请核对设置。", 408: "服务响应超时，请稍后重试。", 413: "请求内容过长，请减少问题或上下文后重试。", 422: "请求参数不受支持，请检查模型设置。", 429: "请求过于频繁或额度受限，请稍后重试。" };
+  const fallback = reasons[status] || (status >= 500 ? "服务暂时不可用，请稍后重试。" : "请检查服务商配置、账户余额或稍后重试。");
+  const raw = data?.error?.message || data?.message;
+  let message = typeof raw === "string" ? raw : fallback;
+  const hasReadableReason = /[\u3400-\u9fff]/.test(message);
   if (apiKey) message = message.split(apiKey).join("[Key 已隐藏]");
-  message = message.replace(/Bearer\s+[^\s"'<>]+/gi, "Bearer [已隐藏]").replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, 500);
+  message = message.replace(/\bsk-[A-Za-z0-9_-]{8,}\b/g, "[Key 已隐藏]").replace(/Bearer\s+[A-Za-z0-9._~+/=-]+/gi, "Bearer [已隐藏]");
+  if (!hasReadableReason || /<\/?[a-z][^>]*>|```|\[object Object\]|\b(?:TypeError|ReferenceError|SyntaxError)\b|\b[a-z]+(?:_[a-z0-9]+){2,}\b|[\[{]\s*"|\bat\s+\S+\s*\([^\n]*:\d+:\d+\)/i.test(message)) message = fallback;
+  message = message.replace(/https?:\/\/\S+/gi, "所配置的服务地址").replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, 500);
   return `${provider === "deepseek" ? "DeepSeek" : "兼容接口"}请求失败（${status}）：${message}`;
+}
+
+function responseError(message) {
+  const error = new Error(message);
+  error.name = "AiResponseError";
+  return error;
+}
+
+function readTextContent(value) {
+  if (typeof value === "string") return value;
+  if (Array.isArray(value) && value.every(part => part?.type === "text" && typeof part.text === "string")) return value.map(part => part.text).join("");
+  throw responseError("AI 返回的正文格式不受支持，请检查所选模型是否支持文本对话。");
+}
+
+async function withAbort(operation, signal) {
+  if (signal?.aborted) throw new DOMException("Request aborted", "AbortError");
+  let onAbort;
+  const interrupted = new Promise((resolve, reject) => {
+    onAbort = () => reject(new DOMException("Request aborted", "AbortError"));
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+  try {
+    return await Promise.race([Promise.resolve().then(operation), interrupted]);
+  } finally {
+    signal?.removeEventListener("abort", onAbort);
+  }
 }

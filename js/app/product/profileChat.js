@@ -1,4 +1,5 @@
 import { createProductSession } from "./productSession.js";
+import { readProductContent } from "../../ui/product/productContent.js";
 
 function copy(value) { return JSON.parse(JSON.stringify(value)); }
 function fail(message, code) { return Object.assign(new Error(message), { name: "ProfileChatError", code }); }
@@ -79,6 +80,12 @@ export function createProfileChat({ archive, locations, onChange = () => {}, ses
         // 失败、空响应或沿用旧答案时不重复写历史；8轮截断后长度相等也能识别新轮次。
         if (chatState?.error || chatState?.loading || !completed || completed === previousLast || completed.question !== trimmed || !String(completed.answer || "").trim()) {
           return copy(chatState || {});
+        }
+        if (readProductContent(completed.answer).blocked) {
+          const failure = { ...chatState, messages: before, streamingAnswer: "", error: "本次回答未能整理为可读解读，未保存到正常历史。请重新提问。" };
+          requestSession.store.chatState = failure;
+          notify();
+          return copy(failure);
         }
         const turn = { question: trimmed, answer: String(completed.answer) };
         try {

@@ -9,9 +9,10 @@
   </head>
   <body class="product-app">
     <header class="p-header">
-      <button id="productBack" class="p-icon" aria-label="返回"><svg class="p-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg></button>
-      <a class="p-brand" href="#home" aria-label="四柱排盘首页"><span class="p-mark" aria-hidden="true">四</span><span>四柱排盘</span></a>
-      <button id="productSettings" class="p-icon" aria-label="设置"><svg class="p-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.6 3-.7 2.1-2 .9-2.1-.4-2.4 4.2 1.5 1.7v2l-1.5 1.7 2.4 4.2 2.2-.4 1.9.9.7 2.1h4.8l.7-2.1 2-.9 2.1.4 2.4-4.2-1.5-1.7v-2l1.5-1.7-2.4-4.2-2.2.4-1.9-.9-.7-2.1Z" /><circle cx="12" cy="12" r="3" /></svg></button>
+      <button id="productBack" class="p-icon" aria-label="返回" hidden><svg class="p-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg></button>
+      <div class="p-brand"><h1 id="productHeaderTitle">四柱排盘</h1></div>
+      <button id="productCreate" class="p-icon" aria-label="新建命盘" hidden><svg class="p-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button>
+      <button id="productSettings" class="p-icon" aria-label="设置" hidden><svg class="p-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.6 3-.7 2.1-2 .9-2.1-.4-2.4 4.2 1.5 1.7v2l-1.5 1.7 2.4 4.2 2.2-.4 1.9.9.7 2.1h4.8l.7-2.1 2-.9 2.1.4 2.4-4.2-1.5-1.7v-2l1.5-1.7-2.4-4.2-2.2.4-1.9-.9-.7-2.1Z" /><circle cx="12" cy="12" r="3" /></svg></button>
     </header>
     <main id="productScreen" tabindex="-1"><p class="p-empty">正在打开本机工作台…</p></main>
     <nav class="p-tabs" aria-label="主导航">

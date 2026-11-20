@@ -10,7 +10,7 @@ import { resolveMarriageReviewScope } from "../../application/marriageTimingRevi
 import { resolveLifetimeTimingRequest } from "../../application/lifetimeTimingReview.js";
 import { createProductSession } from "./productSession.js";
 import { createProfileChat } from "./profileChat.js";
-import { NOTICE, e, button, empty, renderHome, renderBirthPage, renderArchives, renderArchiveList, renderChart, renderReportList, renderReportDetail, renderChat, renderChatPicker, renderChatPickerList, renderSettings, renderPrivacy, reportText } from "../../ui/product/productViews.js";
+import { NOTICE, e, button, empty, renderHome, renderBirthPage, renderArchives, renderArchiveList, renderChart, renderReportList, renderReportDetail, renderChat, renderChatPicker, renderChatPickerList, renderSettings, renderPrivacy, reportText, humanReportContext } from "../../ui/product/productViews.js";
 
 const root = document.querySelector("#productScreen");
 const consentKey = "product.aiConsent.v1";
@@ -158,14 +158,18 @@ function render() {
   if (!ready) return;
   route = location.hash.slice(1) || "home";
   if (route === "chat" && !profileChat.getProfile()) { location.replace("#chat-select"); return; }
-  if (archiveError) { root.innerHTML = `<section class="p-card"><h1>本机资料暂时无法读取</h1><p class="p-error">${e(archiveError)}</p><p>旧数据没有被自动清空。请先保留应用和资料，避免直接卸载。</p>${button("recover-clear", "明确删除损坏档案后重新开始", 'class="p-danger p-secondary"')}</section>`; return; }
   document.body.classList.toggle("p-in-chat", route === "chat");
   document.querySelectorAll("[data-tab]").forEach(a => {
-    const active = a.dataset.tab === route || (["chart", "birth"].includes(route) && a.dataset.tab === "home") || (route === "report" && a.dataset.tab === "reports") || (["chat", "chat-select"].includes(route) && a.dataset.tab === "chat");
+    const active = a.dataset.tab === route || (["chart", "birth"].includes(route) && a.dataset.tab === "home") || (route === "report" && a.dataset.tab === "reports") || (route === "privacy" && a.dataset.tab === "settings") || (["chat", "chat-select"].includes(route) && a.dataset.tab === "chat");
     a.classList.toggle("active", active);
     if (active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
-  document.querySelector("#productBack").hidden = route === "home";
+  document.querySelector("#productBack").hidden = ["home", "archives", "chat-select", "reports", "settings"].includes(route);
+  const titles = { home: "四柱排盘", archives: "档案", "chat-select": "问答", reports: "报告", settings: "我的", birth: editingId ? "编辑命盘" : "新建命盘", chart: "命盘", privacy: "隐私与说明", chat: profileChat.getProfile()?.input.name || "档案问答", report: humanReportContext(viewedReport?.context || session?.context(scope), scope) };
+  document.querySelector("#productHeaderTitle").textContent = archiveError ? "资料暂时无法读取" : titles[route] || "四柱排盘";
+  document.querySelector("#productCreate").hidden = route !== "archives" || Boolean(archiveError);
+  document.querySelector("#productSettings").hidden = route !== "home" || Boolean(archiveError);
+  if (archiveError) { root.innerHTML = `<section class="p-card"><p class="p-error">${e(archiveError)}</p><p>旧数据没有被自动清空。请先保留应用和资料，避免直接卸载。</p>${button("recover-clear", "明确删除损坏档案后重新开始", 'class="p-danger p-secondary"')}</section>`; return; }
   const profiles = archive.list();
   if (route === "home") root.innerHTML = renderHome({ profiles, lastOpenedId, lastReport: resumeReport(), reportCount: profiles.reduce((n, p) => n + p.reportCount, 0), hasAi: readAiSettings().deepseek.hasApiKey });
   else if (route === "birth") { root.innerHTML = renderBirthPage({ editing: Boolean(editingId) }); bindBirthForm(); }
@@ -373,6 +377,7 @@ async function action(actionName, element) {
 root.addEventListener("click", event => { const element = event.target.closest("[data-action]"); if (element) { element.closest(".p-profile-menu")?.removeAttribute("open"); run(() => action(element.dataset.action, element)); } });
 window.addEventListener("hashchange", () => { render(); const targetRoute = route, y = requestedScrollY ?? scrollPositions.get(route) ?? 0; requestedScrollY = null; requestAnimationFrame(() => { if (route === targetRoute) window.scrollTo(0, y); }); });
 document.querySelector("#productSettings").onclick = () => { if (ready) navigate("settings"); };
+document.querySelector("#productCreate").onclick = () => { if (ready) run(() => action("new")); };
 document.querySelector(".p-tabs").addEventListener("click", event => {
   if (!ready) { event.preventDefault(); return; }
   if (event.target.closest("[data-tab]")) { captureReadingPosition(); navigationStack.length = 0; }

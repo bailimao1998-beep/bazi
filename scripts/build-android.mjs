@@ -140,9 +140,9 @@ async function buildAndroid() {
     throw new Error("需要 Android SDK Platform 35 与 Build Tools 35.0.1；可通过 ANDROID_SDK_ROOT 指定 SDK 路径。");
   }
   const metadata = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
-  const versionCode = Number(process.env.BAZI_ANDROID_VERSION_CODE ?? (product ? 9 : 6));
+  const versionCode = Number(process.env.BAZI_ANDROID_VERSION_CODE ?? (product ? 10 : 6));
   if (!Number.isInteger(versionCode) || versionCode < 1) throw new Error("安卓版本号需要是正整数。");
-  if (product && versionCode < 9) throw new Error("本次安卓产品版版本号需要从 9 起递增，以覆盖此前产品试用版。");
+  if (product && versionCode < 10) throw new Error("本次安卓产品版版本号需要从 10 起递增，以覆盖此前产品试用版。");
   const buildEnv = { ...process.env, JAVA_HOME: javaHome, PATH: `${path.join(javaHome, "bin")}${path.delimiter}${process.env.PATH}` };
   const run = async (file, args, options = {}) => runFile(file, args, { env: buildEnv, cwd: root, maxBuffer: 4 * 1024 * 1024, ...options });
   await mkdir(output, { recursive: true });

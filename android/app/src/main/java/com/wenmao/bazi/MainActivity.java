@@ -62,13 +62,13 @@ public final class MainActivity extends Activity {
         super.onCreate(state);
         int productModeId = getResources().getIdentifier("product_mode", "bool", getPackageName());
         boolean productMode = productModeId != 0 && getResources().getBoolean(productModeId);
-        int pageBackground = productMode ? Color.rgb(245, 247, 246) : Color.rgb(244, 241, 234);
+        int pageBackground = productMode ? Color.rgb(245, 246, 241) : Color.rgb(244, 241, 234);
         if (productMode) {
-            getWindow().setStatusBarColor(Color.WHITE);
-            getWindow().setNavigationBarColor(Color.WHITE);
+            getWindow().setStatusBarColor(pageBackground);
+            getWindow().setNavigationBarColor(Color.rgb(255, 254, 250));
         }
         FrameLayout container = new FrameLayout(this);
-        container.setBackgroundColor(productMode ? Color.WHITE : pageBackground);
+        container.setBackgroundColor(pageBackground);
         setContentView(container);
         // Android 15 的边到边布局下避开状态栏、导航栏和软键盘。
         container.setOnApplyWindowInsetsListener((view, insets) -> {

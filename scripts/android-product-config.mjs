@@ -1,6 +1,6 @@
 // 构建与模拟器共用的发行信息；不包含签名材料或运行时配置。
 export const ANDROID_PACKAGE_ID = "com.wenmao.bazi";
-export const PRODUCT_ANDROID_VERSION_CODE = 11;
+export const PRODUCT_ANDROID_VERSION_CODE = 12;
 export const LEGACY_ANDROID_VERSION_CODE = 6;
 export const PRODUCT_ANDROID_LABEL = "四柱排盘";
 export const LEGACY_ANDROID_LABEL = "问猫";

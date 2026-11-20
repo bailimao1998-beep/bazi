@@ -177,6 +177,8 @@ function render() {
   route = location.hash.slice(1) || "home";
   if (route === "chat" && !profileChat.getProfile()) { location.replace("#chat-select"); return; }
   document.body.classList.toggle("p-in-chat", route === "chat");
+  document.body.classList.toggle("p-detail-page", !isProductRoot(route));
+  document.body.dataset.route = route;
   document.querySelectorAll("[data-tab]").forEach(a => {
     const active = a.dataset.tab === route || (["chart", "birth"].includes(route) && a.dataset.tab === "home") || (route === "report" && a.dataset.tab === "reports") || (route === "privacy" && a.dataset.tab === "settings") || (["chat", "chat-select"].includes(route) && a.dataset.tab === "chat");
     a.classList.toggle("active", active);

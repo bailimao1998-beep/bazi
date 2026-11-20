@@ -115,10 +115,10 @@ test("资源准备遇到已有文件停止，防止旧私有资源混进新包",
 });
 
 test("产品版本与产物名称共用来源，旧普通安卓默认版本不变", () => {
-  assert.equal(PRODUCT_ANDROID_VERSION_CODE, 11);
+  assert.equal(PRODUCT_ANDROID_VERSION_CODE, 12);
   assert.equal(resolveAndroidVersionCode({ product: true }), PRODUCT_ANDROID_VERSION_CODE);
   assert.equal(resolveAndroidVersionCode(), 6);
-  assert.throws(() => resolveAndroidVersionCode({ product: true, override: 10 }), /11/);
+  assert.throws(() => resolveAndroidVersionCode({ product: true, override: 11 }), /12/);
   assert.equal(resolveAndroidVersionCode({ product: true, override: 12 }), 12);
   for (const invalid of [0, -1, 1.5, "no-version"]) assert.throws(() => resolveAndroidVersionCode({ override: invalid }), /正整数/);
   const target = resolveAndroidEmulatorTarget("1.0.0", true);

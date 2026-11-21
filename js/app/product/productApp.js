@@ -12,6 +12,7 @@ import { createProductSession } from "./productSession.js";
 import { createProfileChat } from "./profileChat.js";
 import { createProductNavigation, isProductRoot } from "./productNavigation.js";
 import { productText, productMessage, productReportContent } from "../../ui/product/productContent.js";
+import { getChartTransitContext } from "../../ui/product/productChartView.js";
 import { NOTICE, e, button, empty, renderHome, renderBirthPage, renderArchives, renderArchiveList, renderChart, renderReportList, renderReportDetail, renderChat, renderChatPicker, renderChatPickerList, renderSettings, renderPrivacy, humanReportContext } from "../../ui/product/productViews.js";
 
 const root = document.querySelector("#productScreen");
@@ -23,6 +24,8 @@ let draft = { ...initialInput }, pendingQuestion = "", chatDraft = "", chatLimit
 let phase = "idle", archiveError = "", aiConfigError = "", route = "home";
 let lastOpenedId = null, lastReport = null, pendingAiTask = null, ready = false, requestedScrollY = null;
 const navigation = createProductNavigation(), scrollPositions = new Map(), reportMeta = new Map();
+const chartDisclosures = new Map();
+let chartNavFrame = 0;
 const uiKey = "product.navigation.v1";
 
 function rememberNavigation() {
@@ -172,8 +175,44 @@ async function saveBirth(input) {
   } finally { phase = "idle"; render(); }
 }
 
+function rememberChartReading() {
+  const chart = root.querySelector('.p-chart-content[data-reading-key]');
+  if (chart) chartDisclosures.set(chart.dataset.readingKey, new Set([...chart.querySelectorAll('details[data-chart-disclosure][open]')].map(node => node.dataset.chartDisclosure)));
+}
+
+function restoreChartReading() {
+  const chart = root.querySelector('.p-chart-content');
+  if (!chart) return;
+  chart.dataset.readingKey = activeId || 'example';
+  const opened = chartDisclosures.get(chart.dataset.readingKey);
+  if (opened) chart.querySelectorAll('details[data-chart-disclosure]').forEach(node => { node.open = opened.has(node.dataset.chartDisclosure); });
+  chart.querySelectorAll('.p-scroll-row').forEach(row => {
+    const selected = row.querySelector('[aria-pressed="true"]');
+    if (selected) row.scrollLeft += selected.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - selected.offsetWidth) / 2;
+  });
+  updateChartSection();
+}
+
+function updateChartSection() {
+  if (route !== 'chart') return;
+  const nav = root.querySelector('.p-section-nav');
+  if (!nav) return;
+  const threshold = document.querySelector('.p-header').offsetHeight + nav.offsetHeight + 24;
+  const buttons = [...nav.querySelectorAll('[data-target]')];
+  let selected = null;
+  for (const button of buttons) {
+    const target = document.getElementById(button.dataset.target);
+    if (target && target.getBoundingClientRect().top <= threshold) selected = button;
+  }
+  for (const button of buttons) {
+    if (button === selected) button.setAttribute('aria-current', 'location');
+    else button.removeAttribute('aria-current');
+  }
+}
+
 function render() {
   if (!ready) return;
+  rememberChartReading();
   route = location.hash.slice(1) || "home";
   if (route === "chat" && !profileChat.getProfile()) { location.replace("#chat-select"); return; }
   document.body.classList.toggle("p-in-chat", route === "chat");
@@ -214,6 +253,7 @@ function render() {
   } else if (route === "settings") root.innerHTML = renderSettings({ settings: readAiSettings(), encrypted: storage.encrypted, consent: consent(), profileCount: profiles.length, busy: isBusy(), aiConfigError, pendingAiTask });
   else if (route === "privacy") root.innerHTML = renderPrivacy({ encrypted: storage.encrypted });
   else { navigate("home", { remember: false }); return; }
+  if (route === 'chart') restoreChartReading();
   bindForms();
 }
 
@@ -272,7 +312,9 @@ function changeYear(year, month) {
 
 async function generateReport() {
   if (!session) return;
-  requireIdle(); if (!await ensureAi({ type: "report", profileId: activeId, scope, context: session.context(scope), input: { ...session.store.currentInput } })) return;
+  requireIdle();
+  if (scope !== 'natal' && !getChartTransitContext(session.store.state).available) throw new Error('所选年月未匹配可用的大运背景，请先选择对应大运或年份再生成岁运报告。');
+  if (!await ensureAi({ type: "report", profileId: activeId, scope, context: session.context(scope), input: { ...session.store.currentInput } })) return;
   const started = session, profileId = activeId, reportScope = scope, context = started.context(reportScope);
   const metaKey = `${profileId}:${context}`;
   viewedReport = null;
@@ -409,7 +451,7 @@ async function action(actionName, element) {
   else if (actionName === "run-report") await generateReport();
   else if (actionName === "chat" || actionName === "choose-chat-profile") { if (profileChat.busy()) throw new Error("当前回答正在生成，请完成后再切换档案。"); navigate("chat-select"); }
   else if (actionName === "chat-with-profile") await selectChatProfile(element.dataset.id);
-  else if (actionName === "year") changeYear(Number(element.dataset.year));
+  else if (actionName === "year") changeYear(Number(element.dataset.year), element.dataset.month ? Number(element.dataset.month) : undefined);
   else if (actionName === "luck") changeYear(Number(element.dataset.year), Number(element.dataset.month));
   else if (actionName === "history") await openHistoryReport(element.dataset.profile, element.dataset.id);
   else if (actionName === "resume-ai") await resumeAiTask();
@@ -439,6 +481,10 @@ async function action(actionName, element) {
 
 root.addEventListener("click", event => { const element = event.target.closest("[data-action]"); if (element) { element.closest(".p-profile-menu")?.removeAttribute("open"); run(() => action(element.dataset.action, element)); } });
 window.addEventListener("hashchange", renderDestination);
+window.addEventListener('scroll', () => {
+  if (route !== 'chart' || chartNavFrame) return;
+  chartNavFrame = requestAnimationFrame(() => { chartNavFrame = 0; updateChartSection(); });
+}, { passive: true });
 document.querySelector("#productSettings").onclick = () => { if (ready) navigate("settings"); };
 document.querySelector("#productCreate").onclick = () => { if (ready) run(() => action("new")); };
 document.querySelector(".p-tabs").addEventListener("click", event => {

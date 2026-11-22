@@ -27,7 +27,7 @@ export function renderHome({ profiles = [], lastOpenedId = null, lastReport = nu
 }
 
 export function renderBirthPage({ editing = false } = {}) {
-  return `<div class="p-form-intro"><span class="p-entry-icon">${icon('chart')}</span><div><b>${editing ? '为这份资料另存一页' : '记下这份命盘的起点'}</b><p>${editing ? '修改后另存为新档案，原有报告仍保留。' : '填写实际出生资料，排盘与保存在本机完成。'}</p></div></div><div id="productBirthForm"></div>`;
+  return `<div class="p-form-intro p-birth-intro"><p>${editing ? '修改后另存，原档案与历史继续保留。' : '记下出生资料，展开一份新的命盘。'}</p></div><div id="productBirthForm"></div>`;
 }
 
 export function renderArchives(profiles) {

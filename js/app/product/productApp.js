@@ -17,7 +17,7 @@ import { NOTICE, e, button, empty, renderHome, renderBirthPage, renderArchives, 
 
 const root = document.querySelector("#productScreen");
 const consentKey = "product.aiConsent.v1";
-const initialInput = { name: "", calendarType: "solar", birthDate: "", birthTime: "", gender: "male", birthProvince: "", birthplace: "", trueSolarTime: true, preInterpretNatalAi: false };
+const initialInput = { name: "", calendarType: "solar", birthDate: "", birthTime: "", gender: "", birthProvince: "", birthplace: "", trueSolarTime: true, preInterpretNatalAi: false };
 const exampleInput = { name: "示例命盘", birthDate: "1994-05-18", birthTime: "09:20", gender: "female", birthProvince: "北京市", birthplace: "北京", trueSolarTime: false, preInterpretNatalAi: false };
 let platform, storage, archive, locations, session, profileChat, activeId = null, editingId = null, scope = "natal", viewedReport = null;
 let draft = { ...initialInput }, pendingQuestion = "", chatDraft = "", chatLimit = 20, toastTimer, modalCancel;
@@ -26,6 +26,7 @@ let lastOpenedId = null, lastReport = null, pendingAiTask = null, ready = false,
 const navigation = createProductNavigation(), scrollPositions = new Map(), reportMeta = new Map();
 const chartDisclosures = new Map();
 let chartNavFrame = 0;
+let birthFormController = null, birthPickerClose = null, birthSubmitError = '';
 const uiKey = "product.navigation.v1";
 
 function rememberNavigation() {
@@ -155,16 +156,20 @@ async function openInput(input, id = null, { show = true } = {}) {
 
 function bindBirthForm() {
   const node = document.querySelector("#productBirthForm");
-  renderProductBirthForm(node, { initialValue: { ...draft, preInterpretNatalAi: false }, locationCatalog: locations, editing: Boolean(editingId), onChange(payload) { draft = { ...payload, preInterpretNatalAi: false }; }, onSubmit(payload) {
+  birthFormController = renderProductBirthForm(node, { initialValue: { ...draft, preInterpretNatalAi: false }, locationCatalog: locations, editing: Boolean(editingId), error: birthSubmitError,
+    onOverlayChange(close) { birthPickerClose = close; },
+    onChange(payload) { draft = { ...payload, preInterpretNatalAi: false }; birthSubmitError = ''; }, async onSubmit(payload) {
     draft = { ...payload, preInterpretNatalAi: false };
-    saveBirth(draft).catch(error => { toast(productMessage(error)); render(); });
+    birthSubmitError = '';
+    try { await saveBirth(draft); }
+    catch (error) { birthSubmitError = productMessage(error); throw error; }
   } });
 }
 
 async function saveBirth(input) {
   requireIdle();
   // 先计算成功再保存。修改出生信息另存一份，避免旧报告变成新命盘的报告。
-  phase = "chart"; root.innerHTML = '<p class="p-loading">正在本机排盘并保存…</p>';
+  phase = "chart";
   await new Promise(resolve => setTimeout(resolve, 25));
   try {
     const next = createProductSession({ input, locations, onChange });
@@ -172,7 +177,7 @@ async function saveBirth(input) {
     session = next; activeId = saved.id; editingId = null; viewedReport = null;
     lastOpenedId = saved.id; rememberNavigation();
     toast("已保存到本机档案"); requestedScrollY = 0; navigate("chart");
-  } finally { phase = "idle"; render(); }
+  } finally { phase = "idle"; if (route !== 'birth') render(); }
 }
 
 function rememberChartReading() {
@@ -213,6 +218,7 @@ function updateChartSection() {
 function render() {
   if (!ready) return;
   rememberChartReading();
+  birthFormController?.destroy(); birthFormController = null; birthPickerClose = null;
   route = location.hash.slice(1) || "home";
   if (route === "chat" && !profileChat.getProfile()) { location.replace("#chat-select"); return; }
   document.body.classList.toggle("p-in-chat", route === "chat");
@@ -442,10 +448,10 @@ async function resumeAiTask() {
 }
 
 async function action(actionName, element) {
-  if (actionName === "new") { requireIdle(); editingId = null; draft = { ...initialInput }; requestedScrollY = 0; navigate("birth"); }
+  if (actionName === "new") { requireIdle(); birthSubmitError = ""; editingId = null; draft = { ...initialInput }; requestedScrollY = 0; navigate("birth"); }
   else if (actionName === "example") await openInput({ ...exampleInput });
   else if (actionName === "open") { const p = archive.get(element.dataset.id); if (p) await openInput(p.input, p.id); }
-  else if (actionName === "edit") { requireIdle(); const p = archive.get(element.dataset.id); if (p) { editingId = p.id; draft = p.input; navigate("birth"); } }
+  else if (actionName === "edit") { requireIdle(); birthSubmitError = ""; const p = archive.get(element.dataset.id); if (p) { editingId = p.id; draft = p.input; navigate("birth"); } }
   else if (actionName === "delete") await deleteProfile(element.dataset.id);
   else if (actionName === "generate") { requireIdle(); if (!session) return; if (!["natal", "luck", "year"].includes(element.dataset.scope)) return; scope = element.dataset.scope; viewedReport = null; requestedScrollY = 0; navigate("report"); }
   else if (actionName === "run-report") await generateReport();
@@ -497,6 +503,7 @@ document.addEventListener("click", event => {
 });
 document.addEventListener("visibilitychange", () => { if (document.hidden && ready) captureReadingPosition(); });
 function goBack() {
+  if (birthPickerClose) { birthPickerClose(); return true; }
   if (modalCancel) { modalCancel(); return true; }
   if (route === "home") return false;
   navigate(navigation.back(route) || "home", { remember: false }); return true;

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#f5f6f1" />
+    <title>四柱排盘 · 组件预览</title>
+    <link rel="stylesheet" href="styles/layout/product.css" />
+    <link rel="stylesheet" href="styles/components/product-components.css" />
+    <link rel="stylesheet" href="styles/components/product-integration.css" />
+    <style>
+      .showcase { max-width:760px; margin:0 auto; padding:32px max(20px,env(safe-area-inset-right,0px)) max(48px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px)); }
+      .showcase-intro { margin-bottom:32px; }
+      .showcase-intro h1 { max-width:12em; font-size:30px; font-weight:500; letter-spacing:.5px; }
+      .showcase-intro p { max-width:35em; color:var(--ui-muted); font-size:14px; }
+      .showcase-section { display:grid; gap:16px; margin-top:32px; }
+      .showcase-label { display:flex; align-items:center; gap:12px; margin:0!important; color:var(--ui-muted); font-size:12px!important; font-weight:500!important; letter-spacing:1px; }
+      .showcase-label::after { content:""; flex:1; height:1px; background:var(--ui-border); }
+      .showcase-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+      .showcase-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+      .showcase .up-card > :last-child { margin-bottom:0; }
+      .showcase-note { margin:0!important; color:var(--ui-muted); font-size:13px; }
+      .showcase-table { width:100%; table-layout:fixed; text-align:center; }
+      .showcase-table th,.showcase-table td { border-bottom:1px solid var(--ui-border); padding:12px 4px; }
+      .showcase-table th { color:var(--ui-muted); font-size:12px; font-weight:400; }
+      .showcase-table tbody tr:last-child td { border-bottom:0; }
+      .showcase-table td { font-size:18px; }
+      .showcase-table td:first-child { color:var(--ui-muted); font-size:12px; }
+      .showcase-navigation { overflow:hidden; border:1px solid var(--ui-border); border-radius:var(--ui-radius-lg); padding-top:14px; background:var(--ui-surface); }
+      .showcase-navigation .p-tabs { position:relative; z-index:1; border:0; }
+      .showcase-menu-row { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+      .showcase-menu-row p { margin-bottom:0; }
+      #showcaseFeedback { min-height:0; margin-bottom:24px; }
+      @media (max-width:480px) { .showcase-grid { grid-template-columns:1fr; } .showcase-intro h1 { font-size:26px; } .showcase .up-card { padding:16px; } }
+    </style>
+  </head>
+  <body class="product-app">
+    <main class="showcase" id="showcase"><p class="showcase-note">正在打开组件预览…</p></main>
+    <script type="module" src="js/ui/product/components/showcase.js"></script>
+  </body>
+</html>

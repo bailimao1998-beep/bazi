@@ -72,7 +72,10 @@ test('出生前、起运前和超出已排范围不套用首运解读，也不�
     assert.ok(html.includes(label));
     assert.doesNotMatch(html, /class="p-chart-year-overview"/);
     assert.doesNotMatch(html, /class="p-scroll-row p-chart-year-options"/);
-    for (const scope of ['luck', 'year']) assert.match(html, new RegExp(`data-scope="${scope}" class="p-card" disabled`));
+    for (const scope of ['luck', 'year']) {
+      const trigger = html.match(new RegExp(`<button[^>]*data-scope="${scope}"[^>]*>`))?.[0];
+      assert.ok(trigger && /\bdisabled(?:\s|>)/.test(trigger), `${scope} report is disabled outside its scope`);
+    }
     const natalButton = html.match(/<button[^>]*data-scope="natal"[^>]*>/)?.[0];
     assert.ok(natalButton && !/\bdisabled/.test(natalButton));
   }

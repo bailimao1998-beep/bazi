@@ -4,9 +4,12 @@ import { resolveTransitSelection } from '../../domain/transit/currentTransitSele
 import { findLocation } from '../../shared/locationCatalog.js';
 import { e } from './productViewHelpers.js';
 import { icon } from './productIcons.js';
+import { renderUiButton, renderUiField, renderUiSegmented, renderUiSwitch } from './components/primitives.js';
+import { renderUiDisclosure, mountUiCompositions } from './components/compositions.js';
+import { renderUiSelect, renderUiTimeField, setUiSelectOptions, mountUiControls } from './components/controls.js';
 import { openProductLocationPicker, locationLabel, locationKey } from './productLocationPicker.js';
 
-const option = (value, label, selected) => `<option value="${e(value)}" ${String(value) === String(selected) ? 'selected' : ''}>${e(label)}</option>`;
+
 const validYear = value => /^\d{4}$/.test(String(value)) && Number(value) >= 1900 && Number(value) <= 2100;
 const monthOptions = year => validYear(year) ? getLunarMonthOptions(Number(year)) : [];
 
@@ -66,7 +69,7 @@ export function buildProductBirthInput(values, locationCatalog = {}) {
 
 export function renderProductBirthForm(root, { initialValue = {}, locationCatalog = {}, editing = false, error = '', onChange = () => {}, onSubmit = () => {}, onOverlayChange = () => {} } = {}) {
   let state = { name: '', calendarType: 'solar', birthDate: '', birthTime: '', gender: '', birthProvince: '', birthplace: '', trueSolarTime: true, ...initialValue };
-  let picker = null, submitting = false, destroyed = false;
+  let picker = null, submitting = false, destroyed = false, unmountControls = () => {}, unmountCompositions = () => {};
   if (state.birthDate && !state.solarYear) {
     const [year, month, day] = state.birthDate.split('-');
     Object.assign(state, { solarYear: year, solarMonth: Number(month), solarDay: Number(day) });
@@ -117,11 +120,11 @@ export function renderProductBirthForm(root, { initialValue = {}, locationCatalo
     const oldMonth = monthControl.value, oldDay = dayControl.value;
     if (lunar) {
       const months = monthOptions(year);
-      monthControl.innerHTML = option('', '选择', '') + months.map(m => option(`${m.value}|${m.isLeapMonth ? 1 : 0}`, m.label, oldMonth)).join('');
+      setUiSelectOptions(monthControl, months.map(m => ({value: `${m.value}|${m.isLeapMonth ? 1 : 0}`, label: m.label})), oldMonth);
     }
     const month = monthControl.value;
     const days = lunar ? monthOptions(year).find(m => `${m.value}|${m.isLeapMonth ? 1 : 0}` === month)?.days || 0 : month ? getSolarDayCount(year, month) : 31;
-    dayControl.innerHTML = option('', '选择', '') + Array.from({ length: days }, (_, i) => option(i + 1, lunar ? formatLunarDay(i + 1) : `${i + 1}日`, oldDay)).join('');
+    setUiSelectOptions(dayControl, Array.from({ length: days }, (_, i) => ({ value: i + 1, label: lunar ? formatLunarDay(i + 1) : `${i + 1}日` })), oldDay);
     const invalidated = Boolean(oldMonth && !monthControl.value || oldDay && !dayControl.value);
     if (invalidated) showFieldError('birthDate', '这一天不在当前年月中，请重新选择，不会自动改成其他日期。');
     return invalidated;
@@ -162,32 +165,33 @@ export function renderProductBirthForm(root, { initialValue = {}, locationCatalo
     onOverlayChange(() => picker?.close());
   }
   function draw() {
+    unmountControls(); unmountCompositions();
     const lunar = state.calendarType === 'lunar', choices = dateChoices();
     const yearName = lunar ? 'lunarYear' : 'solarYear', monthName = lunar ? 'lunarMonth' : 'solarMonth', dayName = lunar ? 'lunarDay' : 'solarDay';
     root.innerHTML = `<form id="productBirthEntry" class="birth-form p-birth-native" data-calendar="${state.calendarType}" novalidate>
       <section class="p-birth-section"><div class="p-birth-section-heading"><span>01</span><h2>基本资料</h2></div>
-        <label class="p-birth-name"><span>称呼 <small>选填</small></span><input name="name" value="${e(state.name)}" maxlength="100" placeholder="例如：小林" autocomplete="off" /></label>
-        <div class="p-birth-gender"><span class="birth-control-label" id="productGenderLabel">性别</span><div class="calendar-tabs" role="radiogroup" aria-labelledby="productGenderLabel">${[['male', '男'], ['female', '女']].map(([value, label]) => `<label class="${state.gender === value ? 'is-active' : ''}"><input type="radio" name="gender" data-birth-field="gender" value="${value}" ${state.gender === value ? 'checked' : ''} required /><span>${label}</span></label>`).join('')}</div></div><p class="p-birth-field-error" data-birth-error="gender" role="status" hidden></p>
+        ${renderUiField({name:'name',label:'称呼 · 选填',value:state.name,placeholder:'例如：小林',attributes:{maxlength:100,autocomplete:'off'}})}
+        <div class="p-birth-gender"><span class="birth-control-label" id="productGenderLabel">性别</span>${renderUiSegmented({name:'gender',label:'性别',value:state.gender,options:[{value:'male',label:'男',attributes:{'data-birth-field':'gender'}},{value:'female',label:'女',attributes:{'data-birth-field':'gender'}}]})}</div><p class="p-birth-field-error" data-birth-error="gender" role="status" hidden></p>
       </section>
       <section class="p-birth-section"><div class="p-birth-section-heading"><span>02</span><h2>出生日期与时间</h2></div>
-        <div class="p-birth-calendar"><span class="birth-control-label">出生历法</span><div class="calendar-tabs" role="radiogroup" aria-label="出生历法">${[['solar', '公历'], ['lunar', '农历']].map(([value, label]) => `<label class="${state.calendarType === value ? 'is-active' : ''}"><input type="radio" name="calendarType" value="${value}" ${state.calendarType === value ? 'checked' : ''} /><span>${label}</span></label>`).join('')}</div></div>
-        <div class="p-date-grid"><label><span>年</span><input type="text" name="${yearName}" data-birth-field="birthDate" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" value="${e(state[yearName] || '')}" placeholder="出生年份" autocomplete="off" required aria-label="${lunar ? '农历' : '公历'}出生年份" /></label><label><span>月</span><select name="${monthName}" data-birth-field="birthDate" required aria-label="出生月份">${option('', '选择', '')}${choices.months.map(m => option(m.value, m.label, choices.key)).join('')}</select></label><label><span>日</span><select name="${dayName}" data-birth-field="birthDate" required aria-label="出生日期">${option('', '选择', '')}${Array.from({ length: choices.days }, (_, i) => option(i + 1, lunar ? formatLunarDay(i + 1) : `${i + 1}日`, choices.day)).join('')}</select></label></div>
+        <div class="p-birth-calendar"><span class="birth-control-label">出生历法</span>${renderUiSegmented({name:'calendarType',label:'出生历法',value:state.calendarType,options:[{value:'solar',label:'公历'},{value:'lunar',label:'农历'}]})}</div>
+        <div class="p-date-grid">${renderUiField({name:yearName,label:'年',value:state[yearName] || '',placeholder:'出生年份',required:true,attributes:{'data-birth-field':'birthDate',inputmode:'numeric',maxlength:4,pattern:'[0-9]{4}',autocomplete:'off','aria-label':`${lunar?'农历':'公历'}出生年份`}})}<div class="up-field"><span class="up-field__label">月</span>${renderUiSelect({name:monthName,label:'出生月份',layout:'grid',value:choices.key,options:choices.months,placeholder:'选择月',attributes:{'data-birth-field':'birthDate'}})}</div><div class="up-field"><span class="up-field__label">日</span>${renderUiSelect({name:dayName,label:'出生日期',layout:'grid',value:choices.day,options:Array.from({length:choices.days},(_,i)=>({value:i+1,label:lunar?formatLunarDay(i+1):`${i+1}日`})),placeholder:'选择日',attributes:{'data-birth-field':'birthDate'}})}</div></div>
         <input type="hidden" name="birthDate" value="${e(state.birthDate)}" /><p class="p-birth-field-error" data-birth-error="birthDate" role="status" hidden></p><p class="p-birth-review" id="productBirthDateReview" aria-live="polite"></p>
-        <label class="p-birth-time"><span>出生时间</span><input type="time" name="birthTime" value="${e(state.birthTime)}" data-birth-field="birthTime" required step="60" aria-label="出生时间" /></label><p class="p-birth-field-error" data-birth-error="birthTime" role="status" hidden></p><p class="p-birth-review" id="productBirthTimeReview" aria-live="polite"></p>
+        <div class="up-field p-birth-time"><span class="up-field__label">出生时间</span>${renderUiTimeField({value:state.birthTime,attributes:{'data-birth-field':'birthTime'}})}</div><p class="p-birth-field-error" data-birth-error="birthTime" role="status" hidden></p><p class="p-birth-review" id="productBirthTimeReview" aria-live="polite"></p>
       </section>
       <section class="p-birth-section"><div class="p-birth-section-heading"><span>03</span><h2>出生地与排盘选项</h2></div>
-        <button type="button" id="productBirthLocation" class="p-birth-location-trigger" data-birth-field="birthplace" aria-haspopup="dialog"><span class="p-entry-icon">${icon('search')}</span><span><small>出生地</small><b id="productBirthLocationValue"></b></span>${icon('arrow')}</button><input type="hidden" name="birthProvince" value="${e(state.birthProvince)}" /><input type="hidden" name="birthplace" value="${e(state.birthplace)}" /><p class="p-birth-field-error" data-birth-error="birthplace" role="status" hidden></p><p class="p-birth-review">请填写出生时所在地点。</p>
-        <details class="p-birth-options"><summary><span>排盘选项</span><small id="productBirthSolarStatus"></small></summary><label class="compact-switch-row"><input name="trueSolarTime" type="checkbox" ${state.trueSolarTime ? 'checked' : ''} /><span>使用真太阳时校正</span></label><p>根据出生地校正钟表时间，排盘结果会分别显示原始时刻与实际排盘时刻。</p><p>晚子时、节气与夏令时沿用现有排盘口径；出生时间不清楚时，请先核实资料。</p></details>
+        ${renderUiButton({className:'p-birth-location-trigger',variant:'ghost',attributes:{id:'productBirthLocation','data-birth-field':'birthplace','aria-haspopup':'dialog'},contentHtml:`<span class="p-entry-icon">${icon('search')}</span><span><small>出生地</small><b id="productBirthLocationValue"></b></span>${icon('arrow')}`})}<input type="hidden" name="birthProvince" value="${e(state.birthProvince)}" /><input type="hidden" name="birthplace" value="${e(state.birthplace)}" /><p class="p-birth-field-error" data-birth-error="birthplace" role="status" hidden></p><p class="p-birth-review">请填写出生时所在地点。</p>
+        ${renderUiDisclosure({className:'p-birth-options',summaryHtml:'<span>排盘选项</span><small id="productBirthSolarStatus"></small>',contentHtml:renderUiSwitch({name:'trueSolarTime',label:'使用真太阳时校正',checked:state.trueSolarTime,description:'根据出生地校正钟表时间，结果分别显示原始时刻与实际排盘时刻。'})+'<p>晚子时、节气与夏令时沿用现有排盘口径；出生时间不清楚时，请先核实资料。</p>'})}
       </section>
       <p class="p-error" id="productBirthSubmitError" role="alert" ${error ? '' : 'hidden'}>${e(error)}</p>
-      <div class="p-birth-submit"><p id="productBirthSummary"></p><button type="submit" class="p-primary p-full">${editing ? '另存为新命盘' : '开始排盘'}${icon('arrow')}</button><small>完成后保存到本机档案 · 无需调用 AI</small></div>
+      <div class="p-birth-submit"><p id="productBirthSummary"></p>${renderUiButton({type:'submit',variant:'primary',block:true,label:editing?'另存为新命盘':'开始排盘',trailingHtml:icon('arrow'),className:'p-primary p-full'})}<small>完成后保存到本机档案 · 无需调用 AI</small></div>
     </form>`;
     const form = root.querySelector('form');
     form.addEventListener('input', event => {
       if (event.target.name === 'calendarType') return;
       const invalidated = ['solarYear', 'lunarYear'].includes(event.target.name) && updateDateOptions();
       capture(); updateReview();
-      const field = event.target.dataset.birthField;
+      const field = event.target.dataset.birthField || event.target.closest('[data-ui-select],[data-ui-time]')?.querySelector('button')?.dataset.birthField;
       if (field && !invalidated) showFieldError(field, '');
       root.querySelector('#productBirthSubmitError').hidden = true;
     });
@@ -221,17 +225,18 @@ export function renderProductBirthForm(root, { initialValue = {}, locationCatalo
       if (failures.length) { focusError(failures[0][0]); return; }
       try {
         const payload = buildProductBirthInput(state, locationCatalog);
-        submitting = true; form.querySelectorAll('input,select,button').forEach(control => { control.disabled = true; }); const submit = form.querySelector('[type="submit"]'); submit.disabled = true; submit.setAttribute('aria-busy', 'true'); submit.firstChild.textContent = '正在排盘…';
+        submitting = true; form.querySelectorAll('input,select,button').forEach(control => { control.disabled = true; }); const submit = form.querySelector('[type="submit"]'); submit.disabled = true; submit.setAttribute('aria-busy', 'true'); submit.querySelector('.up-button__label').textContent = '正在排盘…';
         await onSubmit(payload);
       } catch (failure) {
         if (!destroyed) { const node = root.querySelector('#productBirthSubmitError'); node.textContent = productMessage(failure); node.hidden = false; node.scrollIntoView({ block: 'center' }); }
       } finally {
         submitting = false;
-        if (!destroyed && root.contains(form)) { form.querySelectorAll('input,select,button').forEach(control => { control.disabled = false; }); const submit = form.querySelector('[type="submit"]'); submit.disabled = false; submit.removeAttribute('aria-busy'); submit.firstChild.textContent = editing ? '另存为新命盘' : '开始排盘'; }
+        if (!destroyed && root.contains(form)) { form.querySelectorAll('input,select,button').forEach(control => { control.disabled = false; }); const submit = form.querySelector('[type="submit"]'); submit.disabled = false; submit.removeAttribute('aria-busy'); submit.querySelector('.up-button__label').textContent = editing ? '另存为新命盘' : '开始排盘'; }
       }
     });
+    unmountControls = mountUiControls(root); unmountCompositions = mountUiCompositions(root);
     updateReview();
   }
   draw();
-  return { destroy() { destroyed = true; picker?.close(); picker = null; onOverlayChange(null); } };
+  return { destroy() { destroyed = true; unmountControls(); unmountCompositions(); picker?.close(); picker = null; onOverlayChange(null); } };
 }

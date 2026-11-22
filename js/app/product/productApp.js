@@ -15,17 +15,28 @@ import { productText, productMessage, productReportContent } from "../../ui/prod
 import { getChartTransitContext } from "../../ui/product/productChartView.js";
 import { NOTICE, e, button, empty, renderHome, renderBirthPage, renderArchives, renderArchiveList, renderChart, renderReportList, renderReportDetail, renderChat, renderChatPicker, renderChatPickerList, renderSettings, renderPrivacy, humanReportContext } from "../../ui/product/productViews.js";
 
+import { openUiDialog, closeTopUiOverlay } from '../../ui/product/components/overlay.js';
+import { renderUiButton } from '../../ui/product/components/primitives.js';
+import { renderUiToast, showUiToast } from '../../ui/product/components/feedback.js';
+import { mountUiControls, mountUiFormValidation } from '../../ui/product/components/controls.js';
+import { mountUiCompositions, closeTopUiMenu, renderUiAppHeader, renderUiNavigation } from '../../ui/product/components/compositions.js';
+
+// The same components render the application shell and the component catalogue.
+document.querySelector('.p-header').outerHTML = renderUiAppHeader();
+document.querySelector('.p-tabs').outerHTML = renderUiNavigation();
+document.querySelector('#productToast').outerHTML = renderUiToast();
 const root = document.querySelector("#productScreen");
 const consentKey = "product.aiConsent.v1";
 const initialInput = { name: "", calendarType: "solar", birthDate: "", birthTime: "", gender: "", birthProvince: "", birthplace: "", trueSolarTime: true, preInterpretNatalAi: false };
 const exampleInput = { name: "示例命盘", birthDate: "1994-05-18", birthTime: "09:20", gender: "female", birthProvince: "北京市", birthplace: "北京", trueSolarTime: false, preInterpretNatalAi: false };
 let platform, storage, archive, locations, session, profileChat, activeId = null, editingId = null, scope = "natal", viewedReport = null;
-let draft = { ...initialInput }, pendingQuestion = "", chatDraft = "", chatLimit = 20, toastTimer, modalCancel;
+let draft = { ...initialInput }, pendingQuestion = "", chatDraft = "", chatLimit = 20, modalCancel;
 let phase = "idle", archiveError = "", aiConfigError = "", route = "home";
 let lastOpenedId = null, lastReport = null, pendingAiTask = null, ready = false, requestedScrollY = null;
 const navigation = createProductNavigation(), scrollPositions = new Map(), reportMeta = new Map();
 const chartDisclosures = new Map();
 let chartNavFrame = 0;
+let unmountUi = () => {};
 let birthFormController = null, birthPickerClose = null, birthSubmitError = '';
 const uiKey = "product.navigation.v1";
 
@@ -50,27 +61,19 @@ function resumeReport() {
   return report ? { ...report, profileId: profile.id, title: profile.title } : null;
 }
 
-function toast(message) {
-  const node = document.querySelector("#productToast");
-  node.textContent = String(message); node.hidden = false;
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => { node.hidden = true; }, 4500);
-}
+const toast = message => showUiToast(message);
 
 function confirmAction(title, message, accept = "确认") {
   if (modalCancel) return Promise.resolve(false);
   return new Promise(resolve => {
-    const previous = document.activeElement;
-    const overlay = document.createElement("div"); overlay.className = "p-modal-backdrop";
-    overlay.innerHTML = `<section class="p-modal" role="dialog" aria-modal="true" aria-labelledby="productDialogTitle"><h2 id="productDialogTitle">${e(title)}</h2><p>${e(message)}</p><div class="p-toolbar"><button data-no class="p-secondary">取消</button><button data-yes class="p-primary">${e(accept)}</button></div></section>`;
-    const finish = value => { overlay.remove(); modalCancel = null; previous?.focus?.({ preventScroll: true }); resolve(value); };
-    modalCancel = () => finish(false);
-    overlay.querySelector("[data-no]").onclick = () => finish(false);
-    overlay.querySelector("[data-yes]").onclick = () => finish(true);
-    overlay.addEventListener("keydown", event => {
-      if (event.key === "Escape") finish(false);
-      if (event.key === "Tab") { const controls = [...overlay.querySelectorAll("button")]; event.preventDefault(); controls[document.activeElement === controls[0] ? 1 : 0].focus(); }
+    let accepted = false;
+    const dialog = openUiDialog({ title, description: message,
+      footerHtml: renderUiButton({label:'取消',attributes:{'data-no':''}}) + renderUiButton({label:accept,variant:'primary',attributes:{'data-yes':''}}),
+      onClose() { modalCancel = null; resolve(accepted); }
     });
-    document.body.append(overlay); overlay.querySelector("[data-no]").focus();
+    modalCancel = () => dialog.close('cancel');
+    dialog.element.querySelector('[data-no]').onclick = () => dialog.close('cancel');
+    dialog.element.querySelector('[data-yes]').onclick = () => { accepted = true; dialog.close('confirm'); };
   });
 }
 
@@ -218,6 +221,7 @@ function updateChartSection() {
 function render() {
   if (!ready) return;
   rememberChartReading();
+  unmountUi();
   birthFormController?.destroy(); birthFormController = null; birthPickerClose = null;
   route = location.hash.slice(1) || "home";
   if (route === "chat" && !profileChat.getProfile()) { location.replace("#chat-select"); return; }
@@ -261,6 +265,8 @@ function render() {
   else { navigate("home", { remember: false }); return; }
   if (route === 'chart') restoreChartReading();
   bindForms();
+  const cleanups = [mountUiControls(root), mountUiCompositions(root), mountUiFormValidation(root)];
+  unmountUi = () => cleanups.forEach(cleanup => cleanup());
 }
 
 function bindForms() {
@@ -503,6 +509,8 @@ document.addEventListener("click", event => {
 });
 document.addEventListener("visibilitychange", () => { if (document.hidden && ready) captureReadingPosition(); });
 function goBack() {
+  if (closeTopUiOverlay('back')) return true;
+  if (closeTopUiMenu(root)) return true;
   if (birthPickerClose) { birthPickerClose(); return true; }
   if (modalCancel) { modalCancel(); return true; }
   if (route === "home") return false;

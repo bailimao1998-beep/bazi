@@ -2,6 +2,8 @@ import { icon } from './productIcons.js';
 import { e, button, notice } from './productViewHelpers.js';
 import { productText } from './productContent.js';
 import { getCurrentTransitSelection } from '../../domain/transit/currentTransitSelection.js';
+import { renderUiBadge, renderUiButton, renderUiField } from './components/primitives.js';
+import { renderUiDisclosure } from './components/compositions.js';
 
 // These helpers format existing facts only; the workspace and calculations stay untouched.
 const text = value => productText(typeof value === 'string' ? value : String(value ?? ''))
@@ -51,7 +53,7 @@ function renderPillars(workspace, saved) {
   const meta = [pillarRow(pillars, '主气<br>十神', p => e(p.branchMainTenGod || '—')), pillarRow(pillars, '纳音', p => e(p.nayin || '—')), pillarRow(pillars, '十二<br>长生', p => e(p.twelveGrowth || '—')), pillarRow(pillars, '本柱<br>旬空', p => e(p.voidBranches?.join('、') || '—')), pillarRow(pillars, '神煞', p => list(p.shensha?.map(s => s.name), 'p-chart-shensha') || '<span class="p-chart-missing">—</span>')].join('');
   const solarNote = solar.note ? text(solar.note) : solar.enabled ? '请核对出生地点与时间校正口径。' : '未启用真太阳时校正。';
   return `<section class="p-chart-sheet" aria-label="出生资料与四柱排盘">
-    <header class="p-chart-identity"><div><p class="p-kicker">四柱命盘 · ${saved ? '本机档案' : '示例未保存'}</p><h2>${e(input.name || '未命名命盘')}</h2></div><span class="p-chip">${input.gender === 'female' ? '女' : '男'}</span></header>
+    <header class="p-chart-identity"><div><p class="p-kicker">四柱命盘 · ${saved ? '本机档案' : '示例未保存'}</p><h2>${e(input.name || '未命名命盘')}</h2></div>${renderUiBadge({ label: input.gender === 'female' ? '女' : '男', tone: 'accent', className: 'p-chip' })}</header>
     <dl class="p-chart-birth"><div><dt>公历</dt><dd>${e(originalDate)} ${e(originalTime)}</dd></div><div><dt>农历</dt><dd>${e(String(view.birthInfo.lunarDate || '').replace(/^农历/, ''))}</dd></div><div><dt>出生地</dt><dd>${e(input.birthplace || '未提供')}</dd></div>${corrected ? `<div><dt>排盘时刻</dt><dd>${e(calendar.solarDate)} ${e(calendar.time)}</dd></div>` : ''}</dl>
     <p class="p-chart-time-status ${solar.enabled && !solar.applied ? 'p-chart-time-warning' : ''}">${icon('shield')}<span>${timeStatus}</span></p>
     <table class="p-chart-table p-pillars" aria-label="年柱月柱日柱时柱对照表">${pillarHead(pillars)}<tbody>${pillarRow(pillars, '天干<br>十神', p => e(p.stemTenGod || '—'))}${pillarRow(pillars, '天干', p => `<span class="p-chart-stem">${e(p.stem)}</span>`, 'p-chart-main-row')}${pillarRow(pillars, '地支', p => `<span class="p-chart-branch">${e(p.branch)}</span>`, 'p-chart-main-row')}${pillarRow(pillars, '藏干', hiddenStems, 'p-chart-hidden-row')}</tbody></table>
@@ -115,13 +117,13 @@ function renderTransit(workspace) {
   const start = workspace.chart.luckCycles;
   const referenceMonth = String(workspace.monthImageReport?.monthItem?.startAt || '').match(/^(\d{4})-(\d{2})/);
   return `<section class="p-card p-chart-transit">
-    <div class="p-chart-transit-heading"><div><p class="p-kicker">正在查看</p><h3>${year} 年 · ${e(workspace.yearImageReport.yearItem?.ganZhi || '')}</h3></div>${Number(year) !== now.targetYear ? button('year', '回到今年', `class="p-link" data-year="${now.targetYear}" data-month="${now.selectedMonth}"`) : '<span class="p-chip">今年</span>'}</div>
+    <div class="p-chart-transit-heading"><div><p class="p-kicker">正在查看</p><h3>${year} 年 · ${e(workspace.yearImageReport.yearItem?.ganZhi || '')}</h3></div>${Number(year) !== now.targetYear ? button('year', '回到今年', `class="p-link" data-year="${now.targetYear}" data-month="${now.selectedMonth}"`) : renderUiBadge({ label: '今年', tone: 'accent', className: 'p-chip' })}</div>
     ${referenceMonth ? `<p class="p-context">行运定位参考：${referenceMonth[1]}年${Number(referenceMonth[2])}月</p>` : ''}
     <div class="p-chart-luck-context"><b>${e(context.label)}</b><span>${e(currentLuck?.yearRange || '')}</span></div>
-    <details class="p-details p-chart-start" data-chart-disclosure="luck-start"><summary>起运与顺逆</summary><dl>${field('行运方向', start?.directionLabel)}${field('起运年龄', start?.startAgeText)}${field('起运说明', start?.startNote)}</dl></details>
-    <h4 class="p-chart-selector-label">选择大运</h4><div class="p-scroll-row p-chart-luck-options" aria-label="选择大运">${workspace.luckImageReport.luckItems.map(item => `<button class="p-transit ${item.isCurrent ? 'selected' : ''}" aria-pressed="${Boolean(item.isCurrent)}" data-action="luck" data-year="${item.selectionYear}" data-month="${item.selectionMonth}"><b>${e(item.ganZhi)}</b><span>${e(item.ageRange)}</span><small>${item.selectionYear}年起</small></button>`).join('')}</div>
-    <form id="productYearForm" class="p-year-form"><label>查看年份<input name="targetYear" type="number" min="1900" max="2299" value="${year}" required /></label><button type="submit">切换年份</button></form>
-    ${context.available ? `<div class="p-scroll-row p-chart-year-options" aria-label="选择流年">${workspace.yearImageReports.map(report => `<button data-action="year" data-year="${report.yearItem.year}" aria-pressed="${report.yearItem.year === year}" class="p-year ${report.yearItem.year === year ? 'selected' : ''}">${report.yearItem.year}<small>${e(report.yearItem.ganZhi)}</small></button>`).join('')}</div><dl class="p-chart-year-overview">${field('流年主线', workspace.yearImageReport.summary.overview)}</dl>` : `<p class="p-chart-range-note">${e(context.message)}</p>`}
+    ${renderUiDisclosure({ title: '起运与顺逆', className: 'p-details p-chart-start', attributes: { 'data-chart-disclosure': 'luck-start' }, contentHtml: `<dl>${field('行运方向', start?.directionLabel)}${field('起运年龄', start?.startAgeText)}${field('起运说明', start?.startNote)}</dl>` })}
+    <h4 class="p-chart-selector-label">选择大运</h4><div class="p-scroll-row p-chart-luck-options" aria-label="选择大运">${workspace.luckImageReport.luckItems.map(item => renderUiButton({ action: 'luck', className: `p-transit ${item.isCurrent ? 'selected' : ''}`, attributes: { 'aria-pressed': Boolean(item.isCurrent), 'data-year': item.selectionYear, 'data-month': item.selectionMonth }, contentHtml: `<b>${e(item.ganZhi)}</b><span>${e(item.ageRange)}</span><small>${e(item.selectionYear)}年起</small>` })).join('')}</div>
+    <form id="productYearForm" class="p-year-form" novalidate>${renderUiField({ id: 'productTargetYear', name: 'targetYear', label: '查看年份', value: year, required: true, attributes: { inputmode: 'numeric', maxlength: 4, pattern: '(?:19|20|21|22)[0-9]{2}' } })}${renderUiButton({ type: 'submit', label: '切换年份' })}</form>
+    ${context.available ? `<div class="p-scroll-row p-chart-year-options" aria-label="选择流年">${workspace.yearImageReports.map(report => renderUiButton({ action: 'year', className: `p-year ${report.yearItem.year === year ? 'selected' : ''}`, attributes: { 'data-year': report.yearItem.year, 'aria-pressed': report.yearItem.year === year }, contentHtml: `${e(report.yearItem.year)}<small>${e(report.yearItem.ganZhi)}</small>` })).join('')}</div><dl class="p-chart-year-overview">${field('流年主线', workspace.yearImageReport.summary.overview)}</dl>` : `<p class="p-chart-range-note">${e(context.message)}</p>`}
   </section>`;
 }
 

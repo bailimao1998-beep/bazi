@@ -1,0 +1,32 @@
+/* Keep anchored action menus inside the space between the header and navigation. */
+.product-app .up-menu[open] > .up-menu__body {
+  position:fixed;
+  top:var(--up-menu-top,80px);
+  left:var(--up-menu-left,12px);
+  right:auto;
+  width:var(--up-menu-width,224px);
+  min-width:0;
+  max-width:calc(100vw - 24px);
+  max-height:var(--up-menu-max-height,calc(100dvh - 160px));
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+.product-app .up-menu__body .up-button {
+  flex-shrink:0;
+  justify-content:flex-start;
+  min-width:0;
+  min-height:48px;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:left;
+}
+.product-app .up-menu__body .up-button__label {
+  display:block;
+  min-width:0;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:left;
+}

@@ -5,6 +5,7 @@ import {
 import { renderUiCard, renderUiStatus, renderUiDisclosure, renderUiMenu, renderUiNavigation, mountUiCompositions } from "./compositions.js";
 import { renderUiSelect, renderUiTimeField, mountUiControls } from "./controls.js";
 import { openUiSelect } from "./selectors.js";
+import { mountUiViewport } from "./viewport.js";
 import { openUiDialog, closeAllUiOverlays } from "./overlay.js";
 import { openProductLocationPicker, locationLabel } from "../productLocationPicker.js";
 
@@ -28,6 +29,7 @@ root.innerHTML = `<header class="showcase-intro"><p class="p-kicker">四柱排�
   ${section("table", "07 · 排盘表格", card(`${renderUiCardHeader({ title: "四柱展示", description: "仅展示字级、对齐和间距，不提供命理解读。" })}<table class="up-table showcase-table"><thead><tr><th scope="col">四柱</th><th scope="col">年柱</th><th scope="col">月柱</th><th scope="col">日柱</th><th scope="col">时柱</th></tr></thead><tbody><tr><td>天干</td><td>甲</td><td>丙</td><td>戊</td><td>庚</td></tr><tr><td>地支</td><td>子</td><td>寅</td><td>辰</td><td>申</td></tr></tbody></table>`))}
   ${section("navigation", "08 · 底部导航", `<div class="showcase-navigation">${renderUiNavigation()}</div><p class="showcase-note">这是导航的样式演示，点选不会离开预览。</p>`)}`;
 
+const viewport = mountUiViewport(document);
 const unmountCompositions = mountUiCompositions(root);
 const unmountControls = mountUiControls(root);
 const feedback = root.querySelector("#showcaseFeedback");
@@ -76,4 +78,4 @@ root.addEventListener("change", event => {
 root.querySelector("#showcaseForm").addEventListener("submit", event => event.preventDefault());
 root.querySelector('.showcase-navigation [data-tab="home"]').classList.add("active");
 root.querySelector('.showcase-navigation [data-tab="home"]').setAttribute("aria-current", "page");
-window.addEventListener("pagehide", () => { unmountControls(); unmountCompositions(); closeAllUiOverlays(); }, { once: true });
+window.addEventListener("pagehide", () => { unmountControls(); unmountCompositions(); viewport.destroy(); closeAllUiOverlays(); }, { once: true });

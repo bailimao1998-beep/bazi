@@ -3,6 +3,7 @@ import { openUiSelect, openUiTimePicker, parseUiTime, normalizeUiOptions } from 
 
 const mounted = new WeakMap();
 let sequence = 0;
+let validationSequence = 0;
 const normalized = options => normalizeUiOptions(options).map(({ original, ...option }) => option);
 
 /** A successful form field plus an app-owned trigger; never opens a native picker. */
@@ -59,10 +60,21 @@ export function mountUiControls(root) {
 /** Prevent browser validation bubbles; keep errors next to the field in our visual system. */
 export function mountUiFormValidation(root) {
   root.querySelectorAll('form').forEach(form => { form.noValidate = true; });
+  const errors = new Map();
+  const clearError = field => {
+    const record = errors.get(field);
+    if (!record) return;
+    record.node.remove();
+    field.removeAttribute('aria-invalid');
+    if (record.description == null) field.removeAttribute('aria-describedby');
+    else field.setAttribute('aria-describedby', record.description);
+    errors.delete(field);
+  };
+  const onInput = event => clearError(event.target);
   const validate = event => {
     const form = event.target;
     if (form.id === 'productBirthEntry') return; // Domain-specific birth validation is more precise.
-    form.querySelectorAll('[data-ui-validation]').forEach(node => node.remove());
+    for (const field of errors.keys()) if (form.contains(field)) clearError(field);
     let first;
     for (const field of form.querySelectorAll('input,textarea')) {
       field.removeAttribute('aria-invalid');
@@ -74,6 +86,10 @@ export function mountUiFormValidation(root) {
       if (!message) continue;
       field.setAttribute('aria-invalid', 'true');
       const error = document.createElement('span'); error.className = 'up-field__error'; error.dataset.uiValidation = ''; error.setAttribute('role', 'alert'); error.textContent = message;
+      error.id = `up-validation-${++validationSequence}`;
+      const description = field.getAttribute('aria-describedby');
+      errors.set(field, {node:error,description});
+      field.setAttribute('aria-describedby', [description, error.id].filter(Boolean).join(' '));
       field.insertAdjacentElement('afterend', error);
       for (let details = field.closest('details'); details; details = details.parentElement?.closest('details')) details.open = true;
       first ||= field;
@@ -81,5 +97,10 @@ export function mountUiFormValidation(root) {
     if (first) { event.preventDefault(); event.stopImmediatePropagation(); first.focus(); first.scrollIntoView({ block: 'center' }); }
   };
   root.addEventListener('submit', validate, true);
-  return () => root.removeEventListener('submit', validate, true);
+  root.addEventListener('input', onInput);
+  return () => {
+    root.removeEventListener('submit', validate, true);
+    root.removeEventListener('input', onInput);
+    for (const field of errors.keys()) clearError(field);
+  };
 }

@@ -5,3 +5,4 @@ export * from "./selectors.js";
 export * from "./controls.js";
 
 export * from "./feedback.js";
+export * from "./viewport.js";

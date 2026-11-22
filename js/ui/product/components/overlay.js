@@ -10,9 +10,9 @@ function visible(element) {
   return Boolean(element?.isConnected && !element.closest("[inert]") && element.getClientRects().length && getComputedStyle(element).visibility !== "hidden");
 }
 
-function focus(element) {
+function focus(element, { preventScroll = true } = {}) {
   if (typeof element?.focus !== "function" || !visible(element)) return false;
-  element.focus({ preventScroll: true });
+  element.focus({ preventScroll });
   return document.activeElement === element;
 }
 
@@ -76,7 +76,7 @@ function closeFrom(record, reason) {
  */
 function openOverlay(kind, {
   title = "", description = "", contentHtml = "", footerHtml = "",
-  closeLabel = "取消", closeOnBackdrop = true, dismissible = true,
+  closeLabel = "取消", closeOnBackdrop = true, dismissible = true, showCloseButton = true,
   initialFocus, onMount, onClose, role = "dialog",
 } = {}) {
   if (typeof document === "undefined" || !document.body) throw new Error("UI overlays need a mounted document.");
@@ -87,16 +87,24 @@ function openOverlay(kind, {
   element.dataset.uiOverlay = id;
   element.innerHTML = `<section class="up-overlay-panel up-${kind}" role="${role === "alertdialog" ? "alertdialog" : "dialog"}" aria-modal="true" aria-labelledby="${id}-title"${description ? ` aria-describedby="${id}-description"` : ""}>
     ${kind === "sheet" ? '<div class="up-overlay-handle" aria-hidden="true"></div>' : ""}
-    <header class="up-overlay-header"><div class="up-overlay-heading"><h2 id="${id}-title" tabindex="-1">${escapeUi(title)}</h2>${description ? `<p id="${id}-description">${escapeUi(description)}</p>` : ""}</div>
-      ${dismissible ? renderUiButton({ label: closeLabel, variant: "ghost", className: "up-overlay-close", attributes: { "data-ui-overlay-close": "", "aria-label": closeLabel } }) : ""}
+    <header class="up-overlay-header"><div class="up-overlay-heading"><h2 id="${id}-title" tabindex="-1">${escapeUi(title)}</h2>${kind === "sheet" && description ? `<p id="${id}-description">${escapeUi(description)}</p>` : ""}</div>
+      ${dismissible && showCloseButton ? renderUiButton({ label: closeLabel, variant: "ghost", className: "up-overlay-close", attributes: { "data-ui-overlay-close": "", "aria-label": closeLabel } }) : ""}
     </header>
-    <div class="up-overlay-body">${contentHtml}</div>
+    <div class="up-overlay-body">${kind === "dialog" && description ? `<p class="up-dialog-description" id="${id}-description">${escapeUi(description)}</p>` : ""}${contentHtml}</div>
     <footer class="up-overlay-actions"${footerHtml ? "" : " hidden"}>${footerHtml}</footer>
   </section>`;
   const panel = element.querySelector(".up-overlay-panel");
   const heading = element.querySelector("h2");
   const body = element.querySelector(".up-overlay-body");
   const actions = element.querySelector(".up-overlay-actions");
+  const viewport = window.visualViewport;
+  const syncViewport = () => {
+    const height = viewport?.height || window.innerHeight;
+    panel.classList.toggle("up-overlay-panel--compact", height <= 560);
+    panel.classList.toggle("up-overlay-panel--short", height <= 400);
+    panel.classList.toggle("up-overlay-panel--minimal", height <= 280);
+  };
+  syncViewport();
   const record = { element, panel, heading, previousFocus, onClose, dismissible, closed: false, background: null, cleanup: () => {} };
   const isTop = () => overlays.at(-1) === record;
   const requestClose = reason => {
@@ -132,10 +140,10 @@ function openOverlay(kind, {
     const last = targets.at(-1);
     if (!targets.includes(document.activeElement) || (event.shiftKey && document.activeElement === first)) {
       event.preventDefault();
-      focus(event.shiftKey ? last : first);
+      focus(event.shiftKey ? last : first, { preventScroll: false });
     } else if (!event.shiftKey && document.activeElement === last) {
       event.preventDefault();
-      focus(first);
+      focus(first, { preventScroll: false });
     }
   };
   const onFocusIn = event => {
@@ -152,11 +160,15 @@ function openOverlay(kind, {
   element.addEventListener("click", onClick);
   document.addEventListener("keydown", onKeyDown, true);
   document.addEventListener("focusin", onFocusIn, true);
+  viewport?.addEventListener("resize", syncViewport, { passive: true });
+  window.addEventListener("resize", syncViewport, { passive: true });
   let mountCleanup;
   record.cleanup = () => {
     element.removeEventListener("click", onClick);
     document.removeEventListener("keydown", onKeyDown, true);
     document.removeEventListener("focusin", onFocusIn, true);
+    viewport?.removeEventListener("resize", syncViewport);
+    window.removeEventListener("resize", syncViewport);
     notify(mountCleanup);
   };
   try { mountCleanup = onMount?.(controller); }

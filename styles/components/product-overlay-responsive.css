@@ -1,0 +1,65 @@
+/* Modal surfaces follow the visible viewport, including a raised phone keyboard. */
+.up-overlay {
+  inset:auto 0 auto;
+  top:var(--product-viewport-top,0px);
+  height:var(--product-viewport-height,100dvh);
+  padding:env(safe-area-inset-top,0px) 0 0;
+}
+.up-overlay-panel {
+  min-width:0;
+  min-height:0;
+  max-height:calc(var(--product-viewport-height,100dvh) - max(12px,env(safe-area-inset-top,0px)));
+  overflow:hidden;
+  overflow-wrap:anywhere;
+}
+.up-overlay-panel.up-dialog {
+  max-height:calc(var(--product-viewport-height,100dvh) - 24px);
+}
+.up-overlay-header { flex:0 0 auto; }
+.up-overlay-heading { flex:1; min-width:0; }
+.up-overlay-body { flex:1 1 auto; min-height:0; padding:6px; overflow:auto; overscroll-behavior:contain; }
+.up-overlay-actions { flex-shrink:0; }
+.up-overlay-actions>.up-button { min-width:0; }
+.up-dialog-description { margin:0; color:var(--ui-muted); font-size:var(--ui-text-sm); line-height:1.8; }
+
+/* The search stays visible while results scroll independently below it. */
+.product-app .up-overlay-panel:has([data-product-location-picker]) .up-overlay-body {
+  display:flex; overflow:hidden;
+}
+.product-app .up-overlay .p-location-sheet {
+  display:flex; flex-direction:column; flex:1 1 auto; min-width:0; min-height:0;
+}
+.product-app .up-overlay .p-location-search { flex-shrink:0; margin:0; }
+.product-app .up-overlay .p-location-breadcrumb { flex-shrink:0; }
+.product-app .up-overlay .p-location-status { flex-shrink:0; margin:8px 0!important; }
+.product-app .up-overlay .p-location-results {
+  flex:1 1 auto; min-height:44px; overflow:auto; overscroll-behavior:contain;
+}
+
+/* Small phones and keyboard-sized windows prioritise the actual input fields. */
+.up-overlay-panel.up-overlay-panel--compact {
+  max-height:calc(var(--product-viewport-height,100dvh) - 8px);
+  padding:0 16px max(12px,env(safe-area-inset-bottom,0px));
+  border-radius:20px 20px 0 0;
+}
+.up-overlay-panel--compact .up-overlay-handle { height:3px; flex-basis:3px; margin:6px auto 2px; }
+.up-overlay-panel--compact .up-overlay-header { padding:8px 0 10px; }
+.up-overlay-panel--compact .up-overlay-actions { padding-top:8px; }
+.up-time-sheet.up-overlay-panel--compact .up-overlay-heading>p { display:none; }
+.up-time-sheet.up-overlay-panel--compact .up-time-preview { display:none; }
+.up-time-sheet.up-overlay-panel--compact .up-time-fields { gap:8px; margin-bottom:8px; }
+.up-time-sheet.up-overlay-panel--compact .up-time-fields label { gap:4px; }
+.up-time-sheet.up-overlay-panel--compact .up-time-help { margin:0 0 8px; }
+.up-time-sheet.up-overlay-panel--compact .up-time-columns { gap:12px; }
+.product-app .up-overlay-panel--compact:has([data-product-location-picker]) .up-overlay-heading>p { display:none; }
+.product-app .up-overlay-panel--compact .p-location-breadcrumb:not(:has(button)) { display:none; }
+.up-time-sheet.up-overlay-panel--short .up-time-columns,.up-time-sheet.up-overlay-panel--short .up-time-help { display:none; }
+/* Landscape keyboards can leave only 200px; keep the fields above the action. */
+.up-overlay-panel.up-overlay-panel--minimal { padding:0 12px max(8px,env(safe-area-inset-bottom,0px)); border-radius:16px 16px 0 0; }
+.up-overlay-panel--minimal .up-overlay-handle { display:none; }
+.up-overlay-panel--minimal .up-overlay-header { padding:0; }
+.up-overlay-panel--minimal .up-overlay-actions { padding-top:4px; }
+.product-app .up-overlay-panel--minimal .up-overlay-actions>.up-button { min-height:44px; padding:8px 12px; }
+.up-time-sheet.up-overlay-panel--minimal .up-time-fields { margin-bottom:0; }
+.product-app .up-time-sheet.up-overlay-panel--minimal .up-time-fields input { min-height:44px; padding:6px 12px; }
+.product-app .up-overlay-panel--minimal .p-location-status { display:none; }

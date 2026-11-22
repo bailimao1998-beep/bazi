@@ -15,9 +15,11 @@ import { productText, productMessage, productReportContent } from "../../ui/prod
 import { getChartTransitContext } from "../../ui/product/productChartView.js";
 import { NOTICE, e, button, empty, renderHome, renderBirthPage, renderArchives, renderArchiveList, renderChart, renderReportList, renderReportDetail, renderChat, renderChatPicker, renderChatPickerList, renderSettings, renderPrivacy, humanReportContext } from "../../ui/product/productViews.js";
 
+import { openUiSelect } from '../../ui/product/components/selectors.js';
 import { openUiDialog, closeTopUiOverlay } from '../../ui/product/components/overlay.js';
 import { renderUiButton } from '../../ui/product/components/primitives.js';
 import { renderUiToast, showUiToast } from '../../ui/product/components/feedback.js';
+import { mountUiViewport } from '../../ui/product/components/viewport.js';
 import { mountUiControls, mountUiFormValidation } from '../../ui/product/components/controls.js';
 import { mountUiCompositions, closeTopUiMenu, renderUiAppHeader, renderUiNavigation } from '../../ui/product/components/compositions.js';
 
@@ -36,7 +38,7 @@ let lastOpenedId = null, lastReport = null, pendingAiTask = null, ready = false,
 const navigation = createProductNavigation(), scrollPositions = new Map(), reportMeta = new Map();
 const chartDisclosures = new Map();
 let chartNavFrame = 0;
-let unmountUi = () => {};
+let unmountUi = () => {}, uiViewport;
 let birthFormController = null, birthPickerClose = null, birthSubmitError = '';
 const uiKey = "product.navigation.v1";
 
@@ -67,7 +69,7 @@ function confirmAction(title, message, accept = "确认") {
   if (modalCancel) return Promise.resolve(false);
   return new Promise(resolve => {
     let accepted = false;
-    const dialog = openUiDialog({ title, description: message,
+    const dialog = openUiDialog({ title, description: message, showCloseButton: false,
       footerHtml: renderUiButton({label:'取消',attributes:{'data-no':''}}) + renderUiButton({label:accept,variant:'primary',attributes:{'data-yes':''}}),
       onClose() { modalCancel = null; resolve(accepted); }
     });
@@ -267,9 +269,11 @@ function render() {
   bindForms();
   const cleanups = [mountUiControls(root), mountUiCompositions(root), mountUiFormValidation(root)];
   unmountUi = () => cleanups.forEach(cleanup => cleanup());
+  uiViewport?.refresh();
 }
 
 function bindForms() {
+  root.querySelectorAll('.p-reader-nav [data-target]').forEach(button => { button.title = button.textContent.trim(); button.setAttribute('aria-label', button.title); });
   root.querySelector("#productArchiveSearch")?.addEventListener("input", event => {
     root.querySelector("#productArchiveList").innerHTML = renderArchiveList(archive.list(), event.target.value);
   });
@@ -467,6 +471,10 @@ async function action(actionName, element) {
   else if (actionName === "luck") changeYear(Number(element.dataset.year), Number(element.dataset.month));
   else if (actionName === "history") await openHistoryReport(element.dataset.profile, element.dataset.id);
   else if (actionName === "resume-ai") await resumeAiTask();
+  else if (actionName === "reader-directory") {
+    const options = [...root.querySelectorAll('.p-reader-nav [data-target]')].map(button => ({value:button.dataset.target,label:button.textContent.trim()}));
+    openUiSelect({title:'报告目录',options,searchable:options.length>8,confirmOnSelect:true,onConfirm(id) { document.getElementById(id)?.scrollIntoView({block:'start',behavior:'auto'}); }});
+  }
   else if (actionName === "reader-section") {
     const target = document.getElementById(element.dataset.target);
     if (target && root.contains(target)) target.scrollIntoView({ block: "start", behavior: "auto" });
@@ -519,6 +527,7 @@ function goBack() {
 document.querySelector("#productBack").onclick = goBack;
 
 function bindViewport() {
+  uiViewport = mountUiViewport(document);
   const viewport = window.visualViewport;
   let normalHeight = window.innerHeight;
   const sync = () => {

@@ -44,6 +44,23 @@ export function renderUiNavigation() {
 
 const mounted = new WeakMap();
 
+/** Keep the complete menu inside the usable screen; tall menus scroll internally. */
+export function resolveUiMenuPlacement({ anchor, viewport, height, width = 224, gap = 8 }) {
+  const availableWidth = Math.max(0, viewport.right - viewport.left);
+  const availableHeight = Math.max(0, viewport.bottom - viewport.top);
+  const panelWidth = Math.min(width, availableWidth);
+  const panelHeight = Math.min(Math.max(0, height), availableHeight);
+  const clamp = (value, minimum, maximum) => Math.max(minimum, Math.min(value, maximum));
+  const below = viewport.bottom - anchor.bottom - gap;
+  const above = anchor.top - viewport.top - gap;
+  const side = below >= panelHeight || below >= above ? 'below' : 'above';
+  return {
+    left: clamp(anchor.right - panelWidth, viewport.left, viewport.right - panelWidth),
+    top: clamp(side === 'below' ? anchor.bottom + gap : anchor.top - gap - panelHeight, viewport.top, viewport.bottom - panelHeight),
+    width: panelWidth, maxHeight: availableHeight, side,
+  };
+}
+
 /**
  * Progressive adapter for retained business templates. Adds component classes without
  * replacing nodes, so form values, event delegation and chart disclosure IDs survive.
@@ -52,12 +69,39 @@ export function mountUiCompositions(root) {
   if (!root?.querySelectorAll || !root?.addEventListener) return () => {};
   mounted.get(root)?.();
   const document = root.ownerDocument || root;
+  const view = document.defaultView;
+  let menuResizeObserver;
   const query = (scope, selector) => [scope.matches?.(selector) ? scope : null, ...scope.querySelectorAll(selector)].filter(Boolean);
   const summaryOf = details => Array.from(details.children).find(child => child.tagName === "SUMMARY");
+  const positionMenu = details => {
+    if (!details.open || !details.matches('.up-menu') || !view) return;
+    const summary = summaryOf(details), body = details.querySelector(':scope>.up-menu__body');
+    if (!summary || !body) return;
+    menuResizeObserver?.observe(body);
+    const visual = view.visualViewport;
+    const viewport = { left: (visual?.offsetLeft || 0) + 12, top: (visual?.offsetTop || 0) + 8,
+      right: (visual?.offsetLeft || 0) + (visual?.width || view.innerWidth) - 12,
+      bottom: (visual?.offsetTop || 0) + (visual?.height || view.innerHeight) - 8 };
+    for (const header of document.querySelectorAll('body>.p-header')) {
+      const rect = header.getBoundingClientRect();
+      if (rect.height && rect.bottom > viewport.top && rect.top < viewport.bottom) viewport.top = Math.max(viewport.top, rect.bottom + 8);
+    }
+    for (const tabs of document.querySelectorAll('body>.p-tabs')) {
+      const rect = tabs.getBoundingClientRect();
+      if (rect.height && rect.top < viewport.bottom && rect.bottom > viewport.top) viewport.bottom = Math.min(viewport.bottom, rect.top - 8);
+    }
+    // Set wrapping width before measuring the natural height of long menu labels.
+    body.style.setProperty('--up-menu-width', `${Math.max(0, Math.min(224, viewport.right - viewport.left))}px`);
+    const border = parseFloat(view.getComputedStyle(body).borderTopWidth) + parseFloat(view.getComputedStyle(body).borderBottomWidth);
+    const placement = resolveUiMenuPlacement({ anchor: summary.getBoundingClientRect(), viewport, height: body.scrollHeight + border });
+    for (const [name, value] of Object.entries({ left: placement.left, top: placement.top, width: placement.width, 'max-height': placement.maxHeight })) body.style.setProperty(`--up-menu-${name}`, `${value}px`);
+    details.dataset.uiMenuPlacement = placement.side;
+  };
   const sync = details => {
     const summary = summaryOf(details);
     if (summary) summary.setAttribute("aria-expanded", String(details.open));
     details.classList.toggle("open", details.open);
+    if (details.open) positionMenu(details);
   };
   const decorate = scope => {
     for (const button of query(scope, "button")) {
@@ -137,6 +181,23 @@ export function mountUiCompositions(root) {
   root.addEventListener("toggle", onToggle, true);
   document.addEventListener("pointerdown", onOutside);
   document.addEventListener("keydown", onKeyDown);
+  let menuFrame = 0;
+  const repositionMenus = () => {
+    if (menuFrame || !view) return;
+    menuFrame = view.requestAnimationFrame(() => {
+      menuFrame = 0;
+      for (const menu of root.querySelectorAll('details.up-menu[open]')) positionMenu(menu);
+    });
+  };
+  view?.addEventListener('resize', repositionMenus, { passive: true });
+  view?.addEventListener('scroll', repositionMenus, { passive: true, capture: true });
+  view?.visualViewport?.addEventListener('resize', repositionMenus, { passive: true });
+  view?.visualViewport?.addEventListener('scroll', repositionMenus, { passive: true });
+  if (view?.ResizeObserver) {
+    menuResizeObserver = new view.ResizeObserver(repositionMenus);
+    if (root.nodeType === 1) menuResizeObserver.observe(root);
+    for (const body of root.querySelectorAll('details.up-menu[open]>.up-menu__body')) menuResizeObserver.observe(body);
+  }
   const Observer = document.defaultView?.MutationObserver;
   const observer = Observer ? new Observer(records => {
     for (const record of records) for (const node of record.addedNodes) if (node.nodeType === 1) decorate(node);
@@ -144,10 +205,16 @@ export function mountUiCompositions(root) {
   observer?.observe(root, { childList: true, subtree: true });
   const cleanup = () => {
     observer?.disconnect();
+    menuResizeObserver?.disconnect();
     root.removeEventListener("click", onClick);
     root.removeEventListener("toggle", onToggle, true);
     document.removeEventListener("pointerdown", onOutside);
     document.removeEventListener("keydown", onKeyDown);
+    view?.removeEventListener('resize', repositionMenus);
+    view?.removeEventListener('scroll', repositionMenus, true);
+    view?.visualViewport?.removeEventListener('resize', repositionMenus);
+    view?.visualViewport?.removeEventListener('scroll', repositionMenus);
+    if (menuFrame) view.cancelAnimationFrame(menuFrame);
     if (mounted.get(root) === cleanup) mounted.delete(root);
   };
   mounted.set(root, cleanup);

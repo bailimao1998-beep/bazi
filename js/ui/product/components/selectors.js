@@ -157,6 +157,7 @@ export function openUiTimePicker({ value = "", title = "出生时间", descripti
       <div class="up-time-columns"><fieldset><legend>小时</legend><div class="up-time-grid">${timeGrid("hour", 24, hour)}</div></fieldset><fieldset><legend>分钟</legend><div class="up-time-grid">${timeGrid("minute", 60, minute)}</div></fieldset></div>`,
     footerHtml: renderUiButton({ label: confirmLabel, variant: "primary", block: true, disabled: !parsed, attributes: { "data-ui-time-confirm": "" } }),
     onMount(mounted) {
+      mounted.panel.classList.add("up-time-sheet");
       const hourInput = mounted.body.querySelector('[data-ui-time-input="hour"]');
       const minuteInput = mounted.body.querySelector('[data-ui-time-input="minute"]');
       const preview = mounted.body.querySelector("[data-ui-time-preview]");

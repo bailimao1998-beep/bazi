@@ -7,23 +7,16 @@
 .up-select__trigger>span:first-child { min-width:0; overflow-wrap:anywhere; }
 .up-placeholder { color:var(--ui-muted); }
 .up-select__chevron { flex-shrink:0; color:var(--ui-muted); font-size:18px; line-height:1; }
-.product-app .p-birth-gender .up-segmented,.product-app .p-birth-calendar .up-segmented { flex:0 1 170px; width:170px; }
-.product-app .p-date-grid { align-items:start; }
-.product-app .p-date-grid>.up-field { min-width:0; margin:0; }
-.product-app .p-date-grid .up-field__required { display:none; }
-.product-app .p-date-grid .up-input { padding-inline:9px; }
-.product-app .p-date-grid .up-field__label { margin-bottom:6px; }
+.product-app .p-birth-gender .up-segmented { flex:0 1 170px; width:170px; }
 .product-app .p-birth-section>.up-field { margin:0; }
 .product-app .up-segmented__item { display:block; min-width:0; }
 .product-app .up-switch { display:flex; align-items:center; }
 .product-app .p-birth-options .up-switch { margin:12px 0; }
-.product-app .p-birth-options .up-switch__description { max-width:25em; }
-.product-app .p-birth-options .up-disclosure__body>p { font-size:12px; color:var(--ui-muted); }
 .up-overlay-open .p-birth-submit { visibility:hidden; }
 .product-app .up-overlay .p-location-sheet { display:block; min-height:0; }
 .product-app .up-overlay .p-location-results { max-height:none; overflow:visible; }
 .product-app .p-report-item>.up-button__label { display:contents; }
-.product-app :is(.p-profile-open,.p-entry-tile,.p-chat-picker,.p-transit,.p-year,.p-birth-location-trigger)>.up-button__label { display:contents; }
+.product-app :is(.p-profile-open,.p-entry-tile,.p-chat-picker,.p-transit,.p-year)>.up-button__label { display:contents; }
 .product-app .p-ai-fields>.up-field { margin-bottom:18px; }
 .product-app .p-ai-fields .up-select { margin-top:6px; }
 .product-app .p-ai-fields .up-switch { margin:12px 0; }
@@ -34,7 +27,6 @@
 .product-app .up-field__error { display:block; margin-top:6px; color:var(--ui-danger); font-size:12px; line-height:1.7; }
 .product-app .p-section-nav .up-button,.product-app .p-reader-nav .up-button { white-space:nowrap; }
 .product-app .p-birth-submit .up-button__trailing { display:flex; }
-@media(max-width:359px) { .product-app .p-date-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .product-app .p-date-grid>.up-field:first-child { grid-column:1/-1; } }
 
 .product-app .p-birth-native .up-switch__input { width:100%; height:100%; min-height:0; }
 .product-app .p-composer>.up-field { margin:0; }
@@ -56,9 +48,8 @@
 .product-app .p-section-nav .up-button { padding:8px 12px; border:0; background:transparent; font-weight:500; }
 .product-app .p-section-nav .up-button[aria-current=location] { background:var(--ui-accent-soft); color:var(--ui-accent); }
 .product-app .p-search .up-input { padding-left:42px; border:1px solid var(--ui-border); background:var(--ui-surface); }
-@media(max-width:390px) { .product-app .p-birth-native[data-calendar=lunar] .p-date-grid>.up-field:first-child { grid-column:1/-1; } }
 /* Row components expose content slots without adding a visual layout level. */
-.product-app :is(.p-report-item,.p-profile-open,.p-entry-tile,.p-chat-picker,.p-transit,.p-year,.p-birth-location-trigger)>.up-button__label { display:contents; }
+.product-app :is(.p-report-item,.p-profile-open,.p-entry-tile,.p-chat-picker,.p-transit,.p-year)>.up-button__label { display:contents; }
 .product-app .p-profile-open>.up-button__label>span:nth-child(2) { flex:1; min-width:0; }
 .product-app .p-profile-open>.up-button__label>.p-svg { width:18px; height:18px; margin-left:auto; color:var(--ui-muted); }
 .product-app .p-entry-tile>.up-button__label>span:nth-child(2) { min-width:0; }
@@ -68,8 +59,6 @@
 .product-app .p-report-item.up-button { display:flex; justify-content:flex-start; width:100%; margin:0; padding:16px; border:1px solid var(--ui-border); border-radius:var(--ui-radius-lg); background:var(--ui-surface); text-align:left; }
 .product-app .p-report-item>.up-button__label>span:nth-child(2) { flex:1; min-width:0; }
 .product-app .p-report-item>.up-button__label>.p-svg { margin-left:auto; }
-.product-app .p-birth-location-trigger.up-button { justify-content:space-between; width:100%; min-height:68px; padding:12px; text-align:left; }
-.product-app .p-birth-location-trigger>.up-button__label>span:nth-child(2) { flex:1; min-width:0; }
 .product-app .p-location-option.up-button { justify-content:space-between; width:100%; min-height:68px; padding:13px 4px; border:0; border-top:1px solid var(--ui-border); border-radius:0; background:transparent; text-align:left; }
 
 /* App chrome reserves measured space instead of assuming one fixed text size. */
@@ -93,3 +82,14 @@ body[data-route=birth] #productScreen { padding-bottom:calc(var(--p-birth-footer
 .product-app .p-reader-nav .up-button { min-width:0; max-width:min(72vw,260px); }
 .product-app .p-reader-nav .up-button__label { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .product-app .up-select-option-copy { min-width:0; overflow-wrap:anywhere; }
+
+.product-app #productBirthForm { padding-top:6px; }
+.product-app .p-birth-picker-field + .p-birth-picker-field { margin-top:12px; }
+.product-app .p-birth-picker { display:flex; justify-content:flex-start; width:100%; min-height:68px; padding:10px 12px; gap:12px; text-align:left; }
+.product-app .p-birth-picker > .up-button__label { display:grid; flex:1; gap:2px; white-space:normal; overflow-wrap:anywhere; }
+.product-app .p-birth-picker > .up-button__icon { width:36px; height:36px; border-radius:10px; background:var(--ui-accent-soft); color:var(--ui-accent); }
+.product-app .p-birth-picker > .up-button__trailing { color:var(--ui-muted); }
+.product-app .p-birth-picker__label { color:var(--ui-ink); font-weight:600; }
+.product-app .p-birth-picker__value { font-weight:500; font-variant-numeric:tabular-nums; }
+.product-app .p-birth-picker__value.is-empty { color:var(--ui-muted); font-weight:400; }
+.product-app .p-birth-gender:has([aria-invalid=true]) .up-segmented { border-color:var(--ui-danger); }

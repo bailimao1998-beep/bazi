@@ -1,0 +1,134 @@
+/* Text roles shared by the phone pages and their components. */
+body.product-app {
+  --p-type-title:1.375rem;
+  --p-type-section:1.125rem;
+  --p-type-body:1rem;
+  --p-type-label:.875rem;
+  --p-type-meta:.8125rem;
+  --ui-text-xs:var(--p-type-meta);
+  --ui-text-sm:var(--p-type-label);
+  --ui-text-md:var(--p-type-body);
+  --ui-text-lg:var(--p-type-section);
+  --ui-text-xl:var(--p-type-title);
+  --p-leading-title:1.4;
+  --p-leading-label:1.5;
+  --p-leading-reading:1.7;
+  font-family:var(--ui-font);
+  font-size:var(--p-type-body);
+  line-height:var(--p-leading-reading);
+}
+
+/* Long record titles may still wrap within their existing card. */
+.product-app .p-brand h1,
+.product-app h1,
+.product-app :is(.p-home-intro h2,.p-workspace-card h2,.p-conversation-intro h2,.p-chat-start h2,
+                 .p-account-summary h2,.p-page-heading h2,.p-chart-identity h2,.p-reader-owner) {
+  font-family:inherit;
+  font-size:var(--p-type-title);
+  line-height:var(--p-leading-title);
+  font-weight:600;
+  letter-spacing:normal;
+}
+
+.product-app :is(h3,h4),
+.product-app :is(.p-entry-tile b,.p-profile-open b,.p-report-item b,.p-settings-label b,.p-location-option b,
+                 .p-chart-evidence>summary b,.p-chart-review>summary b,.p-chart-luck-context b,.p-birth-picker__value) {
+  font-size:var(--p-type-body);
+  font-weight:600;
+  line-height:var(--p-leading-label);
+}
+
+.product-app h2,
+.product-app :is(.p-section-heading h2,.p-birth-section-heading h2,.p-chart-transit-heading h3,
+                 .ai-output-section h4,.p-report-intro h2,.p-empty h2) {
+  font-family:inherit;
+  font-size:var(--p-type-section);
+  line-height:var(--p-leading-title);
+  font-weight:600;
+}
+
+.product-app[data-route=chart] .p-section-title { font-size:var(--p-type-section)!important; }
+.product-app .p-chart-selector-label { font-size:var(--p-type-label)!important; }
+
+.product-app :is(.p-body,.p-question,.p-answer,.p-report-body,.ai-readable-output,
+                 .p-details p,.p-detail-row p,.p-help li,dd,.p-chart-field>dd),
+.product-app[data-route=chart] .p-overview>p,
+.product-app .up-dialog-description {
+  font-size:var(--p-type-body);
+  line-height:var(--p-leading-reading);
+}
+
+/* Controls share one label size; entered and selected values use body text. */
+.product-app :is(.up-button,.p-link,.p-notice .p-link,.p-section-nav button,.p-reader-nav button,.p-year-form button,
+                 .p-location-provinces button,.p-location-breadcrumb button,.p-section-heading>a),
+.product-app :is(label,.up-field__label,.up-switch__label,.birth-control-label,.birth-form .up-segmented__option,
+                 .up-time-fields label,.p-chart-field>dt,.p-birth-picker__label),
+.product-app .up-disclosure>.up-disclosure__summary,
+.product-app[data-route=chart] :is(.p-chart-more>summary,.p-chart-review-list .p-chart-review>summary) {
+  font-size:var(--p-type-label);
+  line-height:var(--p-leading-label);
+}
+
+.product-app :is(.up-input,.up-select__trigger,.up-select-trigger,.up-select-option-label,
+                 .p-search input,.p-location-search input,.p-composer textarea,.up-time-fields input) {
+  font-size:var(--p-type-body);
+  line-height:var(--p-leading-label);
+}
+
+.product-app :is(.p-muted,.p-help p,.p-library-intro,.p-conversation-intro p,.p-birth-intro p,.p-empty p,
+                 .up-empty__description,.up-status,.p-notice,.p-error,.p-loading,.up-toast,
+                 .up-inline-error,.up-field__error,.p-birth-field-error,.p-chart-range-note) {
+  font-size:var(--p-type-label);
+  line-height:var(--p-leading-reading);
+}
+
+.product-app .p-birth-picker__value.is-empty {
+  font-size:var(--p-type-label);
+  font-weight:400;
+}
+
+.product-app small,
+.product-app :is(.p-kicker,.p-home-intro .p-kicker,.p-chart-identity .p-kicker,.p-chart-transit-heading .p-kicker,
+                 .p-context,.p-page-context,.p-tag,.p-chip,.p-tabs a,.p-reader-kicker,.p-report-status,.p-reader-directory>span,
+                 .p-location-breadcrumb,.p-location-status,.p-birth-review,.p-birth-options .up-disclosure__body>p,
+                 .p-workspace-heading,.p-workspace-place,.p-workspace-foot,.p-home-purpose,.p-library-toolbar,.p-profile-footer>span,
+                 .p-getting-started,.p-getting-started b,.p-chart-time-status,.p-chart-group-label,.p-chart-luck-context>span,
+                 .p-chart-footnote,.p-chart-detail-body .p-reference ul),
+.product-app :is(.p-entry-tile small,.p-profile-open small,.p-report-item small,.p-settings-label small,.p-location-option small,
+                 .p-chart-year-options .p-year small,.p-chart-luck-options .p-transit span,.p-chart-luck-options .p-transit small,
+                 .p-chart-evidence>summary small,.p-chart-review>summary small) {
+  font-size:var(--p-type-meta);
+  line-height:var(--p-leading-label);
+}
+
+.product-app :is(.p-entry-tile small,.p-profile-open small,.p-report-item small,.p-report-item .p-context,
+                 .p-location-option small,.p-chart-luck-options .p-transit span,.p-chart-luck-options .p-transit small) {
+  font-weight:400;
+}
+
+.product-app :is(.p-workspace-birth,.p-chart-birth dt,.p-chart-birth dd) {
+  font-size:var(--p-type-label);
+  line-height:var(--p-leading-label);
+}
+
+.product-app .p-chart-birth dt { flex-basis:4em; }
+
+/* The chart table uses a compact label size and gives the stems and branches room. */
+.product-app :is(.p-chart-table th,.p-chart-table td,.p-chart-table tr>th:first-child,.p-chart-hidden,.p-chart-hidden>span:first-child,.p-chart-shensha>li) {
+  font-size:var(--p-type-meta);
+  line-height:var(--p-leading-label);
+}
+
+.product-app :is(.p-chart-stem,.p-chart-branch) {
+  font-size:2rem;
+  line-height:1.3;
+}
+
+.product-app .p-chart-luck-options .p-transit b {
+  font-size:var(--p-type-section);
+  line-height:var(--p-leading-title);
+}
+
+@media(max-width:359px) {
+  .product-app :is(.p-chart-stem,.p-chart-branch) { font-size:1.875rem; }
+}

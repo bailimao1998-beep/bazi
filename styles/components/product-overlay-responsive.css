@@ -1,4 +1,6 @@
 /* Modal surfaces follow the visible viewport, including a raised phone keyboard. */
+.up-overlay-open .up-toast { visibility:hidden; }
+
 .up-overlay {
   inset:auto 0 auto;
   top:var(--product-viewport-top,0px);

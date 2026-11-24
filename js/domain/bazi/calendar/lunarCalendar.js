@@ -46,7 +46,7 @@ function getLunarYearIndex(year) {
   const months = [];
   const monthByKey = new Map();
   const start = Date.UTC(numericYear, 0, 1);
-  const end = Date.UTC(numericYear + 1, 2, 1);
+  const end = Math.min(Date.UTC(numericYear + 1, 2, 1), Date.UTC(maxYear, 11, 31));
   for (let value = start; value <= end; value += dayMs) {
     const solarDate = formatSolarDate(new Date(value));
     const lunar = solarToLunar(solarDate);

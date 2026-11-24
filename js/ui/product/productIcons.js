@@ -7,5 +7,7 @@ const paths = {
   shield: '<path d="m12 3 8 3v5c0 5-5 9-8 10-3-1-8-5-8-10V6Z"/><path d="m8 12 3 3 5-6"/>',
   more: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M8 3v4m8-4v4M3.5 10h17m-13 5h2m5 0h2"/>',
+  location: '<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.25"/>',
 };
 export const icon = name => `<svg class="p-svg" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.arrow}</svg>`;

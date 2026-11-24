@@ -20,7 +20,7 @@ const OMIT_KEYS = new Set([
 const INPUT_STRINGS = new Set(["name", "calendarType", "birthDate", "birthTime", "gender", "birthProvince", "birthplace"]);
 const INPUT_BOOLEANS = new Set(["lunarLeapMonth", "trueSolarTime"]);
 const INPUT_NUMBERS = {
-  lunarYear: [1900, 2100, true], lunarMonth: [1, 12, true], lunarDay: [1, 30, true],
+  lunarYear: [1899, 2100, true], lunarMonth: [1, 12, true], lunarDay: [1, 30, true],
   birthLongitude: [-180, 180], birthLatitude: [-90, 90], standardMeridian: [-180, 180],
   targetYear: [1900, 2299, true], selectedMonth: [1, 12, true],
 };
@@ -78,6 +78,8 @@ function normalizeInput(value) {
   const [year, month, day] = result.birthDate.split("-").map(Number);
   const date = new Date(Date.UTC(year, month - 1, day));
   if (year < 1900 || year > 2100 || date.getUTCFullYear() !== year || date.getUTCMonth() + 1 !== month || date.getUTCDate() !== day) throw fail("出生日期超出范围或不存在。");
+  // Early Gregorian 1900 dates can have a derived lunar year of 1899.
+  if (result.lunarYear === 1899 && (year !== 1900 || result.calendarType === "lunar")) throw fail("农历年份超出范围。");
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(result.birthTime || "")) throw fail("档案需要有效的出生时间。");
   if (result.gender && !["male", "female"].includes(result.gender)) throw fail("性别选项不正确。");
   if (result.calendarType && !["solar", "lunar"].includes(result.calendarType)) throw fail("历法选项不正确。");

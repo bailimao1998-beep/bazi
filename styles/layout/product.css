@@ -323,7 +323,7 @@ body[data-route=report] { --p-bg:#fffdf7; }
 .p-help p { margin:5px 0 10px; font-size:13px; color:var(--p-muted); }
 .p-about { text-align:center; margin:26px 0 12px; }
 .p-block-link { display:block; padding:12px; border:1px solid var(--p-line); border-radius:12px; text-align:center; }
-/* Birth fields use native pickers, with one consistent paper surface. */
+/* Birth form shell and supporting text. */
 .p-form-intro { display:flex; align-items:center; gap:12px; margin:4px 0 20px; }
 .p-form-intro>div { flex:1; min-width:0; }
 .p-form-intro b { font-size:15px; font-weight:500; }
@@ -332,7 +332,7 @@ body[data-route=report] { --p-bg:#fffdf7; }
 .birth-form { display:flex; flex-direction:column; min-width:0; margin:0; }
 .p-birth-native { gap:20px; padding:20px 16px; border:1px solid var(--p-line); border-radius:18px; background:var(--p-surface); }
 .birth-control-field { min-width:0; }
-.birth-control-label,.birth-form label>span { display:block; margin-bottom:8px; color:#53665a; font-size:13px; font-weight:500; }
+.birth-control-label { display:block; margin-bottom:8px; color:#53665a; font-size:13px; font-weight:500; }
 .calendar-tabs { display:flex; gap:4px; min-height:48px; padding:4px; border:1px solid var(--p-line); border-radius:12px; background:#f1f4ec; }
 .calendar-tabs label { position:relative; display:flex; align-items:center; justify-content:center; flex:1; min-height:38px; padding:5px 7px; border-radius:8px; color:var(--p-muted); cursor:pointer; }
 .calendar-tabs label span { margin:0; color:inherit; font-size:14px; line-height:1.5; font-weight:500; }
@@ -344,7 +344,6 @@ body[data-route=report] { --p-bg:#fffdf7; }
 .p-birth-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 10px; }
 .p-birth-native label small { margin-left:3px; color:var(--p-muted); font-size:12px; font-weight:400; }
 .p-birth-native input { min-inline-size:0; max-width:100%; }
-.p-birth-native input[type=checkbox] { width:20px; height:20px; min-height:20px; padding:0; }
 .compact-switch-row { display:flex!important; align-items:center; gap:9px; min-height:40px; }
 .compact-switch-row span { margin:0!important; color:var(--p-ink)!important; font-size:14px!important; }
 .p-birth-note { margin:0!important; font-size:12px; line-height:1.7; }
@@ -491,31 +490,12 @@ body[data-route=birth] #productScreen { padding-top:0; padding-bottom:calc(176px
 body[data-route=birth] .p-birth-native { gap:14px; padding:0; border:0; border-radius:0; background:transparent; }
 .p-birth-section { min-width:0; padding:18px 16px; border:1px solid var(--p-line); border-radius:18px; background:var(--p-surface); }
 .p-birth-section-heading { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
-.p-birth-section-heading>span { display:grid; place-items:center; width:24px; height:24px; border-radius:8px; background:var(--p-soft); color:var(--p-accent); font-family:Georgia,serif; font-size:12px; }
 .p-birth-section-heading h2 { margin:0; font-size:15px; font-weight:600; }
-.p-birth-name>span { display:flex!important; align-items:center; justify-content:space-between; }
-.p-birth-name small { color:var(--p-muted); }
-.p-birth-gender,.p-birth-calendar { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:14px; }
-.p-birth-gender>.birth-control-label,.p-birth-calendar>.birth-control-label { margin:0; }
-.p-birth-gender .calendar-tabs,.p-birth-calendar .calendar-tabs { flex:0 1 170px; width:170px; min-height:42px; padding:3px; }
-.p-birth-gender .calendar-tabs label,.p-birth-calendar .calendar-tabs label { min-height:34px; padding:4px 10px; }
-.p-birth-calendar { margin:0 0 16px; }
-.p-date-grid { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:8px; min-width:0; }
-.p-date-grid>label { min-width:0; }
-.product-app .p-date-grid select { padding-left:9px; padding-right:20px; }
-.p-birth-time { margin-top:18px; }
+.p-birth-gender { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:14px; }
+.p-birth-gender>.birth-control-label { margin:0; }
 .p-birth-review { margin:8px 0 0!important; color:var(--p-muted); font-size:12px; line-height:1.8; overflow-wrap:anywhere; }
 .p-birth-field-error { margin:7px 0 0!important; color:var(--p-danger); font-size:12px; line-height:1.7; }
 .p-birth-section [aria-invalid=true]:not([type=radio]) { border-color:#b77b68; background:#fff7f2; }
-.p-birth-gender:has([aria-invalid=true]) .calendar-tabs { border-color:#b77b68; }
-.product-app .p-birth-location-trigger { display:flex; align-items:center; gap:12px; width:100%; min-height:68px; padding:12px; border:1px solid var(--p-line); border-radius:13px; background:#f8f9f5; text-align:left; }
-.p-birth-location-trigger .p-entry-icon { width:34px; height:38px; border-radius:10px; }
-.p-birth-location-trigger .p-entry-icon .p-svg { width:18px; height:18px; }
-.p-birth-location-trigger>span:nth-child(2) { flex:1; min-width:0; }
-.p-birth-location-trigger small { display:block; margin:0 0 3px; color:var(--p-muted); font-size:12px; }
-.p-birth-location-trigger b { display:block; color:var(--p-ink); font-size:14px; line-height:1.7; font-weight:500; overflow-wrap:anywhere; }
-.p-birth-location-trigger b.is-empty { color:var(--p-muted); font-weight:400; }
-.p-birth-location-trigger>.p-svg { width:16px; height:16px; color:#819376; }
 .p-birth-options { margin-top:18px; padding-top:8px; border-top:1px solid var(--p-line); }
 .p-birth-options>summary { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 10px; min-height:42px; color:var(--p-ink); font-size:13px; }
 .p-birth-options>summary small { margin-left:auto; color:var(--p-accent); font-size:12px; }
@@ -524,10 +504,8 @@ body[data-route=birth] .p-birth-native { gap:14px; padding:0; border:0; border-r
 .p-birth-options>.compact-switch-row { margin-top:10px; }
 .p-birth-options>p { margin:10px 0 0; color:var(--p-muted); font-size:12px; line-height:1.8; }
 body[data-route=birth] .p-birth-submit { position:fixed; z-index:35; bottom:var(--product-keyboard-offset,0px); left:50%; transform:translateX(-50%); width:min(100%,640px); margin:0; padding:10px max(20px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px)); border-top:1px solid var(--p-line); background:var(--p-surface); box-shadow:0 -6px 18px #233a3207; }
-.p-birth-submit>#productBirthSummary { margin:0 0 8px; color:var(--p-muted); font-size:11px; line-height:1.6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .p-birth-submit>.p-primary { display:flex; align-items:center; justify-content:center; gap:12px; min-height:48px; }
 .p-birth-submit>.p-primary .p-svg { width:18px; height:18px; }
-.p-birth-submit>small { display:block; margin-top:6px; color:var(--p-muted); text-align:center; font-size:11px; }
 body[data-route=birth].p-keyboard-open .p-birth-submit { position:static; transform:none; width:100%; padding:8px 0; border:0; box-shadow:none; background:transparent; }
 body[data-route=birth].p-keyboard-open #productScreen { padding-bottom:24px; }
 .p-birth-sheet-backdrop { position:fixed; inset:0; z-index:210; display:flex; align-items:flex-end; justify-content:center; padding:24px 0 0; background:#17372b66; }
@@ -555,8 +533,6 @@ body[data-route=birth].p-keyboard-open #productScreen { padding-bottom:24px; }
 .p-location-check { flex-shrink:0; font-size:18px; }
 .p-birth-sheet-open .p-birth-submit { visibility:hidden; }
 @media(max-width:359px) {
-  .p-date-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .p-date-grid>label:first-child { grid-column:1/-1; }
   .p-birth-section { padding:16px 14px; }
   .p-birth-sheet { padding-right:16px; padding-left:16px; }
   .p-location-provinces { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -565,8 +541,4 @@ body[data-route=birth].p-keyboard-open #productScreen { padding-bottom:24px; }
   .p-birth-sheet { max-height:94dvh; }
   .p-location-hint { display:none; }
   .p-birth-sheet-header .p-kicker { display:none; }
-}
-@media(max-width:390px) {
-  .p-birth-native[data-calendar=lunar] .p-date-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .p-birth-native[data-calendar=lunar] .p-date-grid>label:first-child { grid-column:1/-1; }
 }

@@ -31,6 +31,15 @@ function fixture(initial) {
 }
 const report = (text = "原有报告正文") => ({ scope: "natal", context: "出生原局", text, structured: { overview: { headline: "主断倾向", summary: "核对证据与实际经历。" }, sections: [{ key: "career", title: "事业", summary: "保留真实正文。", evidenceRefs: ["fact:1"] }] }, warnings: ["需人工复核"] });
 
+test("保存公历范围起点时保留前一年的农历换算值", () => {
+  const f = fixture();
+  const boundary = { ...input(), birthDate: "1900-01-01", lunarYear: 1899 };
+  const saved = f.archive.upsertProfile({ input: boundary });
+  const reopened = createLocalArchive({ storage: f.storage });
+  assert.equal(reopened.get(saved.id).input.lunarYear, 1899);
+  assert.throws(() => f.archive.upsertProfile({ input: { ...boundary, calendarType: "lunar" } }), /农历年份超出范围/);
+});
+
 test("本机档案隔离保存报告和完整问答历史，重启后能恢复", () => {
   const f = fixture();
   const a = f.archive.upsertProfile({ input: input() });

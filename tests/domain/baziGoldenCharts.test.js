@@ -54,6 +54,14 @@ test("金标准：闰月正查与往返一致（2023闰二月初十）", () => {
   assert.deepEqual(solarToLunar(solar), { year: 2023, month: 2, day: 10, isLeapMonth: true });
 });
 
+test("支持范围的末年仍可按农历往返，且不接受范围外的日期", () => {
+  const inRangeDate = "2100-02-09";
+  assert.equal(lunarToSolar(solarToLunar(inRangeDate)), inRangeDate);
+  const lastDay = solarToLunar("2100-12-31");
+  assert.equal(lunarToSolar(lastDay), "2100-12-31");
+  assert.throws(() => lunarToSolar({ ...lastDay, day: lastDay.day + 1 }), RangeError);
+});
+
 // ---------- 节气时刻（对照紫金山天文台公开北京时间，容差2分钟） ----------
 
 test("金标准：节气时刻精度在2分钟以内", () => {

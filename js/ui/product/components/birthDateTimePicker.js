@@ -72,6 +72,11 @@ function initialDrafts(value) {
 
 function parsePastedDateTime(raw) {
   const text = normalize(raw);
+  const compact = /^(公历|农历)?\s*(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/.exec(text);
+  if (compact) {
+    const [, calendar, year, month, day, hour, minute] = compact;
+    return { calendar, year, month, day, hour, minute, isLeapMonth: false };
+  }
   const numeric = /^(公历|农历)?\s*(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})[ T]+(\d{1,2}):(\d{1,2})$/i.exec(text);
   if (numeric) {
     const [, calendar, year, month, day, hour, minute] = numeric;
@@ -83,10 +88,11 @@ function parsePastedDateTime(raw) {
   return { calendar: leap ? '农历' : calendar, year, month, day, hour, minute, isLeapMonth: Boolean(leap) };
 }
 
-/** Edit a date and time together, committing only after explicit confirmation. */
-export function openProductBirthDateTimePicker({ value = {}, onConfirm, onClose } = {}) {
-  let calendar = value.calendarType === 'lunar' ? 'lunar' : 'solar';
-  const drafts = initialDrafts(value);
+/** Render a date and time group that can be embedded in an existing form. */
+export function renderProductBirthDateTimeFields({ value = {}, inline = true } = {}) {
+  const draft = value.birthDateTimeDraft;
+  const calendar = (draft?.calendarType ?? value.calendarType) === 'lunar' ? 'lunar' : 'solar';
+  const date = initialDrafts(value)[calendar];
   const time = parseUiTime(value.birthTime) || {};
   const id = `up-datetime-${++sequence}`;
   const fieldHtml = part => renderUiField({
@@ -94,7 +100,7 @@ export function openProductBirthDateTimePicker({ value = {}, onConfirm, onClose 
     name: part.name,
     label: part.label,
     placeholder: part.placeholder,
-    value: drafts[calendar][part.name] ?? time[part.name] ?? '',
+    value: draft?.[part.name] ?? date[part.name] ?? time[part.name] ?? '',
     attributes: {
       'data-birth-datetime-part': part.name,
       'aria-required': 'true',
@@ -103,160 +109,223 @@ export function openProductBirthDateTimePicker({ value = {}, onConfirm, onClose 
       autocomplete: 'off',
     },
   });
+  const calendarSwitch = renderUiSegmented({
+    id: `${id}-calendar`, name: 'birthDateTimeCalendar', label: '出生历法', value: calendar,
+    options: [{ value: 'solar', label: '公历' }, { value: 'lunar', label: '农历' }],
+  });
+  return `<section class="up-birth-datetime-form${inline ? ' up-birth-datetime-form--inline' : ''}" data-birth-datetime-fields
+      ${inline ? `aria-labelledby="${id}-title"` : 'aria-label="出生日期和时间"'}>
+    ${inline ? `<div class="up-birth-datetime-header"><h2 id="${id}-title">出生日期和时间</h2>${calendarSwitch}</div>` : calendarSwitch}
+    <div class="up-birth-datetime-fields">
+      <div class="up-birth-datetime-date" role="group" aria-label="出生日期">${dateParts.map(fieldHtml).join('')}</div>
+      <div class="up-birth-datetime-time" role="group" aria-label="出生时间（24小时制）">${timeParts.map(fieldHtml).join('')}</div>
+    </div>
+    <div data-birth-datetime-leap hidden>${renderUiSwitch({
+      id: `${id}-leap`, name: 'birthDateTimeLeapMonth', label: '闰月', checked: draft?.isLeapMonth ?? date.isLeapMonth,
+    })}</div>
+    <p class="up-birth-datetime-hint">可粘贴 <span>1998-09-11 00:30</span> 到任一栏。</p>
+    <p class="up-birth-datetime-preview" data-birth-datetime-preview role="status" hidden></p>
+    <p id="${id}-error" class="up-inline-error up-birth-datetime-error" data-birth-datetime-error role="alert" hidden></p>
+  </section>`;
+}
+
+export function mountProductBirthDateTimeFields(root, { value = {}, onChange = () => {}, scrollContainer } = {}) {
+  const fields = root.matches('[data-birth-datetime-fields]') ? root : root.querySelector('[data-birth-datetime-fields]');
+  const inputs = Object.fromEntries(parts.map(part => [
+    part.name, fields.querySelector(`[data-birth-datetime-part="${part.name}"]`),
+  ]));
+  const leapRow = fields.querySelector('[data-birth-datetime-leap]');
+  const leapInput = leapRow.querySelector('input');
+  const calendarInputs = Array.from(fields.querySelectorAll('[name="birthDateTimeCalendar"]'));
+  const preview = fields.querySelector('[data-birth-datetime-preview]');
+  const error = fields.querySelector('[data-birth-datetime-error]');
+  const { ownerDocument } = fields;
+  const view = ownerDocument.defaultView;
+  const viewport = view.visualViewport;
+  const listeners = new view.AbortController();
+  const signal = listeners.signal;
+  const drafts = initialDrafts(value);
+  const incompleteDrafts = new Set();
+  let calendar = calendarInputs.find(input => input.checked)?.value || 'solar';
+  let calendarNote = '';
+  let attempted = false;
+  let frame = 0;
+
+  function readDate() {
+    const { year, month, day } = inputs;
+    return { year: year.value, month: month.value, day: day.value, isLeapMonth: calendar === 'lunar' && leapInput.checked };
+  }
+
+  function writeDate(date) {
+    for (const { name } of dateParts) inputs[name].value = date[name] ?? '';
+    leapInput.checked = date.isLeapMonth === true;
+  }
+
+  function revealField(input) {
+    if (!input) return;
+    const field = input.closest('.up-field') || input;
+    const rect = field.getBoundingClientRect();
+    const visibleArea = scrollContainer?.getBoundingClientRect() || {
+      top: viewport?.offsetTop ?? 0,
+      bottom: (viewport?.offsetTop ?? 0) + (viewport?.height ?? view.innerHeight),
+    };
+    if (rect.top < visibleArea.top || rect.bottom > visibleArea.bottom) {
+      field.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }
+
+  function read({ showErrors = false, focus = false } = {}) {
+    if (showErrors || focus) attempted = true;
+    const dateDraft = readDate();
+    const year = Number(normalize(dateDraft.year));
+    const month = Number(normalize(dateDraft.month));
+    const hasLeapMonth = calendar === 'lunar'
+      && !partIssue(dateParts[0], dateDraft.year) && !partIssue(dateParts[1], dateDraft.month)
+      && getLunarMonthOptions(year).some(option => option.value === month && option.isLeapMonth);
+    leapRow.hidden = calendar !== 'lunar' || (!hasLeapMonth && !dateDraft.isLeapMonth);
+
+    const date = dateResult(calendar, dateDraft);
+    const hour = normalize(inputs.hour.value);
+    const minute = normalize(inputs.minute.value);
+    const birthTime = formatUiTime(hour, minute);
+    const issues = [date.issue, partIssue(timeParts[0], hour), partIssue(timeParts[1], minute)].filter(Boolean);
+    const autoIssue = issues.find(issue => !issue.missing && !(issue.field === 'year' && /^\d{1,3}$/.test(normalize(dateDraft.year))));
+    const shownIssue = attempted ? issues[0] : autoIssue;
+    const datePreview = date.birthDate
+      ? (calendar === 'lunar' ? `对应公历 ${date.birthDate}` : `对应${formatLunarDate(date.lunar)}`)
+      : '';
+    const previewText = calendarNote || [datePreview, birthTime?.startsWith('23:') ? '晚子时' : ''].filter(Boolean).join(' · ');
+    preview.hidden = !previewText;
+    if (preview.textContent !== previewText) preview.textContent = previewText;
+    error.hidden = !shownIssue;
+    if (error.textContent !== (shownIssue?.message || '')) error.textContent = shownIssue?.message || '';
+    for (const [name, input] of Object.entries(inputs)) {
+      const invalid = shownIssue?.field === name;
+      input.setAttribute('aria-invalid', String(invalid));
+      if (invalid) input.setAttribute('aria-describedby', error.id);
+      else input.removeAttribute('aria-describedby');
+    }
+    if (focus && shownIssue) {
+      const input = inputs[shownIssue.field];
+      input.focus();
+      revealField(input);
+    }
+
+    const draft = { calendarType: calendar, ...dateDraft, hour: inputs.hour.value, minute: inputs.minute.value };
+    if (issues.length || !birthTime) return { value: null, issue: issues[0], draft };
+    const { birthDate, lunar } = date;
+    return {
+      value: {
+        calendarType: calendar, birthDate, birthTime,
+        lunarYear: lunar.year, lunarMonth: lunar.month, lunarDay: lunar.day, lunarLeapMonth: lunar.isLeapMonth,
+      },
+      draft,
+    };
+  }
+
+  function rememberDate() {
+    const draft = drafts[calendar] = readDate();
+    const date = dateResult(calendar, draft);
+    if (!date.birthDate && dateParts.some(({ name }) => normalize(draft[name]))) incompleteDrafts.add(calendar);
+    else incompleteDrafts.delete(calendar);
+    return date;
+  }
+
+  function changeCalendar(next) {
+    if (next === calendar) return;
+    const date = rememberDate();
+    const converted = date.birthDate && (next === 'lunar' ? date.lunar : solarParts(date.birthDate));
+    const canConvert = converted && !partIssue(dateParts[0], converted.year);
+    const restoreDraft = incompleteDrafts.has(next);
+    if (canConvert && !restoreDraft) drafts[next] = converted;
+    calendarNote = '';
+    if (restoreDraft) calendarNote = `已恢复${calendarName(next)}草稿。`;
+    else if (!canConvert && date.birthDate) calendarNote = `对应${calendarName(next)}年份超出填写范围。`;
+    else if (incompleteDrafts.has(calendar)) calendarNote = `切回${calendarName(calendar)}可继续填写。`;
+    calendar = next;
+    attempted = false;
+    writeDate(drafts[calendar]);
+    onChange(read());
+  }
+
+  fields.addEventListener('input', event => {
+    if (event.target.name === 'birthDateTimeCalendar') return;
+    calendarNote = '';
+    onChange(read());
+  }, { signal });
+  fields.addEventListener('change', event => {
+    if (event.target.name === 'birthDateTimeCalendar') changeCalendar(event.target.value);
+  }, { signal });
+  fields.addEventListener('focusin', event => {
+    if (event.target.matches('[data-birth-datetime-part]')) revealField(event.target);
+  }, { signal });
+  fields.addEventListener('keydown', event => {
+    const name = event.target.dataset.birthDatetimePart;
+    if (event.key !== 'Enter' || event.isComposing || !name) return;
+    event.preventDefault();
+    const next = parts[parts.findIndex(part => part.name === name) + 1];
+    if (next) inputs[next.name].focus();
+    else event.target.blur();
+  }, { signal });
+  fields.addEventListener('paste', event => {
+    if (!event.target.matches('[data-birth-datetime-part]')) return;
+    const pasted = parsePastedDateTime(event.clipboardData?.getData('text'));
+    if (!pasted) return;
+    event.preventDefault();
+    const next = pasted.calendar ? (pasted.calendar === '农历' ? 'lunar' : 'solar') : calendar;
+    if (next !== calendar) {
+      rememberDate();
+      calendar = next;
+      for (const radio of calendarInputs) radio.checked = radio.value === calendar;
+    }
+    writeDate(pasted);
+    inputs.hour.value = pasted.hour;
+    inputs.minute.value = pasted.minute;
+    calendarNote = '';
+    onChange(read());
+  }, { signal });
+  viewport?.addEventListener('resize', () => {
+    if (frame) return;
+    frame = view.requestAnimationFrame(() => {
+      frame = 0;
+      const focused = ownerDocument.activeElement;
+      if (fields.contains(focused) && focused.matches('[data-birth-datetime-part]')) revealField(focused);
+    });
+  }, { passive: true, signal });
+  read();
+  return {
+    read,
+    destroy() {
+      listeners.abort();
+      if (frame) view.cancelAnimationFrame(frame);
+    },
+  };
+}
+
+/** The shared fields also support editing in an explicitly confirmed sheet. */
+export function openProductBirthDateTimePicker({ value = {}, onConfirm, onClose } = {}) {
   return openUiSheet({
     title: '出生日期和时间',
     onClose,
-    contentHtml: `<form class="up-birth-datetime-form" novalidate>
-      ${renderUiSegmented({ id: `${id}-calendar`, name: 'birthDateTimeCalendar', label: '出生历法', value: calendar, options: [{ value: 'solar', label: '公历' }, { value: 'lunar', label: '农历' }] })}
-      <div class="up-birth-datetime-fields" role="group" aria-label="出生日期与24小时制时间">${parts.map(fieldHtml).join('')}</div>
-      <div data-birth-datetime-leap hidden>${renderUiSwitch({ id: `${id}-leap`, name: 'birthDateTimeLeapMonth', label: '闰月', checked: drafts[calendar].isLeapMonth })}</div>
-      <p class="up-birth-datetime-hint">可粘贴 <span>1998-09-11 00:30</span> 到任一栏。</p>
-      <p class="up-birth-datetime-preview" data-birth-datetime-preview role="status" hidden></p>
-      <p id="${id}-error" class="up-inline-error up-birth-datetime-error" data-birth-datetime-error role="alert" hidden></p>
-    </form>`,
-    footerHtml: renderUiButton({ label: '确认日期与时间', variant: 'primary', block: true, attributes: { 'data-birth-datetime-confirm': '' } }),
+    contentHtml: `<form novalidate>${renderProductBirthDateTimeFields({ value, inline: false })}</form>`,
+    footerHtml: renderUiButton({
+      label: '确认日期与时间', variant: 'primary', block: true,
+      attributes: { 'data-birth-datetime-confirm': '' },
+    }),
     onMount(sheet) {
       sheet.panel.classList.add('up-birth-datetime-sheet');
       const form = sheet.body.querySelector('form');
-      const inputs = Object.fromEntries(parts.map(part => [part.name, form.elements.namedItem(part.name)]));
-      const leapRow = form.querySelector('[data-birth-datetime-leap]');
-      const leapInput = form.elements.namedItem('birthDateTimeLeapMonth');
-      const calendarInputs = Array.from(form.querySelectorAll('[name="birthDateTimeCalendar"]'));
-      const preview = form.querySelector('[data-birth-datetime-preview]');
-      const error = form.querySelector('[data-birth-datetime-error]');
+      const controller = mountProductBirthDateTimeFields(form, { value, scrollContainer: sheet.body });
       const confirm = sheet.actions.querySelector('[data-birth-datetime-confirm]');
-      let calendarNote = '';
-      let attempted = false;
-
-      function readDate() {
-        const { year, month, day } = inputs;
-        return { year: year.value, month: month.value, day: day.value, isLeapMonth: calendar === 'lunar' && leapInput.checked };
-      }
-
-      function writeDate(draft) {
-        for (const { name } of dateParts) inputs[name].value = draft[name] ?? '';
-        leapInput.checked = draft.isLeapMonth === true;
-      }
-
-      function update() {
-        const draft = readDate();
-        const year = Number(normalize(draft.year));
-        const month = Number(normalize(draft.month));
-        const hasLeapMonth = calendar === 'lunar' && !partIssue(dateParts[0], draft.year) && !partIssue(dateParts[1], draft.month)
-          && getLunarMonthOptions(year).some(option => option.value === month && option.isLeapMonth);
-        leapRow.hidden = calendar !== 'lunar' || (!hasLeapMonth && !draft.isLeapMonth);
-        const date = dateResult(calendar, draft);
-        const hour = normalize(inputs.hour.value);
-        const minute = normalize(inputs.minute.value);
-        const issues = [date.issue, partIssue(timeParts[0], hour), partIssue(timeParts[1], minute)].filter(Boolean);
-        const autoIssue = issues.find(issue => !issue.missing && !(issue.field === 'year' && /^\d{1,3}$/.test(normalize(draft.year))));
-        const issue = attempted ? issues[0] : autoIssue;
-        const previewText = calendarNote || (date.birthDate ? (calendar === 'lunar' ? `对应公历 ${date.birthDate}` : `对应${formatLunarDate(date.lunar)}`) : '');
-        preview.hidden = !previewText;
-        if (preview.textContent !== previewText) preview.textContent = previewText;
-        error.hidden = !issue;
-        if (error.textContent !== (issue?.message || '')) error.textContent = issue?.message || '';
-        for (const [name, input] of Object.entries(inputs)) {
-          const invalid = issue?.field === name;
-          input.setAttribute('aria-invalid', String(invalid));
-          if (invalid) input.setAttribute('aria-describedby', error.id);
-          else input.removeAttribute('aria-describedby');
-        }
-        return { issue: issues[0], date, birthTime: formatUiTime(hour, minute) };
-      }
-
-      function changeCalendar(next) {
-        if (next === calendar) return;
-        const draft = drafts[calendar] = readDate();
-        const date = dateResult(calendar, draft);
-        const converted = date.birthDate && (next === 'lunar' ? date.lunar : solarParts(date.birthDate));
-        const canConvert = converted && !partIssue(dateParts[0], converted.year);
-        if (canConvert) drafts[next] = converted;
-        calendarNote = '';
-        if (!canConvert && date.birthDate) calendarNote = `对应${calendarName(next)}年份超出填写范围。`;
-        else if (!canConvert && dateParts.some(({ name }) => normalize(draft[name]))) calendarNote = `已保留${calendarName(calendar)}草稿，切回可以继续填写。`;
-        calendar = next;
-        attempted = false;
-        writeDate(drafts[calendar]);
-        update();
-      }
-
-      function revealField(input) {
-        if (!input) return;
-        const field = input.closest('.up-field') || input;
-        const rect = field.getBoundingClientRect();
-        const bodyRect = sheet.body.getBoundingClientRect();
-        if (rect.top < bodyRect.top || rect.bottom > bodyRect.bottom) field.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      }
-
-      form.addEventListener('input', event => {
-        if (event.target.name === 'birthDateTimeCalendar') return;
-        calendarNote = '';
-        update();
-      });
-      form.addEventListener('change', event => {
-        if (event.target.name === 'birthDateTimeCalendar') changeCalendar(event.target.value);
-      });
-      form.addEventListener('focusin', event => {
-        if (event.target.matches('[data-birth-datetime-part]')) revealField(event.target);
-      });
-      form.addEventListener('keydown', event => {
-        const name = event.target.dataset.birthDatetimePart;
-        if (event.key !== 'Enter' || event.isComposing || !name) return;
-        event.preventDefault();
-        const index = parts.findIndex(part => part.name === name);
-        const next = parts[index + 1];
-        if (next) inputs[next.name].focus();
-        else event.target.blur();
-      });
-      form.addEventListener('paste', event => {
-        if (!event.target.matches('[data-birth-datetime-part]')) return;
-        const pasted = parsePastedDateTime(event.clipboardData?.getData('text'));
-        if (!pasted) return;
-        event.preventDefault();
-        if (pasted.calendar) {
-          drafts[calendar] = readDate();
-          calendar = pasted.calendar === '农历' ? 'lunar' : 'solar';
-          for (const radio of calendarInputs) radio.checked = radio.value === calendar;
-        }
-        writeDate(pasted);
-        inputs.hour.value = pasted.hour;
-        inputs.minute.value = pasted.minute;
-        calendarNote = '';
-        update();
-      });
-      // The keyboard's Next/Done actions move or dismiss focus. Only this button commits.
       form.addEventListener('submit', event => event.preventDefault());
       confirm.addEventListener('click', () => {
         if (sheet.closed) return;
-        attempted = true;
-        const { issue, date, birthTime } = update();
-        if (issue || !birthTime) {
-          const input = inputs[issue?.field];
-          input?.focus();
-          revealField(input);
-          return;
-        }
-        const { birthDate, lunar } = date;
+        const result = controller.read({ showErrors: true, focus: true });
+        if (!result.value) return;
         sheet.close('confirm');
-        onConfirm?.({ calendarType: calendar, birthDate, birthTime, lunarYear: lunar.year, lunarMonth: lunar.month, lunarDay: lunar.day, lunarLeapMonth: lunar.isLeapMonth });
+        onConfirm?.(result.value);
       });
-      const viewport = form.ownerDocument.defaultView.visualViewport;
-      let frame = 0;
-      const keepFocusVisible = () => {
-        if (frame) return;
-        frame = window.requestAnimationFrame(() => {
-          frame = 0;
-          const focused = form.ownerDocument.activeElement;
-          if (form.contains(focused) && focused.matches('[data-birth-datetime-part]')) revealField(focused);
-        });
-      };
-      viewport?.addEventListener('resize', keepFocusVisible, { passive: true });
-      update();
-      return () => {
-        viewport?.removeEventListener('resize', keepFocusVisible);
-        if (frame) window.cancelAnimationFrame(frame);
-      };
+      return controller.destroy;
     },
   });
 }

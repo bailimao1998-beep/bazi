@@ -84,7 +84,9 @@ body[data-route=birth] #productScreen { padding-bottom:calc(var(--p-birth-footer
 .product-app .up-select-option-copy { min-width:0; overflow-wrap:anywhere; }
 
 .product-app #productBirthForm { padding-top:6px; }
-.product-app .p-birth-picker-field + .p-birth-picker-field { margin-top:12px; }
+.product-app .p-birth-section--entry .p-birth-gender { margin-top:16px; padding-top:12px; border-top:1px solid var(--ui-border); }
+.product-app .p-birth-section--entry .p-birth-picker-field { margin:12px 0 16px; }
+.product-app .p-birth-native > .p-birth-options { margin:0; padding:0 4px; border-top:0; }
 .product-app .p-birth-picker { display:flex; justify-content:flex-start; width:100%; min-height:68px; padding:10px 12px; gap:12px; text-align:left; }
 .product-app .p-birth-picker > .up-button__label { display:grid; flex:1; gap:2px; white-space:normal; overflow-wrap:anywhere; }
 .product-app .p-birth-picker > .up-button__icon { width:36px; height:36px; border-radius:10px; background:var(--ui-accent-soft); color:var(--ui-accent); }

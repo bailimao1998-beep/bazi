@@ -32,14 +32,14 @@ body.product-app {
 
 .product-app :is(h3,h4),
 .product-app :is(.p-entry-tile b,.p-profile-open b,.p-report-item b,.p-settings-label b,.p-location-option b,
-                 .p-chart-evidence>summary b,.p-chart-review>summary b,.p-chart-luck-context b,.p-birth-picker__value) {
+                 .p-birth-picker__value) {
   font-size:var(--p-type-body);
   font-weight:600;
   line-height:var(--p-leading-label);
 }
 
 .product-app h2,
-.product-app :is(.p-section-heading h2,.p-birth-section-heading h2,.p-chart-transit-heading h3,
+.product-app :is(.p-section-heading h2,.p-birth-section-heading h2,
                  .ai-output-section h4,.p-report-intro h2,.p-empty h2) {
   font-family:inherit;
   font-size:var(--p-type-section);
@@ -64,7 +64,7 @@ body.product-app {
 .product-app :is(label,.up-field__label,.up-switch__label,.birth-control-label,.birth-form .up-segmented__option,
                  .up-time-fields label,.p-chart-field>dt,.p-birth-picker__label),
 .product-app .up-disclosure>.up-disclosure__summary,
-.product-app[data-route=chart] :is(.p-chart-more>summary,.p-chart-review-list .p-chart-review>summary) {
+.product-app[data-route=chart] .p-chart-more>summary {
   font-size:var(--p-type-label);
   line-height:var(--p-leading-label);
 }
@@ -88,21 +88,18 @@ body.product-app {
 }
 
 .product-app small,
-.product-app :is(.p-kicker,.p-home-intro .p-kicker,.p-chart-identity .p-kicker,.p-chart-transit-heading .p-kicker,
+.product-app :is(.p-kicker,.p-home-intro .p-kicker,.p-chart-identity .p-kicker,
                  .p-context,.p-page-context,.p-tag,.p-chip,.p-tabs a,.p-reader-kicker,.p-report-status,.p-reader-directory>span,
                  .p-location-breadcrumb,.p-location-status,.p-birth-review,.p-birth-options .up-disclosure__body>p,
                  .p-workspace-heading,.p-workspace-place,.p-workspace-foot,.p-home-purpose,.p-library-toolbar,.p-profile-footer>span,
-                 .p-getting-started,.p-getting-started b,.p-chart-time-status,.p-chart-group-label,.p-chart-luck-context>span,
-                 .p-chart-footnote,.p-chart-detail-body .p-reference ul),
-.product-app :is(.p-entry-tile small,.p-profile-open small,.p-report-item small,.p-settings-label small,.p-location-option small,
-                 .p-chart-year-options .p-year small,.p-chart-luck-options .p-transit span,.p-chart-luck-options .p-transit small,
-                 .p-chart-evidence>summary small,.p-chart-review>summary small) {
+                 .p-getting-started,.p-getting-started b,.p-chart-time-status),
+.product-app :is(.p-entry-tile small,.p-profile-open small,.p-report-item small,.p-settings-label small,.p-location-option small) {
   font-size:var(--p-type-meta);
   line-height:var(--p-leading-label);
 }
 
 .product-app :is(.p-entry-tile small,.p-profile-open small,.p-report-item small,.p-report-item .p-context,
-                 .p-location-option small,.p-chart-luck-options .p-transit span,.p-chart-luck-options .p-transit small) {
+                 .p-location-option small) {
   font-weight:400;
 }
 
@@ -122,11 +119,6 @@ body.product-app {
 .product-app :is(.p-chart-stem,.p-chart-branch) {
   font-size:2rem;
   line-height:1.3;
-}
-
-.product-app .p-chart-luck-options .p-transit b {
-  font-size:var(--p-type-section);
-  line-height:var(--p-leading-title);
 }
 
 @media(max-width:359px) {

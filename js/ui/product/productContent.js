@@ -119,7 +119,13 @@ function renderStructured(source) {
     bullets("解读边界", source.boundaries);
   } else if (typeof source.overallJudgment === "string" && (STAGES[source.stage] || ["stemPhase", "luckOverlay", "forceAssessment", "directions"].some(key => plainObject(source[key])))) {
     add(`## ${STAGES[source.stage] || "阶段"}主线`); add(source.overallJudgment);
-    for (const [key, title] of [["stemPhase", "天干阶段"], ["branchPhase", "地支阶段"], ["assessment", "大运总判"], ["luckOverlay", "大运叠加"], ["natalInteraction", "原局作用"], ["tenGodActivation", "十神引动"], ["forceAssessment", "年度力度"], ["eventOutline", "现实应象"], ["luckYearOverlay", "大运流年背景"], ["threeLayerOverlay", "大运流年流月叠加"], ["rhythmAssessment", "阶段节奏"], ["localTrigger", "局部触发"], ["transition", "交运复核"]]) section(title, source[key]);
+    for (const [key, title] of [
+      ["eventOutline", "本年事件轮廓"],
+      ["stemPhase", "天干阶段"], ["branchPhase", "地支阶段"], ["assessment", "大运总判"],
+      ["luckOverlay", "大运叠加"], ["natalInteraction", "原局作用"], ["tenGodActivation", "十神引动"], ["forceAssessment", "年度力度"],
+      ["luckYearOverlay", "大运流年背景"], ["threeLayerOverlay", "大运流年流月叠加"],
+      ["rhythmAssessment", "阶段节奏"], ["localTrigger", "局部触发"], ["transition", "交运复核"],
+    ]) section(title, source[key]);
     for (const [key, title] of [["careerDirection", "事业方向"], ["relationship", "感情关系"], ["healthState", "身心状态"]]) section(title, source.directions?.[key]);
     for (const image of list(source.selectedImages)) section(string(image?.title) || "取象复核", image);
     if (plainObject(source.actionAdvice)) {

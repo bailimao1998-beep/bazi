@@ -23,25 +23,47 @@ function profileSearch({ id, label, placeholder, maxLength = 100 }) {
   return `<div class="p-search">${icon('search')}${renderUiField({ id, type: 'search', placeholder, attributes: { maxlength: maxLength, autocomplete: 'off', 'aria-label': label } })}</div>`;
 }
 
-function entryTile(action, image, title, description) {
-  return renderUiButton({ action, className: 'p-entry-tile', contentHtml: `<span class="p-entry-icon">${icon(image)}</span><span><b>${e(title)}</b><small>${e(description)}</small></span>${icon('arrow')}` });
+function entryTile(action, image, title, description = '') {
+  return renderUiButton({
+    action,
+    className: 'p-entry-tile',
+    contentHtml: `<span class="p-entry-icon">${icon(image)}</span><span><b>${e(title)}</b>${description ? `<small>${e(description)}</small>` : ''}</span>`,
+    trailingHtml: description ? icon('arrow') : '',
+  });
 }
 
 export function renderHome({ profiles = [], lastOpenedId = null, lastReport = null } = {}) {
-  const recent = [...profiles].sort((a, b) => a.id === lastOpenedId ? -1 : b.id === lastOpenedId ? 1 : String(b.updatedAt).localeCompare(String(a.updatedAt)));
-  const current = recent[0];
-  const fourMark = '<span class="p-four-mark" aria-hidden="true"><i>年</i><i>月</i><i>日</i><i>时</i></span>';
-  return `<div class="p-dashboard">
-    <div class="p-home-intro"><div><p class="p-kicker">四柱 · 岁运 · 解读</p><h2>你的随身命盘簿</h2></div><span class="p-page-seal" aria-hidden="true">四<br>柱</span></div>
-    <section class="p-workspace-card ${current ? '' : 'p-workspace-empty'}">
-      <div class="p-workspace-heading"><span>${current ? '最近打开的命盘' : '从出生信息开始'}</span>${fourMark}</div>
-      ${current ? `<h2>${e(current.title)}</h2><p class="p-workspace-birth">${e(current.input.birthDate)}<span>${e(current.input.birthTime)}</span><span>${current.input.gender === 'female' ? '女' : '男'}</span></p><p class="p-workspace-place">${e(current.input.birthplace || '本机独立档案')}</p><div class="p-workspace-actions">${button('open', `打开命盘 ${icon('arrow')}`, `data-id="${e(current.id)}" class="p-workspace-primary"`)}${button('chat-with-profile', '继续问答', `data-id="${e(current.id)}" class="p-workspace-secondary"`)}</div>` : `<h2>一份命盘，<br>从这里展开。</h2><p class="p-workspace-description">填写实际出生信息，查看四柱与岁运，<br>让每一次解读都有据可循。</p><div class="p-workspace-actions">${button('new', `新建命盘 ${icon('plus')}`, 'class="p-workspace-primary"')}${button('example', '先看示例', 'class="p-workspace-secondary"')}</div>`}
-      <div class="p-workspace-foot">${icon('shield')}<span>本机排盘 · 资料独立保存</span></div>
+  const [current, ...recent] = [...profiles].sort((a, b) => {
+    if (a.id === lastOpenedId) return -1;
+    if (b.id === lastOpenedId) return 1;
+    return String(b.updatedAt).localeCompare(String(a.updatedAt));
+  });
+
+  if (!current) return `<div class="p-dashboard">
+    <section class="p-workspace-card" aria-labelledby="productWorkspaceTitle">
+      <h2 id="productWorkspaceTitle">排出你的四柱命盘</h2>
+      <p class="p-workspace-description">填入出生资料，即可查看四柱、原局画像和大运流年。</p>
+      <div class="p-workspace-actions">${button('new', `新建命盘 ${icon('plus')}`, 'class="p-workspace-primary"')}</div>
+      <div class="p-workspace-foot">${icon('shield')}<span>排盘和基础解读在本机完成</span></div>
     </section>
-    ${current ? `<div class="p-home-actions">${entryTile('new', 'plus', '新建命盘', '记录一份出生资料')}${entryTile('example', 'chart', '查看示例', '熟悉排盘与解读')}</div>` : `<div class="p-getting-started"><span>01 <b>建立档案</b></span><i></i><span>02 <b>查看命盘</b></span><i></i><span>03 <b>按需解读</b></span></div>`}
-    ${lastReport ? `<section class="p-home-section"><div class="p-section-heading"><h2>继续阅读</h2><a href="#reports">全部报告 ${icon('arrow')}</a></div>${renderUiButton({ action: 'history', variant: 'ghost', className: 'p-profile-open p-resume-reading', attributes: { 'data-profile': lastReport.profileId, 'data-id': lastReport.id }, contentHtml: `<span class="p-entry-icon">${icon('book')}</span><span><b>${e(lastReport.title)}</b><small>${e(humanReportContext(lastReport.context, lastReport.scope))} · ${e(dateLabel(lastReport.createdAt))}</small></span>${icon('arrow')}` })}</section>` : ''}
-    ${recent.length ? `<section class="p-home-section"><div class="p-section-heading"><h2>最近命盘</h2><a href="#archives">查看档案 ${icon('arrow')}</a></div><div class="p-list p-recent-list">${recent.slice(0, 3).map(p => `<article class="p-card">${profileButton(p)}</article>`).join('')}</div></section>` : ''}
-    <p class="p-home-purpose">把命盘留在身边，把判断交给复核。</p>
+    <div class="p-home-example">${entryTile('example', 'chart', '查看示例命盘', '试读分项画像，也可以切换年份看流年。')}</div>
+    <p class="p-home-ai-note">AI 报告和问答需连接自己的 AI 服务。</p>
+  </div>`;
+
+  return `<div class="p-dashboard">
+    <section class="p-workspace-card" aria-labelledby="productWorkspaceTitle">
+      <p class="p-workspace-heading">${current.id === lastOpenedId ? '最近查看的命盘' : '最近更新的命盘'}</p>
+      <h2 id="productWorkspaceTitle">${e(current.title || '未命名命盘')}</h2>
+      <p class="p-workspace-birth">${e(current.input.birthDate)}<span>${e(current.input.birthTime)}</span><span>${current.input.gender === 'female' ? '女' : '男'}</span></p>
+      ${current.input.birthplace ? `<p class="p-workspace-place">${e(current.input.birthplace)}</p>` : ''}
+      <div class="p-workspace-actions">
+        ${button('open', `查看命盘 ${icon('arrow')}`, `data-id="${e(current.id)}" class="p-workspace-primary"`)}
+        ${button('chat-with-profile', current.messageCount ? '继续问答' : '问这份命盘', `data-id="${e(current.id)}" class="p-workspace-secondary"`)}
+      </div>
+    </section>
+    <div class="p-home-actions">${entryTile('new', 'plus', '新建命盘')}${entryTile('example', 'chart', '查看示例')}</div>
+    ${lastReport ? `<section class="p-home-section"><div class="p-section-heading"><h2>继续读报告</h2><a href="#reports">全部报告 ${icon('arrow')}</a></div>${renderUiButton({ action: 'history', variant: 'ghost', className: 'p-profile-open p-resume-reading', attributes: { 'data-profile': lastReport.profileId, 'data-id': lastReport.id }, contentHtml: `<span class="p-entry-icon">${icon('book')}</span><span><b>${e(lastReport.title)}</b><small>${e(humanReportContext(lastReport.context, lastReport.scope))} · ${e(dateLabel(lastReport.createdAt))}</small></span>${icon('arrow')}` })}</section>` : ''}
+    ${recent.length ? `<section class="p-home-section"><div class="p-section-heading"><h2>其他近期命盘</h2><a href="#archives">全部档案 ${icon('arrow')}</a></div><div class="p-list p-recent-list">${recent.slice(0, 3).map(p => `<article class="p-card">${profileButton(p)}</article>`).join('')}</div></section>` : ''}
   </div>`;
 }
 

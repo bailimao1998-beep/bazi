@@ -16,7 +16,7 @@
 .product-app .up-overlay .p-location-sheet { display:block; min-height:0; }
 .product-app .up-overlay .p-location-results { max-height:none; overflow:visible; }
 .product-app .p-report-item>.up-button__label { display:contents; }
-.product-app :is(.p-profile-open,.p-entry-tile,.p-chat-picker,.p-transit,.p-year)>.up-button__label { display:contents; }
+.product-app :is(.p-profile-open,.p-entry-tile,.p-chat-picker)>.up-button__label { display:contents; }
 .product-app .p-ai-fields>.up-field { margin-bottom:18px; }
 .product-app .p-ai-fields .up-select { margin-top:6px; }
 .product-app .p-ai-fields .up-switch { margin:12px 0; }
@@ -40,16 +40,13 @@
 .product-app .p-profile-open.up-button { justify-content:flex-start; width:100%; min-height:56px; padding:0; border:0; border-radius:0; background:transparent; text-align:left; }
 .product-app .p-profile-row>.p-profile-open { padding-right:34px; align-items:flex-start; }
 .product-app .p-entry-tile.up-button { justify-content:flex-start; padding:16px 12px; text-align:left; }
-.product-app .p-transit.up-button,.product-app .p-year.up-button { display:block; }
-.product-app .p-transit.up-button.selected,.product-app .p-year.up-button.selected { border-color:var(--ui-accent); background:var(--ui-accent-soft); color:var(--ui-accent); }
-.product-app .p-chart-year-options .p-year.up-button { padding:10px 8px; }
 .product-app .p-report-menu .up-button__label { display:flex; justify-content:space-between; width:100%; }
 .product-app .p-composer .up-input--multiline { min-height:58px; }
 .product-app .p-section-nav .up-button { padding:8px 12px; border:0; background:transparent; font-weight:500; }
 .product-app .p-section-nav .up-button[aria-current=location] { background:var(--ui-accent-soft); color:var(--ui-accent); }
 .product-app .p-search .up-input { padding-left:42px; border:1px solid var(--ui-border); background:var(--ui-surface); }
 /* Row components expose content slots without adding a visual layout level. */
-.product-app :is(.p-report-item,.p-profile-open,.p-entry-tile,.p-chat-picker,.p-transit,.p-year)>.up-button__label { display:contents; }
+.product-app :is(.p-report-item,.p-profile-open,.p-entry-tile,.p-chat-picker)>.up-button__label { display:contents; }
 .product-app .p-profile-open>.up-button__label>span:nth-child(2) { flex:1; min-width:0; }
 .product-app .p-profile-open>.up-button__label>.p-svg { width:18px; height:18px; margin-left:auto; color:var(--ui-muted); }
 .product-app .p-entry-tile>.up-button__label>span:nth-child(2) { min-width:0; }

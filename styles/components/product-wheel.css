@@ -1,0 +1,144 @@
+.up-wheel {
+  --up-wheel-row-height: 44px;
+  --up-wheel-side-rows: 2;
+  --up-wheel-edge: calc(var(--up-wheel-row-height) * var(--up-wheel-side-rows));
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  text-align: center;
+}
+
+.up-wheel-label {
+  color: var(--ui-muted);
+  font-size: var(--ui-text-sm);
+  font-weight: 600;
+}
+
+.up-wheel-frame {
+  position: relative;
+  min-width: 0;
+}
+
+.up-wheel-frame::before {
+  position: absolute;
+  inset: var(--up-wheel-edge) 0 auto;
+  height: var(--up-wheel-row-height);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-accent-soft);
+  content: "";
+  pointer-events: none;
+}
+
+.up-wheel-list {
+  position: relative;
+  box-sizing: border-box;
+  height: calc(2 * var(--up-wheel-edge) + var(--up-wheel-row-height));
+  overflow: hidden auto;
+  padding-block: var(--up-wheel-edge);
+  border-radius: var(--ui-radius-sm);
+  overscroll-behavior-y: contain;
+  scroll-behavior: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.up-wheel-list::-webkit-scrollbar { display: none; }
+
+.up-wheel-list:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: -2px;
+}
+
+.up-wheel-option {
+  display: grid;
+  height: var(--up-wheel-row-height);
+  box-sizing: border-box;
+  place-items: center;
+  color: var(--ui-muted);
+  font-size: var(--ui-text-md);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+  scroll-snap-align: center;
+  cursor: pointer;
+}
+
+.up-wheel-option[aria-selected="true"] {
+  color: var(--ui-accent);
+  font-weight: 700;
+}
+
+.up-overlay-panel--short .up-wheel { --up-wheel-side-rows: 1; }
+
+/* The birth pickers share one reading line across their independent columns. */
+:is(.up-birth-datetime-wheels, .up-birth-time-wheel-fields) {
+  --birth-wheel-row: 44px;
+  --birth-wheel-label: 24px;
+  --birth-wheel-padding: 4px;
+  --birth-wheel-selection-top: calc(var(--birth-wheel-padding) + var(--birth-wheel-label) + var(--birth-wheel-row));
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-width: 0;
+  padding: var(--birth-wheel-padding) 6px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-canvas);
+}
+
+.up-birth-datetime-wheels {
+  grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+}
+
+.up-birth-time-wheel-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:is(.up-birth-datetime-wheels, .up-birth-time-wheel-fields)::before {
+  position: absolute;
+  z-index: -1;
+  inset: var(--birth-wheel-selection-top) 6px auto;
+  height: var(--birth-wheel-row);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-accent-soft);
+  content: "";
+  pointer-events: none;
+}
+
+.up-birth-time-wheel-fields::after {
+  position: absolute;
+  top: calc(var(--birth-wheel-selection-top) + var(--birth-wheel-row) / 2 - 5px);
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ui-muted);
+  box-shadow: 0 7px var(--ui-muted);
+  content: "";
+  pointer-events: none;
+}
+
+:is(.up-birth-datetime-wheels, .up-birth-time-wheel-fields) > .up-wheel {
+  --up-wheel-row-height: var(--birth-wheel-row);
+  --up-wheel-side-rows: 1;
+  grid-template-rows: var(--birth-wheel-label) auto;
+  gap: 0;
+}
+
+:is(.up-birth-datetime-wheels, .up-birth-time-wheel-fields) .up-wheel-label {
+  font-size: var(--ui-text-xs);
+  line-height: var(--birth-wheel-label);
+}
+
+:is(.up-birth-datetime-wheels, .up-birth-time-wheel-fields) .up-wheel-frame::before {
+  display: none;
+}
+
+:is(.up-birth-datetime-wheels, .up-birth-time-wheel-fields) .up-wheel-option[aria-selected="true"] {
+  font-size: 1.25rem;
+  font-weight: 650;
+}

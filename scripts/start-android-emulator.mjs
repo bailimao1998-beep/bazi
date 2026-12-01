@@ -4,7 +4,7 @@ import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
-import { ANDROID_PACKAGE_ID, androidArtifactName, LEGACY_ANDROID_LABEL, PRODUCT_ANDROID_LABEL, resolveAndroidVersionCode } from "./android-product-config.mjs";
+import { ANDROID_PACKAGE_ID, androidArtifactName, LEGACY_ANDROID_LABEL, PRODUCT_ANDROID_LABEL, PRODUCT_REFERENCE_ASSETS, resolveAndroidVersionCode } from "./android-product-config.mjs";
 
 const run = promisify(execFile);
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -43,7 +43,7 @@ export async function isAndroidApkStale(apk, { sourceRoot = root, product = fals
   try { builtAt = (await stat(apk)).mtimeMs; }
   catch (error) { if (error.code === "ENOENT") return true; throw error; }
   const entries = [product ? "product.html" : "index.html", "package.json", "scripts/build-android.mjs", "scripts/android-product-config.mjs", "js", "styles", "android/app/src/main"];
-  if (product) entries.push("android/app/src/product");
+  if (product) entries.push("android/app/src/product", ...PRODUCT_REFERENCE_ASSETS);
   async function newer(file, top = false) {
     let info;
     try { info = await lstat(file); }

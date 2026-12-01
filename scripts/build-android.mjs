@@ -5,7 +5,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { androidArtifactName, LEGACY_ANDROID_LABEL, PRODUCT_ANDROID_LABEL, resolveAndroidVersionCode } from "./android-product-config.mjs";
+import { androidArtifactName, LEGACY_ANDROID_LABEL, PRODUCT_ANDROID_LABEL, PRODUCT_REFERENCE_ASSETS, resolveAndroidVersionCode } from "./android-product-config.mjs";
 
 const runFile = promisify(execFile);
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -28,6 +28,19 @@ async function filesUnder(directory, suffix) {
 export async function prepareAndroidAssets(destination, { sourceRoot = root, encryptRules = true, openAccess = false, product = false } = {}) {
   await mkdir(destination, { recursive: true });
   if ((await readdir(destination)).length) throw new Error("安卓资源目录不是空目录，请使用新的资源目录重新构建，避免混入旧文件。");
+  for (const asset of product ? PRODUCT_REFERENCE_ASSETS : []) {
+    const parts = asset.split("/");
+    let sourceFile = sourceRoot;
+    for (const [index, part] of parts.entries()) {
+      sourceFile = path.join(sourceFile, part);
+      const info = await lstat(sourceFile);
+      const regular = index === parts.length - 1 ? info.isFile() : info.isDirectory();
+      if (!regular) throw new Error("产品阅读资料必须位于项目内的普通资料文件。");
+    }
+    const targetFile = path.join(destination, asset);
+    await mkdir(path.dirname(targetFile), { recursive: true });
+    await copyFile(sourceFile, targetFile);
+  }
   await copyFile(path.join(sourceRoot, product ? "product.html" : "index.html"), path.join(destination, "index.html"));
   for (const directory of ["js", "styles"]) {
     await cp(path.join(sourceRoot, directory), path.join(destination, directory), {

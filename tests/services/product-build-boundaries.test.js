@@ -8,7 +8,7 @@ import path from "node:path";
 import { createProductPreviewServer } from "../../scripts/serve-product-preview.mjs";
 import { prepareAndroidAssets } from "../../scripts/build-android.mjs";
 import { isAndroidApkStale, resolveAndroidEmulatorTarget, selectConnectedEmulator } from "../../scripts/start-android-emulator.mjs";
-import { androidArtifactName, PRODUCT_ANDROID_VERSION_CODE, resolveAndroidVersionCode } from "../../scripts/android-product-config.mjs";
+import { androidArtifactName, PRODUCT_ANDROID_VERSION_CODE, PRODUCT_CLASSICAL_REFERENCE_ASSET, PRODUCT_CHART_COMBINATION_ASSET, PRODUCT_CLASSICAL_BOOK_ASSET, PRODUCT_REFERENCE_ASSETS, resolveAndroidVersionCode } from "../../scripts/android-product-config.mjs";
 
 const publicRule = { id: "public-fixture-rule", module: "fixture", allowInUserAnswer: true, sourceRefs: [{ sourceId: "system_synthesis" }] };
 const privateRule = { id: "private-fixture-rule", module: "fixture", sourceRefs: [{ sourceId: "private-fixture-source" }] };
@@ -32,7 +32,9 @@ async function temporary(t) {
 async function fixture(t) {
   const directory = await temporary(t);
   const source = path.join(directory, "source");
-  for (const name of ["js/generated", "styles", "config"]) await mkdir(path.join(source, name), { recursive: true });
+  for (const name of ["js/generated", "styles", "config", path.dirname(PRODUCT_CLASSICAL_REFERENCE_ASSET), "data/knowledge"]) {
+    await mkdir(path.join(source, name), { recursive: true });
+  }
   await writeFile(path.join(source, "package.json"), '{"type":"module"}');
   await writeFile(path.join(source, "product.html"), "<h1>手机预览</h1>");
   await writeFile(path.join(source, "index.html"), "<h1>旧桌面入口</h1>");
@@ -43,6 +45,11 @@ async function fixture(t) {
   await writeFile(path.join(source, "js/generated/sharedApiKeyPack.js"), "fixture-must-not-be-served");
   await writeFile(path.join(source, "js/generated/imageryRuleBundleCipher.js"), "fixture-must-not-be-served");
   await writeFile(path.join(source, "config/ai-config.json"), '{"apiKey":"synthetic-fixture-private"}');
+  await writeFile(path.join(source, PRODUCT_CLASSICAL_REFERENCE_ASSET), '{"nayin":{"text":"公开典籍释义样例"}}');
+  await writeFile(path.join(source, PRODUCT_CHART_COMBINATION_ASSET), '{"rules":[{"id":"public-combination"}]}');
+  await writeFile(path.join(source, PRODUCT_CLASSICAL_BOOK_ASSET), '{"books":[{"id":"public-book"}]}');
+  await writeFile(path.join(source, "data/content/reference/private.json"), "synthetic-fixture-private");
+  await writeFile(path.join(source, "data/knowledge/source.json"), "synthetic-fixture-private");
   await writeFile(path.join(source, "config/secret.js"), "synthetic-fixture-private");
   await writeFile(path.join(source, "js/local-config.local.js"), "synthetic-fixture-private");
   await writeFile(path.join(directory, "outside.js"), "synthetic-fixture-private");
@@ -72,6 +79,30 @@ test("产品预览使用与APK一致的公开规则，不提供旧授权内容�
   assert.ok(!visible.includes(privateRule.id));
   assert.equal((await fetch(`${url}/js/generated/imageryRuleBundleCipher.js`)).status, 404);
   assert.deepEqual(await (await fetch(`${url}/config/ai-config.json`)).json(), { provider: "mock", enabled: false });
+  for (const asset of PRODUCT_REFERENCE_ASSETS) {
+    const response = await fetch(`${url}/${asset}`);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("content-type"), "application/json; charset=utf-8");
+    assert.equal(await response.text(), await readFile(path.join(target, asset), "utf8"));
+  }
+  for (const privateData of ["data/content/reference/private.json", "data/knowledge/source.json"]) {
+    assert.equal((await fetch(`${url}/${privateData}`)).status, 404);
+    await assert.rejects(readFile(path.join(target, privateData)), { code: "ENOENT" });
+  }
+});
+
+test("产品阅读资料的确定路径仍拒绝指向其他文件的符号链接", async t => {
+  for (const asset of PRODUCT_REFERENCE_ASSETS) {
+    await t.test(path.basename(asset), async t => {
+      const { directory, source, url } = await fixture(t);
+      const catalog = path.join(source, asset);
+      await rm(catalog);
+      await symlink(path.join(source, "data/content/reference/private.json"), catalog);
+      assert.equal((await fetch(`${url}/${asset}`)).status, 404);
+      const target = path.join(directory, "linked-reference-apk");
+      await assert.rejects(prepareAndroidAssets(target, { sourceRoot: source, product: true, encryptRules: false }), /普通资料文件/);
+    });
+  }
 });
 
 test("产品预览拒绝项目内外符号链接，项目根目录别名仍可正常预览", async t => {
@@ -115,11 +146,11 @@ test("资源准备遇到已有文件停止，防止旧私有资源混进新包",
 });
 
 test("产品版本与产物名称共用来源，旧普通安卓默认版本不变", () => {
-  assert.equal(PRODUCT_ANDROID_VERSION_CODE, 18);
+  assert.equal(PRODUCT_ANDROID_VERSION_CODE, 55);
   assert.equal(resolveAndroidVersionCode({ product: true }), PRODUCT_ANDROID_VERSION_CODE);
   assert.equal(resolveAndroidVersionCode(), 6);
-  assert.throws(() => resolveAndroidVersionCode({ product: true, override: 17 }), /18/);
-  assert.equal(resolveAndroidVersionCode({ product: true, override: 18 }), 18);
+  assert.throws(() => resolveAndroidVersionCode({ product: true, override: 54 }), /55/);
+  assert.equal(resolveAndroidVersionCode({ product: true, override: 55 }), 55);
   for (const invalid of [0, -1, 1.5, "no-version"]) assert.throws(() => resolveAndroidVersionCode({ override: invalid }), /正整数/);
   const target = resolveAndroidEmulatorTarget("1.0.0", true);
   assert.equal(path.basename(target.apk), androidArtifactName("1.0.0", { product: true }));
@@ -141,8 +172,8 @@ test("多台模拟器必须指定目标，物理手机和离线设备不被误�
 test("模拟器发现源码比APK新时重建，缺少产物不复用旧包", async t => {
   const directory = await temporary(t);
   const apk = path.join(directory, "release.apk");
-  for (const folder of ["js", "styles", "scripts", "android/app/src/main", "android/app/src/product"]) await mkdir(path.join(directory, folder), { recursive: true });
-  for (const file of ["product.html", "index.html", "package.json", "scripts/build-android.mjs", "scripts/android-product-config.mjs", "js/app.js", "js/ignored.local.js"]) await writeFile(path.join(directory, file), "fixture");
+  for (const folder of ["js", "styles", "scripts", "android/app/src/main", "android/app/src/product", path.dirname(PRODUCT_CLASSICAL_REFERENCE_ASSET)]) await mkdir(path.join(directory, folder), { recursive: true });
+  for (const file of ["product.html", "index.html", "package.json", "scripts/build-android.mjs", "scripts/android-product-config.mjs", "js/app.js", "js/ignored.local.js", ...PRODUCT_REFERENCE_ASSETS]) await writeFile(path.join(directory, file), "fixture");
   assert.equal(await isAndroidApkStale(apk, { sourceRoot: directory, product: true }), true);
   await writeFile(apk, "synthetic-apk");
   const future = new Date(Date.now() + 60000);
@@ -150,6 +181,13 @@ test("模拟器发现源码比APK新时重建，缺少产物不复用旧包", as
   assert.equal(await isAndroidApkStale(apk, { sourceRoot: directory, product: true }), false);
   await utimes(path.join(directory, "js/ignored.local.js"), new Date(future.getTime() + 60000), new Date(future.getTime() + 60000));
   assert.equal(await isAndroidApkStale(apk, { sourceRoot: directory, product: true }), false);
+  const updated = new Date(future.getTime() + 60000);
+  for (const asset of PRODUCT_REFERENCE_ASSETS) {
+    await utimes(path.join(directory, asset), updated, updated);
+    assert.equal(await isAndroidApkStale(apk, { sourceRoot: directory, product: true }), true);
+    assert.equal(await isAndroidApkStale(apk, { sourceRoot: directory }), false);
+    await utimes(path.join(directory, asset), future, future);
+  }
   await utimes(path.join(directory, "js/app.js"), new Date(future.getTime() + 60000), new Date(future.getTime() + 60000));
   assert.equal(await isAndroidApkStale(apk, { sourceRoot: directory, product: true }), true);
 });

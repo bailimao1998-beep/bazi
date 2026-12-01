@@ -38,6 +38,7 @@ test("原局旧JSON转成可读段落，保留依据与问题，原记录不变"
 test("阶段结构只呈现实际返回字段，规则编号单独保留用于复核", () => {
   const value = {
     stage: "year", overallJudgment: "2026 年是候选，需复核。",
+    eventOutline: { summary: "现有合作可能进入落实安排的阶段。" },
     forceAssessment: { verdict: "pressure_with_opportunity", summary: "压力与机会并存。", basis: ["day藏干 乙", "output_wealth_chain"], conditions: ["已有现实接触"], counterEvidence: ["没有现实关系"] },
     directions: { relationship: { summary: "回查 2018 年关系变化。", advice: "核对双方经历。" } },
     finalAdvice: ["先复核现实事件，再讨论候选年份。"],
@@ -46,6 +47,7 @@ test("阶段结构只呈现实际返回字段，规则编号单独保留用于�
   const read = readProductContent(value);
   assert.equal(read.blocked, false);
   assert.match(read.text, /2026 年/);
+  assert.match(read.text, /流年主线[\s\S]*本年事件轮廓[\s\S]*现有合作可能进入落实安排的阶段[\s\S]*年度力度/);
   assert.match(read.text, /压力中有机会/);
   assert.match(read.text, /成立条件.*已有现实接触/);
   assert.match(read.text, /反证条件.*没有现实关系/);

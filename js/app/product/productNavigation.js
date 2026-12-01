@@ -12,7 +12,10 @@ export function createProductNavigation() {
       next = productRoute(next);
       if (!remember || next === from || roots.has(next)) return next;
       if (next === "chat") parents.set(next, "chat-select");
-      else if (next === "chart" && from === "birth") parents.set(next, parents.get("birth") || "home");
+      else if (next === "chart" && from === "birth") {
+        const origin = parents.get("birth");
+        parents.set(next, (origin === "chart" ? parents.get("chart") : origin) || "home");
+      }
       else if (next === "report") parents.set(next, ["chart", "reports", "home"].includes(from) ? from : "chart");
       else parents.set(next, productRoute(from));
       return next;

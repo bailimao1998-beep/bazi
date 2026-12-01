@@ -1,0 +1,49 @@
+.up-birth-date-editor {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  margin: 0;
+}
+
+.up-birth-date-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 6px;
+}
+
+.up-birth-date-entry .up-field { gap: 4px; margin: 0; }
+.product-app .up-birth-date-entry :is(.up-input, .up-birth-date-stage) {
+  min-height: 48px;
+  padding: 6px 4px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.product-app .up-birth-date-stage[aria-expanded="true"],
+.product-app .up-birth-date-choices .up-button[aria-pressed="true"] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent);
+}
+
+.up-birth-date-editor button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.up-birth-date-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.up-birth-date-choices[data-birth-date-choices="day"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.product-app .up-birth-date-choices .up-button { min-height: 44px; padding: 5px 2px; font-variant-numeric: tabular-nums; }
+.product-app .up-birth-date-choices .up-button:focus-visible { outline-offset: -3px; }
+.up-birth-date-sheet.up-overlay-panel--compact .up-overlay-heading p { display: none; }
+.up-birth-date-sheet.up-overlay-panel--minimal .up-birth-date-editor { gap: 6px; }
+
+@media (max-width: 360px) {
+  .up-birth-date-choices[data-birth-date-choices="day"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

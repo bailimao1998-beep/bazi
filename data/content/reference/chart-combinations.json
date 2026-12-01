@@ -1,0 +1,565 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "adjacent-day-stem-combination",
+      "title": "月时双合日主",
+      "match": {
+        "type": "adjacent-day-stem-combination"
+      },
+      "interpretation": "两边都想让你参与一件事，时间和责任容易被同时占住。",
+      "condition": "月干和时干是同一个字，且这两干各自与日干构成天干五合配对。",
+      "review": "只有两边都需要你的时间或决定时，才看得出这份拉扯。两边本来各有人负责，影响会小些。",
+      "source": {
+        "label": "《子平真诠》〈论十干合而不合〉 · 取象参考",
+        "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/007/"
+      },
+      "summary": "两边都想让你参与一件事，时间和责任容易被同时占住。"
+    },
+    {
+      "id": "month-officer-hurting",
+      "title": "月令正官见伤官",
+      "match": {
+        "type": "month-main-and-visible",
+        "monthMain": [
+          "正官"
+        ],
+        "visible": [
+          "伤官"
+        ]
+      },
+      "interpretation": "重规则又敢挑问题，想改流程时容易和原标准顶上。",
+      "condition": "月支本气为正官，年干、月干或时干透出伤官。",
+      "review": "能先试一回，证明改了还达标，意见较容易被采纳。没人能决定怎么改时，争执可能反复。",
+      "source": {
+        "label": "《子平真诠》〈论用神成败救应〉 · 取象参考",
+        "url": "https://changxianyi.com/guji/ziping/nlc-yongshen-review-20261005/yongshen-chengbai-jiuying/"
+      },
+      "summary": "重规则又敢挑问题，想改流程时容易和原标准顶上。"
+    },
+    {
+      "id": "month-killing-food",
+      "title": "月令七杀见食神",
+      "match": {
+        "type": "month-main-and-visible",
+        "monthMain": [
+          "七杀"
+        ],
+        "visible": [
+          "食神"
+        ]
+      },
+      "interpretation": "遇到急活能靠熟练的技术拆开做，压力更容易接住。",
+      "condition": "月支本气为七杀，年干、月干或时干透出食神。",
+      "review": "方法自己练熟，又有权限用时，急事才较容易做完。临时被要求换办法，效果会差些。",
+      "source": {
+        "label": "《子平真诠》〈论偏官〉 · 取象参考",
+        "url": "https://changxianyi.com/guji/ziping/nlc-continuation-text-review-20261005/pianguan/"
+      },
+      "summary": "遇到急活能靠熟练的技术拆开做，压力更容易接住。"
+    },
+    {
+      "id": "month-killing-resource",
+      "title": "月令七杀见印星",
+      "match": {
+        "type": "month-main-and-visible",
+        "monthMain": [
+          "七杀"
+        ],
+        "visible": [
+          "正印",
+          "偏印"
+        ]
+      },
+      "interpretation": "有人指导或有一套训练时，较容易把难活学会。",
+      "condition": "月支本气为七杀，年干、月干或时干透出正印或偏印。",
+      "review": "有人教你实际做过，下一次能自己处理，指导才真正帮上忙。",
+      "source": {
+        "label": "《子平真诠》〈论偏官〉 · 取象参考",
+        "url": "https://changxianyi.com/guji/ziping/nlc-continuation-text-review-20261005/pianguan/"
+      },
+      "summary": "有人指导或有一套训练时，较容易把难活学会。"
+    },
+    {
+      "id": "month-resource-killing",
+      "title": "月令正印见七杀",
+      "match": {
+        "type": "month-main-and-visible",
+        "monthMain": [
+          "正印"
+        ],
+        "visible": [
+          "七杀"
+        ]
+      },
+      "interpretation": "难任务来得紧时，学过的方法更容易练成实用经验。",
+      "condition": "月支本气为正印，年干、月干或时干透出七杀。",
+      "review": "学过的方法能解决眼下的难题，就能变成自己的经验。若只是增加准备，还要看事情能否做成。",
+      "source": {
+        "label": "《子平真诠》〈论用神成败救应〉 · 取象参考",
+        "url": "https://changxianyi.com/guji/ziping/nlc-yongshen-review-20261005/yongshen-chengbai-jiuying/"
+      },
+      "summary": "难任务来得紧时，学过的方法更容易练成实用经验。"
+    },
+    {
+      "id": "month-food-indirect-resource",
+      "title": "月令食神见偏印",
+      "match": {
+        "type": "month-main-and-visible",
+        "monthMain": [
+          "食神"
+        ],
+        "visible": [
+          "偏印"
+        ]
+      },
+      "interpretation": "做东西讲究，研究太久时也容易拖到交付。",
+      "condition": "月支本气为食神，年干、月干或时干透出偏印。",
+      "review": "查资料能减少返工，就值得留。每次都因准备推迟，先做出一版让人试会更有用。",
+      "source": {
+        "label": "《子平真诠》〈论用神成败救应〉 · 取象参考",
+        "url": "https://changxianyi.com/guji/ziping/nlc-yongshen-review-20261005/yongshen-chengbai-jiuying/"
+      },
+      "summary": "做东西讲究，研究太久时也容易拖到交付。"
+    },
+    {
+      "id": "month-hurting-wealth",
+      "title": "月令伤官见财星",
+      "match": {
+        "type": "month-main-and-visible",
+        "monthMain": [
+          "伤官"
+        ],
+        "visible": [
+          "正财",
+          "偏财"
+        ]
+      },
+      "interpretation": "善于发现问题并改做法，成果有人用时更容易变成回报。",
+      "condition": "月支本气为伤官，年干、月干或时干透出正财或偏财。",
+      "review": "改了能解决实际问题，也有人愿为结果付费，才较容易带来回报。",
+      "source": {
+        "label": "《子平真诠》〈论用神成败救应〉 · 取象参考",
+        "url": "https://changxianyi.com/guji/ziping/nlc-yongshen-review-20261005/yongshen-chengbai-jiuying/"
+      },
+      "summary": "善于发现问题并改做法，成果有人用时更容易变成回报。"
+    },
+    {
+      "id": "month-wealth-peer",
+      "title": "月令财星见比劫",
+      "match": {
+        "type": "month-main-and-visible",
+        "monthMain": [
+          "正财",
+          "偏财"
+        ],
+        "visible": [
+          "比肩",
+          "劫财"
+        ]
+      },
+      "interpretation": "同辈能一起出力，也容易碰到同笔钱和机会怎么分。",
+      "condition": "月支本气为正财或偏财，年干、月干或时干透出比肩或劫财。",
+      "review": "大家先说好谁出力、谁出钱、最后怎么算。钱和成果都让同一人说了算时，更容易有争议。",
+      "source": {
+        "label": "《子平真诠》〈论用神成败救应〉 · 取象参考",
+        "url": "https://changxianyi.com/guji/ziping/nlc-yongshen-review-20261005/yongshen-chengbai-jiuying/"
+      },
+      "summary": "同辈能一起出力，也容易碰到同笔钱和机会怎么分。"
+    },
+    {
+      "id": "same-end-resource",
+      "title": "印星两头挂",
+      "match": {
+        "type": "same-end-stem",
+        "gods": [
+          "正印",
+          "偏印"
+        ]
+      },
+      "interpretation": "较愿照应身边的人，碰到熟悉的事也乐意教几步。",
+      "condition": "年干与时干为同一个字，并且这个字对日主属于正印或偏印。",
+      "review": "帮对方弄明白、之后他能自己做，经验就传下去了。若总替人做，也可能累到自己。",
+      "source": {
+        "label": "流传口诀 · 原典待核"
+      },
+      "summary": "较愿照应身边的人，碰到熟悉的事也乐意教几步。"
+    },
+    {
+      "id": "same-end-peer",
+      "title": "年时同透比劫",
+      "match": {
+        "type": "same-end-stem",
+        "gods": [
+          "比肩",
+          "劫财"
+        ]
+      },
+      "interpretation": "先后都容易靠同辈配合做事，分工清楚时好相处。",
+      "condition": "以日干为准，年干、时干透出同一个比肩或劫财。",
+      "review": "各管一块时，伙伴较能互相补位。两个人都想拍板同一件事，容易较劲。",
+      "source": {
+        "label": "本软件组合归纳"
+      },
+      "summary": "先后都容易靠同辈配合做事，分工清楚时好相处。"
+    },
+    {
+      "id": "same-end-output",
+      "title": "年时同透食伤",
+      "match": {
+        "type": "same-end-stem",
+        "gods": [
+          "食神",
+          "伤官"
+        ]
+      },
+      "interpretation": "常想把点子做成能看见的东西，也容易对旧办法动手改。",
+      "condition": "以日干为准，年干、时干透出同一个食神或伤官。",
+      "review": "旧办法用了还能稳定做成，可以先保住它。想换新做法时，能试出更好的结果才值得。",
+      "source": {
+        "label": "本软件组合归纳"
+      },
+      "summary": "常想把点子做成能看见的东西，也容易对旧办法动手改。"
+    },
+    {
+      "id": "same-end-wealth",
+      "title": "年时同透财星",
+      "match": {
+        "type": "same-end-stem",
+        "gods": [
+          "正财",
+          "偏财"
+        ]
+      },
+      "interpretation": "重视投入产出，前后都容易遇到怎么管钱、怎么分资源。",
+      "condition": "以日干为准，年干、时干透出同一个正财或偏财。",
+      "review": "看能用的钱、时间和人手是否真的跟得上。只顾多接事情，可能把已有安排也顾乱。",
+      "source": {
+        "label": "本软件组合归纳"
+      },
+      "summary": "重视投入产出，前后都容易遇到怎么管钱、怎么分资源。"
+    },
+    {
+      "id": "same-end-authority",
+      "title": "年时同透官杀",
+      "match": {
+        "type": "same-end-stem",
+        "gods": [
+          "正官",
+          "七杀"
+        ]
+      },
+      "interpretation": "较常担起责任，遇到规则和急事同时来的场合更明显。",
+      "condition": "以日干为准，年干、时干透出同一个正官或七杀。",
+      "review": "谁定标准和谁处理临时急事说得明白，责任更容易扛得住。要求一起压过来时，容易应付不完。",
+      "source": {
+        "label": "本软件组合归纳"
+      },
+      "summary": "较常担起责任，遇到规则和急事同时来的场合更明显。"
+    },
+    {
+      "id": "visible-officer-resource",
+      "title": "正官与印同透",
+      "match": {
+        "type": "visible-roles",
+        "left": [
+          "正官"
+        ],
+        "right": [
+          "正印",
+          "偏印"
+        ]
+      },
+      "interpretation": "守标准、有办法，有靠谱带教时更容易把职责做稳。",
+      "condition": "原局天干透出正官，也在另一柱天干透出正印或偏印。",
+      "review": "要求说清楚，也有人把做法教给你，较容易长期按同样标准做事。",
+      "source": {
+        "label": "《三命通会》卷五〈论正官〉 · 取象参考",
+        "url": "https://zh.wikisource.org/zh-hans/三命通會/卷五#论正官"
+      },
+      "summary": "守标准、有办法，有靠谱带教时更容易把职责做稳。"
+    },
+    {
+      "id": "visible-output-wealth",
+      "title": "食伤与财同透",
+      "match": {
+        "type": "visible-roles",
+        "left": [
+          "食神",
+          "伤官"
+        ],
+        "right": [
+          "正财",
+          "偏财"
+        ]
+      },
+      "interpretation": "较会把手艺、表达或方案做成有人愿意用的东西。",
+      "condition": "原局天干透出食神或伤官，也在另一柱天干透出正财或偏财。",
+      "review": "有人真正用过、愿意再次采用或付费，才看得出这件东西带来了什么回报。",
+      "source": {
+        "label": "《渊海子平》〈论正财〉 · 取象参考",
+        "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论正财"
+      },
+      "summary": "较会把手艺、表达或方案做成有人愿意用的东西。"
+    },
+    {
+      "id": "visible-food-killing",
+      "title": "食神与七杀同透",
+      "match": {
+        "type": "visible-roles",
+        "left": [
+          "食神"
+        ],
+        "right": [
+          "七杀"
+        ]
+      },
+      "interpretation": "面对高压时容易靠熟练的方法，一步一步把难事做小。",
+      "condition": "原局天干透出食神，也在另一柱天干透出七杀。",
+      "review": "手里确有熟练的办法，也能自己决定怎么用时，高压时更容易稳住。",
+      "source": {
+        "label": "《三命通会》卷五〈论古人立印食官财名义〉 · 取象参考",
+        "url": "https://zh.wikisource.org/zh-hans/三命通會/卷五#论古人立印食官财名义"
+      },
+      "summary": "面对高压时容易靠熟练的方法，一步一步把难事做小。"
+    },
+    {
+      "id": "visible-hurting-resource",
+      "title": "伤官与印同透",
+      "match": {
+        "type": "visible-roles",
+        "left": [
+          "伤官"
+        ],
+        "right": [
+          "正印",
+          "偏印"
+        ]
+      },
+      "interpretation": "敢挑问题又愿查依据，更容易把批评变成可执行的改法。",
+      "condition": "原局天干透出伤官，也在另一柱天干透出正印或偏印。",
+      "review": "能说清问题出在哪儿、也拿得出有人试过的改法，意见才容易被用起来。",
+      "source": {
+        "label": "《渊海子平》〈伤官说〉 · 取象参考",
+        "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#伤官说"
+      },
+      "summary": "敢挑问题又愿查依据，更容易把批评变成可执行的改法。"
+    },
+    {
+      "id": "visible-wealth-resource",
+      "title": "财印同透",
+      "match": {
+        "type": "visible-roles",
+        "left": [
+          "正财",
+          "偏财"
+        ],
+        "right": [
+          "正印",
+          "偏印"
+        ]
+      },
+      "interpretation": "赚钱、办事和学习容易同时占时间，预算也能帮上训练。",
+      "condition": "原局天干透出正财或偏财，也在另一柱天干透出正印或偏印。",
+      "review": "钱和时间留得出，学习能帮到手头的办事能力。若为了眼前回款全砍掉准备，后续可能更难接手。",
+      "source": {
+        "label": "《三命通会》卷五〈论古人立印食官财名义〉 · 取象参考",
+        "url": "https://zh.wikisource.org/zh-hans/三命通會/卷五#论古人立印食官财名义"
+      },
+      "summary": "赚钱、办事和学习容易同时占时间，预算也能帮上训练。"
+    },
+    {
+      "id": "visible-hurting-officer",
+      "title": "伤官与正官同透",
+      "match": {
+        "type": "visible-roles",
+        "left": [
+          "伤官"
+        ],
+        "right": [
+          "正官"
+        ]
+      },
+      "interpretation": "想把流程改好，也容易和固定验收标准发生分歧。",
+      "condition": "原局一柱天干透伤官，另一柱天干透正官。",
+      "review": "谁能决定更改、改完由谁检查说清楚后，改进更容易落地。",
+      "source": {
+        "label": "《渊海子平》〈伤官说〉 · 取象参考",
+        "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#伤官说"
+      },
+      "summary": "想把流程改好，也容易和固定验收标准发生分歧。"
+    },
+    {
+      "id": "visible-killing-resource",
+      "title": "七杀与印同透",
+      "match": {
+        "type": "visible-roles",
+        "left": [
+          "七杀"
+        ],
+        "right": [
+          "正印",
+          "偏印"
+        ]
+      },
+      "interpretation": "突然遇到难题时，可靠经验和指导较能帮你稳住局面。",
+      "condition": "原局一柱天干透七杀，另一柱天干透正印或偏印。",
+      "review": "接到急活后，有人能带你实际做一回，比只给资料更能缓解压力。",
+      "source": {
+        "label": "《三命通会》卷五〈论偏官〉 · 取象参考",
+        "url": "https://zh.wikisource.org/zh-hans/三命通會/卷五#论偏官"
+      },
+      "summary": "突然遇到难题时，可靠经验和指导较能帮你稳住局面。"
+    },
+    {
+      "id": "visible-wealth-officer",
+      "title": "财与正官同透",
+      "match": {
+        "type": "visible-roles",
+        "left": [
+          "正财",
+          "偏财"
+        ],
+        "right": [
+          "正官"
+        ]
+      },
+      "interpretation": "钱、人手和权限配齐时，更容易扛下稳定的管理责任。",
+      "condition": "原局一柱天干透正财或偏财，另一柱天干透正官。",
+      "review": "开工的钱、人手和决定权都到位后，再看这份责任能不能长期担起来。",
+      "source": {
+        "label": "《渊海子平》〈正官论〉 · 取象参考",
+        "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#正官论"
+      },
+      "summary": "钱、人手和权限配齐时，更容易扛下稳定的管理责任。"
+    },
+    {
+      "id": "visible-wealth-killing",
+      "title": "财与七杀同透",
+      "match": {
+        "type": "visible-roles",
+        "left": [
+          "正财",
+          "偏财"
+        ],
+        "right": [
+          "七杀"
+        ]
+      },
+      "interpretation": "机会和资源变多，期限、风险和需要做的决定也容易变多。",
+      "condition": "原局一柱天干透正财或偏财，另一柱天干透七杀。",
+      "review": "额外资源跟得上，复杂任务较能做完。若只增要求而时间不够，压力反而会变大。",
+      "source": {
+        "label": "《三命通会》卷五〈论偏官〉 · 取象参考",
+        "url": "https://zh.wikisource.org/zh-hans/三命通會/卷五#论偏官"
+      },
+      "summary": "机会和资源变多，期限、风险和需要做的决定也容易变多。"
+    },
+    {
+      "id": "visible-rob-wealth",
+      "title": "劫财与财星同透",
+      "match": {
+        "type": "visible-roles",
+        "left": [
+          "劫财"
+        ],
+        "right": [
+          "正财",
+          "偏财"
+        ]
+      },
+      "interpretation": "伙伴能带来资源和人手，怎么分成本与收益容易成为重点。",
+      "condition": "原局一柱天干透劫财，另一柱天干透正财或偏财。",
+      "review": "大家实际投入和分法都清楚时，伙伴较容易把合作做成。若一笔钱先许给了两边，后面容易有分歧。",
+      "source": {
+        "label": "《渊海子平》〈论劫财〉 · 取象参考",
+        "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论劫财"
+      },
+      "summary": "伙伴能带来资源和人手，怎么分成本与收益容易成为重点。"
+    },
+    {
+      "id": "visible-officer-killing",
+      "title": "正官与七杀同透",
+      "match": {
+        "type": "visible-roles",
+        "left": [
+          "正官"
+        ],
+        "right": [
+          "七杀"
+        ]
+      },
+      "interpretation": "固定职责和临时急事容易同时来，谁能定先后很重要。",
+      "condition": "原局一柱天干透正官，另一柱天干透七杀。",
+      "review": "急事有明确负责的人，日常工作也有人接着做，两头才较容易照顾到。",
+      "source": {
+        "label": "《渊海子平》〈论官杀混杂要制伏〉 · 取象参考",
+        "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论官杀混杂要制伏"
+      },
+      "summary": "固定职责和临时急事容易同时来，谁能定先后很重要。"
+    },
+    {
+      "id": "visible-indirect-resource-food",
+      "title": "偏印与食神同透",
+      "match": {
+        "type": "visible-roles",
+        "left": [
+          "偏印"
+        ],
+        "right": [
+          "食神"
+        ]
+      },
+      "interpretation": "对细节钻得深，能提高质量，也可能因准备太久推迟交付。",
+      "condition": "原局一柱天干透偏印，另一柱天干透食神。",
+      "review": "先让人试用一版，比较能知道还需补什么。一直没有实物可试时，可能准备得过久。",
+      "source": {
+        "label": "《渊海子平》〈论倒食〉 · 取象参考",
+        "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论倒食"
+      },
+      "summary": "对细节钻得深，能提高质量，也可能因准备太久推迟交付。"
+    },
+    {
+      "id": "visible-hurting-killing",
+      "title": "伤官与七杀同透",
+      "match": {
+        "type": "visible-roles",
+        "left": [
+          "伤官"
+        ],
+        "right": [
+          "七杀"
+        ]
+      },
+      "interpretation": "压力大时反而敢改做法，有验证空间时更能把难事做快。",
+      "condition": "原局一柱天干透伤官，另一柱天干透七杀。",
+      "review": "急时能先试一个可退回的小改动，就有空间验证。没时间试错时，改法容易停在嘴上。",
+      "source": {
+        "label": "《渊海子平》〈论七杀〉 · 取象参考",
+        "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论七杀"
+      },
+      "summary": "压力大时反而敢改做法，有验证空间时更能把难事做快。"
+    },
+    {
+      "id": "visible-food-officer",
+      "title": "食神与正官同透",
+      "match": {
+        "type": "visible-roles",
+        "left": [
+          "食神"
+        ],
+        "right": [
+          "正官"
+        ]
+      },
+      "interpretation": "熟练的手艺更容易对上固定标准，流程过多时也容易吃掉做事时间。",
+      "condition": "原局一柱天干透食神，另一柱天干透正官。",
+      "review": "做法成熟、检查方式也稳定时，两边较容易合得上。检查一改再改，可能先花掉实际动手的时间。",
+      "source": {
+        "label": "《三命通会》卷五〈论正官〉 · 取象参考",
+        "url": "https://zh.wikisource.org/zh-hans/三命通會/卷五#论正官"
+      },
+      "summary": "熟练的手艺更容易对上固定标准，流程过多时也容易吃掉做事时间。"
+    }
+  ]
+}

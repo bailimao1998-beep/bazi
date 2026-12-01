@@ -4,7 +4,7 @@ const overlays = [];
 let nextOverlayId = 0;
 let bodyState = null;
 
-const focusableSelector = 'button:not(:disabled), input:not(:disabled):not([type="hidden"]), textarea:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])';
+const focusableSelector = 'button:not(:disabled), input:not(:disabled):not([type="hidden"]), textarea:not(:disabled), a[href], details > summary, [tabindex]:not([tabindex="-1"])';
 
 function visible(element) {
   return Boolean(element?.isConnected && !element.closest("[inert]") && element.getClientRects().length && getComputedStyle(element).visibility !== "hidden");

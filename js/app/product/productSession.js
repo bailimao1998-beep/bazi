@@ -18,7 +18,7 @@ export function createProductSession({ input, locations, history, onChange = () 
 
   function context(scope) {
     if (scope === "natal") return "natal";
-    if (scope === "year") return `year:${store.currentInput.targetYear}`;
+    if (scope === "year") return `year:${store.currentInput.targetYear}:${store.currentInput.selectedMonth}`;
     const luck = store.state.luckImageReport.luckItems.find(i => i.isCurrent);
     return `luck:${luck?.index || 0}:${luck?.ganZhi || "起运前"}`;
   }

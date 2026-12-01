@@ -1,0 +1,93 @@
+.up-birth-time-editor {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.up-birth-time-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: end;
+  width: min(100%, 18rem);
+  margin-inline: auto;
+}
+
+.up-birth-time-fields .up-field {
+  gap: 4px;
+  margin: 0;
+  text-align: center;
+}
+
+.product-app .up-birth-time-fields .up-input {
+  min-height: 48px;
+  padding: 6px;
+  font-size: var(--ui-text-lg);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.up-birth-time-separator {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  color: var(--ui-muted);
+  font-size: var(--ui-text-lg);
+}
+
+.product-app .up-birth-time-editor p {
+  margin: 0;
+  font-size: var(--ui-text-sm);
+  text-align: center;
+}
+
+.up-birth-time-hint { color: var(--ui-muted); }
+
+.up-birth-time-sheet.up-overlay-panel--short .up-birth-time-hint { display: none; }
+.up-birth-time-sheet.up-overlay-panel--minimal .up-birth-time-editor { gap: 4px; }
+.up-birth-time-sheet.up-overlay-panel--minimal .up-birth-time-separator,
+.product-app .up-birth-time-sheet.up-overlay-panel--minimal .up-birth-time-fields .up-input {
+  min-height: 44px;
+}
+
+.product-app .up-birth-time-wheel-error {
+  margin-top: 6px;
+  text-align: center;
+}
+
+.product-app .up-birth-time-wheel-sheet .up-birth-time-unknown-button {
+  flex: 0 0 auto;
+  padding-inline: 10px;
+  color: var(--ui-muted);
+  white-space: nowrap;
+}
+
+.up-birth-time-wheel-sheet .up-overlay-heading p {
+  margin-top: 3px;
+}
+
+.up-birth-time-wheel-sheet.up-overlay-panel--short .up-overlay-header {
+  padding-block: 4px;
+}
+
+.up-birth-time-wheel-sheet.up-overlay-panel--short .up-overlay-heading p {
+  display: none;
+}
+
+.up-birth-time-wheel-sheet.up-overlay-panel--short .up-overlay-actions {
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.up-birth-time-wheel-sheet.up-overlay-panel--minimal .up-overlay-header {
+  padding-block: 0;
+}
+
+.up-birth-time-wheel-sheet.up-overlay-panel--minimal .up-overlay-actions {
+  padding-top: 4px;
+}
+
+.up-birth-time-wheel-sheet.up-overlay-panel--minimal .up-birth-time-wheel-fields {
+  --birth-wheel-label: 20px;
+  --birth-wheel-padding: 2px;
+}

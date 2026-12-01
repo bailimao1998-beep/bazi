@@ -3,9 +3,11 @@ import { lstat, readFile, realpath } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getOpenAndroidRuleAssets } from "./build-android.mjs";
+import { PRODUCT_REFERENCE_ASSETS } from "./android-product-config.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8" };
+const publicProductFiles = new Set(["product.html", "product-components.html", "config/ai-config.json", ...PRODUCT_REFERENCE_ASSETS]);
 export function createProductPreviewServer(directory = root) {
   directory = path.resolve(directory);
   let rootPromise, ruleAssetsPromise, ruleAssetVersion;
@@ -40,7 +42,8 @@ export function createProductPreviewServer(directory = root) {
       try { name = decodeURIComponent(new URL(request.url, "http://localhost").pathname).replace(/^\//, "") || "product.html"; }
       catch { response.writeHead(400); response.end(); return; }
       const parts = name.split("/");
-      if (parts.some(p => !p || p.startsWith(".") || p.includes("\\") || /[\x00-\x1f\x7f]/.test(p)) || !(name === "product.html" || name === "product-components.html" || name === "config/ai-config.json" || (/^(js|styles)\//.test(name) && /\.(js|css)$/.test(name) && !name.endsWith(".local.js")))) { response.writeHead(404); response.end(); return; }
+      const allowed = publicProductFiles.has(name) || (/^(js|styles)\//.test(name) && /\.(js|css)$/.test(name) && !name.endsWith(".local.js"));
+      if (!allowed || parts.some(p => !p || p.startsWith(".") || p.includes("\\") || /[\x00-\x1f\x7f]/.test(p))) { response.writeHead(404); response.end(); return; }
       if (name === "js/generated/imageryRuleBundleCipher.js") { response.writeHead(404); response.end(); return; }
       let content;
       if (name === "config/ai-config.json") content = Buffer.from(JSON.stringify({ provider: "mock", enabled: false }));

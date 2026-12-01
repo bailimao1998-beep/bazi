@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { prepareAndroidAssets } from "../../scripts/build-android.mjs";
+import { PRODUCT_CLASSICAL_REFERENCE_ASSET, PRODUCT_CHART_COMBINATION_ASSET, PRODUCT_CLASSICAL_BOOK_ASSET, PRODUCT_REFERENCE_ASSETS } from "../../scripts/android-product-config.mjs";
 
 async function hasFile(file) {
   try { await access(file); return true; } catch { return false; }
@@ -16,18 +17,21 @@ test("安卓资源采用允许列表，电脑配置与签发材料不进入安�
   t.after(() => rm(temporary, { recursive: true, force: true }));
   const source = path.join(temporary, "source");
   const destination = path.join(temporary, "public");
-  for (const folder of ["js", "styles", "config", "data/knowledge"]) await mkdir(path.join(source, folder), { recursive: true });
+  for (const folder of ["js", "styles", "config", "data/knowledge", path.dirname(PRODUCT_CHART_COMBINATION_ASSET)]) {
+    await mkdir(path.join(source, folder), { recursive: true });
+  }
   await writeFile(path.join(source, "index.html"), "<h1>问猫</h1>");
   await writeFile(path.join(source, "js/app.js"), "export const ready = true;");
   await writeFile(path.join(source, "styles/main.css"), "body { margin: 0; }");
   for (const name of ["config/ai-config.json", "config/activation-private-key.json", "js/local-deepseek-config.local.js", "js/private.json", "js/.secret.js", "data/knowledge/source.json"]) {
     await writeFile(path.join(source, name), "test-private-value");
   }
+  for (const asset of PRODUCT_REFERENCE_ASSETS) await writeFile(path.join(source, asset), "{}");
   await symlink(path.join(source, "config/ai-config.json"), path.join(source, "js/linked-secret.js"));
   await prepareAndroidAssets(destination, { sourceRoot: source, encryptRules: false });
   assert.equal(await hasFile(path.join(destination, "js/app.js")), true);
   assert.equal(await hasFile(path.join(destination, "styles/main.css")), true);
-  for (const name of ["config/activation-private-key.json", "js/local-deepseek-config.local.js", "js/private.json", "js/.secret.js", "js/linked-secret.js", "data/knowledge/source.json"]) {
+  for (const name of ["config/activation-private-key.json", "js/local-deepseek-config.local.js", "js/private.json", "js/.secret.js", "js/linked-secret.js", "data/knowledge/source.json", ...PRODUCT_REFERENCE_ASSETS]) {
     assert.equal(await hasFile(path.join(destination, name)), false, name);
   }
   assert.deepEqual(JSON.parse(await readFile(path.join(destination, "config/ai-config.json"), "utf8")), { provider: "mock", enabled: false });
@@ -38,7 +42,9 @@ test("安卓产品包使用独立手机入口，保留电脑入口原样并排�
   t.after(() => rm(temporary, { recursive: true, force: true }));
   const source = path.join(temporary, "source");
   const destination = path.join(temporary, "public");
-  for (const folder of ["js/product", "styles", "config"]) await mkdir(path.join(source, folder), { recursive: true });
+  for (const folder of ["js/product", "styles", "config", path.dirname(PRODUCT_CLASSICAL_REFERENCE_ASSET)]) {
+    await mkdir(path.join(source, folder), { recursive: true });
+  }
   const desktop = "<h1>电脑专业版入口</h1>";
   const mobile = '<h1>安卓手机产品版</h1><script type="module" src="js/product/productApp.js"></script>';
   await writeFile(path.join(source, "index.html"), desktop);
@@ -46,11 +52,16 @@ test("安卓产品包使用独立手机入口，保留电脑入口原样并排�
   await writeFile(path.join(source, "js/product/productApp.js"), 'export const mode = "product";');
   await writeFile(path.join(source, "styles/product.css"), "body { margin: 0; }");
   await writeFile(path.join(source, "config/android-signing.json"), '{"private":"not-for-app"}');
+  await writeFile(path.join(source, PRODUCT_CLASSICAL_REFERENCE_ASSET), '{"tenGods":{"比肩":{"text":"公开条目"}}}');
+  await writeFile(path.join(source, PRODUCT_CHART_COMBINATION_ASSET), '{"rules":[{"id":"public-combination"}]}');
+  await writeFile(path.join(source, PRODUCT_CLASSICAL_BOOK_ASSET), '{"books":[{"id":"public-book"}]}');
   await prepareAndroidAssets(destination, { sourceRoot: source, product: true, encryptRules: false });
   assert.equal(await readFile(path.join(destination, "index.html"), "utf8"), mobile);
   assert.equal(await readFile(path.join(source, "index.html"), "utf8"), desktop);
   assert.equal(await hasFile(path.join(destination, "js/product/productApp.js")), true);
   assert.equal(await hasFile(path.join(destination, "config/android-signing.json")), false);
+  assert.equal(await readFile(path.join(destination, PRODUCT_CHART_COMBINATION_ASSET), "utf8"), '{"rules":[{"id":"public-combination"}]}');
+  assert.equal(await readFile(path.join(destination, PRODUCT_CLASSICAL_BOOK_ASSET), "utf8"), '{"books":[{"id":"public-book"}]}');
 });
 
 test("安卓打包只加密资源副本，原始规则不被覆盖；授权钥匙可在离线环境解锁", async (t) => {

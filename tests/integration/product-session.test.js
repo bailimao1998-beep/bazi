@@ -8,8 +8,8 @@ const input = { birthDate: "1998-09-11", birthTime: "00:30", gender: "male", tru
 test("产品开档恢复对应报告和最近问答，切年不串用其他年份报告", () => {
   const history = { reports: [
     { scope: "natal", context: "natal", text: "原局报告" },
-    { scope: "year", context: "year:2026", text: "2026报告" },
-    { scope: "year", context: "year:2035", text: "2035报告" },
+    { scope: "year", context: "year:2026:5", text: "2026报告" },
+    { scope: "year", context: "year:2035:5", text: "2035报告" },
   ], messages: Array.from({ length: 12 }, (_, i) => ({ question: `问题${i}`, answer: `回答${i}` })) };
   const session = createProductSession({ input, history });
   assert.equal(session.store.natalAiState.text, "原局报告");

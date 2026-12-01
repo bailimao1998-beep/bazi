@@ -1,11 +1,13 @@
 import { productMessage } from './productContent.js';
 import { formatLunarDate, lunarToSolar, solarToLunar } from '../../domain/bazi/calendar/lunarCalendar.js';
+import { previewUnknownBirthTime } from '../../domain/bazi/previewUndatedHour.js';
 import { resolveTransitSelection } from '../../domain/transit/currentTransitSelection.js';
 import { findLocation } from '../../shared/locationCatalog.js';
 import { e } from './productViewHelpers.js';
 import { icon } from './productIcons.js';
 import { renderUiButton, renderUiField, renderUiSegmented, renderUiSwitch } from './components/primitives.js';
 import { renderUiDisclosure, mountUiCompositions } from './components/compositions.js';
+import { openUiSheet } from './components/overlay.js';
 import { renderProductBirthDateTimeFields, mountProductBirthDateTimeFields } from './components/birthDateTimePicker.js';
 import { openProductLocationPicker, locationLabel, locationKey } from './productLocationPicker.js';
 
@@ -80,6 +82,33 @@ function renderBirthLocationButton() {
   });
 }
 
+function openUnknownTimePreview(date, location, trueSolarTime, onClose) {
+  const useTrueSolarTime = trueSolarTime && Number.isFinite(location?.longitude);
+  const { combinations } = previewUnknownBirthTime({
+    ...date,
+    birthLongitude: location?.longitude,
+    birthLatitude: location?.latitude,
+    standardMeridian: location?.standardMeridian,
+    birthplace: location?.name,
+    trueSolarTime: useTrueSolarTime,
+  });
+  const locationNote = useTrueSolarTime ? `按${locationLabel(location)}的真太阳时预览` : '按北京时间预览';
+  return openUiSheet({
+    title: '时辰不详 · 三柱预览',
+    closeLabel: '返回',
+    onClose,
+    contentHtml: `<section class="up-birth-partial-chart" data-birth-partial-chart>
+      <p class="up-birth-partial-date">${e(date.birthDate)} · ${e(locationNote)}</p>
+      <table aria-label="当天可能的柱组合">
+        <thead><tr><th scope="col">年柱</th><th scope="col">月柱</th><th scope="col">日柱</th><th scope="col">时柱</th></tr></thead>
+        <tbody>${combinations.map(({ year, month, day }) => `<tr><td>${e(year)}</td><td>${e(month)}</td><td>${e(day)}</td><td>待补</td></tr>`).join('')}</tbody>
+      </table>
+      ${combinations.length > 1 ? '<p>每行是一组可能结果。出生时刻落在换日或交节前后，柱组合会不同。</p>' : ''}
+      <p>补上出生时分后，可保存完整命盘并查看起运和应期。</p>
+    </section>`,
+  });
+}
+
 export function renderProductBirthForm(root, {
   initialValue = {}, locationCatalog = {}, editing = false, error = '',
   onChange = () => {}, onSubmit = () => {}, onOverlayChange = () => {},
@@ -92,7 +121,7 @@ export function renderProductBirthForm(root, {
   root.innerHTML = `<form id="productBirthEntry" class="birth-form p-birth-native" novalidate>
     <section class="p-birth-section p-birth-section--entry" aria-label="出生资料">
       ${renderProductBirthDateTimeFields({ value: state })}
-      <div class="p-birth-gender"><span class="birth-control-label">性别</span>${renderUiSegmented({
+      <div class="p-birth-gender" data-birth-gender-row><span class="birth-control-label">性别</span>${renderUiSegmented({
         name: 'gender', label: '用于排盘的性别', value: state.gender,
         options: [['male', '男'], ['female', '女']].map(([value, label]) => ({ value, label, attributes: { 'data-birth-field': 'gender', 'aria-describedby': 'productBirthGenderError' } })),
       })}</div>
@@ -100,7 +129,7 @@ export function renderProductBirthForm(root, {
       <div class="p-birth-picker-field">${renderBirthLocationButton()}
         <p class="p-birth-field-error" id="productBirthLocationError" data-birth-error="birthplace" role="status" hidden></p>
       </div>
-      ${renderUiField({ name: 'name', label: '称呼（选填）', value: state.name, placeholder: '方便在档案中查找', attributes: { maxlength: 100, autocomplete: 'off', enterkeyhint: 'done' } })}
+      <div data-birth-name-row>${renderUiField({ name: 'name', label: '称呼（选填）', value: state.name, placeholder: '方便在档案中查找', attributes: { maxlength: 100, autocomplete: 'off', enterkeyhint: 'done' } })}</div>
     </section>
     ${renderUiDisclosure({
       className: 'p-birth-options',
@@ -115,6 +144,8 @@ export function renderProductBirthForm(root, {
   const query = selector => form.querySelector(selector);
   const mainError = query('#productBirthSubmitError');
   const dateFields = query('[data-birth-datetime-fields]');
+  const submit = query('[type="submit"]');
+  const submitText = submit.querySelector('.up-button__label');
 
   function notifyChange() {
     mainError.hidden = true;
@@ -123,15 +154,31 @@ export function renderProductBirthForm(root, {
 
   const dateTimeFields = mountProductBirthDateTimeFields(dateFields, {
     value: state,
+    onOverlayChange,
     onChange({ draft }) {
+      const changedPrecision = draft.timeUnknown !== Boolean(state.birthDateTimeDraft?.timeUnknown);
       state.birthDateTimeDraft = draft;
+      if (changedPrecision) updatePrecision();
       notifyChange();
     },
   });
 
+  function updatePrecision() {
+    const unknown = state.birthDateTimeDraft?.timeUnknown === true;
+    query('[data-birth-gender-row]').hidden = unknown;
+    query('[data-birth-name-row]').hidden = unknown;
+    if (unknown) {
+      showFieldError('gender', '');
+      showFieldError('birthplace', '');
+    }
+    submitText.textContent = unknown ? '预览三柱' : submitLabel;
+    updateSelections();
+  }
+
   function updateSelections() {
     const location = query('#productBirthLocationValue');
-    location.textContent = state.selectedLocation ? locationLabel(state.selectedLocation) : '选择城市或区县';
+    const placePlaceholder = state.birthDateTimeDraft?.timeUnknown === true ? '选填，用于真太阳时复核' : '选择城市或区县';
+    location.textContent = state.selectedLocation ? locationLabel(state.selectedLocation) : placePlaceholder;
     location.classList.toggle('is-empty', !state.selectedLocation);
     query('#productBirthSolarStatus').textContent = state.trueSolarTime ? '真太阳时已开启' : '使用标准时间';
   }
@@ -193,8 +240,22 @@ export function renderProductBirthForm(root, {
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (submitting) return;
+    if (submitting || picker) return;
     capture();
+
+    const { value: dateTime, timeUnknown } = dateTimeFields.read({ showErrors: true, focus: true });
+    if (timeUnknown) {
+      if (!dateTime) return;
+      try {
+        picker = openUnknownTimePreview(dateTime, state.selectedLocation, state.trueSolarTime, closePicker);
+        onOverlayChange(() => picker?.close());
+      } catch (failure) {
+        mainError.textContent = productMessage(failure);
+        mainError.hidden = false;
+        mainError.scrollIntoView({ block: 'center' });
+      }
+      return;
+    }
 
     const messages = {
       gender: ['male', 'female'].includes(state.gender) ? '' : '请选择用于排盘的性别。',
@@ -202,7 +263,6 @@ export function renderProductBirthForm(root, {
     };
     for (const [field, message] of Object.entries(messages)) showFieldError(field, message);
 
-    const { value: dateTime } = dateTimeFields.read({ showErrors: true, focus: true });
     if (!dateTime) return;
 
     const firstError = Object.keys(messages).find(field => messages[field]);
@@ -214,14 +274,13 @@ export function renderProductBirthForm(root, {
     }
 
     const controls = [...form.querySelectorAll('input,button')];
-    const submit = query('[type="submit"]');
-    const label = submit.querySelector('.up-button__label');
+    const disabledStates = controls.map(control => control.disabled);
     try {
       const payload = buildProductBirthInput({ ...state, ...dateTime }, locationCatalog);
       submitting = true;
       controls.forEach(control => { control.disabled = true; });
       submit.setAttribute('aria-busy', 'true');
-      label.textContent = '正在排盘…';
+      submitText.textContent = '正在排盘…';
       await onSubmit(payload);
     } catch (failure) {
       if (!destroyed) {
@@ -232,14 +291,14 @@ export function renderProductBirthForm(root, {
     } finally {
       submitting = false;
       if (!destroyed) {
-        controls.forEach(control => { control.disabled = false; });
+        controls.forEach((control, index) => { control.disabled = disabledStates[index]; });
         submit.removeAttribute('aria-busy');
-        label.textContent = submitLabel;
+        submitText.textContent = submitLabel;
       }
     }
   });
 
   const unmount = mountUiCompositions(root);
-  updateSelections();
+  updatePrecision();
   return { destroy() { destroyed = true; dateTimeFields.destroy(); unmount(); picker?.close(); closePicker(); } };
 }

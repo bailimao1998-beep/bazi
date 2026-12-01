@@ -1,0 +1,53 @@
+.p-chart-luck-picker-options {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));
+  gap:8px;
+}
+
+.product-app .up-button.p-chart-luck-choice {
+  justify-content:flex-start;
+  min-width:0;
+  padding:8px 12px;
+  text-align:left;
+}
+
+.p-chart-luck-choice .up-button__label {
+  display:grid;
+  min-width:0;
+  gap:2px;
+}
+
+.p-chart-luck-choice__name { font-size:var(--ui-text-md); }
+.p-chart-luck-choice__range { color:var(--ui-muted); font-size:var(--ui-text-xs); font-weight:500; }
+.product-app .up-button.p-chart-luck-choice[aria-pressed="true"] {
+  border-color:var(--ui-accent);
+  color:var(--ui-accent);
+  background:var(--ui-accent-soft);
+}
+
+.p-chart-luck-picker-empty { margin:0; color:var(--ui-muted); }
+.p-chart-year-picker { display:grid; gap:16px; }
+.p-chart-year-picker__month-label { margin:0 0 7px; }
+.p-chart-year-picker .up-field { margin:0; }
+.p-chart-year-picker .up-inline-error { margin:6px 0 0; }
+
+.product-app .p-chart-year-picker__months .up-segmented__options {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:4px;
+}
+
+.product-app .p-chart-year-picker__months .up-segmented__option {
+  min-width:0;
+  min-height:44px;
+  padding:5px;
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+
+.up-overlay-panel--short .p-chart-year-picker { gap:12px; }
+
+@media (max-width:350px) {
+  .product-app .p-chart-year-picker__months .up-segmented__options { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}

@@ -1,0 +1,2099 @@
+{
+  "version": 1,
+  "books": [
+    {
+      "id": "yuanhai",
+      "title": "《渊海子平》",
+      "edition": "维基文库《渊海子平》节录，页面标有未完与底本待校",
+      "url": "https://zh.wikisource.org/zh-hans/淵海子平大全",
+      "notes": [
+        {
+          "id": "yuanhai-hidden-stems",
+          "chapter": "〈又地支藏遁歌〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#又地支藏遁歌",
+          "text": "歌诀按十二地支列出所藏天干。例如寅中有甲、丙、戊，酉中只有辛。它给出每支所含的字，比较藏干的得令、透出与先后作用，还要结合本命月份和其他柱。",
+          "keys": [
+            "hidden:*"
+          ]
+        },
+        {
+          "id": "yuanhai-seasonal-hidden",
+          "chapter": "〈论天干地支暗藏总诀〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论天干地支暗藏总诀",
+          "text": "此篇按节气分段讨论月支中不同藏干何时当令，如立春所在寅月分看丙、甲的用事。古诀的分日属于司令口径，排盘换月的具体时刻另按历法确定。",
+          "keys": [
+            "month-command:*",
+            "solar-term:*",
+            "hidden:*"
+          ]
+        },
+        {
+          "id": "yuanhai-day-master",
+          "chapter": "〈论日为主〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论日为主",
+          "text": "古书以日干为研判中心，年为根、月为苗、日为花、时为果。把其他字与日干相比，先分同类、生我、我生、克我、我克，再区分阴阳和月令强弱。同一十神出现在不同柱位，参与的盘面关系也会不同。",
+          "keys": [
+            "pillar:year",
+            "pillar:month",
+            "pillar:day",
+            "pillar:hour",
+            "ten-god:*"
+          ]
+        },
+        {
+          "id": "yuanhai-month-command",
+          "chapter": "〈论月令〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论月令",
+          "text": "本篇把月当作提纲，并观察年、日、时怎样承接月令。年支援助、时支生旺只是所举的配合方向，月令得气后还要查别柱是否生扶、制约。",
+          "keys": [
+            "pillar:month",
+            "month-command:*"
+          ]
+        },
+        {
+          "id": "yuanhai-hurting-officer",
+          "chapter": "〈论伤官〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论伤官",
+          "text": "本篇先从日干所生且阴阳相异的字说明伤官，再比较它制官、泄身和生财的几种走向。是否有可承接的财、日主能否继续生伤，是比单看有无伤官更实用的核对点。",
+          "keys": [
+            "ten-god:伤官",
+            "combination:visible-output-wealth"
+          ]
+        },
+        {
+          "id": "yuanhai-hurting-variations",
+          "chapter": "〈伤官说〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#伤官说",
+          "text": "此篇把伤官见官、用财和用印分开讨论，涉及财印与岁运时需要重新衡量。软件若显示两星同在，先查各自根气、位置，再核对财能否承接伤官、印是否参与调节。",
+          "keys": [
+            "ten-god:伤官",
+            "combination:visible-hurting-officer",
+            "combination:visible-hurting-resource"
+          ]
+        },
+        {
+          "id": "yuanhai-food",
+          "chapter": "〈论食神〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论食神",
+          "text": "古书由「食神能生财」说明命名，用甲生丙、丙又生戊作例。读盘可查日主能否持续生食，食神有没有根，财能否接住，也要看偏印是否牵制这一过程。",
+          "keys": [
+            "ten-god:食神",
+            "combination:visible-output-wealth",
+            "combination:visible-food-officer"
+          ]
+        },
+        {
+          "id": "yuanhai-wealth",
+          "chapter": "〈论正财、论偏财〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论正财",
+          "text": "正财与偏财同属日干所克，以阴阳相异和相同分别。所载两段都把财的得时、有根及日主能否承担作为判断重点，偏财段另外提醒观察比劫分用以及财生官的条件。",
+          "keys": [
+            "ten-god:正财",
+            "ten-god:偏财",
+            "combination:visible-wealth-officer"
+          ]
+        },
+        {
+          "id": "yuanhai-officer",
+          "chapter": "〈正官论〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#正官论",
+          "text": "正官以日干受克而阴阳相配取名，本篇用甲取辛举例。书中重月令和官星是否得势，再查印、财承接和伤官扰动。若七杀也出现，要将两者各自轻重分开看。",
+          "keys": [
+            "ten-god:正官",
+            "combination:visible-officer-resource",
+            "combination:visible-wealth-officer"
+          ]
+        },
+        {
+          "id": "yuanhai-killing",
+          "chapter": "〈论七杀〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论七杀",
+          "text": "本篇以七杀制伏的分寸为重点，日主有根、食伤有力时可以讨论如何制约，身弱杀旺时再看有无印等承接。文中甲日遇庚，以丙丁制、乙合为例，体现合与克是两种须分辨的配合。",
+          "keys": [
+            "ten-god:七杀",
+            "combination:visible-hurting-killing",
+            "combination:visible-food-killing"
+          ]
+        },
+        {
+          "id": "yuanhai-officer-killing",
+          "chapter": "〈论官杀混杂要制伏〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论官杀混杂要制伏",
+          "text": "此篇把官星重复和正官七杀并见分别处理。例子用甲日透辛见庚，提醒辨清哪一方得令有根及制约是否到位。软件命中同透时先确认盘面上的两个字。",
+          "keys": [
+            "ten-god:正官",
+            "ten-god:七杀",
+            "combination:visible-officer-killing"
+          ]
+        },
+        {
+          "id": "yuanhai-resource",
+          "chapter": "〈论印绶〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论印綬",
+          "text": "以所受之生为印，按日干阴阳区分正印和偏印。书中把官生印、印生身与财制印分开看，讨论月令、根气和周围财官的位置，印星名字相同也要区分落点。",
+          "keys": [
+            "ten-god:正印",
+            "ten-god:偏印",
+            "combination:visible-wealth-resource",
+            "combination:visible-officer-resource"
+          ]
+        },
+        {
+          "id": "yuanhai-indirect-resource",
+          "chapter": "〈论倒食〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论倒食",
+          "text": "古书以甲日遇壬丙解释倒食。壬是偏印，丙是食神，壬水若能克制丙火，会削弱丙火向下生土财的作用。盘中两者同在时，先比较根气、位置和财的制约。",
+          "keys": [
+            "ten-god:偏印",
+            "ten-god:食神",
+            "combination:visible-indirect-resource-food"
+          ]
+        },
+        {
+          "id": "yuanhai-rob-wealth",
+          "chapter": "〈论劫财〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论劫财",
+          "text": "本篇以乙日遇甲说明劫财，继而比较同类与财星之间的牵连。可核对财是否被分用、分用是否影响原有配置。比劫有根及日主是否需要扶助，也会改变读法。",
+          "keys": [
+            "ten-god:劫财",
+            "combination:visible-rob-wealth"
+          ]
+        },
+        {
+          "id": "yuanhai-blade",
+          "chapter": "〈论阳刃〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#论阳刃",
+          "text": "本篇以甲禄在寅、刃在卯作例，文中明确采用五阳干有刃的口径。书中讨论阳刃与七杀、印的制合。不同传本和实务口径对阴干是否取刃有差异。",
+          "keys": [
+            "spirit:羊刃"
+          ]
+        },
+        {
+          "id": "yuanhai-pillars-and-kin",
+          "chapter": "〈详解定真论〉",
+          "url": "https://zh.wikisource.org/zh-hans/淵海子平大全#详解定真论",
+          "text": "古书分天干、地支、支中人元三层，据此讨论本日强弱与各柱关系。年、月、日、时分别从根苗花果立义，亲属位置是书中的观察框架，应用时还要看落点与所在干支是否相应。",
+          "keys": [
+            "pillar:year",
+            "pillar:month",
+            "pillar:day",
+            "pillar:hour",
+            "hidden:*"
+          ]
+        }
+      ],
+      "readingGuide": "想核对日主与十神的基本关系，或看传统怎么理解食神、伤官、正财和正官，可从论日为主、论月令及对应十神起读。"
+    },
+    {
+      "id": "sanming",
+      "title": "《三命通会》",
+      "edition": "维基文库《三命通会》所载卷一至九，本索引选取卷一、二、三、五基础篇",
+      "url": "https://zh.wikisource.org/zh-hans/三命通會",
+      "notes": [
+        {
+          "id": "sanming-elements",
+          "chapter": "卷一〈论五行生克〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷一#论五行生克",
+          "text": "本篇以春木、夏火、秋金、冬水和夏末土说明五行应时，并解释相生与相克怎样彼此转接。实际读盘还要看强弱和先后，同一组生克放在不同月份或根气下，力量和受益位置会变。",
+          "keys": [
+            "stem:*",
+            "branch:*",
+            "month-command:*"
+          ]
+        },
+        {
+          "id": "sanming-ganzhi",
+          "chapter": "卷一〈论支干源流〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷一#论支干源流",
+          "text": "书中分别列出甲至癸十干与子至亥十二支，合称干支，古人据以纪岁月日时。排盘时应先定位哪一柱、哪一字，再解释本字阴阳及其参与的具体关系。",
+          "keys": [
+            "stem:*",
+            "branch:*"
+          ]
+        },
+        {
+          "id": "sanming-nayin",
+          "chapter": "卷一〈论纳音取象〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷一#论纳音取象",
+          "text": "古书为六十甲子按相邻两组干支取纳音，譬如甲子、乙丑同取海中金，取气尚包藏之象。纳音的名目来自整柱干支，日主五行则按日干另看。同一名称的异体，如金泊金和金箔金，应核对所配干支。",
+          "keys": [
+            "nayin:*"
+          ]
+        },
+        {
+          "id": "sanming-stem-life",
+          "chapter": "卷二〈论天干阴阳生死〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论天干阴阳生死",
+          "text": "本篇按阴阳分述十天干的生旺与休歇，示例用甲长生于亥、乙长生于午，体现阴阳顺逆差别。单字的比喻属于古书取象，具体强弱仍合看季节、有根和生扶。",
+          "keys": [
+            "stem:*",
+            "growth:*"
+          ]
+        },
+        {
+          "id": "sanming-branch-position",
+          "chapter": "卷二〈论地支〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论地支",
+          "text": "本篇用各地支所在方位及不同时节说明其气的进退。支上出现一个五行还可以去看其藏干、司令及同柱天干，避免把枝头五行直接当成支内全部。",
+          "keys": [
+            "branch:*"
+          ]
+        },
+        {
+          "id": "sanming-seasonal-qi",
+          "chapter": "卷二〈论人元司事〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论人元司事",
+          "text": "人元指地支内的藏干。此篇为月支分列不同藏气当值的时段，以初入月和本气得势有别说明季节递变。具体分日取法须记录所依版本，藏干表与当令日数分别核对。",
+          "keys": [
+            "hidden:*",
+            "month-command:*"
+          ]
+        },
+        {
+          "id": "sanming-seasonal-terms",
+          "chapter": "卷二〈论四时节气〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论四时节气",
+          "text": "书中按四季说明二十四节气名称及先后，区分每月的节和中气，例如白露为八月节、寒露为九月节。排盘取月用所定节交界，节气的确切日期时刻由历法提供。",
+          "keys": [
+            "solar-term:*",
+            "month-command:*"
+          ]
+        },
+        {
+          "id": "sanming-growth",
+          "chapter": "卷二〈论五行旺相休囚死并寄生十二宫〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论五行旺相休囚死并寄生十二宫",
+          "text": "书中先用季节说明五行旺相休囚，再把寄生十二宫比作气从萌生、显盛到收存的循环。即使见长生或帝旺，也要再查气是否太过。见衰、墓、绝时可查有没有生扶和引动。",
+          "keys": [
+            "growth:*",
+            "month-command:*"
+          ]
+        },
+        {
+          "id": "sanming-monthly-hourly",
+          "chapter": "卷二〈论遁月时〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论遁月时",
+          "text": "起月干先定年干组，再从寅月顺推。起时干先定日干组，再从子时顺推。本篇列出二者的口传配表，适合核对月柱、时柱天干怎样由上一级天干推得。",
+          "keys": [
+            "pillar:month",
+            "pillar:hour"
+          ]
+        },
+        {
+          "id": "sanming-pillars",
+          "chapter": "卷二〈论年月日时〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论年月日时",
+          "text": "本篇分别交代年、月、日、时的分工，常把月视作提纲，并看日、时能否接续年月的气。单看一个位置只得到局部观察，干支之间的生扶和制约还要一并考虑。",
+          "keys": [
+            "pillar:year",
+            "pillar:month",
+            "pillar:day",
+            "pillar:hour"
+          ]
+        },
+        {
+          "id": "sanming-stem-pair",
+          "chapter": "卷二〈论十干合〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论十干合",
+          "text": "古书列甲己、乙庚、丙辛、丁壬、戊癸五对，先据阴阳相配识别有没有合。合在两处能牵连什么，仍看所处柱位、月令和是否另有同字来争合。",
+          "keys": [
+            "relation:天干五合"
+          ]
+        },
+        {
+          "id": "sanming-stem-transformation",
+          "chapter": "卷二〈论十干化气〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论十干化气",
+          "text": "这节在十干相合之上再分甲己土、乙庚金、丙辛水、丁壬木、戊癸火，并列月令与局势等化气条件。命盘中的合配字可以直接核对，能否化气还要另外验证所需条件。",
+          "keys": [
+            "relation:天干五合"
+          ]
+        },
+        {
+          "id": "sanming-branch-pair",
+          "chapter": "卷二〈论支元六合〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论支元六合",
+          "text": "本篇逐对说明六对地支的相配，以子丑、寅亥等为例。书中把同一配对在不同全局中的生、克与支持分开考察，可先查看是哪两柱相牵，再看当令和冲扰。",
+          "keys": [
+            "relation:地支六合"
+          ]
+        },
+        {
+          "id": "sanming-branch-triad",
+          "chapter": "卷二〈论支元三合〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论支元三合",
+          "text": "三合从生、旺、库三个位置理解，如申主水生、子居水旺、辰为水库。按这一章只有三字都见，才进入完整三合化局的复核。两字可由软件提示半合或拱合，但书中此段只提供完整三合的对照。",
+          "keys": [
+            "relation:地支三合",
+            "relation:地支半合",
+            "relation:地支拱合"
+          ]
+        },
+        {
+          "id": "sanming-branch-direction",
+          "chapter": "卷二〈论三刑〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论三刑",
+          "text": "推演三刑时，本篇还并列寅卯辰、巳午未、申酉戌、亥子丑四组方位，适合查方位的三个连续地支。此段按组推刑，软件的三会成效另按方局、月令和冲克核对。",
+          "keys": [
+            "relation:地支三会"
+          ]
+        },
+        {
+          "id": "sanming-branch-harm",
+          "chapter": "卷二〈论六害〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论六害",
+          "text": "六害按六对地支取，古书常用既合另一支又触动其冲方来说明，例如未与午合而午冲子，所以子未成害。书中还分反应方向和轻重，应用时应复核触发柱位、原局强弱及其他合冲。",
+          "keys": [
+            "relation:地支六害"
+          ]
+        },
+        {
+          "id": "sanming-branch-punishment",
+          "chapter": "卷二〈论三刑〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论三刑",
+          "text": "本篇分寅巳申、丑戌未两组三刑，子卯相刑，以及辰、午、酉、亥各遇同支的自刑。书中要求按旺相和周围制扶重新权衡，所以两柱同见相应地支，只完成位置匹配。",
+          "keys": [
+            "relation:地支三刑",
+            "relation:地支相刑",
+            "relation:地支自刑"
+          ]
+        },
+        {
+          "id": "sanming-branch-clash",
+          "chapter": "卷二〈论冲击〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论冲击",
+          "text": "冲从地支相隔六位、连本位数至第七位的对应得出，如子午。篇中区分冲到何种力量、冲处相生或相克等情况，提示先找被冲的柱和藏气，再判断它是否影响原有结构。",
+          "keys": [
+            "relation:地支六冲"
+          ]
+        },
+        {
+          "id": "sanming-general-and-canopy",
+          "chapter": "卷二〈论将星华盖〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论将星华盖",
+          "text": "原文从三合取位，将星取中间的旺位，华盖取末端的库位。例如寅午戌一组中，午为将星位，戌为华盖位。识别了地支落点以后，书中仍看周围星煞和其他组合。",
+          "keys": [
+            "spirit:将星",
+            "spirit:华盖"
+          ]
+        },
+        {
+          "id": "sanming-peach-blossom",
+          "chapter": "卷二〈论咸池〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷二#论咸池",
+          "text": "书中将咸池又称桃花煞，按三合起长生后取沐浴位。例如寅午戌取卯，申子辰取酉。软件可先核对按哪一柱分组、哪一柱命中，现实中的人际表现需要再结合其他干支和实际经历。",
+          "keys": [
+            "spirit:桃花"
+          ]
+        },
+        {
+          "id": "sanming-lu",
+          "chapter": "卷三〈论十干禄〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷三#论十干禄",
+          "text": "禄位按天干取支，如甲禄寅、辛禄酉。戊己分别寄于巳午。本篇再区分同一禄支与不同干支的配合，因而禄地命中以后，还可核对所在柱位及旁支有无冲合。",
+          "keys": [
+            "spirit:禄神"
+          ]
+        },
+        {
+          "id": "sanming-void",
+          "chapter": "卷三〈论空亡〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷三#论空亡",
+          "text": "十天干轮完一旬时，十二地支中剩两支未配，如甲子旬余戌亥。应用时先核对是哪个柱所属的旬、哪一支落在其中。再看实际所在位置和是否有生旺、冲合。",
+          "keys": [
+            "void:*",
+            "spirit:空亡"
+          ]
+        },
+        {
+          "id": "sanming-ten-gods",
+          "chapter": "卷五〈论古人立印食官财名义〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷五#论古人立印食官财名义",
+          "text": "卷五从生我、我生、克我及我克四向解释印、食、官、财，依日干和对照字的阴阳继续区分。它把官与伤、财与劫、印与财、食与偏印的作用联系起来，具体成效还取决于旺衰与位置。",
+          "keys": [
+            "ten-god:*",
+            "combination:visible-wealth-resource",
+            "combination:visible-rob-wealth",
+            "combination:visible-indirect-resource-food"
+          ]
+        },
+        {
+          "id": "sanming-killing-variations",
+          "chapter": "卷五〈论偏官〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷五#论偏官",
+          "text": "本篇把七杀并印、财来生杀、食神制杀等几条路径分别举例。可以先核对盘上同时出现哪些字，再检查印是否真的能转生到身、食神能否制杀或财是否使其更重。",
+          "keys": [
+            "ten-god:七杀",
+            "combination:visible-killing-resource",
+            "combination:visible-wealth-killing",
+            "combination:visible-food-killing"
+          ]
+        },
+        {
+          "id": "sanming-hidden-combinations-examples",
+          "chapter": "卷二〈论支元六合〉（参识典四库版）",
+          "url": "https://www.shidianguji.com/book/SK1610/chapter/1kf5v6ol1yasl",
+          "text": "篇中引《广录》举子巳与戊癸、卯申与乙庚、亥午与丁壬的配合。排盘可展开两支藏干，核对哪两字相牵。书中同段还单列合禄和合贵，软件暗合的各组按显示的藏干依据核对。",
+          "keys": [
+            "relation:午亥暗合",
+            "relation:卯申暗合",
+            "relation:子巳遥合"
+          ]
+        },
+        {
+          "id": "sanming-within-pillar-combination",
+          "chapter": "卷五〈水火既济〉",
+          "url": "https://zh.wikisource.org/zh-hans/三命通會/卷五#水火既济",
+          "text": "文中举戊子时的案例，以时干戊与同一柱子支所藏的癸相合。软件把这类同柱干与藏干的配合列为自合，先按明干和实际藏干定位，是否有合化效果还要结合月令和全盘。",
+          "keys": [
+            "relation:天干自合"
+          ]
+        }
+      ],
+      "readingGuide": "常用它核对四柱、十神、纳音、神煞和干支关系的传统口径。若在看正官或七杀，卷五会进一步讲什么配合能使官杀发挥作用。"
+    },
+    {
+      "id": "ziping-zhenquan",
+      "title": "《子平真诠》",
+      "edition": "沈氏正文节要 · 按今行评注本篇目定位",
+      "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/",
+      "notes": [
+        {
+          "id": "zp-stems-branches",
+          "chapter": "论十干十二支",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/003/",
+          "text": "甲乙同属木而分为阴阳，寅卯也同属木而有阴阳之别。篇中用天干流行、地支承载解释两者的分工。看某个天干时，可再看它在地支有没有同类或生扶，以及月令气势是否接得上。",
+          "keys": [
+            "stem:*",
+            "branch:*"
+          ]
+        },
+        {
+          "id": "zp-yin-yang",
+          "chapter": "论阴阳生克",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/004/",
+          "text": "五行生克对应扶助和制约，同一五行又分阴阳。书中以甲乙木与庚辛金说明同类相克可以分出正官和七杀。排盘里的十神仍以日干对所看的干来取，解读还需合看各自力量。",
+          "keys": [
+            "stem:*",
+            "ten-god:*"
+          ]
+        },
+        {
+          "id": "zp-growth",
+          "chapter": "论阴阳生死",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/005/",
+          "text": "篇中将十二长生用于描述同一气在十二支中的进退，采用阳干顺排、阴干逆排的口径。生、旺、衰、墓都是阶段名称。看它在盘上的作用，还要核对其他干支有没有给它提供根气和生扶。",
+          "keys": [
+            "growth:*"
+          ]
+        },
+        {
+          "id": "zp-combine-context",
+          "chapter": "论十干合而不合",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/007/",
+          "text": "篇中分别讨论远隔、有字阻隔及争合。出现一对可合的天干，只能先记下位置，再核对远近、阻隔和是否有其他干争合。命盘同时出现两组配对时，这些条件值得逐一查看。",
+          "keys": [
+            "relation:天干五合",
+            "combination:adjacent-day-stem-combination"
+          ]
+        },
+        {
+          "id": "zp-season-roots",
+          "chapter": "论十干得时不旺失时不弱",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/008/",
+          "text": "得时是说符合月令之气，旺弱还要合看其他各柱。书中指出得令也可能受其他五行制约，失令也可能因地支有根而仍能发挥。月令是起点，根气和制化是后续核对项。",
+          "keys": [
+            "month-command:*",
+            "hidden:*"
+          ]
+        },
+        {
+          "id": "zp-branch-interactions",
+          "chapter": "论刑冲会合解法",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/009/",
+          "text": "刑、冲、会、合同时存在时，查看它们是否牵涉同一支及各自的位置。原文列举合会缓解刑冲，也列举先有合会反而引出刑冲的情况，适合用来比较盘上几组关系怎样相互影响。",
+          "keys": [
+            "relation:地支相刑",
+            "relation:地支三刑",
+            "relation:地支六冲",
+            "relation:地支六合",
+            "relation:地支三合"
+          ]
+        },
+        {
+          "id": "zp-month-use",
+          "chapter": "论用神",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/010/",
+          "text": "篇中从月令出发找用神，再把其余干支放回同一结构审查。官可看财印能否相扶，七杀可看食神能否制约。十神同名而顺逆用法不同，月令的取用和后来讲的补偏方法应分别对照。",
+          "keys": [
+            "month-command:*",
+            "pillar:month"
+          ]
+        },
+        {
+          "id": "zp-officer-hurting",
+          "chapter": "论用神成败救应",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/011/",
+          "text": "月令正官见伤官，篇中把伤官是否有制视作会改变读法的条件。有印参与时，要看印能否真正约束伤官、官是否另受冲合。这条可帮助复核职责和改流程的要求怎样发生冲突。",
+          "keys": [
+            "combination:month-officer-hurting",
+            "combination:visible-hurting-officer"
+          ]
+        },
+        {
+          "id": "zp-food-indirect-resource",
+          "chapter": "论用神成败救应",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/011/",
+          "text": "食神遇偏印，古书还会查看有没有财星护食，或全盘有没有改取七杀的条件。联系实际时，可以对照学习准备有没有压住交付，再核对财、食、印各自的根气和位置。",
+          "keys": [
+            "combination:month-food-indirect-resource",
+            "combination:visible-indirect-resource-food"
+          ]
+        },
+        {
+          "id": "zp-wealth-peer",
+          "chapter": "论用神成败救应",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/011/",
+          "text": "书中讨论的是财轻而比劫重这一类，也列出食伤化劫生财、官星制劫等取法。盘面同时见财和比劫时，可先核对力量、分工和收益分配是否失衡，再看有没有可用的协作路径。",
+          "keys": [
+            "combination:month-wealth-peer",
+            "combination:visible-rob-wealth"
+          ]
+        },
+        {
+          "id": "zp-seasonal-change",
+          "chapter": "论用神变化",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/012/",
+          "text": "月支常有不止一个藏干，原文以寅中甲、丙、戊为例。即使本气相同，本气未透而另一藏干透出，或地支形成有力的会合，都可能改变取用顺序。月支本气身份和全盘成格应分开核对。",
+          "keys": [
+            "month-command:*",
+            "hidden:寅",
+            "relation:地支三合"
+          ]
+        },
+        {
+          "id": "zp-climate",
+          "chapter": "论用神配气候得失",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/016/",
+          "text": "书中举冬木见火等例，说明取用还要看出生时令的寒暖。相同的财官印食配置，遇到的节令条件可以不同。气候是否偏极、调候之字是否有根，需和全盘取用一并复核。",
+          "keys": [
+            "month-command:*",
+            "solar-term:*"
+          ]
+        },
+        {
+          "id": "zp-mixed-storage",
+          "chapter": "论杂气如何取用",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/018/",
+          "text": "辰戌丑未所藏多样，篇中先看藏干有没有透到天干，再看地支有没有会成一路。比如甲日生辰月，透戊、透癸和会成水局是不同线索。可逐一对照藏干、透干与三支是否齐备。",
+          "keys": [
+            "hidden:辰",
+            "hidden:戌",
+            "hidden:丑",
+            "hidden:未",
+            "relation:地支三合"
+          ]
+        },
+        {
+          "id": "zp-storage-clash",
+          "chapter": "论墓库刑冲之说",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/019/",
+          "text": "篇中反对把辰戌丑未见冲一概解成开库。库中所用之气已经透出时，应核对冲是否正好伤到它。判断时看受冲的支、所藏天干及其透出情形，再比照双方势力和所取的用神。",
+          "keys": [
+            "relation:地支六冲",
+            "hidden:辰",
+            "hidden:戌",
+            "hidden:丑",
+            "hidden:未"
+          ]
+        },
+        {
+          "id": "zp-pillar-places",
+          "chapter": "论宫分用神配六亲",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/025/",
+          "text": "篇中把年、月、日、时分作不同观察位置，并配合所取的十神。看家庭、成长环境或亲近关系时，可以先分清正在讲哪一柱，再看该柱实际出现哪些干支。宫位只提供观察层次。",
+          "keys": [
+            "pillar:year",
+            "pillar:month",
+            "pillar:day",
+            "pillar:hour"
+          ]
+        },
+        {
+          "id": "zp-officer",
+          "chapter": "论正官",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/033/",
+          "text": "正官能否作为主线，要核对所处节令和财印是否有助。篇中也讨论有七杀混见须看取舍，以及正官见伤官时有印能否化解。适合把制度、责任、支持分别对应到盘上的实际干支。",
+          "keys": [
+            "ten-god:正官",
+            "combination:visible-officer-resource",
+            "combination:visible-wealth-officer",
+            "combination:visible-officer-killing"
+          ]
+        },
+        {
+          "id": "zp-wealth",
+          "chapter": "论财",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/035/",
+          "text": "本篇先看财有没有根，再按官、食、印的搭配分别讨论。联系实际，可以核对资源从哪里来、如何投入、有没有持续承接。财印都出现时，还需核对它们的位置及是否相碍。",
+          "keys": [
+            "ten-god:正财",
+            "ten-god:偏财",
+            "combination:visible-wealth-resource"
+          ]
+        },
+        {
+          "id": "zp-resource",
+          "chapter": "论印绶",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/037/",
+          "text": "篇中把正印、偏印同归印绶，再按身与印的轻重分别取用。见官杀时，可看其能否生印，见食伤时则要看印旺而能否借食伤疏泄。印轻、印重遇到同一个配合的作用未必相同。",
+          "keys": [
+            "ten-god:正印",
+            "ten-god:偏印",
+            "combination:month-resource-killing"
+          ]
+        },
+        {
+          "id": "zp-food",
+          "chapter": "论食神",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/039/",
+          "text": "食神是日主所生，篇中用食神生财说明输出能否得到财星承接，也讨论食神遇偏印、官杀时各有不同条件。看技能、作品和交付时，可核对输出是否有源及有没有阻隔。",
+          "keys": [
+            "ten-god:食神",
+            "combination:visible-output-wealth",
+            "combination:visible-food-officer"
+          ]
+        },
+        {
+          "id": "zp-seven-killing",
+          "chapter": "论偏官",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/041/",
+          "text": "古书分别列出食神制杀、印星化杀等配合。用食神时要看食神有力、日主能否承受，用印时查印的根气及能否接受七杀之生。食和印都出现时，要核对印会不会削弱食神。财也出现时，可继续查财是生七杀，还是制印以保留食神的作用。",
+          "keys": [
+            "ten-god:七杀",
+            "combination:visible-food-killing",
+            "combination:visible-killing-resource",
+            "combination:visible-wealth-killing",
+            "combination:month-killing-food",
+            "combination:month-killing-resource"
+          ]
+        },
+        {
+          "id": "zp-hurting",
+          "chapter": "论伤官",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/043/",
+          "text": "篇中从伤官生财、伤官配印及带杀等配置分别讲。生财可看表达和改法有没有成果承接，配印可看学习与约束能否帮助去其太过。比较伤官和财、印、杀各自有无根气，再结合所在位置理解。",
+          "keys": [
+            "ten-god:伤官",
+            "combination:visible-hurting-resource",
+            "combination:visible-hurting-killing",
+            "combination:month-hurting-wealth"
+          ]
+        },
+        {
+          "id": "zp-blade",
+          "chapter": "论阳刃",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/045/",
+          "text": "本篇按阳干的阳刃论述，关注力量过盛时官杀能否有效节制，以及食伤和财印怎样改变配合。阴干也出现软件所列羊刃时，应和本篇的阳干口径分别核对。",
+          "keys": [
+            "spirit:羊刃"
+          ]
+        },
+        {
+          "id": "zp-prosperity",
+          "chapter": "论建禄月劫",
+          "url": "https://taoly.app/library/bazi/zi-ping-zhen-quan/047/",
+          "text": "本篇讨论禄在月令及月劫，主张再查天干是否有财官杀食可用。若只有其他柱见禄神，可按该柱另查，它与建禄月令的条件有别。比肩与劫财在这一结构里仍需合看财官等作用。",
+          "keys": [
+            "spirit:禄神",
+            "ten-god:比肩",
+            "ten-god:劫财"
+          ]
+        }
+      ],
+      "readingGuide": "适合核对十神组合的喜忌与救应。比如见财、官、印时，可看是各自承接、互相牵制，还是力量根本不足以成用。"
+    },
+    {
+      "id": "ditian-sui",
+      "title": "《滴天髓辑要》",
+      "edition": "《滴天髓辑要》 · 原论及辑要注文",
+      "url": "https://zh.wikisource.org/zh-hans/滴天髓",
+      "notes": [
+        {
+          "id": "dt-three-levels",
+          "chapter": "通天论",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓/01",
+          "text": "辑要注文把日干、地支、支中藏干分作天元、地元、人元。这样可以看出同柱天干和支中所藏是两层材料。同一支可能含数干，先认它们在盘中的位置，再核对哪一气有机会起作用。",
+          "keys": [
+            "stem:*",
+            "branch:*",
+            "hidden:*"
+          ]
+        },
+        {
+          "id": "dt-jia",
+          "chapter": "天干论·甲木",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓#甲木",
+          "text": "原文用阳木说明甲的生长条件，又分别讲火气过重和水势偏旺时如何看根气。水又多又动时，要核对地支能否承接。复核宜从当时节令开始，再查坐支与其余干支是否接得住。",
+          "keys": [
+            "stem:甲"
+          ]
+        },
+        {
+          "id": "dt-yi",
+          "chapter": "天干论·乙木",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓#乙木",
+          "text": "原文以柔木取象，注明有丙丁温养时，看秋季的乙木会有不同条件。若水寒偏重，即使见一处火也要核对是否能用。有甲木、寅木承接时，可再看柔木凭什么得到支援。",
+          "keys": [
+            "stem:乙"
+          ]
+        },
+        {
+          "id": "dt-bing",
+          "chapter": "天干论·丙火",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓#丙火",
+          "text": "这里用阳火说丙，分别举丙制庚、与辛相合的情况。遇到木火已经成势，需再看甲木助火会不会让局面偏燥。五合名目仍需对照参与的是哪个辛及当时的月令。",
+          "keys": [
+            "stem:丙"
+          ]
+        },
+        {
+          "id": "dt-ding",
+          "chapter": "天干论·丁火",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓#丁火",
+          "text": "辑要用阴火说明丁的温暖作用，写到秋冬时可看甲木有没有扶助。篇中也以丁壬相合举例，但实际解读还要查看水木根气，区分两干相合的形式和能否取化。",
+          "keys": [
+            "stem:丁"
+          ]
+        },
+        {
+          "id": "dt-wu",
+          "chapter": "天干论·戊土",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓#戊土",
+          "text": "原文将戊取作较厚实的阳土，强调火多土燥时要看有没有润泽。注文举戊坐寅或申时遇冲的例子，提示观察冲是否动到已有根气。取象需结合戊所在的柱位。",
+          "keys": [
+            "stem:戊"
+          ]
+        },
+        {
+          "id": "dt-ji",
+          "chapter": "天干论·己土",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓#己土",
+          "text": "篇中用较柔湿的土理解己，注明少量而无根的火可能难以温湿土。判断时可具体查火有没有根、湿土能否被疏通，及金水多时各自怎样参与配合。",
+          "keys": [
+            "stem:己"
+          ]
+        },
+        {
+          "id": "dt-geng",
+          "chapter": "天干论·庚金",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓#庚金",
+          "text": "庚以刚健阳金取象，原注把水的疏泄、火的锻炼同列，也区分润土和燥土作用。庚见乙时还可核对是哪一柱相合。取用要把生、泄、克和相合的位置看清。",
+          "keys": [
+            "stem:庚"
+          ]
+        },
+        {
+          "id": "dt-xin",
+          "chapter": "天干论·辛金",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓#辛金",
+          "text": "原注以温润解释辛，提到土太叠可能使金埋，水可使辛有所泄。炎热与寒冷时取用不同，冬月丁火是否有根可列作复核。辛遇丙时，另查相合的位置和局中水火。",
+          "keys": [
+            "stem:辛"
+          ]
+        },
+        {
+          "id": "dt-ren",
+          "chapter": "天干论·壬水",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓#壬水",
+          "text": "原文用流动之水说明壬的疏泄，又以地支聚水而天干见癸举水势增强之例。壬与丁合也要看木是否能承接。见壬时从水源、通根和流向三处核对。",
+          "keys": [
+            "stem:壬"
+          ]
+        },
+        {
+          "id": "dt-gui",
+          "chapter": "天干论·癸水",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓#癸水",
+          "text": "辑要注明癸可以凭木等干支运用水气。癸遇戊涉及戊癸合，书中把火有根视作能否进一步取化的重要条件，盘面配对之外可再查季节及火的根气。",
+          "keys": [
+            "stem:癸"
+          ]
+        },
+        {
+          "id": "dt-branches",
+          "chapter": "地支论",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓/03",
+          "text": "篇中区分阳支、阴支和支中人元，并举四生、四库、子午卯酉遇冲的不同情况。核对地支六冲时先比较双方强弱，兼查被动到的是哪一支、它所藏的字在盘上起什么作用。",
+          "keys": [
+            "branch:*",
+            "relation:地支六冲",
+            "relation:地支相刑",
+            "relation:地支三刑",
+            "relation:地支六害"
+          ]
+        },
+        {
+          "id": "dt-inside-pillar",
+          "chapter": "地支论",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓/03",
+          "text": "辑要用戊子、己亥等举本柱的天干与藏干配合。比如戊子是戊见子中癸，须把癸标在该支内。上述示例强调所用之气有力并得到保全，冲动本柱会带来不同读法。",
+          "keys": [
+            "relation:天干自合"
+          ]
+        },
+        {
+          "id": "dt-direction-combination",
+          "chapter": "方局论",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓/05",
+          "text": "书中区分寅卯辰等同方聚集与亥卯未等三合组合。核对每个字是不是在实际盘面上、是否有别支牵动，再看同一组内所聚之气有无承接。两支的联系和三支齐备应分别查看。",
+          "keys": [
+            "relation:地支三会",
+            "relation:地支三合"
+          ]
+        },
+        {
+          "id": "dt-strength",
+          "chapter": "衰旺论",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓/12",
+          "text": "辑要强调衰旺还要观察局内具体扶抑。得令者可能也有受制的一面，衰者也可能另有生扶。已经偏到极端时，直接减旺或增弱也未必合适，应进一步复核力量来源。",
+          "keys": [
+            "month-command:*"
+          ]
+        },
+        {
+          "id": "dt-month-command",
+          "chapter": "月令论",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓/17",
+          "text": "篇中把月令作为观察时令的主线，又提到月支所藏的气可能随出生时点有不同权重。比如寅中戊、丙、甲要分开看。人元分日司令和软件显示的月支本气应各按定义核对。",
+          "keys": [
+            "pillar:month",
+            "month-command:*",
+            "solar-term:*",
+            "hidden:寅"
+          ]
+        },
+        {
+          "id": "dt-birth-hour",
+          "chapter": "生时论",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓/18",
+          "text": "本篇用时柱看前面干支的配合最后落到哪里，尤其关注时支所藏。不同人即使排出同样的四柱，篇中也提到出生环境等差异。出生时辰不明时，时柱的线索仍需补齐时间再核对。",
+          "keys": [
+            "pillar:hour"
+          ]
+        },
+        {
+          "id": "dt-fighting-harmony",
+          "chapter": "战合论",
+          "url": "https://zh.wikisource.org/zh-hans/滴天髓/28",
+          "text": "篇中将冲战和合放在同一局里看。合可以牵住有用的字，也可能减轻原有冲动，例如子午冲又遇丑时需看合的力量。可先确认冲合涉及哪些字，再复核结果有没有被别处改写。",
+          "keys": [
+            "relation:天干五合",
+            "relation:地支六合",
+            "relation:地支六冲"
+          ]
+        }
+      ],
+      "readingGuide": "适合复核根气、气势和流通。若同一十神在不同盘里表现不同，可查哪处得令、力量流到哪里、又被什么拦住。"
+    },
+    {
+      "id": "qiongtong-baojian",
+      "title": "《穷通宝鉴》",
+      "edition": "维基文库《窮通寶鑑》电子录文，未注明具体刻本。栏江网系传本的十干节月篇。",
+      "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑",
+      "notes": [
+        {
+          "id": "qt-jia-yin",
+          "chapter": "三春甲木 · 寅月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春甲木",
+          "text": "初春余寒尚在。先看丙火能否温木，再看癸水能否提供滋养。原文特举丙透、癸藏的配合。",
+          "keys": [
+            "climate:甲:寅"
+          ]
+        },
+        {
+          "id": "qt-jia-mao",
+          "chapter": "三春甲木 · 卯月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春甲木",
+          "text": "木旺的时候重点复核庚金是否得地、能否制约旺木。古书又看财星能否资助庚金，以及癸水是否转泄其力。",
+          "keys": [
+            "climate:甲:卯"
+          ]
+        },
+        {
+          "id": "qt-jia-chen",
+          "chapter": "三春甲木 · 辰月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春甲木",
+          "text": "晚春木气渐退。原文先看庚金能否裁木，次看壬水有没有滋养作用，再合看两者是否受其他干支牵制。",
+          "keys": [
+            "climate:甲:辰"
+          ]
+        },
+        {
+          "id": "qt-jia-si",
+          "chapter": "三夏甲木 · 巳月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏甲木",
+          "text": "入夏后火得令、木退气。古书把癸水润木放在丁火之前，并要求把水火的实际轻重合起来看。",
+          "keys": [
+            "climate:甲:巳"
+          ]
+        },
+        {
+          "id": "qt-jia-wu",
+          "chapter": "三夏甲木 · 午月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏甲木",
+          "text": "仲夏木易焦燥。先察癸水能否润木，再看丁火和庚金。篇中也讨论缺癸时用丁的备选条件。",
+          "keys": [
+            "climate:甲:午"
+          ]
+        },
+        {
+          "id": "qt-jia-wei",
+          "chapter": "三夏甲木 · 未月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏甲木",
+          "text": "晚夏与午月同篇论燥木，但此段改把丁火排在庚金之前，并容许无癸的组合。仍需看木和金各自的力量。",
+          "keys": [
+            "climate:甲:未"
+          ]
+        },
+        {
+          "id": "qt-jia-shen",
+          "chapter": "三秋甲木 · 申月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋甲木",
+          "text": "金开始得令，原文以丁火调庚金、庚金裁甲木为观察重点。需复核水有没有阻隔丁火，以及戊土能否节水。",
+          "keys": [
+            "climate:甲:申"
+          ]
+        },
+        {
+          "id": "qt-jia-you",
+          "chapter": "三秋甲木 · 酉月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋甲木",
+          "text": "酉月金旺木退。书中先看丁火调金，其后比较丙火与庚金的作用。见庚时仍须复核金是否过重。",
+          "keys": [
+            "climate:甲:酉"
+          ]
+        },
+        {
+          "id": "qt-jia-xu",
+          "chapter": "三秋甲木 · 戌月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋甲木",
+          "text": "晚秋木凋，书中着重丁火与壬癸水的温润配合，另看戊己土对水势的调节以及庚金是否得所。",
+          "keys": [
+            "climate:甲:戌"
+          ]
+        },
+        {
+          "id": "qt-jia-hai",
+          "chapter": "三冬甲木 · 亥月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬甲木",
+          "text": "入冬优先观察庚金与丁火，其次看丙火。若壬水势重，再看戊土是否能制水。",
+          "keys": [
+            "climate:甲:亥"
+          ]
+        },
+        {
+          "id": "qt-jia-zi",
+          "chapter": "三冬甲木 · 子月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬甲木",
+          "text": "仲冬先察丁火、次察庚金，丙火可以辅助温木。癸水当令，若透出牵制丁火，还要查戊己土能否调节。",
+          "keys": [
+            "climate:甲:子"
+          ]
+        },
+        {
+          "id": "qt-jia-chou",
+          "chapter": "三冬甲木 · 丑月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬甲木",
+          "text": "寒湿较重，原文从庚金裁木、丁火借木而明的配合切入。两者有没有根气和支持，需另看四柱。",
+          "keys": [
+            "climate:甲:丑"
+          ]
+        },
+        {
+          "id": "qt-yi-yin",
+          "chapter": "三春乙木 · 寅月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春乙木",
+          "text": "初春余寒，先看丙火能否暖乙木，其次看癸水。寒气未解时，有癸水也要留意是否反增寒湿。",
+          "keys": [
+            "climate:乙:寅"
+          ]
+        },
+        {
+          "id": "qt-yi-mao",
+          "chapter": "三春乙木 · 卯月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春乙木",
+          "text": "春阳已升。仍把丙火、癸水放在一起看，丙火用于照暖，癸水用于滋养。再查其他字会不会碍火或牵制癸水。",
+          "keys": [
+            "climate:乙:卯"
+          ]
+        },
+        {
+          "id": "qt-yi-chen",
+          "chapter": "三春乙木 · 辰月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春乙木",
+          "text": "晚春阳气渐炽，原文把癸水润木放在丙火之前。实际还要查水有没有根，木火是否偏燥。",
+          "keys": [
+            "climate:乙:辰"
+          ]
+        },
+        {
+          "id": "qt-yi-si",
+          "chapter": "三夏乙木 · 巳月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏乙木",
+          "text": "初夏已有丙火，原文重癸水能否润木。庚辛可以是水源，也要查金能否助水、土是否使水受困。",
+          "keys": [
+            "climate:乙:巳"
+          ]
+        },
+        {
+          "id": "qt-yi-wu",
+          "chapter": "三夏乙木 · 午月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏乙木",
+          "text": "原文把仲夏分段看。多数情况下先找癸水润木，过夏至后也看丙癸能否并用。金水原已偏重时，转先复核丙火。",
+          "keys": [
+            "climate:乙:午"
+          ]
+        },
+        {
+          "id": "qt-yi-wei",
+          "chapter": "三夏乙木 · 未月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏乙木",
+          "text": "原文特别指出，若晚夏的盘金水已经偏多，则先看丙火。癸水是否还能起到滋养作用，要结合地支水势。",
+          "keys": [
+            "climate:乙:未"
+          ]
+        },
+        {
+          "id": "qt-yi-shen",
+          "chapter": "三秋乙木 · 申月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋乙木",
+          "text": "初秋庚金得令，原文不把藏在申中的庚直接当成与乙干相合。可核对己土与丙火是否能调节金强木弱的局面。",
+          "keys": [
+            "climate:乙:申"
+          ]
+        },
+        {
+          "id": "qt-yi-you",
+          "chapter": "三秋乙木 · 酉月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋乙木",
+          "text": "原文按白露后到秋分前、秋分后分论。前段先看癸水润养，后段再重丙火向阳，癸水辅之。",
+          "keys": [
+            "climate:乙:酉"
+          ]
+        },
+        {
+          "id": "qt-yi-xu",
+          "chapter": "三秋乙木 · 戌月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋乙木",
+          "text": "晚秋重点看癸水能否滋养木根，也可观察辛金是否为水的来源。壬水偏多时，原文另作复核。",
+          "keys": [
+            "climate:乙:戌"
+          ]
+        },
+        {
+          "id": "qt-yi-hai",
+          "chapter": "三冬乙木 · 亥月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬乙木",
+          "text": "初冬壬水得令，原文先看丙火温木，再看戊土能否约束过盛之水。丙火的根气也需核对。",
+          "keys": [
+            "climate:乙:亥"
+          ]
+        },
+        {
+          "id": "qt-yi-zi",
+          "chapter": "三冬乙木 · 子月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬乙木",
+          "text": "仲冬乙木寒，篇章着重丙火解寒。见癸水时要复核是否加重寒湿，以及它与丙火如何并存。",
+          "keys": [
+            "climate:乙:子"
+          ]
+        },
+        {
+          "id": "qt-yi-chou",
+          "chapter": "三冬乙木 · 丑月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬乙木",
+          "text": "本电子录文未单列十二月乙木。可参考篇中的冬月共论，先查丙火能否温木，再核对木根与水势。",
+          "keys": [
+            "climate:乙:丑"
+          ]
+        },
+        {
+          "id": "qt-bing-yin",
+          "chapter": "三春丙火 · 寅月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春丙火",
+          "text": "春初丙火开始升起，原文重壬水，其次看庚金是否能为壬水补充来源。",
+          "keys": [
+            "climate:丙:寅"
+          ]
+        },
+        {
+          "id": "qt-bing-mao",
+          "chapter": "三春丙火 · 卯月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春丙火",
+          "text": "仲春丙火渐旺，原文重壬水润济，特别复核壬是否有根，以及是否被丁合。",
+          "keys": [
+            "climate:丙:卯"
+          ]
+        },
+        {
+          "id": "qt-bing-chen",
+          "chapter": "三春丙火 · 辰月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春丙火",
+          "text": "暮春仍以壬水为主。若土聚而使火光受掩，可看甲木是否能疏土，并核对甲有没有被庚牵制。",
+          "keys": [
+            "climate:丙:辰"
+          ]
+        },
+        {
+          "id": "qt-bing-si",
+          "chapter": "三夏丙火 · 巳月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏丙火",
+          "text": "丙火在巳月有力。原文重壬水调火，庚金可补水源，还要观察戊土是否限制壬水。",
+          "keys": [
+            "climate:丙:巳"
+          ]
+        },
+        {
+          "id": "qt-bing-wu",
+          "chapter": "三夏丙火 · 午月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏丙火",
+          "text": "仲夏重点查壬水能否承接旺火，兼查申金水源，以及戊己或丁壬相合会不会削弱壬水作用。",
+          "keys": [
+            "climate:丙:午"
+          ]
+        },
+        {
+          "id": "qt-bing-wei",
+          "chapter": "三夏丙火 · 未月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏丙火",
+          "text": "晚夏丙火渐退。篇章仍以壬水为主、庚金为辅，把庚能否助水和壬水是否够用合起来复核。",
+          "keys": [
+            "climate:丙:未"
+          ]
+        },
+        {
+          "id": "qt-bing-shen",
+          "chapter": "三秋丙火 · 申月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋丙火",
+          "text": "初秋丙势渐收，书中用日照水面的比喻，重看壬水能否映济，兼查土重是否掩火之光。",
+          "keys": [
+            "climate:丙:申"
+          ]
+        },
+        {
+          "id": "qt-bing-you",
+          "chapter": "三秋丙火 · 酉月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋丙火",
+          "text": "仲秋丙火余势渐弱。古书仍以壬水辅映为观察重点，原文另有金重时的参看条件。",
+          "keys": [
+            "climate:丙:酉"
+          ]
+        },
+        {
+          "id": "qt-bing-xu",
+          "chapter": "三秋丙火 · 戌月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋丙火",
+          "text": "晚秋土重易掩丙火之光，原文顺序是先查甲木疏土，再看壬水。若无壬，另论癸是否得用。",
+          "keys": [
+            "climate:丙:戌"
+          ]
+        },
+        {
+          "id": "qt-bing-hai",
+          "chapter": "三冬丙火 · 亥月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬丙火",
+          "text": "初冬丙火失令，此段着重核对甲、戊、庚是否同现，也另论丙辛相合的例子，合化仍需核对条件。",
+          "keys": [
+            "climate:丙:亥"
+          ]
+        },
+        {
+          "id": "qt-bing-zi",
+          "chapter": "三冬丙火 · 子月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬丙火",
+          "text": "仲冬谈到冬至后阳气初回，原文取壬水与戊土配合。先核对出生时点处在子月哪一段，再看水土轻重。",
+          "keys": [
+            "climate:丙:子"
+          ]
+        },
+        {
+          "id": "qt-bing-chou",
+          "chapter": "三冬丙火 · 丑月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬丙火",
+          "text": "寒月阳气渐进，原文仍看壬水。己土偏多时兼查甲木能否疏土。",
+          "keys": [
+            "climate:丙:丑"
+          ]
+        },
+        {
+          "id": "qt-ding-yin",
+          "chapter": "三春丁火 · 寅月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春丁火",
+          "text": "寅月甲木当令。用木育丁火的同时，原文特别看庚金是否能整理过厚的甲木，令丁火有所依托。",
+          "keys": [
+            "climate:丁:寅"
+          ]
+        },
+        {
+          "id": "qt-ding-mao",
+          "chapter": "三春丁火 · 卯月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春丁火",
+          "text": "古书认为当令乙木偏湿，先看庚金能否制乙，再看甲木能否引丁。还要区别庚甲透干和藏支。",
+          "keys": [
+            "climate:丁:卯"
+          ]
+        },
+        {
+          "id": "qt-ding-chen",
+          "chapter": "三春丁火 · 辰月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春丁火",
+          "text": "戊土当令，有泄丁火之力。原文先看甲木补火并疏土，其后才看庚金能否相助。",
+          "keys": [
+            "climate:丁:辰"
+          ]
+        },
+        {
+          "id": "qt-ding-si",
+          "chapter": "三夏丁火 · 巳月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏丁火",
+          "text": "入夏丁火有力，篇中看甲木与庚金是否配合。甲木偏多时更重庚。另需复核癸水会不会湿木并压火。",
+          "keys": [
+            "climate:丁:巳"
+          ]
+        },
+        {
+          "id": "qt-ding-wu",
+          "chapter": "三夏丁火 · 午月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏丁火",
+          "text": "丁火在午月有根，书中提醒不宜一概添加甲木。若原局火多成势，再察壬水是否得力，以及土会不会制壬。",
+          "keys": [
+            "climate:丁:午"
+          ]
+        },
+        {
+          "id": "qt-ding-wei",
+          "chapter": "三夏丁火 · 未月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏丁火",
+          "text": "晚夏丁火渐退。原文先看甲木是否能续丁火之力，次看壬水在全盘的作用。",
+          "keys": [
+            "climate:丁:未"
+          ]
+        },
+        {
+          "id": "qt-ding-shen",
+          "chapter": "三秋丁火 · 申月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋丁火",
+          "text": "金旺丁退先查甲木能否引丁，庚金可处理甲木。也可看丙火是否有温金、使木不湿的作用。",
+          "keys": [
+            "climate:丁:申"
+          ]
+        },
+        {
+          "id": "qt-ding-you",
+          "chapter": "三秋丁火 · 酉月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋丁火",
+          "text": "原文在酉月并看甲、丙、庚。无甲时另讨论乙木配丙的备选条件，仍要查木的干湿与金火的力量。",
+          "keys": [
+            "climate:丁:酉"
+          ]
+        },
+        {
+          "id": "qt-ding-xu",
+          "chapter": "三秋丁火 · 戌月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋丁火",
+          "text": "原文把戌月的着眼点放在甲与庚的配合，即木承火、金裁木。丙火在此段的优先级与申酉月有别。",
+          "keys": [
+            "climate:丁:戌"
+          ]
+        },
+        {
+          "id": "qt-ding-hai-chou",
+          "chapter": "三冬丁火 · 亥、丑月共论",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬丁火",
+          "text": "冬月共论以甲木为主、庚金为辅。古书还查己土是否合住甲木，再根据水势和木根复核。",
+          "keys": [
+            "climate:丁:亥",
+            "climate:丁:丑"
+          ]
+        },
+        {
+          "id": "qt-ding-zi",
+          "chapter": "三冬丁火 · 子月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬丁火",
+          "text": "在冬月甲庚共论外，原文另列子月水多、癸旺且无同类或印扶的情形。可对照是否真的缺扶助，再讨论从杀条件。",
+          "keys": [
+            "climate:丁:子"
+          ]
+        },
+        {
+          "id": "qt-wu-yin-mao",
+          "chapter": "三春戊土 · 寅、卯月共论",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春戊土",
+          "text": "寅、卯月共论。丙火先照暖，甲木随后疏土，癸水再润土。三者的先后和能否并用，要看盘里的寒湿与土势。",
+          "keys": [
+            "climate:戊:寅",
+            "climate:戊:卯"
+          ]
+        },
+        {
+          "id": "qt-wu-chen",
+          "chapter": "三春戊土 · 辰月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春戊土",
+          "text": "辰月戊土当令，篇中把甲木疏土放在丙火之前，另看癸水润土。仍要辨明这几干是透、是藏。",
+          "keys": [
+            "climate:戊:辰"
+          ]
+        },
+        {
+          "id": "qt-wu-si",
+          "chapter": "三夏戊土 · 巳月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏戊土",
+          "text": "初夏阳气已升，书中仍顾及土气内里的寒，先看甲木能否疏解，再由丙火、癸水辅助。",
+          "keys": [
+            "climate:戊:巳"
+          ]
+        },
+        {
+          "id": "qt-wu-wu",
+          "chapter": "三夏戊土 · 午月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏戊土",
+          "text": "仲夏炎热突出。篇中先察壬水能否润燥，其次看甲木疏土，丙火是否可以参与则随盘复核。",
+          "keys": [
+            "climate:戊:午"
+          ]
+        },
+        {
+          "id": "qt-wu-wei",
+          "chapter": "三夏戊土 · 未月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏戊土",
+          "text": "晚夏土有干燥之象。原文先看癸水，再并看丙火、甲木。几干有无配合，比只数水火的个数更值得核对。",
+          "keys": [
+            "climate:戊:未"
+          ]
+        },
+        {
+          "id": "qt-wu-shen",
+          "chapter": "三秋戊土 · 申月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋戊土",
+          "text": "暑气渐退，原文先看丙火温土，再看癸水润土，甲木在其后。还可按癸水透藏分辨。",
+          "keys": [
+            "climate:戊:申"
+          ]
+        },
+        {
+          "id": "qt-wu-you",
+          "chapter": "三秋戊土 · 酉月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋戊土",
+          "text": "仲秋金旺而泄土，书中把丙火照暖放在癸水滋润之前。原文这段未把甲木疏土列为必需条件。",
+          "keys": [
+            "climate:戊:酉"
+          ]
+        },
+        {
+          "id": "qt-wu-xu",
+          "chapter": "三秋戊土 · 戌月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋戊土",
+          "text": "戌月燥土当令，先查甲木疏土及癸水润土，留意甲癸是否受合牵制。若金气较重，原文另论先水后火。",
+          "keys": [
+            "climate:戊:戌"
+          ]
+        },
+        {
+          "id": "qt-wu-hai",
+          "chapter": "三冬戊土 · 亥月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬戊土",
+          "text": "初冬先查甲木能否让土疏松，再看丙火能否照暖。若盘中水已得地，还须查丙火是否发挥作用。",
+          "keys": [
+            "climate:戊:亥"
+          ]
+        },
+        {
+          "id": "qt-wu-zi-chou",
+          "chapter": "三冬戊土 · 子、丑月共论",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬戊土",
+          "text": "子、丑月合论。寒土先需要丙火照暖，甲木则辅助疏土。原文另按丙甲透藏讨论配合轻重。",
+          "keys": [
+            "climate:戊:子",
+            "climate:戊:丑"
+          ]
+        },
+        {
+          "id": "qt-ji-yin",
+          "chapter": "三春己土 · 寅月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春己土",
+          "text": "早春余寒未尽，首先看丙火温土。若盘中壬水已多，原文借堤岸为喻，另查戊土能否约束水势。",
+          "keys": [
+            "climate:己:寅"
+          ]
+        },
+        {
+          "id": "qt-ji-mao",
+          "chapter": "三春己土 · 卯月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春己土",
+          "text": "春土渐暖。先察甲木能否疏土以及是否被合住，再看癸水能不能润土。",
+          "keys": [
+            "climate:己:卯"
+          ]
+        },
+        {
+          "id": "qt-ji-chen",
+          "chapter": "三春己土 · 辰月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春己土",
+          "text": "暮春的田土着眼于丙火温、癸水润，再看甲木疏土。要核对三者有无得地，以及庚金是否牵制甲木。",
+          "keys": [
+            "climate:己:辰"
+          ]
+        },
+        {
+          "id": "qt-ji-si-wu-wei",
+          "chapter": "三夏己土 · 巳、午、未月共论",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏己土",
+          "text": "三夏共论。篇中以癸水滋润为主、丙火照暖为次。也看辛金能否接济癸水、戊癸相合是否使水失用。",
+          "keys": [
+            "climate:己:巳",
+            "climate:己:午",
+            "climate:己:未"
+          ]
+        },
+        {
+          "id": "qt-ji-shen",
+          "chapter": "三秋己土 · 申月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋己土",
+          "text": "秋月共论先看癸水润土，再看丙火照暖。申月本节未单列细论，观察时同时留意癸泄金、丙制金的条件。",
+          "keys": [
+            "climate:己:申"
+          ]
+        },
+        {
+          "id": "qt-ji-you",
+          "chapter": "三秋己土 · 酉月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋己土",
+          "text": "沿用秋月共论的癸、丙先后。若地支另聚金势，原文专门提醒检查丙丁有无承接，而非见酉便按金局论。",
+          "keys": [
+            "climate:己:酉"
+          ]
+        },
+        {
+          "id": "qt-ji-xu",
+          "chapter": "三秋己土 · 戌月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋己土",
+          "text": "秋末土偏重时，原文在癸水、丙火之外再看甲木能否疏土。辛金是否辅助癸水，也看全盘配合。",
+          "keys": [
+            "climate:己:戌"
+          ]
+        },
+        {
+          "id": "qt-ji-hai",
+          "chapter": "三冬己土 · 亥月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬己土",
+          "text": "冬土先看丙火暖湿。初冬如壬水偏旺，原文另查戊土能否制水。这条要先有水旺的实际条件。",
+          "keys": [
+            "climate:己:亥"
+          ]
+        },
+        {
+          "id": "qt-ji-zi-chou",
+          "chapter": "三冬己土 · 子、丑月共论",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬己土",
+          "text": "冬月共论先重丙火，甲木按盘中条件参看。原文区分丙与丁的温暖作用，没有为子、丑月各列用法。",
+          "keys": [
+            "climate:己:子",
+            "climate:己:丑"
+          ]
+        },
+        {
+          "id": "qt-geng-yin",
+          "chapter": "三春庚金 · 寅月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春庚金",
+          "text": "早春金寒，先看丙火照暖。若土厚掩金，再看甲木能否疏土，原文并察丙甲是透还是藏。",
+          "keys": [
+            "climate:庚:寅"
+          ]
+        },
+        {
+          "id": "qt-geng-mao",
+          "chapter": "三春庚金 · 卯月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春庚金",
+          "text": "卯月当令乙木与庚有配对关系。古书重丁火调金、甲木助丁，另论缺丁时用丙的情况。",
+          "keys": [
+            "climate:庚:卯"
+          ]
+        },
+        {
+          "id": "qt-geng-chen",
+          "chapter": "三春庚金 · 辰月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春庚金",
+          "text": "戊土当令，书中先查甲木疏土，再看丁火炼金。土重能否疏开和火是否够用要分开核实。",
+          "keys": [
+            "climate:庚:辰"
+          ]
+        },
+        {
+          "id": "qt-geng-si",
+          "chapter": "三夏庚金 · 巳月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏庚金",
+          "text": "古书同时列壬、丙、戊，强调看盘里的火、土、水偏在哪一边。不能把先后顺序机械套进每张巳月命盘。",
+          "keys": [
+            "climate:庚:巳"
+          ]
+        },
+        {
+          "id": "qt-geng-wu",
+          "chapter": "三夏庚金 · 午月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏庚金",
+          "text": "仲夏丁火当令。原文首看壬水调节，癸水可次用。并查戊己透出是否把水势压住。",
+          "keys": [
+            "climate:庚:午"
+          ]
+        },
+        {
+          "id": "qt-geng-wei",
+          "chapter": "三夏庚金 · 未月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏庚金",
+          "text": "晚夏篇先察丁火能否炼金，再察甲木能否相助，另查癸水是否冲淡丁火作用。",
+          "keys": [
+            "climate:庚:未"
+          ]
+        },
+        {
+          "id": "qt-geng-shen",
+          "chapter": "三秋庚金 · 申月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋庚金",
+          "text": "初秋庚金刚锐。原文优先看丁火锻炼，其次查甲木是否能支持丁火，水火强弱仍需合盘核实。",
+          "keys": [
+            "climate:庚:申"
+          ]
+        },
+        {
+          "id": "qt-geng-you",
+          "chapter": "三秋庚金 · 酉月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋庚金",
+          "text": "金性仍锐，古书并看丁、甲及丙。篇中谈到阳刃配合时，还要求另查刑克等条件。",
+          "keys": [
+            "climate:庚:酉"
+          ]
+        },
+        {
+          "id": "qt-geng-xu",
+          "chapter": "三秋庚金 · 戌月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋庚金",
+          "text": "秋末戊土重，书中先查甲木疏土，再察壬水使金润清。己土若重，也需核对是否使水混浊。",
+          "keys": [
+            "climate:庚:戌"
+          ]
+        },
+        {
+          "id": "qt-geng-hai",
+          "chapter": "三冬庚金 · 亥月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬庚金",
+          "text": "初冬水寒，古书分别看丁火炼金、丙火照暖，也查甲木对丁的支持。若水势聚集，再看土能否约束。",
+          "keys": [
+            "climate:庚:亥"
+          ]
+        },
+        {
+          "id": "qt-geng-zi",
+          "chapter": "三冬庚金 · 子月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬庚金",
+          "text": "仲冬仍看丁、甲的配合，丙火可用于解寒。篇中分别讨论丁甲透藏、丙火有无时的差别。",
+          "keys": [
+            "climate:庚:子"
+          ]
+        },
+        {
+          "id": "qt-geng-chou",
+          "chapter": "三冬庚金 · 丑月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬庚金",
+          "text": "寒湿偏重。原文先看丙火解寒，次看丁火炼金，再查甲木能不能疏土并相助丁火。",
+          "keys": [
+            "climate:庚:丑"
+          ]
+        },
+        {
+          "id": "qt-xin-yin",
+          "chapter": "三春辛金 · 寅月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春辛金",
+          "text": "寅中已有丙火之根。原文同时关心己土能否生扶辛金、壬水能否使辛金清润，以及甲木会不会制土。",
+          "keys": [
+            "climate:辛:寅"
+          ]
+        },
+        {
+          "id": "qt-xin-mao",
+          "chapter": "三春辛金 · 卯月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春辛金",
+          "text": "仲春以壬水清润为重点。戊己过多使金水失用时，再查甲木能否疏土。",
+          "keys": [
+            "climate:辛:卯"
+          ]
+        },
+        {
+          "id": "qt-xin-chen",
+          "chapter": "三春辛金 · 辰月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春辛金",
+          "text": "晚春戊土当令，书中先察壬水，再看甲木疏土，另按壬甲实际透藏辨别作用。",
+          "keys": [
+            "climate:辛:辰"
+          ]
+        },
+        {
+          "id": "qt-xin-si",
+          "chapter": "三夏辛金 · 巳月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏辛金",
+          "text": "初夏火燥，古书重壬水清润辛金。若土重掩金阻水，可复核木能否制土。",
+          "keys": [
+            "climate:辛:巳"
+          ]
+        },
+        {
+          "id": "qt-xin-wu",
+          "chapter": "三夏辛金 · 午月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏辛金",
+          "text": "仲夏辛金偏柔。原文把己土和壬水配合起来看，兼辨只有癸水时力道是否够、火势是否仍重。",
+          "keys": [
+            "climate:辛:午"
+          ]
+        },
+        {
+          "id": "qt-xin-wei",
+          "chapter": "三夏辛金 · 未月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏辛金",
+          "text": "晚夏己土当令，先查壬水清润、再看庚能否助水。是否加看甲木，要先辨土重到什么程度。",
+          "keys": [
+            "climate:辛:未"
+          ]
+        },
+        {
+          "id": "qt-xin-shen",
+          "chapter": "三秋辛金 · 申月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋辛金",
+          "text": "初秋金气有力，壬水须能润金而不过多。书中让甲木、戊土依盘中具体配合酌用。",
+          "keys": [
+            "climate:辛:申"
+          ]
+        },
+        {
+          "id": "qt-xin-you",
+          "chapter": "三秋辛金 · 酉月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋辛金",
+          "text": "酉月辛金得令，古书先察壬水能否使金气流通。若戊己土使金水受阻，再看甲木。无土过重时，未必取甲。",
+          "keys": [
+            "climate:辛:酉"
+          ]
+        },
+        {
+          "id": "qt-xin-xu",
+          "chapter": "三秋辛金 · 戌月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋辛金",
+          "text": "戊土当令，古书先察壬水疏泄金气，再看甲木有无疏土作用，并区别壬甲的透藏。",
+          "keys": [
+            "climate:辛:戌"
+          ]
+        },
+        {
+          "id": "qt-xin-hai",
+          "chapter": "三冬辛金 · 亥月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬辛金",
+          "text": "初冬先观察壬水润金，再看丙火能否温暖。原文按壬丙俱透或一透一藏，分辨表现条件。",
+          "keys": [
+            "climate:辛:亥"
+          ]
+        },
+        {
+          "id": "qt-xin-zi",
+          "chapter": "三冬辛金 · 子月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬辛金",
+          "text": "仲冬癸水当令，原文仍配看壬水与丙火。癸透时要另查是否加重寒意、牵制丙火。",
+          "keys": [
+            "climate:辛:子"
+          ]
+        },
+        {
+          "id": "qt-xin-chou",
+          "chapter": "三冬辛金 · 丑月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬辛金",
+          "text": "寒湿加重时，古书先看丙火能否解寒，再看壬水能否清润。火和水各自有无根气仍须同时检查。",
+          "keys": [
+            "climate:辛:丑"
+          ]
+        },
+        {
+          "id": "qt-ren-yin",
+          "chapter": "三春壬水 · 寅月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春壬水",
+          "text": "初春壬水势需看来源，篇中先观察庚金是否能生水，再参考丙火、戊土的暖与约束。",
+          "keys": [
+            "climate:壬:寅"
+          ]
+        },
+        {
+          "id": "qt-ren-mao",
+          "chapter": "三春壬水 · 卯月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春壬水",
+          "text": "仲春余寒渐散，此段把戊土节水放在前面，再察辛金是否能发水源，庚金可作参看。",
+          "keys": [
+            "climate:壬:卯"
+          ]
+        },
+        {
+          "id": "qt-ren-chen",
+          "chapter": "三春壬水 · 辰月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春壬水",
+          "text": "辰月戊土当令，古书重甲木疏土，其次看庚金能否发水。甲的根气和金木配合都值得复核。",
+          "keys": [
+            "climate:壬:辰"
+          ]
+        },
+        {
+          "id": "qt-ren-si",
+          "chapter": "三夏壬水 · 巳月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏壬水",
+          "text": "初夏火旺水弱，书中先看同类壬水能否助身，再看辛金有无水源，庚金也可辅助。",
+          "keys": [
+            "climate:壬:巳"
+          ]
+        },
+        {
+          "id": "qt-ren-wu",
+          "chapter": "三夏壬水 · 午月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏壬水",
+          "text": "午月火旺而壬弱，先查癸水能否支持，再察庚金能否发水源。辛癸同见也有参看条目。",
+          "keys": [
+            "climate:壬:午"
+          ]
+        },
+        {
+          "id": "qt-ren-wei",
+          "chapter": "三夏壬水 · 未月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏壬水",
+          "text": "晚夏己土当令，原文并论辛金发水源、甲木疏土、癸水支持三点。段内列了不同取用顺序，要看土火轻重。",
+          "keys": [
+            "climate:壬:未"
+          ]
+        },
+        {
+          "id": "qt-ren-shen",
+          "chapter": "三秋壬水 · 申月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋壬水",
+          "text": "申月金旺能发水，原文转重戊土约束水势、丁火辅助。尤其核对戊癸相合会不会改变戊土的作用。",
+          "keys": [
+            "climate:壬:申"
+          ]
+        },
+        {
+          "id": "qt-ren-you",
+          "chapter": "三秋壬水 · 酉月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋壬水",
+          "text": "酉月辛金当令。若戊土扰水，书中着重甲木能否疏解，同时看甲会不会被庚牵制。",
+          "keys": [
+            "climate:壬:酉"
+          ]
+        },
+        {
+          "id": "qt-ren-xu",
+          "chapter": "三秋壬水 · 戌月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋壬水",
+          "text": "晚秋壬水渐有气，篇章先察甲木能否应对土气。若涉及成股水势及戊土透出，另把丙火放进复核。",
+          "keys": [
+            "climate:壬:戌"
+          ]
+        },
+        {
+          "id": "qt-ren-hai",
+          "chapter": "三冬壬水 · 亥月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬壬水",
+          "text": "亥月壬水得令，先看戊土约束水势。甲木牵制戊土时，书中再查庚金能否制甲。",
+          "keys": [
+            "climate:壬:亥"
+          ]
+        },
+        {
+          "id": "qt-ren-zi",
+          "chapter": "三冬壬水 · 子月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬壬水",
+          "text": "仲冬壬水势强，书中兼看戊土制水与丙火温暖。若两者只出现其一，继续检查有无其他支持。",
+          "keys": [
+            "climate:壬:子"
+          ]
+        },
+        {
+          "id": "qt-ren-chou",
+          "chapter": "三冬壬水 · 丑月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬壬水",
+          "text": "原文分丑月前后，均看丙火。后段己土主事时兼看甲木疏土。分段须以节内时点为参照。",
+          "keys": [
+            "climate:壬:丑"
+          ]
+        },
+        {
+          "id": "qt-gui-yin",
+          "chapter": "三春癸水 · 寅月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春癸水",
+          "text": "初春癸水先看辛金能否接续水源，再看丙火能否照暖。篇中也提到庚金可辅助金水关系。",
+          "keys": [
+            "climate:癸:寅"
+          ]
+        },
+        {
+          "id": "qt-gui-mao",
+          "chapter": "三春癸水 · 卯月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春癸水",
+          "text": "卯月乙木当令，原文考虑木泄癸水。先看庚金能否资水，继而比较辛金与丁火的作用。",
+          "keys": [
+            "climate:癸:卯"
+          ]
+        },
+        {
+          "id": "qt-gui-chen",
+          "chapter": "三春癸水 · 辰月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三春癸水",
+          "text": "原文按清明之后、谷雨之后分论。两段均关注丙火，谷雨后又复核辛金、甲木能否辅助。",
+          "keys": [
+            "climate:癸:辰"
+          ]
+        },
+        {
+          "id": "qt-gui-si",
+          "chapter": "三夏癸水 · 巳月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏癸水",
+          "text": "初夏着重金能否为水提供来源，以辛金为先、庚金为备选。再查丁火是否损辛，以及盘中有没有水相助。",
+          "keys": [
+            "climate:癸:巳"
+          ]
+        },
+        {
+          "id": "qt-gui-wu",
+          "chapter": "三夏癸水 · 午月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏癸水",
+          "text": "火旺时癸水偏弱，古书看庚辛生水，也看是否有壬癸同类支持，让金水配合得以发挥。",
+          "keys": [
+            "climate:癸:午"
+          ]
+        },
+        {
+          "id": "qt-gui-wei",
+          "chapter": "三夏癸水 · 未月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三夏癸水",
+          "text": "原文分未月前后。前段金气较弱时多查同类水相助。后段金气转强，仍要查丁火是否损金。",
+          "keys": [
+            "climate:癸:未"
+          ]
+        },
+        {
+          "id": "qt-gui-shen",
+          "chapter": "三秋癸水 · 申月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋癸水",
+          "text": "申中庚金能生癸水，原文因此不单用十二长生的字面判断。庚金过锐时，再查丁火能否调节。",
+          "keys": [
+            "climate:癸:申"
+          ]
+        },
+        {
+          "id": "qt-gui-you",
+          "chapter": "三秋癸水 · 酉月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋癸水",
+          "text": "仲秋先看辛金有没有水源之用，再看丙火能否给金水增温。若丙辛同透，书中还关心两者的位置。",
+          "keys": [
+            "climate:癸:酉"
+          ]
+        },
+        {
+          "id": "qt-gui-xu",
+          "chapter": "三秋癸水 · 戌月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋癸水",
+          "text": "戊土当令且有克水之力，古书并看辛金为水引源、甲木疏土。甲弱时再查盘中同类水能否支持。",
+          "keys": [
+            "climate:癸:戌"
+          ]
+        },
+        {
+          "id": "qt-gui-hai",
+          "chapter": "三冬癸水 · 亥月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬癸水",
+          "text": "初冬虽见水旺，仍要查亥中木是否泄水。此段重庚辛补足水源，并复核丁火是否使金受制。",
+          "keys": [
+            "climate:癸:亥"
+          ]
+        },
+        {
+          "id": "qt-gui-zi",
+          "chapter": "三冬癸水 · 子月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬癸水",
+          "text": "仲冬水寒，原文先看丙火解寒，也看辛金是否能接续水源。只见金、缺火时仍要复核寒意。",
+          "keys": [
+            "climate:癸:子"
+          ]
+        },
+        {
+          "id": "qt-gui-chou",
+          "chapter": "三冬癸水 · 丑月",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三冬癸水",
+          "text": "丑月寒重，篇中首先察丙火解寒。壬水、戊土的配合另有条件，须结合水土实际的轻重。",
+          "keys": [
+            "climate:癸:丑"
+          ]
+        },
+        {
+          "id": "qt-solar-term-periods",
+          "chapter": "三秋乙木、三春癸水",
+          "url": "https://zh.wikisource.org/zh-hans/窮通寶鑑#三秋乙木",
+          "text": "这里的月份随节令区分。书中酉月乙木再分白露后和秋分后，辰月癸水再分清明后和谷雨后。同一月支内的寒暖也会变化，阅读相应篇章时可核对出生时点。",
+          "keys": [
+            "month-command:*",
+            "solar-term:*"
+          ]
+        }
+      ],
+      "readingGuide": "在月柱释义中可按日干和出生节令月支查到对应调候。先看寒暖燥湿哪一端偏重，再看本盘有没有能实际发挥作用的干支。"
+    },
+    {
+      "id": "shenfeng-tongkao",
+      "title": "《神峰通考》",
+      "edition": "明·张楠。维基文库《神峰通考》简体电子录文，按篇内原文整理。",
+      "url": "https://zh.wikisource.org/zh-hans/神峰通考",
+      "notes": [
+        {
+          "id": "sf-movement-stillness",
+          "chapter": "动静说 · 干与支",
+          "url": "https://zh.wikisource.org/zh-hans/神峰通考#:~:text=%E5%85%B6%E4%BD%93%E5%B1%9E%E9%98%B3%EF%BC%8C%E9%98%B3%E4%B8%BB%E5%8A%A8",
+          "text": "张楠把透在四柱上排的天干称作动，把地支所藏称作静。他以干对干、支对支为作用较直接的例子。复核同一个字时，可以先分清它是透干、藏支，还是岁运后来出现。",
+          "keys": [
+            "stem:*",
+            "hidden:*"
+          ]
+        },
+        {
+          "id": "sf-covering",
+          "chapter": "盖头说",
+          "url": "https://zh.wikisource.org/zh-hans/神峰通考#:~:text=%E4%BD%95%E4%BB%A5%E8%B0%93%E4%B9%8B%E7%9B%96%E5%A4%B4%E4%B9%9F",
+          "text": "张楠用头面比喻天干容易显露。原文以伤官为例，讨论只藏于支与已经透干的分量差别。若再看大运，也要核对该运的干、支各是什么。",
+          "keys": [
+            "ten-god:伤官",
+            "pillar:hour"
+          ]
+        },
+        {
+          "id": "sf-imbalance-restraint",
+          "chapter": "病药说类 · 从日干、月令下手",
+          "url": "https://zh.wikisource.org/zh-hans/神峰通考#:~:text=%E6%AC%A1%E7%9C%8B%E4%BA%86%E6%9C%88%E4%BB%A4",
+          "text": "张楠先看日干、月令，再沿着在月令较显眼的那一气查全盘。「病」是结构中妨碍某种作用的字，「药」是能约束它的字，都是讨论干支关系的比喻。",
+          "keys": [
+            "month-command:*",
+            "pillar:month"
+          ]
+        },
+        {
+          "id": "sf-output-and-resource",
+          "chapter": "病药说类 · 食伤与印",
+          "url": "https://zh.wikisource.org/zh-hans/神峰通考#:~:text=%E5%A6%82%E7%94%A8%E9%A3%9F%E7%A5%9E%E4%BC%A4%E5%AE%98",
+          "text": "取食伤发挥时，张楠提醒检查印是否压住食伤。若确有这种牵制，再核对财有没有制印的力量。先后两步都要回到实际出现的干支。",
+          "keys": [
+            "ten-god:食神",
+            "ten-god:偏印",
+            "combination:visible-output-wealth"
+          ]
+        },
+        {
+          "id": "sf-strong-and-weak",
+          "chapter": "总论子平谬说类 · 财官须看身",
+          "url": "https://zh.wikisource.org/zh-hans/神峰通考#:~:text=%E6%AD%A2%E8%A6%81%E8%B4%A2%E5%AE%98%E7%94%9F%E6%97%BA",
+          "text": "张楠以财官和日主的相对力量反驳单从财官出发的断法。见财官偏旺时，可先问日主的根气和扶助够不够，再核对其他字是否改变这种配合。",
+          "keys": [
+            "ten-god:正财",
+            "ten-god:偏财",
+            "ten-god:日主"
+          ]
+        },
+        {
+          "id": "sf-shaping",
+          "chapter": "雕枯旺弱四病说类 · 雕",
+          "url": "https://zh.wikisource.org/zh-hans/神峰通考#:~:text=%E5%A6%82%E7%8E%89%E8%99%BD%E8%87%B3%E5%AE%9D%E4%B9%9F",
+          "text": "张楠用琢玉、炼金比喻其他干支可以使已有之气发生作用。看财星遇比劫或官星遇伤官时，可先查彼此的实际轻重和能否相制，再判断影响。",
+          "keys": [
+            "ten-god:比肩",
+            "ten-god:劫财"
+          ]
+        },
+        {
+          "id": "sf-root-and-weakness",
+          "chapter": "雕枯旺弱四病说类 · 有根的枯与弱",
+          "url": "https://zh.wikisource.org/zh-hans/神峰通考#:~:text=%E4%BD%86%E8%B4%B5%E5%85%B7%E6%9C%89%E6%A0%B9%E8%80%8C%E6%A1%94%E4%B9%9F",
+          "text": "张楠把有根而暂弱作为一个观察点。财官等字力量弱时，先查支中有没有可用的根，再核对是否有生扶的条件。",
+          "keys": [
+            "hidden:辰",
+            "hidden:戌",
+            "hidden:丑",
+            "hidden:未"
+          ]
+        },
+        {
+          "id": "sf-decrease-and-increase",
+          "chapter": "损益生长四药说类 · 损与益",
+          "url": "https://zh.wikisource.org/zh-hans/神峰通考#:~:text=%E6%8D%9F%E8%80%85%EF%BC%8C%E6%8D%9F%E5%85%B6%E6%9C%89%E4%BD%99%E4%B9%9F",
+          "text": "张楠以损为制约确有余的力量，以益为接济已有不足的力量。先核对哪一气有余、哪一气不足，再比较当前干支能否带来相应的变化。",
+          "keys": [
+            "ten-god:日主",
+            "growth:帝旺"
+          ]
+        },
+        {
+          "id": "sf-birth-and-growth",
+          "chapter": "损益生长四药说类 · 生与长",
+          "url": "https://zh.wikisource.org/zh-hans/神峰通考#:~:text=%E5%87%A1%E6%B0%94%E4%B9%8B%E4%B8%8D%E8%B6%B3",
+          "text": "原文区分刚开始有生气与已长得强盛。看长生时，还要查支中实际藏干能否接济，不宜仅凭长生两个字就判旺。",
+          "keys": [
+            "growth:长生"
+          ]
+        },
+        {
+          "id": "sf-true-officer-hour",
+          "chapter": "正官格 · 真官时遇辨析",
+          "url": "https://zh.wikisource.org/zh-hans/神峰通考#:~:text=%E7%9C%9F%E6%AD%A3%E5%AE%98%E6%98%9F%EF%BC%8C%E9%81%87%E4%BA%8E%E7%94%9F%E6%97%B6",
+          "text": "此段辨析「时」指出生时柱，并举丁日亥时藏壬作例。可先算这个字相对日干是否正官，再核对它落在时干还是时支藏干。",
+          "keys": [
+            "ten-god:正官",
+            "pillar:hour"
+          ]
+        }
+      ],
+      "readingGuide": "可用病药、动静与损益来复核一处偏重。先说清是什么干支关系造成阻碍，再查能缓解它的字有没有根和实际位置。"
+    },
+    {
+      "id": "taijin",
+      "title": "《太黅》",
+      "edition": "补充古籍。明马绩华撰，浙江图书馆藏明末刻本卷六第十五叶对校，链接为识典古籍卷六。",
+      "url": "https://www.shidianguji.com/zh/book/NCL06596A/chapter/1lytfy7t7tyqi",
+      "notes": [
+        {
+          "id": "taijin-branch-break",
+          "chapter": "卷六〈破害例〉",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/ZJLib-62836c27d8147868cc532705-4_%E5%A4%AA%E9%BB%85%E5%85%AD%E5%8D%B7_%E7%AC%AC4%E5%86%8A.pdf",
+          "text": "卷六把六破分在四正、四生、四墓三组，各取两对。子酉、午卯为四正之破，寅亥、巳申为四生之破，丑辰、未戌为四墓之破。寅亥和巳申也可在六合中见到，需结合位置、月令和其他冲合分别核对。",
+          "keys": [
+            "relation:地支六破"
+          ]
+        }
+      ],
+      "readingGuide": "遇到子酉、午卯等地支六破时，可对照原书的配对。盘上还要看这组地支落在哪两柱，改动的是哪一处原有安排。"
+    },
+    {
+      "id": "gujin-tushu-jicheng",
+      "title": "《钦定古今图书集成·艺术典》",
+      "edition": "补充古籍。卷五百六十八所收《张果星宗》条目，以识典古籍原文对读。",
+      "url": "https://zh.wikisource.org/zh-hans/欽定古今圖書集成/博物彙編/藝術典/第568卷",
+      "notes": [
+        {
+          "id": "gujin-tushu-jicheng-guoyin",
+          "chapter": "卷五百六十八引《张果星宗》〈禄勋阳刃唐符国印〉",
+          "url": "https://www.shidianguji.com/book/GJTS17/chapter/1lpfcu0bj3602",
+          "text": "此篇从相应天干的禄位起数，禄位为第一位，顺数到第九位取国印。比如甲禄在寅，国印在戌。乙禄在卯，国印在亥。古书表从年干起查，软件以本盘日干对照同一组地支。与印信及所托权责有关的取象，可用实际岗位和权限核对。",
+          "keys": [
+            "spirit:国印"
+          ]
+        }
+      ],
+      "readingGuide": "用来复核国印的传统十干配支，以及不同取法的起点。需要判断现实含义时，可结合岗位委任、印信和实际权限对照。"
+    }
+  ]
+}
